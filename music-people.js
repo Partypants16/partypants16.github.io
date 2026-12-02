@@ -42,5 +42,19 @@ const MUSIC_PEOPLE = [
   "plays": 73853,
   "artists": 2398,
   "topArtist": "The Rolling Stones"
+ },
+ {
+  "key": "nikki",
+  "name": "Nikki",
+  "self": false,
+  "data": "music-data-nikki.js",
+  "explorer": "music-explorer-data-nikki.js",
+  "from": "2025-12-01",
+  "to": "2026-11-19",
+  "years": 2,
+  "hours": 228.9,
+  "plays": 4731,
+  "artists": 380,
+  "topArtist": "Stray Kids"
  }
 ];

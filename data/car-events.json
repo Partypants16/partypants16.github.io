@@ -1,20 +1,19 @@
 {
-  "generatedAt": "2026-11-26T17:00:30.602Z",
+  "generatedAt": "2026-12-01T17:00:25.972Z",
   "sources": [
     {
       "id": "trading-garage",
       "name": "Trading Garage",
       "url": "https://www.tradinggarage.com/events?state=vic",
-      "lastOk": "2026-11-25T17:00:40.126Z",
-      "count": 14,
-      "status": "failed",
-      "error": "getaddrinfo EAI_AGAIN portal.tradinggarage.com"
+      "lastOk": "2026-12-01T17:00:25.972Z",
+      "count": 12,
+      "status": "ok"
     },
     {
       "id": "drivesome",
       "name": "Drivesome",
       "url": "https://drivesome.com/events/in/victoria",
-      "lastOk": "2026-11-26T17:00:30.602Z",
+      "lastOk": "2026-12-01T17:00:25.972Z",
       "count": 25,
       "status": "ok",
       "note": "first 25 listed (what the page publishes for search engines)"
@@ -23,217 +22,26 @@
       "id": "shannons",
       "name": "Shannons Club",
       "url": "https://club.shannons.com.au/club/events/search/?mode=upcoming&postcodeorsuburb=3000&distance=100",
-      "lastOk": "2026-11-26T17:00:30.602Z",
+      "lastOk": "2026-12-01T17:00:25.972Z",
       "count": 10,
       "status": "ok"
     }
   ],
   "events": [
     {
-      "id": "springnats-2026-11-27",
-      "name": "SpringNats 2026",
-      "start": "2026-11-27",
-      "end": "2026-11-29",
-      "time": "10:00 am",
-      "venue": "Shepparton Showgrounds",
-      "suburb": "Shepparton",
-      "category": "Car Show",
-      "image": "https://tg-production-bucket.s3.ap-southeast-2.amazonaws.com/171030/conversions/1792114549-6ad17f750ba30_2026-11-27_Springnats-card.jpg?v=1792114558",
-      "links": [
-        {
-          "source": "trading-garage",
-          "url": "https://tradinggarage.com/events/springnats-2026"
-        },
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/springnats-performance-car-festival"
-        }
-      ]
-    },
-    {
-      "id": "ballarat-rod-run-2026-11-27",
-      "name": "Ballarat Rod Run",
-      "start": "2026-11-27",
+      "id": "glenny-kebabs-melbourne-street-meets-2026-12-02",
+      "name": "Glenny Kebabs & Melbourne Street Meets",
+      "start": "2026-12-02",
       "end": null,
-      "time": "10:00 am",
-      "venue": "Lake Wendouree",
-      "suburb": "Ballarat",
-      "category": "Drive/Cruise",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/inbox/6c9acadb-77f6-4f7b-94ac-678f1d060b3b.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/ballarat-rod-run"
-        }
-      ]
-    },
-    {
-      "id": "drifting-showdown-2026-11-27",
-      "name": "Drifting Showdown",
-      "start": "2026-11-27",
-      "end": null,
-      "time": "11:00 am",
-      "venue": "Calder Park Raceway",
-      "suburb": "Calder Park",
-      "category": "Motorsport",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmrhmny0s00m1d5nodq0w0yyn.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/drifting-showdown"
-        }
-      ]
-    },
-    {
-      "id": "rat-tatts-pinups-weekend-party-morwell-hotel-2026-11-28",
-      "name": "Rat Tatts n Pinups Weekend Party at Morwell Hotel",
-      "start": "2026-11-28",
-      "end": null,
-      "time": "10:00 am",
-      "venue": "Morwell Hotel",
-      "suburb": "Morwell",
+      "time": "8:00 pm",
+      "venue": "Glenny Kebabs",
+      "suburb": "Forest Hill",
       "category": "Other",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozp5q01rt9qg9v3j3npg4.jpg",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/drivesome/posts/8044b259-b8f7-4da3-aed0-deb85f68e947.jpg",
       "links": [
         {
           "source": "drivesome",
-          "url": "https://drivesome.com/events/rat-tatts-n-pinups-weekend-party-at-morwell-hotel"
-        }
-      ]
-    },
-    {
-      "id": "buninyong-hotel-2026-11-28",
-      "name": "Buninyong Hotel Car Show 2026",
-      "start": "2026-11-28",
-      "end": null,
-      "time": "11:00 am",
-      "venue": null,
-      "suburb": "Buninyong",
-      "category": "Car Show",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/inbox/285f5deb-7f52-4392-af67-a6cc0a154061.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/buninyong-hotel-car-show"
-        }
-      ]
-    },
-    {
-      "id": "northern-gal-willy-laps-cruise-2026-11-28",
-      "name": "Northern Gal: Willy Laps Cruise",
-      "start": "2026-11-28",
-      "end": null,
-      "time": "5:00 pm",
-      "venue": "Amart Campbellfield",
-      "suburb": "Campbellfield",
-      "category": "Drive/Cruise",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmu6ri7bt000r3ole2yu78v8k.webp",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/northern-gal-willy-laps-cruise"
-        }
-      ]
-    },
-    {
-      "id": "mr-excited-s-beautiful-yarra-farm-fresh-2026-11-28",
-      "name": "Mr Excited's Car Show, Beautiful Yarra Farm Fresh",
-      "start": "2026-11-28",
-      "end": null,
-      "time": "5:00 pm",
-      "venue": "Yarra Farm Fresh",
-      "suburb": "Coldstream",
-      "category": "Car Show",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozjel01nr9qg9uuusjwsx.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/mr-excited-s-car-show-beautiful-yarra-farm-fresh"
-        }
-      ]
-    },
-    {
-      "id": "winton-twilight-cruise-2026-11-28",
-      "name": "Winton Twilight Cruise",
-      "start": "2026-11-28",
-      "end": null,
-      "time": "6:00 pm",
-      "venue": "Winton Motor Raceway",
-      "suburb": null,
-      "category": "Drive/Cruise",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreoyqxe013r9qg9lsh2eql5.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/winton-twilight-course"
-        }
-      ]
-    },
-    {
-      "id": "classic-japan-2026-11-29",
-      "name": "Classic Japan 2026",
-      "start": "2026-11-29",
-      "end": null,
-      "time": "10:00 am",
-      "venue": "Cruden Farm",
-      "suburb": "Langwarrin",
-      "category": "Car Show",
-      "image": null,
-      "links": [
-        {
-          "source": "trading-garage",
-          "url": "https://tradinggarage.com/events/classic-japan-2026"
-        }
-      ]
-    },
-    {
-      "id": "bendigo-all-holden-gm-day-2026-11-29",
-      "name": "Bendigo All Holden & GM Day 2026",
-      "start": "2026-11-29",
-      "end": null,
-      "time": "9:00 am",
-      "venue": "Bendigo Showground",
-      "suburb": "Bendigo",
-      "category": "Other",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmuc6ak7000r5kv3z77zx997l.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/bendigo-all-holden-gm-day"
-        }
-      ]
-    },
-    {
-      "id": "mount-egerton-2026-11-29",
-      "name": "Mount Egerton Car Show",
-      "start": "2026-11-29",
-      "end": null,
-      "time": "10:00 am",
-      "venue": null,
-      "suburb": "Mount Egerton",
-      "category": "Car Show",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmuc6ajf600r1kv3zjwo8g95j.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/mount-egerton-car-show"
-        }
-      ]
-    },
-    {
-      "id": "ballarat-rod-run-springfest-glow-2026-11-29",
-      "name": "BALLARAT ROD RUN & SPRINGFEST SHOW N GLOW",
-      "start": "2026-11-29",
-      "end": null,
-      "time": "9.00am to 3.00pm",
-      "venue": "Lake Wendouree",
-      "suburb": null,
-      "category": "Drive/Cruise",
-      "image": "/club/assets/images/placeholder-events.png",
-      "links": [
-        {
-          "source": "shannons",
-          "url": "https://club.shannons.com.au/club/events/ballarat-rod-run-springfest-show-n-glow/"
+          "url": "https://drivesome.com/events/glenny-kebabs-melbournes-street-meets"
         }
       ]
     },
@@ -255,6 +63,57 @@
         {
           "source": "drivesome",
           "url": "https://drivesome.com/events/e30-enduro"
+        }
+      ]
+    },
+    {
+      "id": "summit-rollracing-championship-finals-drags-2026-12-04",
+      "name": "Summit RollRacing Championship Finals and Drags",
+      "start": "2026-12-04",
+      "end": null,
+      "time": "7:00 pm",
+      "venue": "Calder Park Raceway",
+      "suburb": "Keilor",
+      "category": "Motorsport",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz086wj0029rmwpvzk325ix.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/summit-rollracing-championship-finals-and-drags"
+        }
+      ]
+    },
+    {
+      "id": "gordo-s-garage-meet-open-night-2026-12-04",
+      "name": "Gordo's Garage Car Meet and Open Night",
+      "start": "2026-12-04",
+      "end": null,
+      "time": "7:00 pm",
+      "venue": "Gordo's Garage",
+      "suburb": "Golden Gully",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz0879o002hrmwpnfd1b8t2.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/gordo-s-garage-car-meet-and-open-night"
+        }
+      ]
+    },
+    {
+      "id": "speed-parts-grand-reopening-meet-2026-12-05",
+      "name": "Speed Parts Grand Reopening Meet",
+      "start": "2026-12-05",
+      "end": null,
+      "time": "9:00 am",
+      "venue": "Speed Parts",
+      "suburb": "Hallam",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmx4i234u00091axq0kaka6xw.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/speed-parts-grand-reopening-meet"
         }
       ]
     },
@@ -310,11 +169,28 @@
       ]
     },
     {
+      "id": "mr-excited-s-beautiful-yarra-farm-fresh-2026-12-05",
+      "name": "Mr Excited's Car Show, Beautiful Yarra Farm Fresh",
+      "start": "2026-12-05",
+      "end": null,
+      "time": "5:00 pm",
+      "venue": "Yarra Farm Fresh",
+      "suburb": "Coldstream",
+      "category": "Car Show",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozjel01nr9qg9uuusjwsx.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/mr-excited-s-car-show-beautiful-yarra-farm-fresh"
+        }
+      ]
+    },
+    {
       "id": "supercharged-link-up-missen-burgers-2026-12-05",
       "name": "Supercharged Link-Up at Missen Link Burgers",
       "start": "2026-12-05",
       "end": null,
-      "time": "4:30 pm",
+      "time": "5:30 pm",
       "venue": "Missen Link Burgers",
       "suburb": "Traralgon",
       "category": "Other",
@@ -369,19 +245,19 @@
       ]
     },
     {
-      "id": "all-mods-meet-drouin-2026-12-06",
-      "name": "All Mods Car Meet, Drouin",
+      "id": "men-s-mental-health-swap-meet-bike-geelong-2026-12-06",
+      "name": "Men's Mental Health Swap Meet and Car and Bike Show, Geelong",
       "start": "2026-12-06",
       "end": null,
-      "time": "9:00 am",
-      "venue": "Civic Park",
-      "suburb": "Drouin",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmuc68e2u009lkv3znj1n0enx.jpg",
+      "time": "8:00 am",
+      "venue": "Beckley Park Centre",
+      "suburb": "Geelong",
+      "category": "Swap Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08aun004drmwpwsf7a0ou.jpg",
       "links": [
         {
           "source": "drivesome",
-          "url": "https://drivesome.com/events/all-mods-car-meet-drouin"
+          "url": "https://drivesome.com/events/men-s-mental-health-swap-meet-and-car-and-bike-show-geelong"
         }
       ]
     },
@@ -399,6 +275,40 @@
         {
           "source": "drivesome",
           "url": "https://drivesome.com/events/the-marque-collective-cars-and-coffee"
+        }
+      ]
+    },
+    {
+      "id": "melbourne-srt-2026-12-06",
+      "name": "Melbourne SRT Club Annual Car Show",
+      "start": "2026-12-06",
+      "end": null,
+      "time": "9:00 am",
+      "venue": "Notting Hill Hotel",
+      "suburb": "Notting Hill",
+      "category": "Car Show",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmx4i23j9000l1axqboezultv.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/melbourne-srt-club-annual-car-show"
+        }
+      ]
+    },
+    {
+      "id": "all-mods-meet-drouin-2026-12-06",
+      "name": "All Mods Car Meet, Drouin",
+      "start": "2026-12-06",
+      "end": null,
+      "time": "9:00 am",
+      "venue": "Civic Park",
+      "suburb": "Drouin",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmuc68e2u009lkv3znj1n0enx.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/all-mods-car-meet-drouin"
         }
       ]
     },
@@ -437,19 +347,53 @@
       ]
     },
     {
-      "id": "cars-coffee-campe-s-motor-museum-2026-12-06",
-      "name": "Cars & Coffee - Campe's Motor Museum",
+      "id": "supercars-coffee-otium-x-cavalo-prestige-2026-12-06",
+      "name": "Supercars and Coffee, Otium Club x Cavalo Prestige",
       "start": "2026-12-06",
       "end": null,
-      "time": "10:00 am",
-      "venue": "Campe's Motor Museum",
-      "suburb": "Hamilton",
+      "time": "11:00 am",
+      "venue": "Cavalo Prestige",
+      "suburb": "Docklands",
       "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozi3101m59qg999rjitmv.jpg",
+      "image": null,
       "links": [
         {
           "source": "drivesome",
-          "url": "https://drivesome.com/events/cars-coffee-campe-s-motor-museum"
+          "url": "https://drivesome.com/events/supercars-and-coffee-otium-club-x-cavalo-prestige"
+        }
+      ]
+    },
+    {
+      "id": "dinamo-bike-2026-12-06",
+      "name": "Dinamo Car and Bike Show 2026",
+      "start": "2026-12-06",
+      "end": null,
+      "time": "11:00 am",
+      "venue": "St Albans Saints SC",
+      "suburb": "Albans",
+      "category": "Car Show",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08am90049rmwprtjs8zkl.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/dinamo-car-and-bike-show-2026"
+        }
+      ]
+    },
+    {
+      "id": "mount-egerton-2026-12-06",
+      "name": "Mount Egerton Car Show",
+      "start": "2026-12-06",
+      "end": null,
+      "time": "11:00 am",
+      "venue": null,
+      "suburb": "Mount Egerton",
+      "category": "Car Show",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmuc6ajf600r1kv3zjwo8g95j.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/mount-egerton-car-show"
         }
       ]
     },
@@ -458,7 +402,7 @@
       "name": "Kealba Milkbar Car Meet",
       "start": "2026-12-06",
       "end": null,
-      "time": "11:00 am",
+      "time": "12:00 pm",
       "venue": "Kealba Convenience & Cafe (Milkbar)",
       "suburb": "Kealba",
       "category": "Car Meet",
@@ -467,23 +411,6 @@
         {
           "source": "drivesome",
           "url": "https://drivesome.com/events/kealba-milkbar-car-meet"
-        }
-      ]
-    },
-    {
-      "id": "beeac-cars-coffee-2026-12-06",
-      "name": "Beeac Cars & Coffee",
-      "start": "2026-12-06",
-      "end": null,
-      "time": "11:00 am",
-      "venue": "Farmers Arms Hotel",
-      "suburb": "Beeac",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozk8b01of9qg9vasfxglp.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/beeac-cars-coffee"
         }
       ]
     },
@@ -505,19 +432,53 @@
       ]
     },
     {
-      "id": "heathcote-cars-coffee-bikes-no-cruise-out-to-rochester-hotel-2026-12-11",
-      "name": "Heathcote Cars, Coffee and Bikes no:22 Cruise out to Rochester Hotel",
+      "id": "hot-wheels-friday-night-drifts-calder-park-2026-12-11",
+      "name": "Hot Wheels Friday Night Drifts, Calder Park",
       "start": "2026-12-11",
       "end": null,
-      "time": "10:00 am",
-      "venue": "Melbourne",
-      "suburb": "Heathcote",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmrhmnzho00n1d5novhwnce3p.jpg",
+      "time": "6:00 pm",
+      "venue": "Calder Park Raceway",
+      "suburb": "Calder Park",
+      "category": "Motorsport",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmx4i23px000t1axq5h30wg0g.jpg",
       "links": [
         {
           "source": "drivesome",
-          "url": "https://drivesome.com/events/heathcote-cars-coffee-and-bikes-no-22-cruise-out-to-rochester-hotel"
+          "url": "https://drivesome.com/events/hot-wheels-friday-night-drifts-calder-park"
+        }
+      ]
+    },
+    {
+      "id": "winton-fun-day-2026-12-12",
+      "name": "Winton Fun Day",
+      "start": "2026-12-12",
+      "end": null,
+      "time": "8:00 am",
+      "venue": "Winton Motor Raceway",
+      "suburb": "Winton",
+      "category": "Other",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreoyqrk013j9qg9gyb53kq0.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/winton-fun-day"
+        }
+      ]
+    },
+    {
+      "id": "pastizzi-coffee-cars-charity-morning-2026-12-12",
+      "name": "Pastizzi, Coffee and Cars Charity Morning",
+      "start": "2026-12-12",
+      "end": null,
+      "time": "9:00 am",
+      "venue": "Catholic Regional College Sydenham",
+      "suburb": "Sydenham",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmx4i244000151axq89n5e7fg.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/pastizzi-coffee-and-cars-charity-morning"
         }
       ]
     },
@@ -730,6 +691,23 @@
         {
           "source": "trading-garage",
           "url": "https://tradinggarage.com/events/phillip-island-classic-festival-of-motorsport-2027"
+        }
+      ]
+    },
+    {
+      "id": "peter-turner-2027-04-11",
+      "name": "Peter Turner Show and Shine",
+      "start": "2027-04-11",
+      "end": null,
+      "time": "9am - 3pm",
+      "venue": "Guildford Victoria",
+      "suburb": null,
+      "category": "Car Show",
+      "image": "https://club.shannons.com.au/img-library/676x956x1/events/Q1BDFC4608HHUXUP_feature/peter-turner-show-and-shine.jpg",
+      "links": [
+        {
+          "source": "shannons",
+          "url": "https://club.shannons.com.au/club/events/peter-turner-show-and-shine-2/"
         }
       ]
     },

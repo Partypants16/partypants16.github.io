@@ -1329,3 +1329,6 @@
 .mu-explore-link:focus-visible {
   background: rgba(255, 255, 255, .22);
 }
+
+/* Charts a basic (one-year) Spotify export has no data for. */
+.mu [data-full][hidden] { display: none; }

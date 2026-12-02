@@ -88,7 +88,7 @@
           <ol class="mu-bars mu-ranked" id="mu-songs"></ol>
         </div>
       </div>
-      <div class="mu-card">
+      <div class="mu-card" data-full>
         <h3>Top albums</h3>
         <p class="mu-sub">By hours listened</p>
         <ol class="mu-albums" id="mu-albums"></ol>
@@ -127,7 +127,7 @@
       </div>
     </section>
 
-    <section class="mu-section" aria-labelledby="mu-h-how">
+    <section class="mu-section" aria-labelledby="mu-h-how" data-full>
       <div class="mu-head"><span class="mu-kicker">04</span><h2 id="mu-h-how" data-other="How {name} listens">How I listen</h2></div>
       <div class="mu-grid mu-grid--three">
         <div class="mu-card">
@@ -174,12 +174,12 @@
           <div class="mu-chart" id="mu-share"></div>
         </div>
       </div>
-      <div class="mu-card">
+      <div class="mu-card" data-full>
         <h3>Skip rate by month</h3>
         <p class="mu-sub" data-other="Share of plays {name} skipped. Spotify only started marking skips in late 2022, so before that only the next button counts. Months with fewer than 30 plays are left out.">Share of plays I skipped. Spotify only started marking skips in late 2022, so before that only the next button counts. Months with fewer than 30 plays are left out.</p>
         <div class="mu-chart" id="mu-skips"></div>
       </div>
-      <div class="mu-card">
+      <div class="mu-card" data-full>
         <h3>Devices over the years</h3>
         <p class="mu-sub">Share of each year's hours</p>
         <div class="mu-legend" id="mu-dev-legend"></div>
@@ -210,8 +210,9 @@
       <ul>
         <li>A play counts once a song has played for 30 seconds, the same rule Spotify uses. Hours listened count every second, short plays included.</li>
         <li data-abroad="Spotify records times in UTC. They're shown here in the local time of the country each play was made in.">Spotify records times in UTC. They're shown here in Melbourne time.</li>
-        <li data-other="A skip is a play Spotify marked as skipped, or one {name} ended with the next button. Spotify only started marking skips in late 2022, so earlier years look lower.">A skip is a play Spotify marked as skipped, or one I ended with the next button. Spotify only started marking skips in late 2022, so earlier years look lower.</li>
+        <li data-full data-other="A skip is a play Spotify marked as skipped, or one {name} ended with the next button. Spotify only started marking skips in late 2022, so earlier years look lower.">A skip is a play Spotify marked as skipped, or one I ended with the next button. Spotify only started marking skips in late 2022, so earlier years look lower.</li>
         <li>A listening session ends after 30 minutes with nothing playing.</li>
+        <li class="mu-basic-note" hidden data-other="{name}'s history is Spotify's basic account export, which only covers the last year and has no albums, devices, skips or shuffle, so those charts are left out. Its times are only to the minute and have no country, so they're shown in Melbourne time.">Basic export.</li>
         <li>Only totals and top lists are on this page. The raw history stays private.</li>
       </ul>
     </details>

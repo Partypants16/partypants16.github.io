@@ -57,6 +57,7 @@ PEOPLE = {
     "parth": {"name": "Parth", "self": True, "raw": os.path.join(EXPORTS, "parth"), "suffix": ""},
     "aaron": {"name": "Aaron", "self": False, "raw": os.path.join(EXPORTS, "aaron"), "suffix": "-aaron"},
     "henry": {"name": "Henry", "self": False, "raw": os.path.join(EXPORTS, "henry"), "suffix": "-henry"},
+    "nikki": {"name": "Nikki", "self": False, "raw": os.path.join(EXPORTS, "nikki"), "suffix": "-nikki"},
 }
 OUT_PEOPLE = os.path.join(SITE, "music-people.js")
 
@@ -113,14 +114,43 @@ END_REASONS = dict(REASONS, trackdone="Played to the end")
 
 
 def load(raw):
+    """Rows in the extended format, and whether they came from the basic export.
+
+    Two kinds of Spotify export:
+    - "Extended streaming history" (Streaming_History_*.json): every play ever,
+      with album, device, country, skips, shuffle and start/end reasons.
+    - The basic "Account data" one (StreamingHistory_music_*.json and
+      StreamingHistory_podcast_*.json, since Nikki's on 2026-12-02): only the
+      last year, end time to the minute, artist, song and ms played. Its rows
+      are turned into the extended shape with the missing fields left out, and
+      the page hides the charts that need them (meta.basic).
+    """
     files = sorted(glob.glob(os.path.join(raw, "Streaming_History_*.json")))
+    if files:
+        rows = []
+        for f in files:
+            with open(f, encoding="utf-8") as fh:
+                rows += json.load(fh)
+        return rows, False
+    files = sorted(glob.glob(os.path.join(raw, "StreamingHistory_*.json")))
     if not files:
-        sys.exit(f"No Streaming_History_*.json files in {raw}")
+        sys.exit(f"No Streaming_History_*.json or StreamingHistory_*.json files in {raw}")
     rows = []
     for f in files:
         with open(f, encoding="utf-8") as fh:
-            rows += json.load(fh)
-    return rows
+            for r in json.load(fh):
+                # endTime is UTC, like the extended export's ts.
+                row = {"ts": r["endTime"].replace(" ", "T") + ":00Z", "ms_played": r.get("msPlayed") or 0}
+                if "podcastName" in r:
+                    row["episode_name"] = r.get("episodeName") or "Unknown episode"
+                    row["episode_show_name"] = r.get("podcastName")
+                elif "artistName" in r:
+                    row["master_metadata_track_name"] = r.get("trackName")
+                    row["master_metadata_album_artist_name"] = r.get("artistName")
+                else:
+                    continue  # audiobooks and anything else
+                rows.append(row)
+    return rows, True
 
 
 def parse(rows):
@@ -412,7 +442,8 @@ def explorer(plays, years):
 
 def build(key):
     person = PEOPLE[key]
-    plays, episodes = parse(load(person["raw"]))
+    rows, basic = load(person["raw"])
+    plays, episodes = parse(rows)
     years = sorted({p["local"].year for p in plays})
     who = {"person": key, "name": person["name"], "self": person["self"]}
     data = {
@@ -423,8 +454,12 @@ def build(key):
             "years": years,
             # Share of play time outside Australia and India: the page says
             # "local time" instead of "Melbourne time" when it's more than a little.
-            "abroad": round(100 * sum(p["ms"] for p in plays if p["country"] not in ("AU", "IN"))
-                            / max(1, sum(p["ms"] for p in plays)), 1),
+            # The basic export has no country, so it's 0 there (Melbourne time).
+            "abroad": 0 if basic else round(100 * sum(p["ms"] for p in plays if p["country"] not in ("AU", "IN"))
+                                            / max(1, sum(p["ms"] for p in plays)), 1),
+            # Basic (one-year) export: no albums, devices, skips, shuffle or
+            # start/end reasons, so the page leaves those charts out.
+            "basic": basic,
         }),
         "views": {"all": view(plays, daily=False)},
         "allTime": all_time(plays, episodes, years),
@@ -442,7 +477,8 @@ def build(key):
     st = data["views"]["all"]["stats"]
     print(f"{person['name']}: wrote {os.path.basename(out)} ({len(body) // 1024} KB): {st['hours']} h, "
           f"{st['plays']} plays, {st['artists']} artists, {st['songs']} songs, "
-          f"{data['meta']['from']} to {data['meta']['to']}, {data['meta']['abroad']}% abroad")
+          f"{data['meta']['from']} to {data['meta']['to']}, {data['meta']['abroad']}% abroad"
+          + (" (basic export)" if basic else ""))
 
     x = explorer(plays, years)
     x["meta"].update(who)

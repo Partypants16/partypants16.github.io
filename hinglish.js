@@ -1175,6 +1175,8 @@ const HINGLISH = {
     [/^From my Spotify history, (.+) to (.+)\.$/, "Meri Spotify history se, $1 se $2 tak."],
     // Someone else's Music pages (music.html?for=aaron): their name instead of "I" / "my"
     [/^From (\w+)'s Spotify history, (.+) to (.+)\.$/, "$1 ki Spotify history se, $2 se $3 tak."],
+    // Basic one-year export (music.html?for=nikki)
+    [/^(\w+)'s history is Spotify's basic account export, which only covers the last year and has no albums, devices, skips or shuffle, so those charts are left out\. Its times are only to the minute and have no country, so they're shown in Melbourne time\.$/, "$1 ki history Spotify ka basic account export hai, jo sirf pichle ek saal ka hai aur usme albums, devices, skips ya shuffle nahi hain, isliye woh charts nahi dikhaye. Uske time sirf minute tak hain aur desh nahi bataate, isliye Melbourne time mein dikhaye hain."],
     [/^(\w+)'s Music \| Parth$/, "$1 ke Gaane | Parth"],
     [/^(\w+)['’]s Music$/, "$1 ke Gaane"],
     [/^Everything (\w+) has played on Spotify, turned into charts\.$/, "Jo kuch bhi $1 ne Spotify pe chalaya, sab charts mein."],

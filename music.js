@@ -33,6 +33,7 @@
   const D = MUSIC;
   const MAIN = document.querySelector("main.mu");
   const OTHER = D.meta.self === false ? D.meta.name : null;
+  const BASIC = !!D.meta.basic; // Spotify's basic one-year export (see build_music_data.py)
   const YEARS = D.meta.years.map(String);
   const NS = "http://www.w3.org/2000/svg";
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -541,11 +542,13 @@
     tile(tiles, "clock", "Hours listened", fmt(s.hours), `${fmt(s.hours / 24)} days nonstop`, 0);
     tile(tiles, "play", "Plays", fmt(s.plays), "30 seconds or more", 1);
     tile(tiles, "mic", "Artists", fmt(s.artists), null, 2);
-    tile(tiles, "note", "Songs", fmt(s.songs), `from ${fmt(s.albums)} albums`, 3);
+    tile(tiles, "note", "Songs", fmt(s.songs), BASIC ? null : `from ${fmt(s.albums)} albums`, 3);
     tile(tiles, "calendar", "Days with music", fmt(s.days), null, 4);
     tile(tiles, "wave", "Per listening day", duration(s.minPerDay), "on average", 5);
-    tile(tiles, "skip", "Skipped", pct(s.skipRate), "of plays", 6);
-    tile(tiles, "shuffle", "On shuffle", pct(s.shuffle), "of plays", 7);
+    if (!BASIC) {
+      tile(tiles, "skip", "Skipped", pct(s.skipRate), "of plays", 6);
+      tile(tiles, "shuffle", "On shuffle", pct(s.shuffle), "of plays", 7);
+    }
 
     const rec = $("mu-records");
     rec.replaceChildren();
@@ -1064,13 +1067,17 @@
     renderHeat();
     renderHoursAndDays();
     renderCalendar();
-    renderDevices();
-    renderReasons();
+    if (!BASIC) {
+      renderDevices();
+      renderReasons();
+    }
     renderYearly();
     renderBump();
     renderDiscovery();
-    renderSkips();
-    renderDeviceYears();
+    if (!BASIC) {
+      renderSkips();
+      renderDeviceYears();
+    }
     renderLoyal();
     renderPodcasts();
     renderTable();
@@ -1092,6 +1099,14 @@
       node.textContent = node.dataset.other.replace(/\{name\}/g, OTHER);
     }
     document.title = `${OTHER}'s Music | Parth`;
+  }
+  // Basic (one-year) export: no albums, devices, skips or shuffle. Hide the
+  // charts that need them, say why, and renumber the sections.
+  if (BASIC) {
+    for (const node of document.querySelectorAll("[data-full]")) node.hidden = true;
+    for (const node of document.querySelectorAll(".mu-basic-note")) node.hidden = false;
+    let n = 0;
+    for (const k of document.querySelectorAll(".mu-section:not([hidden]) .mu-kicker")) k.textContent = String(++n).padStart(2, "0");
   }
   if ((D.meta.abroad || 0) > 10) {
     for (const node of document.querySelectorAll("[data-abroad]")) node.textContent = node.dataset.abroad;
