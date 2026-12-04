@@ -84,6 +84,7 @@ Sizes come from one scale (rem, so they follow the browser's text size):
 | `--fs-2xl` | 1.6rem | Section headings |
 | `--fs-3xl` | 2rem | Page titles on phones, big numbers |
 | `--fs-4xl` | 2.5rem | Page titles |
+| `--fs-5xl` | 2.8rem | Hero titles (store pages, the home map's centre) |
 
 Body line height 1.6 and headings 1.2. Weights: 400 body, 600 buttons and
 links that act like buttons, 700 headings and labels. Small all-caps labels

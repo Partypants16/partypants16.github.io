@@ -11,7 +11,7 @@
   max-width: 100%;
   margin: -1.5rem auto 1.5rem;
   padding: .2rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
 }
@@ -19,7 +19,7 @@
 .person-switch-label {
   padding: 0 .55rem 0 .7rem;
   color: var(--muted-text);
-  font-size: .72rem;
+  font-size: var(--fs-2xs);
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -27,9 +27,9 @@
 
 .person-switch a {
   padding: .3rem .95rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--muted-text);
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   font-weight: 700;
   text-decoration: none;
 }

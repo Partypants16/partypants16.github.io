@@ -6,19 +6,17 @@
 
 main.rx {
   max-width: 1160px;
-  font-family: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   padding-top: 1.5rem;
   --rx-accent: var(--accent);
   --rx-soft: color-mix(in srgb, var(--rx-accent) 12%, transparent);
   --rx-line: color-mix(in srgb, var(--text) 10%, transparent);
   --rx-dim: color-mix(in srgb, var(--text) 22%, transparent);
-  --rx-shadow: 0 1px 2px rgba(16, 18, 40, .05), 0 10px 30px -14px rgba(16, 18, 40, .16);
 }
 
 :root[data-theme="dark"] main.rx {
   --rx-accent: var(--accent-bright);
   --rx-soft: color-mix(in srgb, var(--rx-accent) 18%, transparent);
-  --rx-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -14px rgba(0, 0, 0, .5);
 }
 
 .rx-sr {
@@ -43,7 +41,7 @@ main.rx {
 
 .rx-eyebrow {
   display: inline-block;
-  font-size: .75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -51,7 +49,7 @@ main.rx {
 }
 
 .rx-lead {
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
   color: var(--muted-text);
   margin: 0 0 .4rem;
   max-width: 60ch;
@@ -62,7 +60,7 @@ main.rx {
 .rx-footnote,
 .rx-dates {
   color: var(--muted-text);
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   margin: .3rem 0;
 }
 
@@ -74,19 +72,19 @@ main.rx {
 .rx-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 16px;
-  box-shadow: var(--rx-shadow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
   padding: 1.1rem 1.2rem;
   min-width: 0;
 }
 
 .rx-card h2 {
-  font-size: 1.15rem;
+  font-size: var(--fs-lg);
   margin: 0 0 .7rem;
 }
 
 .rx-card h3 {
-  font-size: .95rem;
+  font-size: var(--fs-ui);
   margin: 1.2rem 0 .5rem;
   color: var(--muted-text);
 }
@@ -178,7 +176,7 @@ main.rx {
 
 .rx-tabs button small {
   font-weight: 500;
-  font-size: .78rem;
+  font-size: var(--fs-xs);
   opacity: .8;
 }
 
@@ -206,12 +204,12 @@ main.rx {
 .rx-button {
   appearance: none;
   font: inherit;
-  font-size: .88rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text);
   background: var(--control-bg);
   border: 1px solid var(--control-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: .35rem .8rem;
   cursor: pointer;
 }
@@ -234,7 +232,7 @@ main.rx {
   color: var(--text);
   background: var(--control-bg);
   border: 1px solid var(--control-border);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .45rem .7rem;
 }
 
@@ -250,7 +248,7 @@ main.rx {
   display: inline-flex;
   gap: .5rem;
   align-items: center;
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   color: var(--muted-text);
 }
 
@@ -290,7 +288,7 @@ main.rx {
   color: var(--text);
   background: none;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .45rem .5rem;
   cursor: pointer;
 }
@@ -305,7 +303,7 @@ main.rx {
 
 .rx-rank {
   color: var(--muted-text);
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -328,14 +326,14 @@ main.rx {
 }
 
 .rx-row-sub {
-  font-size: .82rem;
+  font-size: var(--fs-sm);
   color: var(--muted-text);
 }
 
 .rx-row-num {
   min-width: 4.6rem;
   text-align: right;
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   color: var(--muted-text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -357,9 +355,9 @@ main.rx {
 }
 
 .rx-move {
-  font-size: .75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: .05rem .35rem;
   font-variant-numeric: tabular-nums;
 }
@@ -410,7 +408,7 @@ main.rx {
 }
 
 .rx-detail-title {
-  font-size: 1.4rem !important;
+  font-size: var(--fs-xl) !important;
   margin: .15rem 2rem .5rem 0 !important;
   overflow-wrap: anywhere;
 }
@@ -425,7 +423,7 @@ main.rx {
   border: 1px solid var(--control-border);
   background: var(--control-bg);
   color: var(--text);
-  font-size: 1.2rem;
+  font-size: var(--fs-lg);
   line-height: 1;
   cursor: pointer;
 }
@@ -447,9 +445,9 @@ main.rx {
 .rx-chips li {
   background: var(--chip-bg);
   border: 1px solid var(--rx-line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: .2rem .65rem;
-  font-size: .82rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 
@@ -486,7 +484,7 @@ main.rx {
 
 .rx-timeline-years {
   display: flex;
-  font-size: .68rem;
+  font-size: var(--fs-2xs);
   color: var(--muted-text);
   margin-top: -14px;
 }
@@ -503,7 +501,7 @@ main.rx {
 }
 
 .rx-timeline figcaption {
-  font-size: .78rem;
+  font-size: var(--fs-xs);
   color: var(--muted-text);
   margin-top: .3rem;
 }
@@ -526,7 +524,7 @@ main.rx {
   display: flex;
   align-items: flex-end;
   background: var(--chip-bg);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
@@ -534,7 +532,7 @@ main.rx {
   display: block;
   width: 100%;
   background: var(--rx-dim);
-  border-radius: 6px 6px 0 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
 
 .rx-yearbar.is-on .rx-yearbar-col span,
@@ -544,7 +542,7 @@ main.rx {
 
 .rx-yearbar-n,
 .rx-yearbar-label {
-  font-size: .7rem;
+  font-size: var(--fs-2xs);
   color: var(--muted-text);
   font-variant-numeric: tabular-nums;
   min-height: 1em;
@@ -567,7 +565,7 @@ main.rx {
   background: var(--control-bg);
   color: var(--text);
   cursor: pointer;
-  font-size: 1rem;
+  font-size: var(--fs-base);
 }
 
 .rx-table {
@@ -626,21 +624,21 @@ main.rx {
 .mt-progress-text {
   display: flex;
   justify-content: space-between;
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   color: var(--muted-text);
   font-variant-numeric: tabular-nums;
   margin-bottom: .25rem;
 }
 
 .mt-progress.is-big .mt-progress-text {
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   font-weight: 700;
   color: var(--text);
 }
 
 .mt-progress-bar {
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--rx-line);
   overflow: hidden;
 }
@@ -652,7 +650,7 @@ main.rx {
 .mt-progress-bar span {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--rx-accent);
   transition: width .35s ease;
 }
@@ -671,7 +669,7 @@ main.rx {
 }
 
 .mt-section-bars li > span {
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 
@@ -705,7 +703,7 @@ main.rx {
 .mt-group-head h3 {
   margin: 0 0 .5rem;
   color: var(--text);
-  font-size: 1rem;
+  font-size: var(--fs-base);
 }
 
 .mt-items {
@@ -729,7 +727,7 @@ main.rx {
 
 .mt-item.is-next {
   background: var(--rx-soft);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .mt-check {
@@ -771,9 +769,9 @@ main.rx {
 }
 
 .mt-tag {
-  font-size: .72rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: .1rem .5rem;
   background: var(--chip-bg);
   color: var(--muted-text);
@@ -798,7 +796,7 @@ main.rx {
 
 .mt-section-name {
   width: 100%;
-  font-size: .8rem;
+  font-size: var(--fs-xs);
   color: var(--muted-text);
   margin: 0 0 0 1.75rem;
 }
@@ -810,7 +808,7 @@ main.rx {
 .mt-comment {
   width: 100%;
   margin: 0 0 0 1.75rem;
-  font-size: .88rem;
+  font-size: var(--fs-sm);
   color: var(--muted-text);
 }
 
@@ -821,7 +819,7 @@ main.rx {
 .mt-thoughts {
   width: 100%;
   margin-left: 1.75rem;
-  font-size: .85rem;
+  font-size: var(--fs-sm);
 }
 
 .mt-thoughts summary {

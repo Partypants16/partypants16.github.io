@@ -17,11 +17,11 @@ main.projects.todo {
 
 .todo-text {
   padding: 2rem 2.25rem;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
-  box-shadow: var(--pj-shadow);
-  font-size: 1.02rem;
+  box-shadow: var(--shadow-md);
+  font-size: var(--fs-base);
   line-height: 1.7;
 }
 
@@ -33,7 +33,7 @@ main.projects.todo {
   margin: 2rem 0 .75rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--card-border);
-  font-size: 1.2rem;
+  font-size: var(--fs-lg);
   line-height: 1.35;
 }
 
@@ -64,9 +64,9 @@ main.projects.todo {
 
 .todo-text code {
   padding: .05rem .3rem;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--chip-bg);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: .86em;
   overflow-wrap: anywhere;
 }
@@ -79,7 +79,7 @@ main.projects.todo {
 .todo-text > p:last-child {
   margin: 1.5rem 0 0;
   padding: .9rem 1.1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   border-left: 4px solid var(--accent);
   background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
@@ -87,7 +87,7 @@ main.projects.todo {
 .todo-meta {
   margin-top: 1rem;
   color: var(--muted-text);
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   text-align: center;
 }
 
@@ -104,6 +104,6 @@ main.projects.todo {
 @media (max-width: 600px) {
   .todo-text {
     padding: 1.4rem 1.2rem;
-    font-size: 1rem;
+    font-size: var(--fs-base);
   }
 }

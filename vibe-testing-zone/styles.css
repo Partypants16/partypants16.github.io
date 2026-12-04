@@ -13,7 +13,7 @@
 /* Global Page Styles             */
 /* ------------------------------ */
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.6;
   color: var(--text);
   background-color: var(--bg);
@@ -49,7 +49,7 @@ nav a {
 }
 
 .logo {
-  font-size: 1.5rem;
+  font-size: var(--fs-2xl);
   font-weight: 700;
 }
 
@@ -85,7 +85,7 @@ main {
 }
 
 .intro h1 {
-  font-size: 2.2rem;
+  font-size: var(--fs-3xl);
   margin-bottom: .5rem;
 }
 
@@ -105,7 +105,7 @@ main {
   position: relative;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 1.5rem;
   padding-top: 2.75rem;
   transition: background-color .3s ease, border-color .3s ease;
@@ -115,19 +115,19 @@ main {
   position: absolute;
   top: 12px;
   right: 12px;
-  font-size: .7rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .03em;
   padding: .3em .8em;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: #fff;
   background: #7c5cff;
 }
 
 .experiment-card h2 {
   margin-bottom: .5rem;
-  font-size: 1.3rem;
+  font-size: var(--fs-xl);
 }
 
 .experiment-card p {
@@ -142,7 +142,7 @@ main {
   text-decoration: none;
   font-weight: 600;
   padding: .6em 1.2em;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   transition: background-color .2s ease;
 }
 
@@ -170,6 +170,6 @@ main {
   }
 
   .intro h1 {
-    font-size: 1.8rem;
+    font-size: var(--fs-3xl);
   }
 }

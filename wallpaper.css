@@ -15,7 +15,7 @@ body {
 body {
     overflow: hidden;
     background: #000;
-    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-family: var(--font-sans);
     color: white;
     -webkit-font-smoothing: antialiased;
 }
@@ -774,7 +774,7 @@ nav a[aria-current="page"] {
 
 /* ---------------- LOVELESS ---------------- */
 @font-face {
-    font-family: "EB Garamond";
+    font-family: "EB Garamond"; /* design-ok: a @font-face names the font, it can't use var() */
     src: url("wallpaper-files/fonts/EBGaramond-400.woff") format("woff");
     font-weight: 400;
     font-style: normal;
@@ -782,7 +782,7 @@ nav a[aria-current="page"] {
 }
 
 @font-face {
-    font-family: "EB Garamond";
+    font-family: "EB Garamond"; /* design-ok: a @font-face names the font, it can't use var() */
     src: url("wallpaper-files/fonts/EBGaramond-Italic-400.woff") format("woff");
     font-weight: 400;
     font-style: italic;
@@ -790,7 +790,7 @@ nav a[aria-current="page"] {
 }
 
 [data-wallpaper="loveless"] .content {
-    font-family: "EB Garamond", Garamond, Georgia, serif;
+    font-family: var(--font-serif);
     color: #f1e3bf;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
 }

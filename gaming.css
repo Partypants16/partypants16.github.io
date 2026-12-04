@@ -13,7 +13,7 @@
 /* Global Page Styles             */
 /* ------------------------------ */
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.6;
   color: var(--text);
   background-color: var(--bg);
@@ -50,7 +50,7 @@ nav a {
 }
 
 .logo {
-  font-size: 1.5rem;
+  font-size: var(--fs-2xl);
   font-weight: 700;
 }
 
@@ -92,17 +92,17 @@ h1 {
 .platform-card {
     background: var(--card-bg);
     padding: 25px;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     text-align: center;
     text-decoration: none;
     color: var(--text);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow-md);
     transition: transform 0.2s, box-shadow 0.2s, background-color .3s ease;
 }
 
 .platform-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    box-shadow: var(--shadow-lg);
 }
 
 .platform-card img {
@@ -127,7 +127,7 @@ h1 {
 
 .platform-card--soon:hover {
     transform: none;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow-md);
 }
 
 /* ------------------------------ */
@@ -135,7 +135,7 @@ h1 {
 /* ------------------------------ */
 .section-title {
     text-align: center;
-    font-size: 2rem;
+    font-size: var(--fs-3xl);
     margin: 2.5rem 0 1rem;
 }
 
@@ -175,7 +175,7 @@ h1 {
     gap: 10px;
     margin-top: 18px;
     padding: 12px 18px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: #fa5c5c; /* itch.io's red */
     color: #fff;
     font-weight: 700;
@@ -212,12 +212,12 @@ h1 {
     position: absolute;
     top: 12px;
     right: 12px;
-    font-size: 0.7rem;
+    font-size: var(--fs-2xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     padding: 0.3em 0.8em;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     color: #fff;
 }
 
@@ -234,7 +234,7 @@ h1 {
     align-items: center;
     gap: 6px;
     padding: 0.3em 0;
-    font-size: 0.7rem;
+    font-size: var(--fs-2xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -285,6 +285,6 @@ h1 {
   }
 
   h1 {
-    font-size: 1.8rem;
+    font-size: var(--fs-3xl);
   }
 }

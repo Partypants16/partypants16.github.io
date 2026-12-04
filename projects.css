@@ -17,8 +17,6 @@
   --ev-pause: #6e7781;
   --ev-resume: #1a7f37;
   --on-ev: #ffffff;
-  --pj-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .06);
-  --pj-shadow-lift: 0 2px 4px rgba(0, 0, 0, .06), 0 18px 40px rgba(0, 0, 0, .14);
 }
 
 /* The project's own colour. Set here, not on :root, so it picks up the --hue
@@ -43,8 +41,6 @@ main.projects {
   --ev-pause: #9ea7b3;
   --ev-resume: #56d364;
   --on-ev: #0d1117;
-  --pj-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .28);
-  --pj-shadow-lift: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 40px rgba(0, 0, 0, .45);
 }
 
 [data-type="milestone"]  { --ev: var(--ev-milestone); }
@@ -101,10 +97,10 @@ main.projects {
   gap: .25rem;
   margin: 0 auto 2.5rem;
   padding: .3rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  box-shadow: var(--pj-shadow);
+  box-shadow: var(--shadow-md);
 }
 
 .section-tabs a {
@@ -112,7 +108,7 @@ main.projects {
   align-items: center;
   gap: .5rem;
   padding: .5rem 1.15rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--muted-text);
   font-weight: 700;
   text-decoration: none;
@@ -152,7 +148,7 @@ main.projects {
 }
 
 .gateway h1 {
-  font-size: 2rem;
+  font-size: var(--fs-3xl);
   margin-bottom: 1rem;
 }
 
@@ -164,12 +160,12 @@ main.projects {
 .gateway-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 1.75rem 1.5rem;
 }
 
 .gateway-icon {
-  font-size: 2.5rem;
+  font-size: var(--fs-4xl);
   line-height: 1;
   margin-bottom: .75rem;
 }
@@ -186,9 +182,9 @@ main.projects {
 .gateway-actions a {
   font: inherit;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--fs-base);
   padding: .55rem 1.1rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   text-decoration: none;
 }
@@ -205,7 +201,7 @@ main.projects {
 }
 
 .gateway-small {
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   margin-top: 1rem;
 }
 
@@ -239,11 +235,11 @@ main.projects {
   max-width: 100%;
   margin: -1rem auto 2.5rem;
   padding: .45rem 1rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px dashed var(--control-border);
   background: var(--card-bg);
   color: var(--muted-text);
-  font-size: .88rem;
+  font-size: var(--fs-sm);
   text-align: center;
 }
 
@@ -264,7 +260,7 @@ main.projects {
 .pj-eyebrow {
   display: block;
   margin-bottom: .3rem;
-  font-size: .75rem;
+  font-size: var(--fs-xs);
   font-weight: 800;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -272,7 +268,7 @@ main.projects {
 }
 
 .pj-section h2 {
-  font-size: 1.85rem;
+  font-size: var(--fs-3xl);
   line-height: 1.2;
   letter-spacing: -.01em;
 }
@@ -288,7 +284,7 @@ main.projects {
   align-items: center;
   gap: .55rem;
   padding: .7rem 1.2rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   font: inherit;
   font-weight: 700;
@@ -300,7 +296,7 @@ main.projects {
 
 a.pj-btn:hover {
   transform: translateY(-2px);
-  box-shadow: var(--pj-shadow-lift);
+  box-shadow: var(--shadow-lg);
 }
 
 .pj-btn:focus-visible {
@@ -309,7 +305,7 @@ a.pj-btn:hover {
 }
 
 .pj-btn small {
-  font-size: .75rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   opacity: .8;
 }
@@ -342,8 +338,8 @@ a.pj-btn:hover {
   align-items: center;
   gap: .4rem;
   padding: .18rem .65rem;
-  border-radius: 999px;
-  font-size: .8rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
   font-weight: 800;
   white-space: nowrap;
   background: color-mix(in srgb, var(--stage) 14%, transparent);
@@ -388,11 +384,11 @@ a.pj-btn:hover {
 
 .tag {
   padding: .18rem .6rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--card-border);
   background: var(--chip-bg);
   color: var(--muted-text);
-  font-size: .8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 
@@ -407,12 +403,12 @@ a.pj-btn:hover {
   align-items: center;
   gap: .45rem;
   padding: .4rem .85rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--control-border);
   background: var(--control-bg);
   color: var(--text);
   font: inherit;
-  font-size: .88rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   cursor: pointer;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease;
@@ -464,15 +460,15 @@ a.pj-btn:hover {
 
 .pj-stat {
   padding: 1.1rem 1.25rem;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
-  box-shadow: var(--pj-shadow);
+  box-shadow: var(--shadow-md);
 }
 
 .pj-stat-num {
   display: block;
-  font-size: 2.2rem;
+  font-size: var(--fs-3xl);
   font-weight: 800;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -480,7 +476,7 @@ a.pj-btn:hover {
 
 .pj-stat-label {
   color: var(--muted-text);
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   font-weight: 700;
 }
 
@@ -494,18 +490,18 @@ a.pj-btn:hover {
   display: grid;
   grid-template-columns: minmax(250px, 2fr) 3fr;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: var(--radius-xl);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
   color: var(--text);
   text-decoration: none;
-  box-shadow: var(--pj-shadow);
+  box-shadow: var(--shadow-md);
   transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .feature-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--pj-shadow-lift);
+  box-shadow: var(--shadow-lg);
 }
 
 .feature-card:focus-visible {
@@ -563,17 +559,17 @@ a.pj-btn:hover {
   place-items: center;
   width: 84px;
   height: 84px;
-  border-radius: 22px;
+  border-radius: var(--radius-xl);
   border: 1px solid rgba(255, 255, 255, .25);
   background: rgba(255, 255, 255, .14);
-  font-size: 2.8rem;
+  font-size: var(--fs-5xl);
   line-height: 1;
 }
 
 .story-strip-caption {
   display: block;
   margin-bottom: .7rem;
-  font-size: .75rem;
+  font-size: var(--fs-xs);
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -629,22 +625,22 @@ a.pj-btn:hover {
 
 .sample-badge {
   padding: .15rem .55rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px dashed var(--control-border);
   color: var(--muted-text);
-  font-size: .75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 
 .feature-body h3 {
-  font-size: 2rem;
+  font-size: var(--fs-3xl);
   line-height: 1.1;
   letter-spacing: -.01em;
 }
 
 .feature-tagline {
   color: var(--muted-text);
-  font-size: 1.08rem;
+  font-size: var(--fs-lg);
 }
 
 .feature-call {
@@ -654,7 +650,7 @@ a.pj-btn:hover {
 
 .feature-call-label {
   display: block;
-  font-size: .75rem;
+  font-size: var(--fs-xs);
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -674,14 +670,14 @@ a.pj-btn:hover {
 
 .feature-counts b {
   display: block;
-  font-size: 1.4rem;
+  font-size: var(--fs-xl);
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 
 .feature-counts span {
   color: var(--muted-text);
-  font-size: .78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -712,7 +708,7 @@ a.archive-row:hover .archive-action .pj-icon {
   gap: 1rem;
   margin: 1.5rem 0 .75rem;
   color: var(--muted-text);
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   font-weight: 800;
   letter-spacing: .14em;
 }
@@ -737,7 +733,7 @@ a.archive-row:hover .archive-action .pj-icon {
   align-items: center;
   gap: 1rem;
   padding: .9rem 1.1rem;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
   color: var(--text);
@@ -748,7 +744,7 @@ a.archive-row:hover .archive-action .pj-icon {
 a.archive-row:hover {
   transform: translateX(4px);
   border-color: hsl(var(--hue) 60% 55% / .7);
-  box-shadow: var(--pj-shadow);
+  box-shadow: var(--shadow-md);
 }
 
 a.archive-row:focus-visible {
@@ -761,22 +757,22 @@ a.archive-row:focus-visible {
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: hsl(var(--hue) 70% 55% / .16);
-  font-size: 1.45rem;
+  font-size: var(--fs-xl);
   line-height: 1;
 }
 
 .archive-name {
   display: block;
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   font-weight: 800;
 }
 
 .archive-tagline {
   display: block;
   color: var(--muted-text);
-  font-size: .92rem;
+  font-size: var(--fs-ui);
   line-height: 1.45;
 }
 
@@ -794,7 +790,7 @@ a.archive-row:focus-visible {
   min-width: 8.5rem;
   justify-content: flex-end;
   color: var(--link);
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -817,12 +813,12 @@ a.archive-row:focus-visible {
   overflow: hidden;
   margin-bottom: 1.5rem;
   padding: 1.75rem 1.75rem 2rem;
-  border-radius: 22px;
+  border-radius: var(--radius-xl);
   color: var(--store-text);
   background:
     radial-gradient(70% 50% at 50% 0%, rgba(102, 192, 244, .14), transparent 70%),
     linear-gradient(180deg, #1f3448 0%, var(--store-bg) 320px);
-  box-shadow: var(--pj-shadow-lift);
+  box-shadow: var(--shadow-lg);
 }
 
 .store-crumbs {
@@ -830,7 +826,7 @@ a.archive-row:focus-visible {
   flex-wrap: wrap;
   gap: .4rem;
   color: var(--store-dim);
-  font-size: .85rem;
+  font-size: var(--fs-sm);
 }
 
 .store-crumbs a {
@@ -962,7 +958,7 @@ a.archive-row:focus-visible {
   display: flex;
   flex-direction: column;
   gap: .9rem;
-  font-size: .9rem;
+  font-size: var(--fs-ui);
 }
 
 .store-capsule {
@@ -982,7 +978,7 @@ a.archive-row:focus-visible {
   grid-template-columns: auto 1fr;
   gap: .4rem 1rem;
   margin: 0;
-  font-size: .8rem;
+  font-size: var(--fs-xs);
 }
 
 .store-details dt {
@@ -998,7 +994,7 @@ a.archive-row:focus-visible {
 
 .store-tags-label {
   color: var(--store-dim);
-  font-size: .8rem;
+  font-size: var(--fs-xs);
 }
 
 .store-tags {
@@ -1015,7 +1011,7 @@ a.archive-row:focus-visible {
   border-radius: 2px;
   background: rgba(103, 193, 245, .2);
   color: var(--store-accent);
-  font-size: .78rem;
+  font-size: var(--fs-xs);
 }
 
 /* The Steam buy box, used for how far along it is */
@@ -1026,19 +1022,19 @@ a.archive-row:focus-visible {
   align-items: center;
   margin-top: 1.75rem;
   padding: 1.25rem 1.5rem 1.4rem;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   color: #fff;
   background: linear-gradient(-60deg, rgba(226, 244, 255, .3) 5%, rgba(84, 107, 115, .2) 95%);
 }
 
 .store-status h2 {
-  font-size: 1.3rem;
+  font-size: var(--fs-xl);
 }
 
 .store-status p {
   margin-top: .3rem;
   color: var(--store-text);
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   line-height: 1.5;
 }
 
@@ -1088,7 +1084,7 @@ a.archive-row:focus-visible {
 .store-kicker {
   margin-top: .9rem;
   color: var(--store-accent);
-  font-size: .8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1110,7 +1106,7 @@ a.archive-row:focus-visible {
   padding-bottom: .35rem;
   border-bottom: 1px solid rgba(255, 255, 255, .12);
   color: #fff;
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   letter-spacing: .06em;
   text-transform: uppercase;
 }
@@ -1134,13 +1130,13 @@ a.archive-row:focus-visible {
 .store-req-cols {
   display: grid;
   gap: 1.1rem;
-  font-size: .85rem;
+  font-size: var(--fs-sm);
 }
 
 .store-req h3 {
   margin-bottom: .4rem;
   color: #fff;
-  font-size: .8rem;
+  font-size: var(--fs-xs);
   letter-spacing: .05em;
   text-transform: uppercase;
 }
@@ -1176,7 +1172,7 @@ a.archive-row:focus-visible {
   .store {
     margin-inline: -.25rem;
     padding: 1.1rem 1rem 1.4rem;
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
   }
 
   .store-thumb {
@@ -1201,8 +1197,8 @@ a.archive-row:focus-visible {
   overflow: hidden;
   margin-bottom: 1.5rem;
   padding: 2.75rem 2.5rem 2.5rem;
-  border-radius: 26px;
-  box-shadow: var(--pj-shadow-lift);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
 }
 
 .story-hero-top {
@@ -1223,14 +1219,14 @@ a.archive-row:focus-visible {
 
 .story-tagline {
   margin-top: .4rem;
-  font-size: 1.2rem;
+  font-size: var(--fs-lg);
   opacity: .92;
 }
 
 .story-summary {
   max-width: 64ch;
   margin-top: 1.5rem;
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   line-height: 1.75;
   opacity: .92;
 }
@@ -1245,7 +1241,7 @@ a.archive-row:focus-visible {
 .meta-label {
   display: block;
   margin-bottom: .2rem;
-  font-size: .72rem;
+  font-size: var(--fs-2xs);
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -1276,7 +1272,7 @@ a.archive-row:focus-visible {
 .lifecycle li {
   position: relative;
   padding-top: 14px;
-  font-size: .78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   white-space: nowrap;
   opacity: .5;
@@ -1312,7 +1308,7 @@ a.archive-row:focus-visible {
 
 .lifecycle-note {
   margin-top: .6rem;
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   opacity: .85;
 }
 
@@ -1376,9 +1372,9 @@ a.archive-row:focus-visible {
 .jump-nav a {
   display: block;
   padding: .35rem .85rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--muted-text);
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -1449,7 +1445,7 @@ a.archive-row:focus-visible {
   flex: 1;
   width: 100%;
   padding: 1rem 1.05rem;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
   text-align: center;
@@ -1462,13 +1458,13 @@ a.archive-row:focus-visible {
 
 .journey-card h3 {
   margin-bottom: .35rem;
-  font-size: 1rem;
+  font-size: var(--fs-base);
   line-height: 1.3;
 }
 
 .journey-card p {
   color: var(--muted-text);
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   line-height: 1.55;
 }
 
@@ -1486,10 +1482,10 @@ a.archive-row:focus-visible {
   gap: .9rem;
   overflow: hidden;
   padding: 1.6rem 1.5rem 1.4rem;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
-  box-shadow: var(--pj-shadow);
+  box-shadow: var(--shadow-md);
 }
 
 .call-card::before {
@@ -1506,7 +1502,7 @@ a.archive-row:focus-visible {
   align-items: center;
   gap: .45rem;
   color: var(--ev);
-  font-size: .76rem;
+  font-size: var(--fs-xs);
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1519,7 +1515,7 @@ a.archive-row:focus-visible {
 }
 
 .call-card h3 {
-  font-size: 1.22rem;
+  font-size: var(--fs-lg);
   line-height: 1.3;
 }
 
@@ -1535,9 +1531,9 @@ a.archive-row:focus-visible {
   grid-template-columns: 1.3rem 1fr;
   gap: .6rem;
   padding: .55rem .75rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--chip-bg);
-  font-size: .95rem;
+  font-size: var(--fs-ui);
   line-height: 1.45;
 }
 
@@ -1582,7 +1578,7 @@ a.archive-row:focus-visible {
 .opt-note {
   display: block;
   color: var(--muted-text);
-  font-size: .86rem;
+  font-size: var(--fs-sm);
   font-weight: 400;
 }
 
@@ -1596,7 +1592,7 @@ a.archive-row:focus-visible {
 .call-link {
   margin-top: auto;
   color: var(--link);
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   font-weight: 700;
   text-decoration: none;
 }
@@ -1621,7 +1617,7 @@ a.archive-row:focus-visible {
   background: none;
   color: var(--link);
   font: inherit;
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   font-weight: 700;
   cursor: pointer;
 }
@@ -1629,7 +1625,7 @@ a.archive-row:focus-visible {
 .text-button:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .pj-timeline {
@@ -1641,7 +1637,7 @@ a.archive-row:focus-visible {
 .timeline-month {
   margin: 0 0 1rem calc(var(--tl-date) + var(--tl-node) + var(--tl-gap) * 2);
   color: var(--muted-text);
-  font-size: .82rem;
+  font-size: var(--fs-sm);
   font-weight: 800;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -1684,14 +1680,14 @@ a.archive-row:focus-visible {
 
 .tl-day {
   display: block;
-  font-size: 1.5rem;
+  font-size: var(--fs-2xl);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .tl-mon {
   color: var(--muted-text);
-  font-size: .74rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -1728,10 +1724,10 @@ html[data-backdrop] .tl-node {
 
 .tl-card {
   padding: 1.15rem 1.35rem;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
-  box-shadow: var(--pj-shadow);
+  box-shadow: var(--shadow-md);
 }
 
 .tl-event[data-type="deadend"] .tl-card {
@@ -1741,7 +1737,7 @@ html[data-backdrop] .tl-node {
 
 .tl-event[data-type="direction"] .tl-card {
   border-color: color-mix(in srgb, var(--ev) 55%, var(--card-border));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ev) 14%, transparent), var(--pj-shadow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ev) 14%, transparent), var(--shadow-md);
 }
 
 .tl-event.is-flash .tl-card {
@@ -1749,8 +1745,8 @@ html[data-backdrop] .tl-node {
 }
 
 @keyframes pj-flash {
-  0%, 45% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ev) 50%, transparent), var(--pj-shadow); }
-  100% { box-shadow: var(--pj-shadow); }
+  0%, 45% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ev) 50%, transparent), var(--shadow-md); }
+  100% { box-shadow: var(--shadow-md); }
 }
 
 .tl-card .kicker {
@@ -1759,7 +1755,7 @@ html[data-backdrop] .tl-node {
 
 .key-badge {
   padding: .08rem .5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--ev-milestone) 16%, transparent);
   color: var(--ev-milestone);
   letter-spacing: .04em;
@@ -1770,7 +1766,7 @@ html[data-backdrop] .tl-node {
 }
 
 .tl-card h4 {
-  font-size: 1.15rem;
+  font-size: var(--fs-lg);
   line-height: 1.35;
 }
 
@@ -1782,9 +1778,9 @@ html[data-backdrop] .tl-node {
 .tl-why {
   margin-top: .8rem;
   padding: .7rem .9rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--ev) 9%, transparent);
-  font-size: .95rem;
+  font-size: var(--fs-ui);
   line-height: 1.6;
 }
 
@@ -1803,7 +1799,7 @@ html[data-backdrop] .tl-node {
   align-items: center;
   gap: .35rem;
   color: var(--link);
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   font-weight: 700;
   list-style: none;
   cursor: pointer;
@@ -1824,7 +1820,7 @@ html[data-backdrop] .tl-node {
 .tl-thinking summary:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .thinking {
@@ -1838,7 +1834,7 @@ html[data-backdrop] .tl-node {
 .thinking dt {
   margin-bottom: .25rem;
   color: var(--muted-text);
-  font-size: .74rem;
+  font-size: var(--fs-2xs);
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -1862,11 +1858,11 @@ html[data-backdrop] .tl-node {
   gap: .4rem;
   max-width: 100%;
   padding: .28rem .6rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--card-border);
   background: var(--chip-bg);
   color: var(--text);
-  font-size: .8rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-decoration: none;
 }
@@ -1877,13 +1873,13 @@ a.evidence-chip:hover {
 
 .evidence-chip code {
   color: var(--link);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: .78rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
 }
 
 .evidence-chip small {
   color: var(--muted-text);
-  font-size: .7rem;
+  font-size: var(--fs-2xs);
 }
 
 /* What didn't work */
@@ -1904,13 +1900,13 @@ a.evidence-chip:hover {
   flex-direction: column;
   gap: .75rem;
   padding: 1.4rem 1.5rem;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   border: 1.5px dashed var(--control-border);
   background: var(--card-bg);
 }
 
 .deadend-card h3 {
-  font-size: 1.15rem;
+  font-size: var(--fs-lg);
   line-height: 1.3;
 }
 
@@ -1924,7 +1920,7 @@ a.evidence-chip:hover {
   gap: .6rem;
   margin-top: auto;
   padding: .75rem .9rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--ev-milestone) 11%, transparent);
   font-weight: 600;
   line-height: 1.55;
@@ -1945,10 +1941,10 @@ a.evidence-chip:hover {
 .photo-card {
   margin: 0;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
-  box-shadow: var(--pj-shadow);
+  box-shadow: var(--shadow-md);
 }
 
 .photo-card a {
@@ -1971,7 +1967,7 @@ a.evidence-chip:hover {
 .photo-card figcaption {
   padding: .85rem 1.1rem 1rem;
   color: var(--muted-text);
-  font-size: .92rem;
+  font-size: var(--fs-ui);
   line-height: 1.5;
 }
 
@@ -1982,17 +1978,17 @@ a.evidence-chip:hover {
 /* What I learned */
 .lesson-card {
   padding: 1.4rem 1.5rem;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
-  box-shadow: var(--pj-shadow);
+  box-shadow: var(--shadow-md);
 }
 
 .lesson-num {
   display: block;
   margin-bottom: .6rem;
   color: var(--pj-tint);
-  font-size: 2.4rem;
+  font-size: var(--fs-4xl);
   font-weight: 900;
   line-height: 1;
   opacity: .55;
@@ -2001,7 +1997,7 @@ a.evidence-chip:hover {
 
 .lesson-card h3 {
   margin-bottom: .35rem;
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
 }
 
 .lesson-card p {
@@ -2018,10 +2014,10 @@ a.evidence-chip:hover {
 
 .next-card {
   padding: 1.5rem;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
-  box-shadow: var(--pj-shadow);
+  box-shadow: var(--shadow-md);
 }
 
 .next-card h3 {
@@ -2029,7 +2025,7 @@ a.evidence-chip:hover {
   align-items: center;
   gap: .55rem;
   margin-bottom: .8rem;
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
 }
 
 .next-card h3 .pj-icon {
@@ -2060,7 +2056,7 @@ a.evidence-chip:hover {
   width: 1.05rem;
   height: 1.05rem;
   margin-top: .2rem;
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   border: 2px solid var(--control-border);
 }
 
@@ -2076,7 +2072,7 @@ a.evidence-chip:hover {
   flex-direction: column;
   gap: .2rem;
   padding: 1.3rem 1.4rem;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
   color: var(--text);
@@ -2086,7 +2082,7 @@ a.evidence-chip:hover {
 
 a.proof-tile:hover {
   transform: translateY(-3px);
-  box-shadow: var(--pj-shadow-lift);
+  box-shadow: var(--shadow-lg);
 }
 
 .proof-tile .pj-icon {
@@ -2097,7 +2093,7 @@ a.proof-tile:hover {
 }
 
 .proof-num {
-  font-size: 2rem;
+  font-size: var(--fs-3xl);
   font-weight: 800;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -2109,13 +2105,13 @@ a.proof-tile:hover {
 
 .proof-note {
   color: var(--muted-text);
-  font-size: .85rem;
+  font-size: var(--fs-sm);
 }
 
 .principle {
   max-width: 46ch;
   margin: 2.75rem auto 0;
-  font-size: 1.3rem;
+  font-size: var(--fs-xl);
   font-weight: 700;
   line-height: 1.45;
   text-align: center;
@@ -2127,7 +2123,7 @@ a.proof-tile:hover {
 
 .story-end {
   padding: 2.75rem 1.5rem;
-  border-radius: 22px;
+  border-radius: var(--radius-xl);
   border: 1px solid var(--card-border);
   background: color-mix(in srgb, hsl(var(--hue) 65% 55%) 10%, var(--card-bg));
   text-align: center;
@@ -2135,7 +2131,7 @@ a.proof-tile:hover {
 
 .story-end h2 {
   margin-bottom: .5rem;
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
 }
 
 .story-end p {
@@ -2242,12 +2238,12 @@ a.proof-tile:hover {
   }
 
   .feature-body h3 {
-    font-size: 1.7rem;
+    font-size: var(--fs-2xl);
   }
 
   .story-hero {
     padding: 2rem 1.25rem 1.75rem;
-    border-radius: 20px;
+    border-radius: var(--radius-lg);
   }
 
   .story-hero-top {
@@ -2258,8 +2254,8 @@ a.proof-tile:hover {
   .story-hero .cover-icon {
     width: 60px;
     height: 60px;
-    border-radius: 16px;
-    font-size: 2rem;
+    border-radius: var(--radius-lg);
+    font-size: var(--fs-3xl);
   }
 
   .story-meta {
@@ -2286,7 +2282,7 @@ a.proof-tile:hover {
   }
 
   .pj-section h2 {
-    font-size: 1.55rem;
+    font-size: var(--fs-2xl);
   }
 
   .pj-timeline {

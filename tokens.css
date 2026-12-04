@@ -65,6 +65,7 @@
   --fs-2xl: 1.6rem;   /* section headings */
   --fs-3xl: 2rem;     /* page titles on phones, big numbers */
   --fs-4xl: 2.5rem;   /* page titles */
+  --fs-5xl: 2.8rem;   /* hero titles (store pages, the home map's centre) */
 
   /* Corner rounding */
   --radius-xs: 4px;     /* tags, small bars, code */

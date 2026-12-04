@@ -70,7 +70,7 @@
 :root[data-motion="subtle"] .card-link:hover .card,
 :root[data-motion="subtle"] .card-link:focus-visible .card {
   transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-lg);
 }
 
 /* The top bar stays where it is while the page underneath changes */
@@ -90,7 +90,7 @@
 :root[data-motion="full"] .card-link:hover .card,
 :root[data-motion="full"] .card-link:focus-visible .card {
   transform: translateY(-6px);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--shadow-lg);
 }
 
 /* Page change: slide across (backwards for back) */
@@ -247,7 +247,7 @@
   z-index: 2;
   transform: perspective(800px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.06);
   transition: transform .08s linear, box-shadow .2s ease;
-  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28), 0 0 0 2px rgba(160, 120, 255, 0.45);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28), 0 0 0 2px rgba(160, 120, 255, 0.45); /* design-ok: Extreme transition glow */
   background-image: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.45), transparent 60%);
 }
 

@@ -15,7 +15,7 @@
 }
 
 .memory-card h2 {
-  font-size: 2rem;
+  font-size: var(--fs-3xl);
   line-height: 1.1;
   letter-spacing: -.01em;
 }
@@ -25,18 +25,18 @@
 }
 
 .memory-latest {
-  font-size: .92rem;
+  font-size: var(--fs-ui);
   color: var(--muted-text);
 }
 
 .memory-note {
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   font-style: italic;
   color: var(--muted-text);
 }
 
 .memory-latest-label {
-  font-size: .72rem;
+  font-size: var(--fs-2xs);
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -63,6 +63,6 @@
   }
 
   .memory-card h2 {
-    font-size: 1.7rem;
+    font-size: var(--fs-2xl);
   }
 }

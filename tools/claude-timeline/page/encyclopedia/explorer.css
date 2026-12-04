@@ -39,7 +39,7 @@ main.encyclopedia:has(.nx) {
   --nx-off: #ff6b6b;
   --nx-done: #8a8b96;
   color: var(--nx-text);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--nx-bg);
   border: 1px solid var(--nx-border);
@@ -69,15 +69,15 @@ main.encyclopedia:has(.nx) {
   display: flex;
   gap: .25rem;
   padding: .2rem;
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   background: #18181c;
   border: 1px solid var(--nx-rule);
 }
 
 .ex-body .nx-modes a {
   padding: .35rem .8rem;
-  border-radius: 7px;
-  font-size: .88rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--nx-muted);
   text-decoration: none;
@@ -94,7 +94,7 @@ main.encyclopedia:has(.nx) {
 
 .nx-crumbs {
   margin: 0;
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   color: var(--nx-muted);
 }
 
@@ -124,9 +124,9 @@ main.encyclopedia:has(.nx) {
 .ex-body .nx-tour {
   flex: none;
   padding: .3rem .75rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--nx-border);
-  font-size: .82rem;
+  font-size: var(--fs-sm);
   color: var(--nx-muted);
   text-decoration: none;
   white-space: nowrap;
@@ -203,11 +203,11 @@ main.encyclopedia:has(.nx) {
   position: absolute;
   transform: translate(-50%, -50%);
   padding: .1rem .5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--nx-border);
   background: #26272d;
   color: var(--nx-muted);
-  font-size: .74rem;
+  font-size: var(--fs-2xs);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -224,14 +224,14 @@ main.encyclopedia:has(.nx) {
   align-items: center;
   gap: .65rem;
   padding: 0 .75rem 0 .5rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   border: 1.5px solid var(--nx-border);
   background: var(--nx-card);
   color: var(--nx-text);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+  box-shadow: var(--shadow-sm);
 }
 
 .nx-node:hover {
@@ -246,7 +246,7 @@ main.encyclopedia:has(.nx) {
 
 .nx-node.is-selected {
   border-color: var(--nx-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-accent) 28%, transparent), 0 2px 8px rgba(0, 0, 0, .4);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-accent) 28%, transparent), var(--shadow-sm);
 }
 
 .nx-k-root,
@@ -260,7 +260,7 @@ main.encyclopedia:has(.nx) {
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--c, #888) 20%, transparent);
   color: var(--c, #aaa);
 }
@@ -283,7 +283,7 @@ main.encyclopedia:has(.nx) {
 }
 
 .nx-t {
-  font-size: .86rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   line-height: 1.18;
   overflow: hidden;
@@ -293,7 +293,7 @@ main.encyclopedia:has(.nx) {
 }
 
 .nx-sub {
-  font-size: .74rem;
+  font-size: var(--fs-2xs);
   color: var(--nx-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -330,12 +330,12 @@ main.encyclopedia:has(.nx) {
   height: 34px;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--nx-border);
   background: var(--nx-card);
   color: var(--nx-text);
   font: inherit;
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   cursor: pointer;
 }
 
@@ -349,7 +349,7 @@ main.encyclopedia:has(.nx) {
   left: 140px;
   bottom: 18px;
   margin: 0;
-  font-size: .76rem;
+  font-size: var(--fs-xs);
   color: var(--nx-muted);
   pointer-events: none;
   z-index: 2;
@@ -371,7 +371,7 @@ main.encyclopedia:has(.nx) {
   flex-direction: column;
   background: var(--nx-panel);
   border-left: 1px solid var(--nx-border);
-  box-shadow: -8px 0 24px rgba(0, 0, 0, .35);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, .35); /* design-ok: side panel, shadow falls to the left */
   z-index: 3;
   animation: nx-slide .18s ease-out;
 }
@@ -398,7 +398,7 @@ main.encyclopedia:has(.nx) {
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 1.12rem;
+  font-size: var(--fs-lg);
   line-height: 1.25;
   color: var(--nx-text);
 }
@@ -409,7 +409,7 @@ main.encyclopedia:has(.nx) {
 
 .nx-panel-titles p {
   margin: .1rem 0 0;
-  font-size: .8rem;
+  font-size: var(--fs-xs);
   color: var(--nx-muted);
 }
 
@@ -435,12 +435,12 @@ main.encyclopedia:has(.nx) {
   display: inline-flex;
   align-items: center;
   padding: .45rem .85rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--nx-border);
   background: var(--nx-card);
   color: var(--nx-text);
   font: inherit;
-  font-size: .86rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -458,7 +458,7 @@ main.encyclopedia:has(.nx) {
 
 .nx-sum {
   margin: 0 0 1rem;
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   line-height: 1.55;
   color: #d6d6de;
 }
@@ -466,8 +466,8 @@ main.encyclopedia:has(.nx) {
 .nx-st {
   display: inline-block;
   padding: .05rem .55rem;
-  border-radius: 999px;
-  font-size: .74rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-2xs);
   font-weight: 600;
   color: var(--nx-done);
   background: color-mix(in srgb, var(--nx-done) 18%, transparent);
@@ -498,7 +498,7 @@ main.encyclopedia:has(.nx) {
   background: none;
   color: var(--nx-muted);
   font: inherit;
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
 }
@@ -519,7 +519,7 @@ main.encyclopedia:has(.nx) {
   grid-template-columns: 110px minmax(0, 1fr);
   gap: .45rem .75rem;
   margin: 0 0 1rem;
-  font-size: .85rem;
+  font-size: var(--fs-sm);
 }
 
 .nx-facts dt {
@@ -541,7 +541,7 @@ main.encyclopedia:has(.nx) {
 .ex-body .nx-sec h3,
 .ex-body .nx-list-sec h3 {
   margin: 0 0 .4rem;
-  font-size: .74rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -562,12 +562,12 @@ main.encyclopedia:has(.nx) {
   align-items: center;
   gap: .6rem;
   padding: .4rem .5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: none;
   color: var(--nx-text);
   font: inherit;
-  font-size: .86rem;
+  font-size: var(--fs-sm);
   text-align: left;
   cursor: pointer;
 }
@@ -582,7 +582,7 @@ main.encyclopedia:has(.nx) {
 .nx-row .nx-ico {
   width: 28px;
   height: 28px;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
 }
 
 .nx-row .nx-ico svg {
@@ -598,19 +598,19 @@ main.encyclopedia:has(.nx) {
 }
 
 .nx-verb {
-  font-size: .72rem;
+  font-size: var(--fs-2xs);
   color: var(--nx-muted);
 }
 
 .nx-count {
-  font-size: .75rem;
+  font-size: var(--fs-xs);
   color: var(--nx-muted);
 }
 
 .nx-toc {
   margin: 0;
   padding-left: 1.1rem;
-  font-size: .88rem;
+  font-size: var(--fs-sm);
   line-height: 1.8;
 }
 
@@ -622,14 +622,14 @@ main.encyclopedia:has(.nx) {
 .nx-step {
   margin-bottom: 1rem;
   padding: .8rem .9rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   border: 1px solid color-mix(in srgb, var(--nx-accent) 55%, var(--nx-border));
   background: color-mix(in srgb, var(--nx-accent) 8%, transparent);
 }
 
 .nx-step-n {
   margin: 0 0 .35rem;
-  font-size: .74rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: .05em;
   text-transform: uppercase;
@@ -638,7 +638,7 @@ main.encyclopedia:has(.nx) {
 
 .nx-note {
   margin: 0 0 .7rem;
-  font-size: .95rem;
+  font-size: var(--fs-ui);
   line-height: 1.5;
 }
 
@@ -652,7 +652,7 @@ main.encyclopedia:has(.nx) {
 .nx-hint-inline {
   flex-basis: 100%;
   margin: .2rem 0 0;
-  font-size: .82rem;
+  font-size: var(--fs-sm);
   color: var(--nx-muted);
 }
 
@@ -680,12 +680,12 @@ main.encyclopedia:has(.nx) {
 
 .nx-filter {
   padding: .5rem .75rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--nx-border);
   background: #18181c;
   color: var(--nx-text);
   font: inherit;
-  font-size: .9rem;
+  font-size: var(--fs-ui);
   min-width: 220px;
 }
 
@@ -700,12 +700,12 @@ main.encyclopedia:has(.nx) {
   gap: .35rem;
   align-items: center;
   padding: .3rem .7rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--nx-border);
   background: none;
   color: var(--nx-muted);
   font: inherit;
-  font-size: .8rem;
+  font-size: var(--fs-xs);
   cursor: pointer;
 }
 
@@ -740,8 +740,8 @@ main.encyclopedia:has(.nx) {
     height: 64%;
     border-left: 0;
     border-top: 1px solid var(--nx-border);
-    border-radius: 14px 14px 0 0;
-    box-shadow: 0 -8px 24px rgba(0, 0, 0, .4);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, .4); /* design-ok: bottom sheet, shadow falls upwards */
     animation-name: nx-rise;
   }
   .has-panel .nx-list {

@@ -13,7 +13,7 @@
 /* Global Page Styles             */
 /* ------------------------------ */
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.6;
   color: var(--text);
   background-color: var(--bg);
@@ -50,7 +50,7 @@ nav a {
 }
 
 .logo {
-  font-size: 1.5rem;
+  font-size: var(--fs-2xl);
   font-weight: 700;
 }
 
@@ -105,19 +105,19 @@ main section {
   padding: 2rem;
   max-width: 95%;
   margin: 2rem auto 0;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   /* Added subtle shadow */
 }
 
 section h2 {
   margin-bottom: 1rem;
   color: var(--text);
-  font-size: 5rem;
+  font-size: 5rem; /* design-ok: the old giant section heading, kept as it was */
 }
 
 section p {
   color: var(--muted-text);
-  font-size: 1.2rem;
+  font-size: var(--fs-lg);
   padding: 1rem;
 }
 
@@ -144,10 +144,10 @@ section p {
 .card {
   position: relative;
   background: var(--card-bg);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 44px 20px 20px;
   /* extra top padding clears the status badge */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-md);
   border: 1px solid var(--card-border);
   transition: background-color .3s ease, border-color .3s ease;
 }
@@ -179,7 +179,7 @@ section p {
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  font-size: 1rem;
+  font-size: var(--fs-base);
   line-height: 1;
 }
 
@@ -198,10 +198,10 @@ section p {
 
 .group-head :is(h1, h2) span {
   padding: 0.55em 1.4em;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--group-colour);
   color: #fff;
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -211,7 +211,7 @@ section p {
 
 .group-head p {
   color: var(--muted-text);
-  font-size: 1rem;
+  font-size: var(--fs-base);
   margin-top: 0.7rem;
 }
 
@@ -226,7 +226,7 @@ section p {
 
 .card-group .status-summary {
   margin-top: 0.25rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   opacity: 0.85;
 }
 
@@ -236,7 +236,7 @@ section p {
   margin: 1.5rem 0 -0.5rem;
   padding: 0 20px;
   color: var(--group-colour);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -256,7 +256,7 @@ section p {
   }
 
   .group-head :is(h1, h2) span {
-    font-size: 0.9rem;
+    font-size: var(--fs-ui);
     padding: 0.5em 1.1em;
   }
 }
@@ -268,12 +268,12 @@ section p {
   position: absolute;
   top: 12px;
   right: 12px;
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   padding: 0.3em 0.8em;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: #fff;
 }
 
@@ -311,7 +311,7 @@ section p {
   padding: 0 20px;
   text-align: center;
   color: var(--muted-text);
-  font-size: 0.95rem;
+  font-size: var(--fs-ui);
 }
 
 /* A service with no card (the Discord bot): its name and the pill on one small line */
@@ -323,7 +323,7 @@ section p {
   margin: 0.4rem auto 0;
   padding: 0 20px;
   color: var(--muted-text);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .status-line[hidden] {
@@ -343,7 +343,7 @@ section p {
   align-items: center;
   gap: 6px;
   padding: 0.3em 0;
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -390,12 +390,12 @@ section p {
   /* Base look – keep the nice padding & border‑radius you already have */
   background: var(--accent);
   color: #fff;
-  font-size: 1.125rem;
+  font-size: var(--fs-lg);
   /* 18 px ≈ 16×1.125   */
   padding: .75em 2.5em;
   /* 12 px 20 px → 15×…*/
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   text-align: center;
   display: inline-block;
@@ -403,7 +403,7 @@ section p {
   transition: all .3s ease;
 
   /* Soft drop‑shadow that follows the gradient direction */
-  box-shadow: 0 8px 16px rgba(0, 0, 0, .15);
+  box-shadow: var(--shadow-md);
 
   /* Slightly raised “lift” on hover (transform + shadow)              */
   will-change: transform, box-shadow;
@@ -432,7 +432,7 @@ section p {
   background-color: #da183c;
   transform: translateY(-2px);
   /* lift effect                 */
-  box-shadow: 0 12px 20px rgba(0, 0, 0, .25);
+  box-shadow: var(--shadow-lg);
 }
 
 /* Hover glow (the pseudo‑element) ----------------------------------- */
@@ -469,7 +469,7 @@ section p {
   }
 
   section h2 {
-    font-size: 2.5rem;
+    font-size: var(--fs-4xl);
   }
 }
 
@@ -494,11 +494,11 @@ section p {
   }
 
   section h2 {
-    font-size: 1.9rem;
+    font-size: var(--fs-3xl);
   }
 
   section p {
-    font-size: 1rem;
+    font-size: var(--fs-base);
   }
 }
 
@@ -520,7 +520,7 @@ body:has(.widget-stack) header { position: relative; z-index: 1; }
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  border-radius: 24px;
+  border-radius: var(--radius-xl);
 }
 .widget-track::-webkit-scrollbar { display: none; }
 .widget-slide {
@@ -554,8 +554,8 @@ body:has(.widget-stack) header { position: relative; z-index: 1; }
 }
 .widget-stack.is-stacked .widget-slide {
   grid-area: 1 / 1;
-  border-radius: 24px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
   cursor: grab;
   transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .45s, filter .45s;
 }
@@ -571,7 +571,7 @@ body:has(.widget-stack) header { position: relative; z-index: 1; }
 
 .widget-controls { display: flex; justify-content: center; align-items: center; gap: 1.25rem; padding-top: 1.2rem; }
 .widget-controls[hidden] { display: none; }
-.widget-controls button { cursor: pointer; color: var(--text); border: 0; background: transparent; min-width: 44px; min-height: 44px; border-radius: 50%; font-size: 1.4rem; }
+.widget-controls button { cursor: pointer; color: var(--text); border: 0; background: transparent; min-width: 44px; min-height: 44px; border-radius: 50%; font-size: var(--fs-xl); }
 .widget-dots { display: flex; }
 .widget-dots button { position: relative; }
 .widget-dots button::after { content: ''; position: absolute; width: 8px; height: 8px; inset: 18px; border-radius: 50%; background: currentColor; opacity: .3; transition: opacity .2s, transform .2s; }
