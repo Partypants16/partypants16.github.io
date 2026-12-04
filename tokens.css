@@ -16,7 +16,7 @@
 /* ------------------------------------------------------------------ */
 
 :root {
-  /* COLOR-SCHEME-STEP2 */
+  color-scheme: light;
 
   /* Surfaces and text */
   --bg: #f5f5f5;               /* the page behind everything */
@@ -28,7 +28,7 @@
   --control-border: #cfcfcf;
   --text: #222222;
   --muted-text: #555555;       /* secondary text: notes, dates, captions */
-  --link: var(--accent, #1464c0);
+  --link: var(--accent);
   --tip-bg: #111111;           /* tooltips */
   --tip-text: #ffffff;
 
@@ -36,7 +36,12 @@
   --chrome-bg: #111111;
   --chrome-text: #ffffff;
 
-  /* ACCENT-STEP2 */
+  /* Accent: Blue (settings.js swaps these for the visitor's choice) */
+  --accent: #1464c0;           /* buttons and links on light pages */
+  --accent-bright: #6ea8ff;    /* the same on dark pages */
+  --accent-line: #e0f7fa;      /* the thin line under the top bar */
+  --accent-soft: #eef4fc;      /* picked-option backgrounds, light */
+  --accent-soft-dark: #1d2a3d; /* picked-option backgrounds, dark */
 
   /* Status (service dots, up/down numbers). Never the only clue: always a word or icon too. */
   --status-up: #0ca30c;
@@ -95,7 +100,7 @@
 }
 
 :root[data-theme="dark"] {
-  /* COLOR-SCHEME-STEP2 */
+  color-scheme: dark;
 
   --bg: #121212;
   --card-bg: #1e1e1e;
@@ -106,7 +111,7 @@
   --control-border: #444444;
   --text: #e8e8e8;
   --muted-text: #b0b0b0;
-  --link: var(--accent-bright, #6ea8ff);
+  --link: var(--accent-bright);
   --tip-bg: #2e2e2e;
   --tip-text: #f0efec;
 

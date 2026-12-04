@@ -81,11 +81,11 @@ main.car-events {
   cursor: pointer;
 }
 .ce-filter[aria-pressed="true"] {
-  background: var(--accent, #1464c0);
-  border-color: var(--accent, #1464c0);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
-.ce-filter:focus-visible { outline: 2px solid var(--accent, #1464c0); outline-offset: 2px; }
+.ce-filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- event cards ---------- */
 .ce-grid {
@@ -114,12 +114,12 @@ main.car-events {
   justify-content: center;
   padding: .45rem 0;
   border-radius: 10px;
-  background: var(--accent-soft, #e8f0fb);
+  background: var(--accent-soft);
   color: var(--text);
   align-self: flex-start;
   line-height: 1.1;
 }
-:root[data-theme="dark"] .ce-date { background: var(--accent-soft-dark, #1d2a3d); }
+:root[data-theme="dark"] .ce-date { background: var(--accent-soft-dark); }
 .ce-dow, .ce-mon { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted-text); }
 .ce-day { font-size: 1.45rem; font-weight: 700; }
 

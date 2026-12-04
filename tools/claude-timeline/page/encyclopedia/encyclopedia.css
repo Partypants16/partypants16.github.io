@@ -119,7 +119,7 @@ html:has(main.encyclopedia) {
 .enc-results mark {
   padding: 0 .1em;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--accent, #1464c0) 22%, transparent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
   color: inherit;
 }
 
@@ -158,14 +158,14 @@ html:has(main.encyclopedia) {
   margin: 0 .5rem .6rem 0;
   padding: .35rem .6rem;
   border-radius: 8px;
-  border: 1px solid color-mix(in srgb, var(--accent, #1464c0) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   color: var(--link);
   font-weight: 600;
   text-decoration: none;
 }
 
 .enc-nav .enc-visual[aria-current="page"] {
-  background: color-mix(in srgb, var(--accent, #1464c0) 14%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .enc-body .enc-visual-cta {
@@ -175,8 +175,8 @@ html:has(main.encyclopedia) {
   align-items: center;
   padding: .8rem 1rem;
   border-radius: 12px;
-  border: 1px solid var(--accent, #1464c0);
-  background: color-mix(in srgb, var(--accent, #1464c0) 8%, transparent);
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .enc-body .enc-visual-cta a {
@@ -263,7 +263,7 @@ html:has(main.encyclopedia) {
 }
 
 .enc-nav li a[aria-current="page"] {
-  background: color-mix(in srgb, var(--accent, #1464c0) 14%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--text);
   font-weight: 700;
 }
@@ -425,9 +425,9 @@ html:has(main.encyclopedia) {
 
 .enc-body blockquote {
   padding: .6rem 1rem;
-  border-left: 4px solid var(--accent, #1464c0);
+  border-left: 4px solid var(--accent);
   border-radius: 0 10px 10px 0;
-  background: color-mix(in srgb, var(--accent, #1464c0) 8%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   color: var(--text);
 }
 

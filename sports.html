@@ -2,120 +2,90 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="hinglish.js"></script>
-    <script src="i18n.js"></script>
-    <script src="settings.js"></script>
-    <script src="motion.js"></script>
-    <title>Coming Soon | Parth</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏰</text></svg>">
-    <link rel="stylesheet" href="tokens.css">
-    <link rel="stylesheet" href="motion.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="hinglish.js"></script>
+  <script src="i18n.js"></script>
+  <script src="settings.js"></script>
+  <script src="motion.js"></script>
+  <script src="topbar.js" defer></script>
+  <title>Coming Soon | Parth</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏰</text></svg>">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="movies.css">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="motion.css">
+  <style>
+    /* "Coming soon" for a card whose page isn't built yet (homelab.html links here
+       with ?feature=<name>). Everything else comes from tokens.css + movies.css. */
+    main.coming-soon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        :root {
-            --bg: #f0f0f0;
-            --card-bg: #ffffff;
-            --text: #333;
-            --muted-text: #666;
-            --link: var(--accent, #1464c0);
-        }
+    .development-notice {
+      max-width: 500px;
+      padding: var(--space-6);
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
 
-        :root[data-theme="dark"] {
-            --bg: #121212;
-            --card-bg: #1e1e1e;
-            --text: #eeeeee;
-            --muted-text: #aaaaaa;
-            --link: var(--accent-bright, #6ea8ff);
-        }
+    .development-notice h1 {
+      font-size: var(--fs-2xl);
+      line-height: 1.25;
+      margin-bottom: var(--space-2);
+    }
 
-        body {
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            font-family: Arial, sans-serif;
-            background-color: var(--bg);
-            transition: background-color .3s ease;
-        }
+    .development-notice p {
+      color: var(--muted-text);
+    }
 
-        main {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 2rem;
-        }
-
-        .development-notice {
-            text-align: center;
-            padding: 40px;
-            background-color: var(--card-bg);
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            max-width: 500px;
-            transition: background-color .3s ease;
-        }
-
-        h1 {
-            color: var(--text);
-            margin: 0 0 10px 0;
-        }
-
-        p {
-            color: var(--muted-text);
-            margin: 0;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 1.5rem;
-            color: var(--link);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
-
-        footer {
-            text-align: center;
-            padding: 1rem;
-            background: #111;
-            color: white;
-            border-top: 3px solid var(--accent-line, #e0f7fa);
-        }
-    </style>
+    .development-notice .back-link {
+      margin: var(--space-5) 0 0;
+    }
+  </style>
 </head>
 
 <body>
-    <main>
-        <div class="development-notice">
-            <h1>🚧 <span id="feature-name">This section</span> is under development</h1>
-            <p>Please check back soon!</p>
-            <a class="back-link" href="index.html">&larr; Back to Home</a>
-        </div>
-    </main>
+  <header>
+    <nav>
+      <p class="logo"><a href="profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gaming.html">Games</a></li>
+        <li><a href="media.html">Media</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
 
-    <footer>
-        <p>&copy; <span id="year"></span> Parth</p>
-    </footer>
+  <main class="coming-soon">
+    <div class="development-notice">
+      <h1>🚧 <span id="feature-name">This section</span> is under development</h1>
+      <p>Please check back soon!</p>
+      <a class="back-link" href="index.html">&larr; Back to Home</a>
+    </div>
+  </main>
 
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const feature = params.get("feature");
-        if (feature) {
-            document.getElementById("feature-name").textContent = feature;
-            document.title = feature + " | Coming Soon";
-        }
-        document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+  <footer>
+    <p>&copy; <span id="year"></span> Parth</p>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const feature = params.get("feature");
+    if (feature) {
+      document.getElementById("feature-name").textContent = feature;
+      document.title = feature + " | Coming Soon";
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 
 </html>

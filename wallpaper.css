@@ -562,12 +562,12 @@ nav a[aria-current="page"] {
 }
 
 .wp-tile:focus-visible {
-    outline: 2px solid var(--accent-bright, #6ec1ff);
+    outline: 2px solid var(--accent-bright);
     outline-offset: 2px;
 }
 
 .wp-tile[aria-pressed="true"] {
-    border-color: var(--accent-bright, #6ec1ff);
+    border-color: var(--accent-bright);
     box-shadow: 0 0 0 2px rgba(110, 193, 255, 0.45);
 }
 
@@ -602,7 +602,7 @@ nav a[aria-current="page"] {
     top: 8px;
     padding: .1rem .5rem;
     border-radius: 999px;
-    background: var(--accent-bright, #6ec1ff);
+    background: var(--accent-bright);
     color: #04111d;
     font-size: .7rem;
     font-weight: 800;

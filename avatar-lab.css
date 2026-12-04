@@ -13,7 +13,7 @@
 .al .sv-drop .sv-pick {
   display: inline-block;
   position: relative;
-  background: var(--link, #1464c0);
+  background: var(--link);
   color: #fff;
   border: 0;
   border-radius: 8px;

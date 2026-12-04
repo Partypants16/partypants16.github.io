@@ -538,7 +538,7 @@ mark {
 }
 
 .convo-msg--user {
-  border-left: 3px solid var(--accent, #1464c0);
+  border-left: 3px solid var(--accent);
 }
 
 .convo-msg--tools {

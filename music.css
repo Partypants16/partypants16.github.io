@@ -12,10 +12,10 @@
    (.mu-still). */
 
 .mu {
-  --mu-surface: var(--card-bg, #fff);
-  --mu-accent: var(--accent, #1464c0);
+  --mu-surface: var(--card-bg);
+  --mu-accent: var(--accent);
   --mu-accent2: color-mix(in oklab, var(--mu-accent) 55%, #ff3d81);
-  --mu-ink: var(--text, #222);
+  --mu-ink: var(--text);
   --mu-line: color-mix(in srgb, var(--mu-ink) 9%, transparent);
   --mu-grid: #e9e9ef;
   --mu-axis: #74747f;
@@ -38,7 +38,7 @@
 }
 
 :root[data-theme="dark"] .mu {
-  --mu-accent: var(--accent-bright, #4d8fe8);
+  --mu-accent: var(--accent-bright);
   --mu-surface: #18181c;
   --mu-grid: #2a2a31;
   --mu-axis: #9c9ca8;

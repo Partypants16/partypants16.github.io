@@ -80,8 +80,8 @@ main.projects.todo {
   margin: 1.5rem 0 0;
   padding: .9rem 1.1rem;
   border-radius: 12px;
-  border-left: 4px solid var(--accent, #1464c0);
-  background: color-mix(in srgb, var(--accent, #1464c0) 9%, transparent);
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 
 .todo-meta {

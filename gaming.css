@@ -7,26 +7,7 @@
   box-sizing: border-box;
 }
 
-/* ------------------------------ */
-/* Theme variables                */
-/* ------------------------------ */
-:root {
-  --bg: #f5f5f5;
-  --text: #222;
-  --muted-text: #666;
-  --card-bg: #ffffff;
-  --status-up: #0ca30c;
-  --status-down: #d03b3b;
-  --status-unknown: #9a9a9a;
-}
-
-:root[data-theme="dark"] {
-  --bg: #121212;
-  --text: #e8e8e8;
-  --muted-text: #aaaaaa;
-  --card-bg: #1e1e1e;
-  --status-unknown: #6b6b6b;
-}
+/* Colours, fonts, sizes, rounding and shadows: tokens.css (see DESIGN.md) */
 
 /* ------------------------------ */
 /* Global Page Styles             */
@@ -43,10 +24,10 @@ body {
 /* Header + Navigation            */
 /* ------------------------------ */
 header {
-  background: #111;
-  color: white;
+  background: var(--chrome-bg);
+  color: var(--chrome-text);
   padding: 1rem 2rem;
-  border-bottom: 3px solid var(--accent-line, #e0f7fa);
+  border-bottom: 3px solid var(--accent-line);
   /* Added a subtle bottom border */
 }
 
@@ -63,7 +44,7 @@ nav ul {
 }
 
 nav a {
-  color: white;
+  color: var(--chrome-text);
   text-decoration: none;
   font-weight: bold;
 }
@@ -89,10 +70,10 @@ nav a[aria-current="page"] {
 footer {
   text-align: center;
   padding: 1rem;
-  background: #111;
-  color: white;
+  background: var(--chrome-bg);
+  color: var(--chrome-text);
   margin-top: 2rem;
-  border-top: 3px solid var(--accent-line, #e0f7fa);
+  border-top: 3px solid var(--accent-line);
   /* Added a subtle top border */
 }
 

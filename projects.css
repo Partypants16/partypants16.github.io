@@ -131,7 +131,7 @@ main.projects {
 }
 
 .section-tabs a[aria-current="page"] {
-  background: var(--accent, #1464c0);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -195,7 +195,7 @@ main.projects {
 
 .gateway-actions button {
   color: #fff;
-  background: var(--accent, #1464c0);
+  background: var(--accent);
   border: 1px solid transparent;
 }
 

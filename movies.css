@@ -8,22 +8,12 @@
 }
 
 /* ------------------------------ */
-/* Theme variables                */
+/* Page colours (the base ones    */
+/* are in tokens.css, DESIGN.md)  */
 /* ------------------------------ */
 :root {
-  --bg: #f5f5f5;
-  --text: #222;
-  --muted-text: #555;
-  --card-bg: #ffffff;
-  --card-border: #e5e5e5;
-  --link: var(--accent, #1464c0);
   --rating-bg: #e3f2ef;
   --rating-text: #0f5e57;
-  --chip-bg: #f7f7f5;
-  --control-bg: #ffffff;
-  --control-border: #cfcfcf;
-  --tip-bg: #111111;
-  --tip-text: #ffffff;
   /* Watch statuses (franchise.html): the spreadsheet legend's colours.
      Each status also has its own icon, so colour is never the only clue. */
   --st-rewatched: #0ca30c;
@@ -41,19 +31,8 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #121212;
-  --text: #e8e8e8;
-  --muted-text: #b0b0b0;
-  --card-bg: #1e1e1e;
-  --card-border: #333333;
-  --link: var(--accent-bright, #6ea8ff);
   --rating-bg: #12322e;
   --rating-text: #7fd3c7;
-  --chip-bg: #262626;
-  --control-bg: #1a1a1a;
-  --control-border: #444444;
-  --tip-bg: #2e2e2e;
-  --tip-text: #f0efec;
   --st-rewatched: #0ca30c;
   --st-rewatched-ink: #0b0b0b;
   --st-watched: #fab219;
@@ -87,10 +66,10 @@ body {
 /* Header + Navigation            */
 /* ------------------------------ */
 header {
-  background: #111;
-  color: white;
+  background: var(--chrome-bg);
+  color: var(--chrome-text);
   padding: 1rem 2rem;
-  border-bottom: 3px solid var(--accent-line, #e0f7fa);
+  border-bottom: 3px solid var(--accent-line);
   /* Added a subtle bottom border */
 }
 
@@ -107,7 +86,7 @@ nav ul {
 }
 
 nav a {
-  color: white;
+  color: var(--chrome-text);
   text-decoration: none;
   font-weight: bold;
 }
@@ -133,10 +112,10 @@ nav a[aria-current="page"] {
 footer {
   text-align: center;
   padding: 1rem;
-  background: #111;
-  color: white;
+  background: var(--chrome-bg);
+  color: var(--chrome-text);
   margin-top: 2rem;
-  border-top: 3px solid var(--accent-line, #e0f7fa);
+  border-top: 3px solid var(--accent-line);
   /* Added a subtle top border */
 }
 

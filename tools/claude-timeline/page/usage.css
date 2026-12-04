@@ -58,7 +58,7 @@
 }
 
 .usage-segment button[aria-pressed="true"] {
-  background: var(--accent, #1464c0);
+  background: var(--accent);
   color: #fff;
 }
 

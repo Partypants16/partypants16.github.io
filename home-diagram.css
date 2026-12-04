@@ -10,7 +10,7 @@
   --hd-text: #1f2328;
   --hd-muted: #5f6670;
   --hd-wire: #a8b0bb;
-  --hd-wire-live: var(--accent, #1464c0);
+  --hd-wire-live: var(--accent);
   --hd-panel: #ffffff;
   --hd-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   position: relative;
@@ -30,7 +30,7 @@
   --hd-text: #eceef1;
   --hd-muted: #a3a8b2;
   --hd-wire: #4d5260;
-  --hd-wire-live: var(--accent-bright, #4d8fe8);
+  --hd-wire-live: var(--accent-bright);
   --hd-panel: #23242a;
   --hd-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
