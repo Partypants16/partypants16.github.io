@@ -1,0 +1,119 @@
+/* ------------------------------------------------------------------ */
+/* Site tokens: the one place the site's colours, fonts, sizes,       */
+/* corner rounding and shadows are set (since 2026-12-04).            */
+/*                                                                    */
+/* Every page loads this first, before its other stylesheets. The     */
+/* rules for using it are in DESIGN.md (next to this file). In short: */
+/* page stylesheets use these variables and never set their own       */
+/* background, text, border, shadow or rounding values. A page may    */
+/* add colours that mean something in its data (chart series, watch   */
+/* statuses, timeline event types), with its own prefix.              */
+/*                                                                    */
+/* The accent colour (--accent and friends) is the Blue one here;     */
+/* settings.js puts the visitor's choice over it on <html>.           */
+/* The box's LAN pages get this file too (SHARED in                   */
+/* tools/claude-timeline/build.py).                                   */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* COLOR-SCHEME-STEP2 */
+
+  /* Surfaces and text */
+  --bg: #f5f5f5;               /* the page behind everything */
+  --card-bg: #ffffff;          /* cards, panels, list rows */
+  --card-border: #e5e5e5;      /* the 1px line round a card */
+  --divider: #dddddd;          /* rules between sections */
+  --chip-bg: #f7f7f5;          /* chips, tags, quiet fills inside a card */
+  --control-bg: #ffffff;       /* inputs, selects, plain buttons */
+  --control-border: #cfcfcf;
+  --text: #222222;
+  --muted-text: #555555;       /* secondary text: notes, dates, captions */
+  --link: var(--accent, #1464c0);
+  --tip-bg: #111111;           /* tooltips */
+  --tip-text: #ffffff;
+
+  /* The top bar and footer: dark in both themes */
+  --chrome-bg: #111111;
+  --chrome-text: #ffffff;
+
+  /* ACCENT-STEP2 */
+
+  /* Status (service dots, up/down numbers). Never the only clue: always a word or icon too. */
+  --status-up: #0ca30c;
+  --status-down: #d03b3b;
+  --status-unknown: #9a9a9a;
+  --status-warn: #b58105;
+
+  /* Fonts */
+  --font-sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --font-serif: "EB Garamond", Garamond, Georgia, serif; /* the Wallpaper page only */
+
+  /* Text sizes */
+  --fs-2xs: .72rem;   /* tiny labels, badges */
+  --fs-xs: .78rem;    /* meta lines, chart labels */
+  --fs-sm: .86rem;    /* secondary text, chips, buttons */
+  --fs-ui: .92rem;    /* dense UI text, panel rows */
+  --fs-base: 1rem;    /* body text */
+  --fs-lg: 1.15rem;   /* card titles, intros */
+  --fs-xl: 1.35rem;   /* sub-headings */
+  --fs-2xl: 1.6rem;   /* section headings */
+  --fs-3xl: 2rem;     /* page titles on phones, big numbers */
+  --fs-4xl: 2.5rem;   /* page titles */
+
+  /* Corner rounding */
+  --radius-xs: 4px;     /* tags, small bars, code */
+  --radius-sm: 8px;     /* buttons, inputs, small tiles */
+  --radius-md: 12px;    /* cards (the default) */
+  --radius-lg: 18px;    /* big feature cards, panels */
+  --radius-xl: 24px;    /* hero blocks */
+  --radius-pill: 999px; /* pills, chips, round buttons */
+
+  /* Shadows: three steps */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05), 0 2px 6px rgba(0, 0, 0, .06);   /* list rows, small tiles */
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .08);  /* cards */
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .06), 0 18px 40px rgba(0, 0, 0, .16); /* hover lift, open panels */
+
+  /* Spacing (for new work; older rules keep their own gaps) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Widths */
+  --page-width: 1200px;   /* card grids */
+  --text-width: 900px;    /* reading pages */
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --dur-fast: .2s;
+  --dur: .3s;
+}
+
+:root[data-theme="dark"] {
+  /* COLOR-SCHEME-STEP2 */
+
+  --bg: #121212;
+  --card-bg: #1e1e1e;
+  --card-border: #333333;
+  --divider: #333333;
+  --chip-bg: #262626;
+  --control-bg: #1a1a1a;
+  --control-border: #444444;
+  --text: #e8e8e8;
+  --muted-text: #b0b0b0;
+  --link: var(--accent-bright, #6ea8ff);
+  --tip-bg: #2e2e2e;
+  --tip-text: #f0efec;
+
+  --status-unknown: #6b6b6b;
+  --status-warn: #e0a526;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 6px rgba(0, 0, 0, .25);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .28);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 40px rgba(0, 0, 0, .45);
+}

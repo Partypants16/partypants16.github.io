@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-01T17:00:25.972Z",
+  "generatedAt": "2026-12-03T17:00:25.860Z",
   "sources": [
     {
       "id": "trading-garage",
       "name": "Trading Garage",
       "url": "https://www.tradinggarage.com/events?state=vic",
-      "lastOk": "2026-12-01T17:00:25.972Z",
+      "lastOk": "2026-12-03T17:00:25.860Z",
       "count": 12,
       "status": "ok"
     },
@@ -13,7 +13,7 @@
       "id": "drivesome",
       "name": "Drivesome",
       "url": "https://drivesome.com/events/in/victoria",
-      "lastOk": "2026-12-01T17:00:25.972Z",
+      "lastOk": "2026-12-03T17:00:25.860Z",
       "count": 25,
       "status": "ok",
       "note": "first 25 listed (what the page publishes for search engines)"
@@ -22,29 +22,12 @@
       "id": "shannons",
       "name": "Shannons Club",
       "url": "https://club.shannons.com.au/club/events/search/?mode=upcoming&postcodeorsuburb=3000&distance=100",
-      "lastOk": "2026-12-01T17:00:25.972Z",
+      "lastOk": "2026-12-03T17:00:25.860Z",
       "count": 10,
       "status": "ok"
     }
   ],
   "events": [
-    {
-      "id": "glenny-kebabs-melbourne-street-meets-2026-12-02",
-      "name": "Glenny Kebabs & Melbourne Street Meets",
-      "start": "2026-12-02",
-      "end": null,
-      "time": "8:00 pm",
-      "venue": "Glenny Kebabs",
-      "suburb": "Forest Hill",
-      "category": "Other",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/drivesome/posts/8044b259-b8f7-4da3-aed0-deb85f68e947.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/glenny-kebabs-melbournes-street-meets"
-        }
-      ]
-    },
     {
       "id": "shift-nation-sandown-2026-12-04",
       "name": "SHIFT Nation Sandown 2026",
@@ -97,6 +80,23 @@
         {
           "source": "drivesome",
           "url": "https://drivesome.com/events/gordo-s-garage-car-meet-and-open-night"
+        }
+      ]
+    },
+    {
+      "id": "glenny-kebabs-melbourne-street-meets-2026-12-04",
+      "name": "Glenny Kebabs & Melbourne Street Meets",
+      "start": "2026-12-04",
+      "end": null,
+      "time": "10:00 pm",
+      "venue": "Glenny Kebabs",
+      "suburb": "Forest Hill",
+      "category": "Other",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/drivesome/posts/8044b259-b8f7-4da3-aed0-deb85f68e947.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/glenny-kebabs-melbournes-street-meets"
         }
       ]
     },

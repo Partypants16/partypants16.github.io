@@ -85,7 +85,7 @@ darkQuery.addEventListener("change", () => {
 // main: buttons and links on light pages. bright: the same on dark ones.
 // line: the thin line under the top bar. soft / softDark: picked-option backgrounds.
 const ACCENTS = [
-  { key: "blue", label: "Blue", main: "#1464c0", bright: "#4d8fe8", line: "#e0f7fa", soft: "#eef4fc", softDark: "#1d2a3d" },
+  { key: "blue", label: "Blue", main: "#1464c0", bright: "#6ea8ff", line: "#e0f7fa", soft: "#eef4fc", softDark: "#1d2a3d" },
   { key: "teal", label: "Teal", main: "#0f766e", bright: "#2dd4bf", line: "#ccfbf1", soft: "#e6f6f4", softDark: "#13302e" },
   { key: "purple", label: "Purple", main: "#6d28d9", bright: "#a78bfa", line: "#ede9fe", soft: "#f1ecfd", softDark: "#2a2140" },
   { key: "pink", label: "Pink", main: "#be185d", bright: "#f472b6", line: "#fce7f3", soft: "#fcedf4", softDark: "#3a1d2c" },

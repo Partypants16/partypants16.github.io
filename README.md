@@ -66,7 +66,8 @@ Then go to <http://localhost:8000>.
 ## How it's organised
 
 - One `.html` page per section, with its own `.css` and `.js` where needed.
-- Shared across pages: `style.css`, `settings.js`/`settings.css`, `motion.js`/`motion.css`, and `i18n.js` + `hinglish.js` for the language switch.
+- **Design:** [`DESIGN.md`](DESIGN.md) is how the site looks (colours, fonts, sizes, cards, do's and don'ts), and `tokens.css` holds every value it names. Every page loads `tokens.css` first. Read `DESIGN.md` before styling anything.
+- Shared across pages: `tokens.css`, `movies.css` (the base most pages use), `style.css`, `settings.js`/`settings.css`, `motion.js`/`motion.css`, and `i18n.js` + `hinglish.js` for the language switch.
 - Data files: `projects-data.js` (project stories), `movie-lists.js`, and `franchise-data.js` (generated, see below).
 - `wallpapers/` holds one file per wallpaper, run by `wallpaper.js` (see [`wallpapers/README.md`](wallpapers/README.md)).
 - `images/`, `wallpaper-files/` and `cert-files/` hold images and certificates.

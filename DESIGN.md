@@ -1,0 +1,194 @@
+---
+name: Parth's website
+updated: 2026-12-04
+tokens: tokens.css
+format: DESIGN.md (Google Stitch layout, 9 sections)
+---
+
+# DESIGN.md: how the site looks
+
+This file is for anyone changing the site, people and coding agents alike
+(Claude Code, Codex). Read it before adding a page or styling anything.
+`AGENTS.md` says how to build the site. This file says how it should **look**.
+
+Every value named here lives in **`tokens.css`**, which every page loads
+first. If a value you need isn't there, add it to `tokens.css` (and to this
+file). Don't type it into a page's stylesheet.
+
+## 1. Visual theme and atmosphere
+
+Calm, plain and personal: a neutral grey page, white (or very dark grey)
+cards with a hairline border and a soft shadow, and **one accent colour** that
+the visitor picks in Settings (Blue by default). A dark top bar and footer
+frame every page in both themes. Colour is for meaning, not decoration. Charts,
+statuses and project tints carry it, while the chrome around them stays quiet.
+
+Light and dark are equal citizens. Every colour has both, and the page
+follows the visitor's choice (Auto / Light / Dark in Settings), set on
+`<html data-theme="dark">`.
+
+## 2. Colour palette and roles
+
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `--bg` | `#f5f5f5` | `#121212` | The page behind everything |
+| `--card-bg` | `#ffffff` | `#1e1e1e` | Cards, panels, list rows |
+| `--card-border` | `#e5e5e5` | `#333333` | The 1px line round a card |
+| `--divider` | `#dddddd` | `#333333` | Rules between sections |
+| `--chip-bg` | `#f7f7f5` | `#262626` | Chips, tags, quiet fills inside a card |
+| `--control-bg` / `--control-border` | `#fff` / `#cfcfcf` | `#1a1a1a` / `#444` | Inputs, selects, plain buttons |
+| `--text` | `#222222` | `#e8e8e8` | Body text and headings |
+| `--muted-text` | `#555555` | `#b0b0b0` | Notes, dates, captions |
+| `--link` | `--accent` | `--accent-bright` | Links |
+| `--tip-bg` / `--tip-text` | `#111` / `#fff` | `#2e2e2e` / `#f0efec` | Tooltips |
+| `--chrome-bg` / `--chrome-text` | `#111` / `#fff` | same | Top bar and footer |
+| `--status-up` / `--status-down` / `--status-unknown` / `--status-warn` | green / red / grey / amber | brighter in dark | Service dots, up/down numbers |
+
+**Accent.** `--accent` (light pages), `--accent-bright` (dark pages),
+`--accent-line` (the 3px line under the top bar), `--accent-soft` /
+`--accent-soft-dark` (picked-option fills). Blue is the default in
+`tokens.css`, and `settings.js` swaps in the visitor's choice (Teal, Purple,
+Pink, Red, Orange, Green). Anything "interactive and on" uses the accent:
+links, the primary button, a picked tab, a live wire on the home map. Never
+hard-code a blue.
+
+**Data colours** are the one thing a page may add itself, always with its
+own prefix and always with light and dark values:
+- `--mu-s1…s8`: the Music page's 8 chart series (a checked palette, same order in both themes)
+- `--st-*`: the watch statuses on the franchise trackers
+- `--ev-*`: the event types on a project's timeline
+- `--pj-tint`: a project's own hue
+- `--series-*`: the Usage page's people
+
+Colour is never the only clue. A status also has a word or an icon.
+
+## 3. Typography
+
+One family for the whole site: **`--font-sans`**, the system UI font
+(Segoe UI on Windows, San Francisco on Apple, Roboto on Android). Nothing to
+download, and it looks native on every device. **`--font-mono`** for code,
+IDs and file names. **`--font-serif`** (EB Garamond) belongs to the Wallpaper
+page's LOVELESS plates only.
+
+Sizes come from one scale (rem, so they follow the browser's text size):
+
+| Token | Size | For |
+|---|---|---|
+| `--fs-2xs` | .72rem | Tiny labels, badges |
+| `--fs-xs` | .78rem | Meta lines, chart labels |
+| `--fs-sm` | .86rem | Secondary text, chips, buttons |
+| `--fs-ui` | .92rem | Dense UI text, panel rows |
+| `--fs-base` | 1rem | Body text |
+| `--fs-lg` | 1.15rem | Card titles, intros |
+| `--fs-xl` | 1.35rem | Sub-headings |
+| `--fs-2xl` | 1.6rem | Section headings |
+| `--fs-3xl` | 2rem | Page titles on phones, big numbers |
+| `--fs-4xl` | 2.5rem | Page titles |
+
+Body line height 1.6 and headings 1.2. Weights: 400 body, 600 buttons and
+links that act like buttons, 700 headings and labels. Small all-caps labels
+(badges, group heads) use `letter-spacing: .03–.08em`.
+
+## 4. Component styles
+
+- **Top bar** (`<header><nav>`, the same HTML on every page): `--chrome-bg`,
+  white text, PS logo (opens Profile), links Home · Games · Media · Projects ·
+  Home Lab, then the language, search and settings buttons that
+  `topbar.js` / `settings.js` add. 3px `--accent-line` underneath. The page
+  you're on has `aria-current="page"` (underlined). Change it on every page
+  at once, plus the 8 box templates in `tools/claude-timeline/page/`.
+- **Footer**: `--chrome-bg`, centred, 3px `--accent-line` on top.
+- **Card**: `--card-bg`, `1px solid var(--card-border)`, `--radius-md`,
+  `--shadow-md`. A card that is a link lifts on hover: `translateY(-3px…-5px)`
+  and `--shadow-lg`. Big feature cards (store pages, the music hero) may use
+  `--radius-lg`.
+- **List row** (a movie, a session): a card with `--shadow-sm` and less padding.
+- **Button, primary**: `--accent` background, white text, `--radius-sm`,
+  weight 600. **Plain**: `--control-bg`, `1px solid var(--control-border)`,
+  `--radius-sm`. **Round/icon**: `--radius-pill`.
+- **Pill / chip / badge**: `--radius-pill`. Chips are `--chip-bg` and
+  `--text`. Status badges are a solid colour with white text, all caps, `--fs-2xs`.
+- **Tabs** (the Projects tabs, the Memory switch): a row of pills in a `<nav>`
+  and the picked one in the accent. They scroll sideways on a phone.
+- **Inputs**: `--control-bg`, `--control-border`, `--radius-sm`, focus ring in
+  the accent.
+- **Back link**: `--link`, weight 600, no underline until hover.
+- **Tooltip**: `--tip-bg` / `--tip-text`, `--radius-sm`, `--fs-xs`.
+- **Settings panel**: slides in from the right, `--card-bg`, built by `settings.js`.
+
+## 5. Layout principles
+
+- Reading pages: content max `--text-width` (900px), centred, `3rem 1.5rem` padding.
+- Card grids: max `--page-width` (1200px), `repeat(auto-fit, minmax(…, 1fr))`, gap 20px.
+- Page intro: a centred `h1` (`--fs-4xl`) with a muted lead line under it (max ~560px).
+- Space with the `--space-*` steps (4, 8, 12, 16, 24, 32, 48, 64px) in new work.
+- The footer sits at the bottom on short pages (`body` is a column flexbox, and `main` gets `flex: 1`).
+
+## 6. Depth and elevation
+
+Three shadows only. `--shadow-sm` (rows, small tiles), `--shadow-md`
+(cards) and `--shadow-lg` (hover lift, open panels, a dragged node). Dark
+mode has its own, deeper versions in `tokens.css`, so never write
+`rgba(0,0,0,…)` shadows in a page. The dark theme also leans on the border,
+because shadows show less on dark.
+
+Rounding: `--radius-xs` 4px (tags, bars, code), `--radius-sm` 8px (buttons,
+inputs), `--radius-md` 12px (cards), `--radius-lg` 18px (feature cards,
+panels), `--radius-xl` 24px (hero blocks), `--radius-pill`. Chart marks
+(2–3px bar ends) are data, not chrome, and may keep their own.
+
+## 7. Do's and don'ts
+
+**Do**
+- Load `tokens.css` first on every page (and in `SHARED` in the box build).
+- Use the tokens for every colour, size, rounding and shadow.
+- Give every colour a dark-mode value, and test both themes and a phone width.
+- Use the accent for "interactive / on", and keep everything else neutral.
+- Put new visible text's Hinglish line in `hinglish.js` (see `AGENTS.md`).
+
+**Don't**
+- Don't redefine `--bg`, `--text`, `--card-bg` and the like in a page stylesheet.
+- Don't add a new font, a one-off rounding or a hand-written shadow.
+- Don't hard-code `#1464c0` or any other accent. Use `var(--accent)`.
+- Don't copy another brand's look (this is a public site).
+- Don't use Astryx or another component kit here. The React pages use the site's own classes.
+
+**Pages with their own personality, on purpose.** These keep their look
+but still use the tokens for text, surfaces and shadows:
+- **Home** (`index.html`, `home-diagram.css`): an n8n-style canvas with a dot grid (`--hd-*` canvas colours).
+- **Pixel effects** (`pixelfx.css` on 404, Games and the project page): retro flourishes.
+- **Wallpaper** (`wallpaper.css`): full-screen scenes and the Garamond plates.
+- **The games in `play/`**: their own builds, not part of this system.
+- **Vibe Testing Zone projects** (`vibe-testing-zone/ProjectTutuBee/`): experiments.
+
+## 8. Responsive behaviour
+
+- Breakpoints: **900px** (tablet: smaller hero, fewer columns) and **600px**
+  (phone: the top bar stacks, page titles drop to `--fs-3xl`, card grids go
+  to one column).
+- Tap targets are at least 44px.
+- The top bar's small-screen rule is at the end of `settings.css` (it fits 6
+  links; a 7th needs it re-tuned). A `<nav>` other than the top bar must undo
+  `movies.css`'s phone rules for `nav`.
+- Rows of tabs or chips scroll sideways on a phone. They don't wrap into a wall.
+- Motion follows Settings → Transitions and the system's reduce-motion setting (`motion.css`).
+
+## 9. Agent prompt guide
+
+When asked to build or restyle something on this site:
+
+1. Read this file and `tokens.css`. Copy the card, button and intro patterns
+   from an existing page (`movies.css` for the base and `projects.css` for
+   cards) instead of inventing new ones.
+2. Use `var(--…)` for every colour, font, size, rounding and shadow. If you
+   type a hex colour, `px` rounding or `box-shadow` values, stop and use a token.
+3. New page: copy the `<head>` of `movies.html` (tokens, movies, settings and
+   motion stylesheets; `hinglish.js`, `i18n.js`, `settings.js` and `motion.js`
+   scripts; `topbar.js` deferred) and its top bar. Add the page to
+   `ENTRIES` in `topbar.js`.
+4. Check light, dark and a 390px-wide phone before committing.
+5. `python tools/design_check.py` lists anything outside the tokens. The
+   pre-commit hook runs it as a warning.
+
+Example request: "Add a card grid for my 3D prints: cards like the Projects
+showcase, accent-coloured 'View' button, follow DESIGN.md."
