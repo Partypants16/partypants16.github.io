@@ -34,6 +34,18 @@
   --hd-panel: #23242a;
 }
 
+/* LOVELESS theme (tokens.css): the canvas becomes the parchment page */
+:root[data-theme="loveless"] .hd {
+  --hd-canvas: var(--bg);
+  --hd-dot: rgba(42, 27, 18, 0.13);
+  --hd-node: var(--card-bg);
+  --hd-node-border: var(--card-border);
+  --hd-text: var(--text);
+  --hd-muted: var(--muted-text);
+  --hd-wire: var(--divider);
+  --hd-panel: var(--card-bg);
+}
+
 .hd-stage {
   position: relative;
   width: 100%;

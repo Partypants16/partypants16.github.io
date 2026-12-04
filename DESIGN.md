@@ -24,8 +24,19 @@ frame every page in both themes. Colour is for meaning, not decoration. Charts,
 statuses and project tints carry it, while the chrome around them stays quiet.
 
 Light and dark are equal citizens. Every colour has both, and the page
-follows the visitor's choice (Auto / Light / Dark in Settings), set on
-`<html data-theme="dark">`.
+follows the visitor's choice (Auto / Light / Dark / LOVELESS in Settings), set on
+`<html data-theme="dark">` (or `"loveless"`; light has no attribute).
+
+**LOVELESS theme** (since 2026-12-04): the whole site as an old hand-bound book,
+after the hand-bound LOVELESS book I made. It has parchment pages, sepia ink,
+EB Garamond everywhere (a touch bigger), a wine-red accent with gilt lines,
+near-square corners and soft ink shadows. It's a *light* theme: the pages' light
+rules apply and only the tokens change (the bottom of `tokens.css`). A page
+whose own palette would clash adds a `:root[data-theme="loveless"] .its-class`
+override with its own tokens (the home map, the Music charts and the Profile
+banner do). A picked accent colour still wins over the wine red. JavaScript that
+checks the theme should only ask "is it dark?" (`data-theme === "dark"`), so
+LOVELESS gets the light version.
 
 ## 2. Colour palette and roles
 
@@ -67,8 +78,9 @@ Colour is never the only clue. A status also has a word or an icon.
 One family for the whole site: **`--font-sans`**, the system UI font
 (Segoe UI on Windows, San Francisco on Apple, Roboto on Android). Nothing to
 download, and it looks native on every device. **`--font-mono`** for code,
-IDs and file names. **`--font-serif`** (EB Garamond) belongs to the Wallpaper
-page's LOVELESS plates only.
+IDs and file names. **`--font-serif`** (EB Garamond) is for the Wallpaper
+page's LOVELESS plates. The LOVELESS theme makes it the font for everything by
+setting `--font-sans` to it.
 
 Sizes come from one scale (rem, so they follow the browser's text size):
 

@@ -40,24 +40,38 @@ function removeSetting(key) {
   } catch (e) { /* nothing saved anyway */ }
 }
 
-// ---------- Theme: Auto / Light / Dark ("theme" is the key older visits already saved) ----------
+// ---------- Theme: Auto / Light / Dark / LOVELESS ("theme" is the key older visits already saved) ----------
+// The page's theme is <html data-theme="dark"> or "loveless" (since 2026-12-04: the site as an
+// old hand-bound book, tokens in tokens.css), or no attribute for light. LOVELESS is a light
+// theme: pages' light rules apply and only the tokens change.
 
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+const THEMES = ["light", "dark", "loveless"];
 
 function themeSetting() {
   const stored = readSetting("theme");
-  return stored === "dark" || stored === "light" ? stored : "auto";
+  return THEMES.includes(stored) ? stored : "auto";
 }
 
 function isDark() {
   return document.documentElement.getAttribute("data-theme") === "dark";
 }
 
-function applyTheme(dark) {
-  if (dark) {
-    document.documentElement.setAttribute("data-theme", "dark");
-  } else {
+// What a setting shows right now: "light", "dark" or "loveless".
+function themeFor(mode) {
+  if (mode === "auto") return darkQuery.matches ? "dark" : "light";
+  return mode;
+}
+
+function currentTheme() {
+  return document.documentElement.getAttribute("data-theme") || "light";
+}
+
+function applyTheme(theme) {
+  if (theme === "light") {
     document.documentElement.removeAttribute("data-theme");
+  } else {
+    document.documentElement.setAttribute("data-theme", theme);
   }
 }
 
@@ -65,19 +79,19 @@ function applyTheme(dark) {
 function setTheme(mode, origin) {
   if (mode === "auto") removeSetting("theme");
   else saveSetting("theme", mode);
-  const dark = mode === "dark" || (mode === "auto" && darkQuery.matches);
-  if (dark === isDark()) return;
+  const next = themeFor(mode);
+  if (next === currentTheme()) return;
   if (window.SiteMotion) {
-    window.SiteMotion.themeChange(() => applyTheme(dark), origin);
+    window.SiteMotion.themeChange(() => applyTheme(next), origin);
   } else {
-    applyTheme(dark);
+    applyTheme(next);
   }
 }
 
-applyTheme(themeSetting() === "dark" || (themeSetting() === "auto" && darkQuery.matches));
+applyTheme(themeFor(themeSetting()));
 // On Auto, follow the device when it switches between light and dark.
 darkQuery.addEventListener("change", () => {
-  if (themeSetting() === "auto") applyTheme(darkQuery.matches);
+  if (themeSetting() === "auto") applyTheme(themeFor("auto"));
 });
 
 // ---------- Accent colour ----------
@@ -295,8 +309,9 @@ function buildAppearance() {
     segmentedRow({
       id: "setting-theme",
       label: "Theme",
-      hint: "Auto follows your device's light or dark setting.",
-      options: [{ key: "auto", label: "Auto" }, { key: "light", label: "Light" }, { key: "dark", label: "Dark" }],
+      hint: "Auto follows your device's light or dark setting. LOVELESS turns the site into an old hand-bound book.",
+      options: [{ key: "auto", label: "Auto" }, { key: "light", label: "Light" }, { key: "dark", label: "Dark" },
+        { key: "loveless", label: "LOVELESS" }],
       get: themeSetting,
       set: setTheme
     }),

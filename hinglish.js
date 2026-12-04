@@ -35,6 +35,8 @@ const HINGLISH = {
     "Appearance": "Look",
     "Theme": "Theme",
     "Auto follows your device's light or dark setting.": "Auto mein aapke device ki light ya dark setting follow hoti hai.",
+    "Auto follows your device's light or dark setting. LOVELESS turns the site into an old hand-bound book.": "Auto mein aapke device ki light ya dark setting follow hoti hai. LOVELESS se site ek purani haath se bandhi kitaab ban jaati hai.",
+    "LOVELESS": "LOVELESS",
     "Accent colour": "Accent rang",
     "For buttons, links and the line under the top bar.": "Buttons, links aur top bar ke neeche wali line ke liye.",
     "Blue": "Neela",

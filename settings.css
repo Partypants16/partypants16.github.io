@@ -16,6 +16,10 @@
   --settings-backdrop: rgba(0, 0, 0, 0.45);
 }
 
+:root[data-theme="loveless"] {
+  --settings-bg: #f6eddb; /* design-ok: the LOVELESS card colour, solid */
+}
+
 :root[data-theme="dark"] {
   --settings-bg: #1e1e1e; /* design-ok: solid even with a wallpaper behind */
   --settings-accent: var(--accent-bright);
@@ -116,8 +120,8 @@ html.settings-open .settings-panel {
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  background: #111;
-  color: white;
+  background: var(--chrome-bg);
+  color: var(--chrome-text);
   border-bottom: 3px solid var(--accent-line);
 }
 

@@ -123,3 +123,93 @@
   --shadow-md: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .28);
   --shadow-lg: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 40px rgba(0, 0, 0, .45);
 }
+
+/* ------------------------------------------------------------------ */
+/* LOVELESS theme (Settings → Theme → LOVELESS, since 2026-12-04):    */
+/* the site as an old hand-bound book. Parchment pages, sepia ink,    */
+/* EB Garamond, wine-red accent, gilt rules, near-square corners and  */
+/* soft ink shadows. A light theme: the page rules for light apply,   */
+/* and only the tokens change. Set by settings.js as                  */
+/* <html data-theme="loveless">. Its accent is wine red, unless the   */
+/* visitor picked another accent colour in Settings.                  */
+/* ------------------------------------------------------------------ */
+
+/* The Wallpaper page's LOVELESS font (OFL licence in wallpaper-files/fonts/).
+   Only downloaded when something uses it. */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("wallpaper-files/fonts/EBGaramond-400.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("wallpaper-files/fonts/EBGaramond-Italic-400.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root[data-theme="loveless"] {
+  color-scheme: light;
+  font-size: 106.25%; /* Garamond runs small: every rem size grows a touch */
+
+  --bg: #ebdfc3;
+  --card-bg: #f6eddb;
+  --card-border: #cdb68c;
+  --divider: #b9a072;
+  --chip-bg: #ece0c2;
+  --control-bg: #f8f1e1;
+  --control-border: #a88f5f;
+  --text: #2a1b12;
+  --muted-text: #5d4634;
+  --link: var(--accent);
+  --tip-bg: #2a1b12;
+  --tip-text: #f1e3bf;
+
+  --chrome-bg: #24160f;
+  --chrome-text: #f1e3bf;
+
+  /* Wine red unless the visitor picked an accent (settings.js sets that on <html>, which wins) */
+  --accent: #7b1e2b;
+  --accent-bright: #a8323f;
+  --accent-line: #b8925a;
+  --accent-soft: #f0dccf;
+  --accent-soft-dark: #3a1b20;
+
+  --status-up: #3f7a2e;
+  --status-down: #9b2226;
+  --status-unknown: #8a7a64;
+  --status-warn: #9a6a12;
+
+  --font-sans: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+
+  --shadow-sm: 0 1px 0 rgba(42, 27, 18, .12);
+  --shadow-md: 0 1px 0 rgba(42, 27, 18, .14), 0 10px 18px -12px rgba(42, 27, 18, .35);
+  --shadow-lg: 0 2px 0 rgba(42, 27, 18, .14), 0 18px 30px -14px rgba(42, 27, 18, .45);
+}
+
+/* A little paper: light falling on the top of the page, the edges a shade darker. */
+:root[data-theme="loveless"] body {
+  background-image:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 250, 235, .55), transparent 70%),
+    radial-gradient(140% 100% at 50% 100%, rgba(110, 80, 40, .14), transparent 70%);
+  background-attachment: fixed;
+}
+
+:root[data-theme="loveless"] :is(h1, h2, h3) {
+  letter-spacing: .01em;
+}
+
+:root[data-theme="loveless"] ::selection {
+  background: #e3c99a;
+  color: #2a1b12;
+}

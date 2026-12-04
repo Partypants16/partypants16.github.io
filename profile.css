@@ -109,6 +109,12 @@ footer {
     color: white;
 }
 
+/* LOVELESS theme (tokens.css): the banner is the book's leather cover */
+:root[data-theme="loveless"] .profile-header {
+    background: linear-gradient(135deg, #3a1218 0%, #7b1e2b 100%);
+    color: var(--chrome-text);
+}
+
 /* ---- Section wrapper ------------------------------------------------ */
 .tech-stack {
     max-width: 40vw;
