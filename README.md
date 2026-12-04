@@ -73,6 +73,7 @@ Then go to <http://localhost:8000>.
 - `images/`, `wallpaper-files/` and `cert-files/` hold images and certificates.
 - `vibe-testing-zone/` is a playground for experiments.
 - `tools/` holds helper scripts:
+  - `design_check.py` lists CSS that doesn't use `tokens.css` (see `DESIGN.md`). The pre-commit hook runs it on the stylesheets being committed, as a warning only.
   - `build_franchise_data.py` regenerates `franchise-data.js` (don't edit that file by hand).
   - `build_music_data.py` regenerates each person's `music-data[-<person>].js` and `music-explorer-data[-<person>].js`, plus `music-people.js` (who there is, for the picker and the Media card), from the raw Spotify exports, which never go in this repo: everyone's, mine included, is in `_workspace/spotify-exports/<person>/` outside it. Who's included is `PEOPLE` at the top of the script. A person's page swaps "I" / "my" for their name (`data-other` in `music.html`) and uses local time instead of Melbourne time when most of their listening was abroad.
   - `build_wallpaper_images.py` draws the images some wallpapers use.
