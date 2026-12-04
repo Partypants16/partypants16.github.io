@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-03T17:00:25.860Z",
+  "generatedAt": "2026-12-04T17:00:26.346Z",
   "sources": [
     {
       "id": "trading-garage",
       "name": "Trading Garage",
       "url": "https://www.tradinggarage.com/events?state=vic",
-      "lastOk": "2026-12-03T17:00:25.860Z",
+      "lastOk": "2026-12-04T17:00:26.346Z",
       "count": 12,
       "status": "ok"
     },
@@ -13,7 +13,7 @@
       "id": "drivesome",
       "name": "Drivesome",
       "url": "https://drivesome.com/events/in/victoria",
-      "lastOk": "2026-12-03T17:00:25.860Z",
+      "lastOk": "2026-12-04T17:00:26.346Z",
       "count": 25,
       "status": "ok",
       "note": "first 25 listed (what the page publishes for search engines)"
@@ -22,7 +22,7 @@
       "id": "shannons",
       "name": "Shannons Club",
       "url": "https://club.shannons.com.au/club/events/search/?mode=upcoming&postcodeorsuburb=3000&distance=100",
-      "lastOk": "2026-12-03T17:00:25.860Z",
+      "lastOk": "2026-12-04T17:00:26.346Z",
       "count": 10,
       "status": "ok"
     }
@@ -33,70 +33,15 @@
       "name": "SHIFT Nation Sandown 2026",
       "start": "2026-12-04",
       "end": "2026-12-06",
-      "time": "11:00 am",
+      "time": null,
       "venue": "Sandown Raceway",
-      "suburb": "Springvale",
+      "suburb": null,
       "category": "Motorsport",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmrhmnyua00mld5noexi4mxam.jpg",
+      "image": null,
       "links": [
         {
           "source": "trading-garage",
           "url": "https://tradinggarage.com/events/aasa-6-hours-of-sandown"
-        },
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/e30-enduro"
-        }
-      ]
-    },
-    {
-      "id": "summit-rollracing-championship-finals-drags-2026-12-04",
-      "name": "Summit RollRacing Championship Finals and Drags",
-      "start": "2026-12-04",
-      "end": null,
-      "time": "7:00 pm",
-      "venue": "Calder Park Raceway",
-      "suburb": "Keilor",
-      "category": "Motorsport",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz086wj0029rmwpvzk325ix.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/summit-rollracing-championship-finals-and-drags"
-        }
-      ]
-    },
-    {
-      "id": "gordo-s-garage-meet-open-night-2026-12-04",
-      "name": "Gordo's Garage Car Meet and Open Night",
-      "start": "2026-12-04",
-      "end": null,
-      "time": "7:00 pm",
-      "venue": "Gordo's Garage",
-      "suburb": "Golden Gully",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz0879o002hrmwpnfd1b8t2.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/gordo-s-garage-car-meet-and-open-night"
-        }
-      ]
-    },
-    {
-      "id": "glenny-kebabs-melbourne-street-meets-2026-12-04",
-      "name": "Glenny Kebabs & Melbourne Street Meets",
-      "start": "2026-12-04",
-      "end": null,
-      "time": "10:00 pm",
-      "venue": "Glenny Kebabs",
-      "suburb": "Forest Hill",
-      "category": "Other",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/drivesome/posts/8044b259-b8f7-4da3-aed0-deb85f68e947.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/glenny-kebabs-melbournes-street-meets"
         }
       ]
     },
@@ -432,6 +377,23 @@
       ]
     },
     {
+      "id": "glenny-kebabs-melbourne-street-meets-2026-12-09",
+      "name": "Glenny Kebabs & Melbourne Street Meets",
+      "start": "2026-12-09",
+      "end": null,
+      "time": "8:00 pm",
+      "venue": "Glenny Kebabs",
+      "suburb": "Forest Hill",
+      "category": "Other",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/drivesome/posts/8044b259-b8f7-4da3-aed0-deb85f68e947.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/glenny-kebabs-melbournes-street-meets"
+        }
+      ]
+    },
+    {
       "id": "hot-wheels-friday-night-drifts-calder-park-2026-12-11",
       "name": "Hot Wheels Friday Night Drifts, Calder Park",
       "start": "2026-12-11",
@@ -479,6 +441,57 @@
         {
           "source": "drivesome",
           "url": "https://drivesome.com/events/pastizzi-coffee-and-cars-charity-morning"
+        }
+      ]
+    },
+    {
+      "id": "december-cars-coffee-bendigo-2026-12-12",
+      "name": "December Cars and Coffee Bendigo",
+      "start": "2026-12-12",
+      "end": null,
+      "time": "10:00 am",
+      "venue": "Bendigo Homemaker",
+      "suburb": "Bendigo",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08cgn004xrmwpm0b2y627.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/december-cars-and-coffee-bendigo"
+        }
+      ]
+    },
+    {
+      "id": "northern-gal-drift-classics-2026-12-12",
+      "name": "Northern Gal: Drift & Classics",
+      "start": "2026-12-12",
+      "end": null,
+      "time": "11:00 am",
+      "venue": "Calder Park Thunderdome",
+      "suburb": "Calder Park",
+      "category": "Motorsport",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreoz52u01ch9qg9db7abex4.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/northern-gal-drift-classics"
+        }
+      ]
+    },
+    {
+      "id": "pratty-s-patch-2026-12-12",
+      "name": "Pratty's Patch Show n Shine",
+      "start": "2026-12-12",
+      "end": null,
+      "time": "12:00 pm",
+      "venue": "Pratty's Patch Bar & Dining",
+      "suburb": "Bendigo",
+      "category": "Car Show",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08dfj005hrmwpdjzfk222.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/pratty-s-patch-show-n-shine"
         }
       ]
     },

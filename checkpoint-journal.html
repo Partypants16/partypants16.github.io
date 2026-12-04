@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="hinglish.js"></script>
+  <script src="i18n.js"></script>
+  <script src="settings.js"></script>
+  <script src="motion.js"></script>
+  <script src="topbar.js" defer></script>
+  <title>Checkpoint Journal | Parth</title>
+  <meta name="description" content="My home server turns PS5 gameplay into a journal: what happened, the big moments, and where I stopped. A demo on public no-commentary playthroughs.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📓</text></svg>">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="movies.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="checkpoint-journal.css">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gaming.html">Games</a></li>
+        <li><a href="media.html">Media</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="projects cj">
+    <section class="lists-intro">
+      <h1 translate="no">Checkpoint Journal</h1>
+      <p>After I stream a game, my home server watches the recording overnight and writes a journal: what happened, the big moments with screenshots, and exactly where I stopped. Everything runs on the server itself, with small local models. Nothing is sent to an AI service.</p>
+      <p class="cj-note">The journals below are a demo on other people's public no-commentary playthroughs, with credit and a link to each one. My own journals stay on the home Wi-Fi.</p>
+    </section>
+
+    <section aria-labelledby="cj-how">
+      <h2 id="cj-how" class="cj-head">How it works</h2>
+      <ol class="cj-steps">
+        <li class="cj-step"><span class="cj-step-icon" aria-hidden="true">🎮</span><b>Recording</b><span>I stream from the PS5 to Twitch. The server notices when a stream ends and downloads it.</span></li>
+        <li class="cj-step"><span class="cj-step-icon" aria-hidden="true">👂</span><b>Listen and read</b><span>Speech-to-text writes down the dialogue, and text recognition reads subtitles, place names, objectives and boss names off the screen.</span></li>
+        <li class="cj-step"><span class="cj-step-icon" aria-hidden="true">📝</span><b>Notes</b><span>A small local model takes notes on every five minutes. Each note has to point at what was heard or seen, or it's thrown away.</span></li>
+        <li class="cj-step"><span class="cj-step-icon" aria-hidden="true">📓</span><b>Journal</b><span>The notes become a recap, highlights spread over the session, and where I stopped, with the last lines said word for word. Then the video is deleted.</span></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="cj-demo">
+      <h2 id="cj-demo" class="cj-head">Demo journals</h2>
+      <div class="cj-tabs" id="cj-tabs" role="tablist" aria-label="Demo journals" hidden></div>
+      <div id="cj-journal" aria-live="polite"></div>
+      <p class="pj-empty" id="cj-loading">Loading the demo…</p>
+      <p class="pj-empty" id="cj-error" hidden>Couldn't load the demo. Try again later.</p>
+    </section>
+
+    <section aria-labelledby="cj-score" id="cj-score-section" hidden>
+      <h2 id="cj-score" class="cj-head">How good is it?</h2>
+      <p>I wrote an answer key for each test video (the key moments and where the player really stopped), then marked every sentence the journal wrote as true or false. These are the scores from the first full-length run and from the latest one, on the same games, and from games it never saw while I tuned it.</p>
+      <div class="cj-table-wrap"><table class="cj-table" id="cj-table"></table></div>
+      <p class="cj-note" id="cj-games"></p>
+      <p class="cj-note" id="cj-honest"></p>
+    </section>
+
+    <section aria-labelledby="cj-box" id="cj-box-section" hidden>
+      <h2 id="cj-box" class="cj-head">On the home server</h2>
+      <ul class="cj-facts" id="cj-facts"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Parth</p>
+  </footer>
+
+  <script src="checkpoint-journal.js"></script>
+</body>
+
+</html>

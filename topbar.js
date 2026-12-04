@@ -48,6 +48,8 @@
     ["Apex Dash 3D Masters", SITE + "play/apex-dash-3d-masters/", "Games", "racer racing sequel play"],
     ["Sonic Apex Dash", BOX + ":8110", "Games", "racer ring racers", true],
     ["Scan Runner", BOX + ":8113", "Games", "unity runner scan", true],
+    ["Checkpoint Journal", SITE + "checkpoint-journal.html", "Games", "gaming journal demo ps5 twitch"],
+    ["My gaming journal", BOX + ":8114", "Games", "checkpoint journal sessions where stopped", true],
     ["itch.io", "https://partypants16.itch.io/", "Games", "itch profile"],
     ["Immich", "http://192.168.212.160:2283/", "Home Lab", "photos pictures family library", true],
     ["Khane main Kya hai?", BOX + ":8095", "Home Lab", "food meals menu khana", true],

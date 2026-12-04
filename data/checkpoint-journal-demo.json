@@ -1,0 +1,260 @@
+{
+ "updated": "2026-12-05",
+ "model": "qwen3:1.7b",
+ "speech": "faster-whisper base.en",
+ "box": "a 4-core laptop with 8 GB of RAM, running other services too",
+ "ram_floor_gb": 1.5,
+ "first": {
+  "round": "f2",
+  "accuracy": 0.46,
+  "coverage": 0.18,
+  "timing": 0.7,
+  "junk": 0.26,
+  "stopped": "1 of 2",
+  "videos": 2,
+  "games": [
+   "God of War Ragnarök",
+   "Star Wars Jedi: Survivor"
+  ]
+ },
+ "final": {
+  "round": "f4",
+  "accuracy": 0.67,
+  "coverage": 0.3,
+  "timing": 0.69,
+  "junk": 0.16,
+  "stopped": "2 of 2",
+  "videos": 2,
+  "games": [
+   "God of War Ragnarök",
+   "Star Wars Jedi: Survivor"
+  ]
+ },
+ "unseen": {
+  "accuracy": 0.41,
+  "coverage": 0.24,
+  "timing": 1.0,
+  "junk": 0.18,
+  "stopped": "0 of 1",
+  "videos": 1,
+  "games": [
+   "Marvel's Spider-Man: Miles Morales"
+  ]
+ },
+ "demos": [
+  {
+   "game": "Final Fantasy VII Rebirth",
+   "video_title": "",
+   "creator": "MKIceAndFire",
+   "source": "https://www.youtube.com/watch?v=NGAM7vS4reQ",
+   "duration": 8940,
+   "processing_seconds": 7009,
+   "min_free_mb": 2639,
+   "recap": [
+    {
+     "t": 7,
+     "text": "Cloud thanks the player for their efforts, and Johnny expresses disagreement."
+    },
+    {
+     "t": 553,
+     "text": "Johnny offers guided tours at the hotel."
+    },
+    {
+     "t": 6017,
+     "text": "Barret confirms the Corel reactor is a significant threat and mentions the Shinra's victims."
+    },
+    {
+     "t": 8407,
+     "text": "Cloud Jr. is designated as the new leader of the group."
+    },
+    {
+     "t": 8801,
+     "text": "Barret and Yuffie discuss taking the minecart and the group's plan to reach the others."
+    }
+   ],
+   "highlights": [
+    {
+     "t": 7,
+     "text": "Cloud thanks the player for their efforts, and Johnny expresses disagreement.",
+     "kind": "story"
+    },
+    {
+     "t": 293,
+     "text": "Johnny expresses confusion about his identity, stating, 'But if thou truly Johnny be, then who, pray tell, am I!?'",
+     "kind": "story"
+    },
+    {
+     "t": 553,
+     "text": "Johnny offers guided tours at the hotel.",
+     "kind": "story"
+    },
+    {
+     "t": 1047,
+     "text": "Fran acknowledges the player's performance and offers to return.",
+     "kind": "story"
+    },
+    {
+     "t": 2409,
+     "text": "Aerith comments on the size of the shells and expresses hesitation about collecting them.",
+     "kind": "story",
+     "image": "images/projects/checkpoint-journal/NGAM7vS4reQ-1.jpg"
+    },
+    {
+     "t": 3024,
+     "text": "Fran says that the place is more than just a vacation spot.",
+     "kind": "combat"
+    },
+    {
+     "t": 5432,
+     "text": "Rufus explains that the spikes were caused by large life forms, and that each carries an enormous orb of materia.",
+     "kind": "story"
+    },
+    {
+     "t": 5722,
+     "text": "Elmyra reveals that she has brought a wheelchair for Aerith and warns Cloud about the dangers of the situation. Cloud expresses concern for Aerith's safety.",
+     "kind": "story"
+    },
+    {
+     "t": 6017,
+     "text": "Barret confirms the Corel reactor is a significant threat and mentions the Shinra's victims.",
+     "kind": "story"
+    },
+    {
+     "t": 6628,
+     "text": "Barret confirms readiness and suggests using a grappling hook.",
+     "kind": "story",
+     "image": "images/projects/checkpoint-journal/NGAM7vS4reQ-2.jpg"
+    },
+    {
+     "t": 8407,
+     "text": "Cloud Jr. is designated as the new leader of the group, marking a pivotal moment in the story.",
+     "kind": "story"
+    },
+    {
+     "t": 8801,
+     "text": "Barret and Yuffie discuss taking the minecart and the group's plan to reach the others.",
+     "kind": "story"
+    }
+   ],
+   "where_stopped": {
+    "t": 8763,
+    "text": "The player is in the Tactical Moale menu, facing a boss fight with the name 'Gurd/Syaggy Suils', and the HUD shows the player has a weakness."
+   },
+   "next_goal": null,
+   "last_words": [
+    {
+     "t": 8838,
+     "text": "\"First, Dad, then, now that the bridge is good to go, let's touch base with the others.\""
+    },
+    {
+     "t": 8910,
+     "text": "Barret: \"I wouldn't mind some excitement, but whatcha gonna do?\""
+    }
+   ],
+   "places": [
+    "Run Wild",
+    "Sector 5 Undercity",
+    "Coal Mines - Ground Level",
+    "Railway Control Tower - Rooftop"
+   ],
+   "truth": "After the boss, Tifa, Yuffie and Barret regroup with Cloud and ride on (Barret: 'The gentler the ride, the better')"
+  },
+  {
+   "game": "Marvel's Spider-Man: Miles Morales",
+   "video_title": "SPIDER-MAN MILES MORALES Gameplay Walkthrough Part 2 - No Commentary",
+   "creator": "MKIceAndFire",
+   "source": "https://www.youtube.com/watch?v=KfaAMi4wwMM",
+   "duration": 3660,
+   "processing_seconds": 4009,
+   "min_free_mb": 2605,
+   "recap": [
+    {
+     "t": 45,
+     "text": "Spider-Man is asked if he has time for coffee by Phin in Hell's Kitchen."
+    },
+    {
+     "t": 303,
+     "text": "Phin promises to watch as Miles helps repair relationships with the Underground."
+    },
+    {
+     "t": 1800,
+     "text": "Ganke suggests using eminent domain to condemn Camila and Caleb's block at Art Spacesny."
+    },
+    {
+     "t": 2054,
+     "text": "Spider-Man hears a warning about a criminal lurking in New York winter."
+    }
+   ],
+   "highlights": [
+    {
+     "t": 45,
+     "text": "Phin appears in the HUD and offers to help with a mission. Miles is asked if he has time for coffee.",
+     "kind": "objective"
+    },
+    {
+     "t": 303,
+     "text": "Phin tells Miles he'll be watching. Location: Hell's Kitchen. Goal: Help Phin with a mission and repair relationships.",
+     "kind": "story"
+    },
+    {
+     "t": 542,
+     "text": "Underground expresses frustration about the time it's taking and mentions funding from Old Man.",
+     "kind": "story",
+     "image": "images/projects/checkpoint-journal/KfaAMi4wwMM-1.jpg"
+    },
+    {
+     "t": 999,
+     "text": "Spider-Man is confronted by the Underground, who express concern about the situation.",
+     "kind": "story"
+    },
+    {
+     "t": 1507,
+     "text": "Spider-Man and Ganke discuss the plan to track the Underground Cache at the shipping centre.",
+     "kind": "story",
+     "image": "images/projects/checkpoint-journal/KfaAMi4wwMM-2.jpg"
+    },
+    {
+     "t": 1800,
+     "text": "Ganke says that they must use eminent domain powers to condemn Camila and Caleb's block.",
+     "kind": "story"
+    },
+    {
+     "t": 2054,
+     "text": "Criminal says: 'Hate New York winters; Keep your eyes open, he's here somewhere!'",
+     "kind": "story"
+    },
+    {
+     "t": 2340,
+     "text": "Spider-Man hears Danika's speech about resources and the Underground.",
+     "kind": "story"
+    },
+    {
+     "t": 3321,
+     "text": "Underground Brute challenges Spider-Man, stating he's not ready for the fight.",
+     "kind": "story"
+    }
+   ],
+   "where_stopped": {
+    "t": 3463,
+    "text": "Spider-Man is in the Remote Mine, surrounded by enemies, and facing Tinkerer."
+   },
+   "next_goal": null,
+   "last_words": [
+    {
+     "t": 3611,
+     "text": "\"Can't we just- You two on the roof!\""
+    },
+    {
+     "t": 3632,
+     "text": "\"Think she cracked a rib?\""
+    }
+   ],
+   "places": [
+    "Gem Theatre",
+    "Art Spacesny",
+    "Remote Mine"
+   ],
+   "truth": "Spider-Man has chased the Tinkerer to the harbour at night and is fighting her"
+  }
+ ]
+}
