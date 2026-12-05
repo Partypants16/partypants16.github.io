@@ -40,13 +40,17 @@ function removeSetting(key) {
   } catch (e) { /* nothing saved anyway */ }
 }
 
-// ---------- Theme: Auto / Light / Dark / LOVELESS ("theme" is the key older visits already saved) ----------
-// The page's theme is <html data-theme="dark"> or "loveless" (since 2026-12-04: the site as an
-// old hand-bound book, tokens in tokens.css), or no attribute for light. LOVELESS is a light
-// theme: pages' light rules apply and only the tokens change.
+// ---------- Theme: Auto / Light / Dark / LOVELESS / Slytherin ("theme" is the key older visits already saved) ----------
+// <html data-theme="dark"> for dark, no attribute for light: pages and scripts only ever ask
+// "is it dark?". A themed look (a "skin", since 2026-12-05) sits on top of one of those as
+// <html data-skin="…">, and its tokens are in tokens.css: LOVELESS (the site as an old
+// hand-bound book, 2026-12-04) on light, Slytherin (green and silver, under the lake) on dark.
+// So a skin gets the pages' light or dark rules and only changes the tokens.
+// A new skin: its tokens in tokens.css, a line here, an option in buildAppearance.
 
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-const THEMES = ["light", "dark", "loveless"];
+const SKINS = { loveless: "light", slytherin: "dark" }; // skin -> the theme it sits on
+const THEMES = ["light", "dark", ...Object.keys(SKINS)];
 
 function themeSetting() {
   const stored = readSetting("theme");
@@ -57,22 +61,24 @@ function isDark() {
   return document.documentElement.getAttribute("data-theme") === "dark";
 }
 
-// What a setting shows right now: "light", "dark" or "loveless".
+// What a setting shows right now: "light", "dark" or a skin ("loveless", "slytherin").
 function themeFor(mode) {
   if (mode === "auto") return darkQuery.matches ? "dark" : "light";
   return mode;
 }
 
 function currentTheme() {
-  return document.documentElement.getAttribute("data-theme") || "light";
+  const root = document.documentElement;
+  return root.getAttribute("data-skin") || root.getAttribute("data-theme") || "light";
 }
 
 function applyTheme(theme) {
-  if (theme === "light") {
-    document.documentElement.removeAttribute("data-theme");
-  } else {
-    document.documentElement.setAttribute("data-theme", theme);
-  }
+  const root = document.documentElement;
+  const base = SKINS[theme] || theme;
+  if (base === "light") root.removeAttribute("data-theme");
+  else root.setAttribute("data-theme", base);
+  if (SKINS[theme]) root.setAttribute("data-skin", theme);
+  else root.removeAttribute("data-skin");
 }
 
 // origin: the control that was used, so Full/Extreme can wipe in from it.
@@ -309,9 +315,10 @@ function buildAppearance() {
     segmentedRow({
       id: "setting-theme",
       label: "Theme",
-      hint: "Auto follows your device's light or dark setting. LOVELESS turns the site into an old hand-bound book.",
+      hint: "Auto follows your device's light or dark setting. LOVELESS turns the site into an old hand-bound book, and Slytherin into a green and silver room under the lake.",
       options: [{ key: "auto", label: "Auto" }, { key: "light", label: "Light" }, { key: "dark", label: "Dark" },
-        { key: "loveless", label: "LOVELESS" }],
+        { key: "loveless", label: "LOVELESS" }, { key: "slytherin", label: "Slytherin" }],
+      wide: true,
       get: themeSetting,
       set: setTheme
     }),
@@ -559,10 +566,11 @@ function fieldHead(id, label, hint) {
 // A short pick-one setting: a label (and optional hint) over a row of
 // segments. options: [{ key, label }]. set(key, segment) is called with the new
 // choice and the segment that was clicked.
-function segmentedRow({ id, label, hint, options, get, set }) {
+// wide: more options than fit one row, so they wrap three to a row.
+function segmentedRow({ id, label, hint, options, get, set, wide }) {
   const field = fieldHead(id, label, hint);
   const group = document.createElement("div");
-  group.className = "settings-segments";
+  group.className = "settings-segments" + (wide ? " settings-segments--wrap" : "");
   group.setAttribute("role", "radiogroup");
   group.setAttribute("aria-labelledby", id + "-label");
   if (hint) group.setAttribute("aria-describedby", id + "-hint");

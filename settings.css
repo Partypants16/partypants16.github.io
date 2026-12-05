@@ -16,7 +16,7 @@
   --settings-backdrop: rgba(0, 0, 0, 0.45);
 }
 
-:root[data-theme="loveless"] {
+:root[data-skin="loveless"] {
   --settings-bg: #f6eddb; /* design-ok: the LOVELESS card colour, solid */
 }
 
@@ -26,6 +26,13 @@
   --settings-switch-off: #555555;
   --settings-choice-bg: var(--accent-soft-dark);
   --settings-backdrop: rgba(0, 0, 0, 0.6);
+}
+
+/* Slytherin sits on dark: after the dark block so its card colour wins */
+:root[data-skin="slytherin"] {
+  --settings-bg: #11221a; /* design-ok: the Slytherin card colour, solid */
+  --settings-switch-off: #3d5f4d;
+  --settings-accent: var(--accent); /* the deeper emerald (or the picked accent), so white text on it reads */
 }
 
 /* The gear in the top bar, where the dark mode button used to be */
@@ -324,6 +331,12 @@ html.settings-open .settings-panel {
   border: 1px solid var(--settings-border);
   border-radius: var(--radius-md);
   gap: 3px;
+}
+
+/* More options than one row holds (Theme): three to a row */
+.settings-segments--wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .settings-segment {
@@ -844,6 +857,14 @@ html[data-backdrop] {
 
 html[data-backdrop][data-theme="dark"] {
   --card-bg: rgba(30, 30, 30, 0.8); /* design-ok: see-through cards over a wallpaper */
+}
+
+html[data-backdrop][data-skin="slytherin"] {
+  --card-bg: rgba(17, 34, 26, 0.82); /* design-ok: see-through Slytherin cards over a wallpaper */
+}
+
+:root[data-skin="slytherin"] .site-wallpaper::after {
+  background: rgba(8, 20, 14, 0.55); /* design-ok: the wash in Slytherin's own colour */
 }
 
 /* ---------- Top bar on small phones ----------

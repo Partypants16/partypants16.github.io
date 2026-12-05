@@ -35,7 +35,7 @@
 }
 
 /* LOVELESS theme (tokens.css): the canvas becomes the parchment page */
-:root[data-theme="loveless"] .hd {
+:root[data-skin="loveless"] .hd {
   --hd-canvas: var(--bg);
   --hd-dot: rgba(42, 27, 18, 0.13);
   --hd-node: var(--card-bg);
@@ -43,6 +43,18 @@
   --hd-text: var(--text);
   --hd-muted: var(--muted-text);
   --hd-wire: var(--divider);
+  --hd-panel: var(--card-bg);
+}
+
+/* Slytherin theme (tokens.css): the canvas is the stone floor, its dots faint silver */
+:root[data-skin="slytherin"] .hd {
+  --hd-canvas: transparent;
+  --hd-dot: rgba(201, 214, 207, 0.08);
+  --hd-node: var(--card-bg);
+  --hd-node-border: var(--card-border);
+  --hd-text: var(--text);
+  --hd-muted: var(--muted-text);
+  --hd-wire: #3d5f4d;
   --hd-panel: var(--card-bg);
 }
 

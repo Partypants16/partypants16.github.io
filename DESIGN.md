@@ -24,19 +24,30 @@ frame every page in both themes. Colour is for meaning, not decoration. Charts,
 statuses and project tints carry it, while the chrome around them stays quiet.
 
 Light and dark are equal citizens. Every colour has both, and the page
-follows the visitor's choice (Auto / Light / Dark / LOVELESS in Settings), set on
-`<html data-theme="dark">` (or `"loveless"`; light has no attribute).
+follows the visitor's choice (Auto / Light / Dark / LOVELESS / Slytherin in
+Settings), set on `<html data-theme="dark">` (light has no attribute).
 
-**LOVELESS theme** (since 2026-12-04): the whole site as an old hand-bound book,
-after the hand-bound LOVELESS book I made. It has parchment pages, sepia ink,
-EB Garamond everywhere (a touch bigger), a wine-red accent with gilt lines,
-near-square corners and soft ink shadows. It's a *light* theme: the pages' light
-rules apply and only the tokens change (the bottom of `tokens.css`). A page
-whose own palette would clash adds a `:root[data-theme="loveless"] .its-class`
-override with its own tokens (the home map, the Music charts and the Profile
-banner do). A picked accent colour still wins over the wine red. JavaScript that
-checks the theme should only ask "is it dark?" (`data-theme === "dark"`), so
-LOVELESS gets the light version.
+**Themed looks ("skins", since 2026-12-05).** A themed look sits on top of light
+or dark: `settings.js` sets `<html data-skin="…">` and, for a dark one,
+`data-theme="dark"` too (the `SKINS` map says which). So the pages' light or
+dark rules apply and a skin only changes the tokens (the bottom of
+`tokens.css`). A page whose own palette would clash adds a
+`:root[data-skin="…"] .its-class` override with its own tokens (the home map, the
+Music charts and the Profile banner do). A picked accent colour still wins over a
+skin's own accent. JavaScript that checks the theme should only ask "is it
+dark?" (`data-theme === "dark"`). Adding a skin: its tokens in `tokens.css`, a
+line in `SKINS`, an option in the Theme row, its Hinglish line.
+
+- **LOVELESS** (since 2026-12-04, on light): the whole site as an old hand-bound
+  book, after the hand-bound LOVELESS book I made. Parchment pages, sepia ink,
+  EB Garamond everywhere (a touch bigger), a wine-red accent with gilt lines,
+  near-square corners and soft ink shadows.
+- **Slytherin** (since 2026-12-05, on dark): a green and silver room under the
+  lake. Dark stone, bottle-green cards, silver text and rules, an emerald accent,
+  green light from above and a faint serpent in the corner, drawn in code. The
+  name is only a label: no crest, logo, film art or quotes (this is a public
+  site). Headings in Cinzel, the rest in EB Garamond. Project tints with no hue
+  of their own turn green, and the LAN group emerald.
 
 ## 2. Colour palette and roles
 
@@ -79,8 +90,11 @@ One family for the whole site: **`--font-sans`**, the system UI font
 (Segoe UI on Windows, San Francisco on Apple, Roboto on Android). Nothing to
 download, and it looks native on every device. **`--font-mono`** for code,
 IDs and file names. **`--font-serif`** (EB Garamond) is for the Wallpaper
-page's LOVELESS plates. The LOVELESS theme makes it the font for everything by
-setting `--font-sans` to it.
+page's LOVELESS plates. The LOVELESS and Slytherin themes make it the font for
+everything by setting `--font-sans` to it. **`--font-display`** is for headings
+(`h1`–`h3`): the same as `--font-sans` except in Slytherin, where it's
+**Cinzel** 600 (carved Roman capitals; OFL, cut down to Latin in
+`wallpaper-files/fonts/`).
 
 Sizes come from one scale (rem, so they follow the browser's text size):
 

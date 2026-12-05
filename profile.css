@@ -110,9 +110,16 @@ footer {
 }
 
 /* LOVELESS theme (tokens.css): the banner is the book's leather cover */
-:root[data-theme="loveless"] .profile-header {
+:root[data-skin="loveless"] .profile-header {
     background: linear-gradient(135deg, #3a1218 0%, #7b1e2b 100%);
     color: var(--chrome-text);
+}
+
+/* Slytherin theme (tokens.css): a green banner with a silver edge */
+:root[data-skin="slytherin"] .profile-header {
+    background: linear-gradient(135deg, #06100b 0%, #1a5a36 100%);
+    color: var(--chrome-text);
+    border-bottom: 1px solid var(--accent-line);
 }
 
 /* ---- Section wrapper ------------------------------------------------ */

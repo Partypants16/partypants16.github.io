@@ -224,6 +224,11 @@ section p {
   --group-colour: #1464c0;
 }
 
+/* Slytherin theme (tokens.css): the LAN group in emerald (the label still says LAN) */
+:root[data-skin="slytherin"] .card-group--lan {
+  --group-colour: #2f8f5a;
+}
+
 .card-group .status-summary {
   margin-top: 0.25rem;
   font-size: var(--fs-sm);

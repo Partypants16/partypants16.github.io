@@ -90,7 +90,7 @@ TITLE_MAX, SUMMARY_MAX = 60, 240
 SHARED = ["tokens.css", "movies.css", "projects.css", "settings.css", "motion.css", "hinglish.js", "i18n.js", "settings.js", "topbar.js",
           "motion.js", "wallpaper.js"]
 SHARED_DIRS = {"wallpapers": "*.js",  # the scenes behind "Wallpaper behind every page"
-               "wallpaper-files/fonts": "*.woff"}  # EB Garamond, for the LOVELESS theme (tokens.css)
+               "wallpaper-files/fonts": "*.woff"}  # EB Garamond + Cinzel, for the LOVELESS and Slytherin themes (tokens.css)
 
 SESSION_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}-[\w.-]+$")
 warnings = []

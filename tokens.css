@@ -53,6 +53,7 @@
   --font-sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   --font-serif: "EB Garamond", Garamond, Georgia, serif; /* the Wallpaper page only */
+  --font-display: var(--font-sans); /* headings: only a themed look changes it (Slytherin: Cinzel) */
 
   /* Text sizes */
   --fs-2xs: .72rem;   /* tiny labels, badges */
@@ -125,13 +126,15 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* LOVELESS theme (Settings → Theme → LOVELESS, since 2026-12-04):    */
-/* the site as an old hand-bound book. Parchment pages, sepia ink,    */
-/* EB Garamond, wine-red accent, gilt rules, near-square corners and  */
-/* soft ink shadows. A light theme: the page rules for light apply,   */
-/* and only the tokens change. Set by settings.js as                  */
-/* <html data-theme="loveless">. Its accent is wine red, unless the   */
-/* visitor picked another accent colour in Settings.                  */
+/* Themed looks ("skins", Settings → Theme). Each one sits on light   */
+/* or dark: settings.js sets <html data-skin="…"> and, for a dark     */
+/* one, data-theme="dark" too. So the pages' light or dark rules      */
+/* apply and a skin only changes the tokens. Its own accent shows     */
+/* unless the visitor picked an accent colour in Settings.            */
+/*                                                                    */
+/* LOVELESS (since 2026-12-04, on light): the site as an old          */
+/* hand-bound book. Parchment pages, sepia ink, EB Garamond, wine-red */
+/* accent, gilt rules, near-square corners and soft ink shadows.      */
 /* ------------------------------------------------------------------ */
 
 /* The Wallpaper page's LOVELESS font (OFL licence in wallpaper-files/fonts/).
@@ -152,7 +155,7 @@
   font-display: swap;
 }
 
-:root[data-theme="loveless"] {
+:root[data-skin="loveless"] {
   color-scheme: light;
   font-size: 106.25%; /* Garamond runs small: every rem size grows a touch */
 
@@ -198,18 +201,105 @@
 }
 
 /* A little paper: light falling on the top of the page, the edges a shade darker. */
-:root[data-theme="loveless"] body {
+:root[data-skin="loveless"] body {
   background-image:
     radial-gradient(120% 70% at 50% 0%, rgba(255, 250, 235, .55), transparent 70%),
     radial-gradient(140% 100% at 50% 100%, rgba(110, 80, 40, .14), transparent 70%);
   background-attachment: fixed;
 }
 
-:root[data-theme="loveless"] :is(h1, h2, h3) {
+:root[data-skin="loveless"] :is(h1, h2, h3) {
   letter-spacing: .01em;
 }
 
-:root[data-theme="loveless"] ::selection {
+:root[data-skin="loveless"] ::selection {
   background: #e3c99a;
   color: #2a1b12;
+}
+
+/* ------------------------------------------------------------------ */
+/* Slytherin (since 2026-12-05, on dark): a green and silver room     */
+/* under the lake. Dark stone, bottle-green cards, silver text and    */
+/* rules, an emerald accent, green light from the water above and a   */
+/* faint serpent in the corner (drawn here, not anyone's crest).      */
+/* Headings in Cinzel (carved capitals), the rest in EB Garamond.     */
+/* ------------------------------------------------------------------ */
+
+/* Cinzel 600, cut down to Latin (OFL licence in wallpaper-files/fonts/OFL-Cinzel.txt).
+   Only downloaded when something uses it. */
+@font-face {
+  font-family: "Cinzel";
+  src: url("wallpaper-files/fonts/Cinzel-600.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root[data-skin="slytherin"] {
+  color-scheme: dark;
+  font-size: 106.25%; /* Garamond runs small, as in LOVELESS */
+
+  --bg: #0b1611;
+  --card-bg: #11221a;
+  --card-border: #2a4637;
+  --divider: #2a4637;
+  --chip-bg: #183024;
+  --control-bg: #0e1c15;
+  --control-border: #3d5f4d;
+  --text: #e3e9e5;
+  --muted-text: #a7b8ae;
+  --link: var(--accent-bright);
+  --tip-bg: #1c3529;
+  --tip-text: #e8eee9;
+
+  --chrome-bg: #06100b;
+  --chrome-text: #dfe6e1;
+
+  /* Emerald and silver unless the visitor picked an accent */
+  --accent: #1a7a43;
+  --accent-bright: #4fd68a;
+  --accent-line: #b9c6bf;
+  --accent-soft: #e2f2e8;
+  --accent-soft-dark: #17392a;
+
+  --status-up: #4fc46f;
+  --status-down: #ff6b6b;
+  --status-unknown: #6d8377;
+  --status-warn: #e0a526;
+
+  --font-sans: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --font-display: "Cinzel", "EB Garamond", Georgia, serif;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4), 0 2px 6px rgba(1, 12, 6, .35);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 26px rgba(1, 12, 6, .5);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .45), 0 20px 44px rgba(1, 12, 6, .6), 0 0 0 1px rgba(79, 214, 138, .08);
+}
+
+/* Green light coming down through the lake, darker at the floor, and the serpent in the corner. */
+:root[data-skin="slytherin"] body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 300'%3E%3Cg fill='none' stroke='%23c9d6cf' stroke-linecap='round' opacity='.055'%3E%3Cpath d='M168 40C120 22 58 34 62 82s96 40 104 92-78 58-110 40' stroke-width='16'/%3E%3Cpath d='M56 214c-22-12-30 18-6 34s70 22 98 6' stroke-width='10'/%3E%3Cpath d='M148 254c14-8 26-6 34 4' stroke-width='5'/%3E%3Cpath d='M186 36l14-6m-14 6l12 8' stroke-width='2.5'/%3E%3C/g%3E%3Cg fill='%23c9d6cf' opacity='.055'%3E%3Cellipse cx='172' cy='40' rx='20' ry='12' transform='rotate(12 172 40)'/%3E%3C/g%3E%3Ccircle cx='176' cy='36' r='2.6' fill='%234fd68a' opacity='.3'/%3E%3C/svg%3E"),
+    radial-gradient(120% 70% at 50% 0%, rgba(46, 140, 92, .22), transparent 70%),
+    radial-gradient(140% 100% at 50% 100%, rgba(0, 0, 0, .35), transparent 70%);
+  background-repeat: no-repeat;
+  background-position: right 2vw bottom 2vh, 0 0, 0 0;
+  background-size: min(260px, 34vw) auto, auto, auto;
+  background-attachment: fixed;
+}
+
+:root[data-skin="slytherin"] :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+:root[data-skin="slytherin"] ::selection {
+  background: #2e7d4f;
+  color: #f2f5f3;
 }

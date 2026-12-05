@@ -29,6 +29,11 @@ main.projects {
   --pj-tint: hsl(var(--hue, 220) 75% 70%);
 }
 
+/* Slytherin theme (tokens.css): where no project sets a hue, the tint is green, not blue */
+:root[data-skin="slytherin"] main.projects {
+  --pj-tint: hsl(var(--hue, 148) 60% 62%);
+}
+
 :root[data-theme="dark"] {
   --ev-milestone: #e3b341;
   --ev-decision: #58a6ff;
