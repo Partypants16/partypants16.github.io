@@ -28,11 +28,24 @@
   --settings-backdrop: rgba(0, 0, 0, 0.6);
 }
 
-/* Slytherin sits on dark: after the dark block so its card colour wins */
+/* The dark themed looks: after the dark block so their colours win. The panel stays solid
+   (their card colour), and picked options use the deeper accent so white text on it reads. */
 :root[data-skin="slytherin"] {
   --settings-bg: #11221a; /* design-ok: the Slytherin card colour, solid */
   --settings-switch-off: #3d5f4d;
-  --settings-accent: var(--accent); /* the deeper emerald (or the picked accent), so white text on it reads */
+  --settings-accent: var(--accent);
+}
+
+:root[data-skin="gryffindor"] {
+  --settings-bg: #2a1212; /* design-ok: the Gryffindor card colour, solid */
+  --settings-switch-off: #6b3a26;
+  --settings-accent: var(--accent);
+}
+
+:root[data-skin="empire"] {
+  --settings-bg: #101218; /* design-ok: the Empire card colour, solid */
+  --settings-switch-off: #2f3846;
+  --settings-accent: var(--accent);
 }
 
 /* The gear in the top bar, where the dark mode button used to be */
@@ -859,12 +872,32 @@ html[data-backdrop][data-theme="dark"] {
   --card-bg: rgba(30, 30, 30, 0.8); /* design-ok: see-through cards over a wallpaper */
 }
 
+html[data-backdrop][data-skin="gryffindor"] {
+  --card-bg: rgba(42, 18, 18, 0.82); /* design-ok: see-through Gryffindor cards over a wallpaper */
+}
+
+html[data-backdrop][data-skin="empire"] {
+  --card-bg: rgba(16, 18, 24, 0.82); /* design-ok: see-through Empire cards over a wallpaper */
+}
+
 html[data-backdrop][data-skin="slytherin"] {
   --card-bg: rgba(17, 34, 26, 0.82); /* design-ok: see-through Slytherin cards over a wallpaper */
 }
 
 :root[data-skin="blossom"] .site-wallpaper::after {
   background: rgba(253, 242, 245, 0.74); /* design-ok: the wash in Cherry Blossom's own colour */
+}
+
+:root[data-skin="gryffindor"] .site-wallpaper::after {
+  background: rgba(26, 11, 11, 0.55); /* design-ok: the wash in Gryffindor's own colour */
+}
+
+:root[data-skin="empire"] .site-wallpaper::after {
+  background: rgba(7, 8, 11, 0.55); /* design-ok: the wash in Empire's own colour */
+}
+
+:root[data-skin="sketch"] .site-wallpaper::after {
+  background: rgba(251, 251, 247, 0.78); /* design-ok: the wash in Sketchbook's paper colour */
 }
 
 :root[data-skin="slytherin"] .site-wallpaper::after {

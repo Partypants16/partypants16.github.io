@@ -35,15 +35,6 @@
   padding-top: 1.5rem;
 }
 
-/* LOVELESS theme (tokens.css): chart greys become faded ink on parchment */
-:root[data-skin="loveless"] .mu {
-  --mu-grid: color-mix(in srgb, var(--text) 10%, transparent);
-  --mu-axis: var(--muted-text);
-  --mu-empty: color-mix(in srgb, var(--text) 7%, transparent);
-  --mu-dim: color-mix(in srgb, var(--text) 18%, transparent);
-  --mu-unknown: color-mix(in srgb, var(--text) 35%, transparent);
-}
-
 :root[data-theme="dark"] .mu {
   --mu-accent: var(--accent-bright);
   --mu-surface: #18181c;
@@ -62,8 +53,8 @@
   --mu-s8: #e66767;
 }
 
-/* Slytherin theme (tokens.css): the dark charts on bottle-green cards with silver-green lines */
-:root[data-skin="slytherin"] .mu {
+/* Themed looks (tokens.css): chart greys come from the theme's ink, on its cards */
+:root[data-skin] .mu {
   --mu-surface: var(--card-bg);
   --mu-grid: color-mix(in srgb, var(--text) 10%, transparent);
   --mu-axis: var(--muted-text);

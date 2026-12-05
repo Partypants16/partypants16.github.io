@@ -132,8 +132,8 @@
 /* apply and a skin only changes the tokens. Its own accent shows     */
 /* unless the visitor picked an accent colour in Settings.            */
 /*                                                                    */
-/* Three so far: LOVELESS and Cherry Blossom on light, Slytherin on  */
-/* dark.                                                              */
+/* On light: LOVELESS, Cherry Blossom, Sketchbook. On dark:          */
+/* Slytherin, Gryffindor, Empire.                                     */
 /*                                                                    */
 /* LOVELESS (since 2026-12-04, on light): the site as an old          */
 /* hand-bound book. Parchment pages, sepia ink, EB Garamond, wine-red */
@@ -380,4 +380,233 @@
 :root[data-skin="blossom"] ::selection {
   background: #f9c9d7;
   color: #3b2430;
+}
+
+/* ------------------------------------------------------------------ */
+/* Gryffindor (since 2026-12-05, on dark): scarlet and gold by the    */
+/* fire. Deep red-brown stone, crimson cards, cream text, gold links  */
+/* and rules, a scarlet accent, and a fireplace glow with embers      */
+/* drifting up from the bottom (drawn here, not anyone's crest).      */
+/* Headings in Cinzel, the rest in EB Garamond, like Slytherin.       */
+/* ------------------------------------------------------------------ */
+
+:root[data-skin="gryffindor"] {
+  color-scheme: dark;
+  font-size: 106.25%; /* Garamond runs small */
+
+  --bg: #1a0b0b;
+  --card-bg: #2a1212;
+  --card-border: #4f2a1e;
+  --divider: #4f2a1e;
+  --chip-bg: #3a1818;
+  --control-bg: #200e0e;
+  --control-border: #6b3a26;
+  --text: #f3e6d0;
+  --muted-text: #cdb79a;
+  --link: var(--accent-bright);
+  --tip-bg: #3a1818;
+  --tip-text: #f6e7c8;
+
+  --chrome-bg: #120606;
+  --chrome-text: #f3dca0;
+
+  /* Scarlet, with gold for links on the dark pages, unless the visitor picked an accent */
+  --accent: #a8201f;
+  --accent-bright: #e8b647;
+  --accent-line: #d4a73a;
+  --accent-soft: #fbe9e6;
+  --accent-soft-dark: #3d1a14;
+
+  --status-up: #5cbf6a;
+  --status-down: #ff6b6b;
+  --status-unknown: #8a7466;
+  --status-warn: #e8b647;
+
+  --font-sans: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --font-display: "Cinzel", "EB Garamond", Georgia, serif;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4), 0 2px 6px rgba(20, 4, 2, .35);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 26px rgba(20, 4, 2, .5);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .45), 0 20px 44px rgba(20, 4, 2, .6), 0 0 0 1px rgba(232, 182, 71, .12);
+}
+
+/* The fire: warm light rising from the bottom, embers drifting up, the top in shadow. */
+:root[data-skin="gryffindor"] body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260'%3E%3Ccircle cx='198' cy='55' r='1.4' fill='%23ffb347' opacity='0.25'/%3E%3Ccircle cx='65' cy='154' r='2.2' fill='%23ffb347' opacity='0.3'/%3E%3Ccircle cx='262' cy='36' r='0.7' fill='%23ffd27a' opacity='0.19'/%3E%3Ccircle cx='338' cy='238' r='2.2' fill='%23ff7a2f' opacity='0.6'/%3E%3Ccircle cx='345' cy='111' r='2.1' fill='%23ffb347' opacity='0.32'/%3E%3Ccircle cx='87' cy='116' r='1.5' fill='%23ff7a2f' opacity='0.3'/%3E%3Ccircle cx='483' cy='62' r='1.3' fill='%23ff7a2f' opacity='0.22'/%3E%3Ccircle cx='67' cy='184' r='1.9' fill='%23ff7a2f' opacity='0.36'/%3E%3Ccircle cx='405' cy='118' r='1.2' fill='%23ff7a2f' opacity='0.37'/%3E%3Ccircle cx='220' cy='77' r='0.9' fill='%23ffb347' opacity='0.23'/%3E%3Ccircle cx='184' cy='134' r='1.3' fill='%23ffd27a' opacity='0.32'/%3E%3Ccircle cx='579' cy='47' r='1.1' fill='%23ffd27a' opacity='0.2'/%3E%3Ccircle cx='294' cy='29' r='1.3' fill='%23ff7a2f' opacity='0.19'/%3E%3Ccircle cx='518' cy='92' r='1.6' fill='%23ff7a2f' opacity='0.28'/%3E%3Ccircle cx='472' cy='36' r='0.7' fill='%23ffd27a' opacity='0.2'/%3E%3Ccircle cx='395' cy='34' r='1.3' fill='%23ff7a2f' opacity='0.2'/%3E%3Ccircle cx='405' cy='122' r='1.8' fill='%23ff7a2f' opacity='0.31'/%3E%3Ccircle cx='556' cy='102' r='1.6' fill='%23ffd27a' opacity='0.25'/%3E%3Ccircle cx='456' cy='50' r='0.9' fill='%23ffd27a' opacity='0.24'/%3E%3Ccircle cx='298' cy='58' r='1.1' fill='%23ffd27a' opacity='0.26'/%3E%3Ccircle cx='485' cy='219' r='1.5' fill='%23ffd27a' opacity='0.57'/%3E%3Ccircle cx='406' cy='108' r='1.1' fill='%23ffb347' opacity='0.27'/%3E%3Ccircle cx='145' cy='74' r='1.3' fill='%23ff7a2f' opacity='0.23'/%3E%3Ccircle cx='174' cy='54' r='1.2' fill='%23ff7a2f' opacity='0.23'/%3E%3Ccircle cx='563' cy='179' r='1.8' fill='%23ff7a2f' opacity='0.43'/%3E%3Ccircle cx='439' cy='125' r='2.0' fill='%23ff7a2f' opacity='0.37'/%3E%3C/svg%3E"),
+    radial-gradient(90% 55% at 50% 100%, rgba(255, 122, 47, .2), transparent 70%),
+    radial-gradient(120% 70% at 50% 0%, rgba(0, 0, 0, .35), transparent 70%);
+  background-repeat: repeat-x, no-repeat, no-repeat;
+  background-position: center bottom, 0 0, 0 0;
+  background-size: 600px auto, auto, auto;
+  background-attachment: fixed;
+}
+
+:root[data-skin="gryffindor"] :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+:root[data-skin="gryffindor"] ::selection {
+  background: #e8b647;
+  color: #1a0b0b;
+}
+
+/* ------------------------------------------------------------------ */
+/* Sketchbook (since 2026-12-05, on light): a doodled school          */
+/* notebook. Ruled paper with a red margin, black-ink outlines and    */
+/* hand-drawn offset shadows, wobbly corners, a blue ballpoint accent */
+/* and a handwriting font (Patrick Hand, OFL licence in               */
+/* wallpaper-files/fonts/OFL-PatrickHand.txt). A small doodle in the  */
+/* corner, drawn here.                                                */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("wallpaper-files/fonts/PatrickHand-400.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root[data-skin="sketch"] {
+  color-scheme: light;
+  font-size: 112.5%; /* the handwriting runs small */
+
+  --bg: #fbfbf7;
+  --card-bg: #ffffff;
+  --card-border: #2b2b2b;
+  --divider: #2b2b2b;
+  --chip-bg: #f1f1ea;
+  --control-bg: #ffffff;
+  --control-border: #2b2b2b;
+  --text: #1c1c1c;
+  --muted-text: #4f4f4f;
+  --link: var(--accent);
+  --tip-bg: #1c1c1c;
+  --tip-text: #ffffff;
+
+  --chrome-bg: #1c1c1c;
+  --chrome-text: #ffffff;
+
+  /* Blue ballpoint unless the visitor picked an accent; the line under the top bar is the margin red */
+  --accent: #1f4fb4;
+  --accent-bright: #7aa2f7;
+  --accent-line: #e06666;
+  --accent-soft: #e8eefb;
+  --accent-soft-dark: #1d2a3d;
+
+  --font-sans: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
+  --font-display: var(--font-sans);
+
+  /* Wobbly, hand-drawn corners (the small ones stay single values: one rule combines them) */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 14px 4px 12px 5px / 5px 12px 4px 14px;
+  --radius-lg: 22px 6px 18px 8px / 8px 18px 6px 22px;
+  --radius-xl: 28px 8px 24px 10px / 10px 24px 8px 28px;
+
+  /* Ink offset shadows, as if drawn round the card */
+  --shadow-sm: 2px 2px 0 #1c1c1c;
+  --shadow-md: 3px 3px 0 #1c1c1c;
+  --shadow-lg: 5px 5px 0 #1c1c1c;
+}
+
+/* Ruled lines and the red margin scroll with the page, like paper; the doodle stays in its corner. */
+:root[data-skin="sketch"] body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%231c1c1c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='.5'%3E%3Ccircle cx='150' cy='92' r='17'/%3E%3Cpath d='M144 90h1M156 90h1M144 99c4 4 9 4 13 0'/%3E%3Cpath d='M150 109c1 22-1 40 0 58M150 126c-14 6-24 12-32 22M150 126c12-10 20-24 28-40M150 167c-10 14-16 26-22 40M150 167c8 14 12 26 18 40'/%3E%3Cpath d='M184 80l4-8M190 88l8-3M188 96l8 2'/%3E%3Cpath d='M58 46l7 14 16 2-12 10 4 16-15-8-14 8 3-16-12-10 16-2z'/%3E%3Cpath d='M70 150c0-6 8-6 8 0s-12 10-14 0 10-16 18-6 2 22-12 20'/%3E%3Cpath d='M40 214c30-6 52-20 70-40M110 174l-14 2M110 174l-2 14'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(to right, transparent 0 46px, rgba(224, 102, 102, .45) 46px 48px, transparent 48px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(80, 130, 200, .2) 31px 32px);
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-position: right 1vw bottom 1vh, 0 0, 0 0;
+  background-size: min(200px, 34vw) auto, auto, auto;
+  background-attachment: fixed, scroll, scroll;
+}
+
+:root[data-skin="sketch"] ::selection {
+  background: #fff176; /* a highlighter */
+  color: #1c1c1c;
+}
+
+/* ------------------------------------------------------------------ */
+/* Empire (since 2026-12-05, on dark): black, red and blue. Black     */
+/* steel, a red accent and a red glowing line under the top bar,      */
+/* cold blue console lights, a starfield and two glows (red and       */
+/* blue). Headings in capitals, spaced out. No logos or crests.       */
+/* ------------------------------------------------------------------ */
+
+:root[data-skin="empire"] {
+  color-scheme: dark;
+
+  --bg: #07080b;
+  --card-bg: #101218;
+  --card-border: #22314a; /* cold blue steel */
+  --divider: #22314a;
+  --chip-bg: #161b24;
+  --control-bg: #0b0d12;
+  --control-border: #2f3846;
+  --text: #e6e9ee;
+  --muted-text: #9aa4b2;
+  --link: var(--accent-bright);
+  --tip-bg: #161b24;
+  --tip-text: #e6e9ee;
+
+  --chrome-bg: #000000;
+  --chrome-text: #f2f2f2;
+
+  /* Red unless the visitor picked an accent */
+  --accent: #c8102e;
+  --accent-bright: #ff4d5e;
+  --accent-line: #ff2a3d;
+  --accent-soft: #fde8ea;
+  --accent-soft-dark: #2a0d12;
+
+  --status-up: #4cc38a;
+  --status-down: #ff4d5e;
+  --status-unknown: #5d6878;
+  --status-warn: #e0a526;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .45);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 26px rgba(0, 0, 0, .6);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .55), 0 20px 44px rgba(0, 0, 0, .7), 0 0 0 1px rgba(77, 163, 255, .18);
+}
+
+/* Stars, a red glow low on one side and a blue one high on the other. */
+:root[data-skin="empire"] body {
+  background-image:
+    radial-gradient(60% 50% at 0% 100%, rgba(200, 16, 46, .16), transparent 70%),
+    radial-gradient(60% 50% at 100% 0%, rgba(77, 163, 255, .2), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='157' cy='160' r='0.5' fill='%23ffffff' opacity='0.45'/%3E%3Ccircle cx='76' cy='394' r='0.8' fill='%239cc8ff' opacity='0.42'/%3E%3Ccircle cx='21' cy='0' r='0.6' fill='%23ffffff' opacity='0.72'/%3E%3Ccircle cx='245' cy='28' r='0.6' fill='%23ffffff' opacity='0.32'/%3E%3Ccircle cx='101' cy='139' r='0.7' fill='%23ffffff' opacity='0.31'/%3E%3Ccircle cx='195' cy='391' r='0.8' fill='%23ffffff' opacity='0.29'/%3E%3Ccircle cx='41' cy='137' r='0.7' fill='%23ffffff' opacity='0.60'/%3E%3Ccircle cx='207' cy='82' r='1' fill='%23ffffff' opacity='0.60'/%3E%3Ccircle cx='366' cy='303' r='0.7' fill='%23ffffff' opacity='0.68'/%3E%3Ccircle cx='278' cy='104' r='0.7' fill='%23ffffff' opacity='0.43'/%3E%3Ccircle cx='89' cy='217' r='1' fill='%23ffffff' opacity='0.36'/%3E%3Ccircle cx='325' cy='394' r='0.6' fill='%23ffffff' opacity='0.66'/%3E%3Ccircle cx='296' cy='91' r='1' fill='%23ffffff' opacity='0.62'/%3E%3Ccircle cx='396' cy='316' r='0.8' fill='%23ffffff' opacity='0.60'/%3E%3Ccircle cx='383' cy='179' r='1.2' fill='%23ffffff' opacity='0.73'/%3E%3Ccircle cx='146' cy='88' r='0.6' fill='%23ffffff' opacity='0.42'/%3E%3Ccircle cx='193' cy='394' r='1' fill='%23ffffff' opacity='0.49'/%3E%3Ccircle cx='261' cy='320' r='0.5' fill='%23ffffff' opacity='0.31'/%3E%3Ccircle cx='155' cy='285' r='0.6' fill='%23ffffff' opacity='0.34'/%3E%3Ccircle cx='316' cy='133' r='1.2' fill='%23ffffff' opacity='0.45'/%3E%3Ccircle cx='379' cy='290' r='0.6' fill='%23ffffff' opacity='0.26'/%3E%3Ccircle cx='236' cy='186' r='1.2' fill='%239cc8ff' opacity='0.66'/%3E%3Ccircle cx='392' cy='263' r='0.7' fill='%239cc8ff' opacity='0.52'/%3E%3Ccircle cx='9' cy='320' r='1.2' fill='%23ffffff' opacity='0.51'/%3E%3Ccircle cx='373' cy='174' r='0.6' fill='%23ffffff' opacity='0.36'/%3E%3Ccircle cx='101' cy='117' r='0.6' fill='%23ffffff' opacity='0.41'/%3E%3Ccircle cx='218' cy='334' r='0.5' fill='%23ffffff' opacity='0.43'/%3E%3Ccircle cx='183' cy='233' r='1' fill='%23ffffff' opacity='0.71'/%3E%3Ccircle cx='201' cy='213' r='1' fill='%23ffffff' opacity='0.69'/%3E%3Ccircle cx='311' cy='243' r='0.6' fill='%239cc8ff' opacity='0.49'/%3E%3Ccircle cx='290' cy='223' r='0.7' fill='%23ffffff' opacity='0.52'/%3E%3Ccircle cx='193' cy='311' r='1' fill='%239cc8ff' opacity='0.35'/%3E%3Ccircle cx='17' cy='39' r='0.8' fill='%23ffffff' opacity='0.63'/%3E%3Ccircle cx='365' cy='177' r='1' fill='%23ffffff' opacity='0.55'/%3E%3Ccircle cx='80' cy='111' r='1' fill='%23ffffff' opacity='0.49'/%3E%3Ccircle cx='377' cy='280' r='0.7' fill='%23ffffff' opacity='0.70'/%3E%3Ccircle cx='81' cy='179' r='0.8' fill='%239cc8ff' opacity='0.47'/%3E%3Ccircle cx='29' cy='96' r='0.5' fill='%23ffffff' opacity='0.40'/%3E%3Ccircle cx='49' cy='311' r='1.2' fill='%23ffffff' opacity='0.43'/%3E%3Ccircle cx='101' cy='55' r='0.8' fill='%23ffffff' opacity='0.73'/%3E%3Ccircle cx='159' cy='195' r='1.2' fill='%23ffffff' opacity='0.33'/%3E%3Ccircle cx='173' cy='206' r='0.7' fill='%23ffffff' opacity='0.43'/%3E%3Ccircle cx='37' cy='146' r='0.7' fill='%23ffffff' opacity='0.47'/%3E%3Ccircle cx='7' cy='133' r='1' fill='%23ffffff' opacity='0.73'/%3E%3Ccircle cx='45' cy='367' r='0.6' fill='%23ffffff' opacity='0.30'/%3E%3Ccircle cx='106' cy='16' r='0.6' fill='%23ffffff' opacity='0.31'/%3E%3Ccircle cx='169' cy='365' r='0.7' fill='%23ffffff' opacity='0.52'/%3E%3Ccircle cx='206' cy='198' r='0.7' fill='%239cc8ff' opacity='0.28'/%3E%3Ccircle cx='275' cy='170' r='0.5' fill='%23ffffff' opacity='0.26'/%3E%3Ccircle cx='35' cy='104' r='1' fill='%23ffffff' opacity='0.28'/%3E%3Ccircle cx='345' cy='182' r='0.7' fill='%23ffffff' opacity='0.46'/%3E%3Ccircle cx='366' cy='249' r='0.5' fill='%23ffffff' opacity='0.37'/%3E%3Ccircle cx='44' cy='65' r='0.5' fill='%239cc8ff' opacity='0.72'/%3E%3Ccircle cx='251' cy='212' r='0.6' fill='%23ffffff' opacity='0.50'/%3E%3Ccircle cx='71' cy='139' r='0.5' fill='%23ffffff' opacity='0.27'/%3E%3Ccircle cx='7' cy='202' r='0.6' fill='%23ffffff' opacity='0.37'/%3E%3Ccircle cx='179' cy='263' r='1.2' fill='%23ffffff' opacity='0.50'/%3E%3Ccircle cx='334' cy='157' r='1' fill='%23ffffff' opacity='0.36'/%3E%3Ccircle cx='92' cy='79' r='1.2' fill='%23ffffff' opacity='0.32'/%3E%3Ccircle cx='396' cy='393' r='0.6' fill='%239cc8ff' opacity='0.56'/%3E%3Ccircle cx='352' cy='172' r='0.5' fill='%239cc8ff' opacity='0.67'/%3E%3Ccircle cx='348' cy='268' r='0.7' fill='%23ffffff' opacity='0.60'/%3E%3Ccircle cx='18' cy='74' r='0.7' fill='%23ffffff' opacity='0.38'/%3E%3Ccircle cx='385' cy='389' r='1' fill='%23ffffff' opacity='0.27'/%3E%3Ccircle cx='353' cy='87' r='0.6' fill='%239cc8ff' opacity='0.44'/%3E%3Ccircle cx='190' cy='201' r='0.6' fill='%23ffffff' opacity='0.64'/%3E%3Ccircle cx='36' cy='327' r='0.6' fill='%23ffffff' opacity='0.27'/%3E%3Ccircle cx='9' cy='122' r='0.6' fill='%239cc8ff' opacity='0.73'/%3E%3Ccircle cx='341' cy='62' r='1.2' fill='%23ffffff' opacity='0.55'/%3E%3Ccircle cx='306' cy='288' r='0.8' fill='%239cc8ff' opacity='0.61'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: auto, auto, 400px 400px;
+  background-attachment: fixed;
+}
+
+/* The line under the top bar glows like a red blade. */
+:root[data-skin="empire"] header {
+  box-shadow: 0 2px 14px rgba(255, 42, 61, .55);
+}
+
+:root[data-skin="empire"] :is(h1, h2, h3) {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+:root[data-skin="empire"] ::selection {
+  background: #1f6feb;
+  color: #ffffff;
 }

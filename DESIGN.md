@@ -24,8 +24,10 @@ frame every page in both themes. Colour is for meaning, not decoration. Charts,
 statuses and project tints carry it, while the chrome around them stays quiet.
 
 Light and dark are equal citizens. Every colour has both, and the page
-follows the visitor's choice (Auto / Light / Dark / LOVELESS / Slytherin / Cherry
-Blossom in Settings), set on `<html data-theme="dark">` (light has no attribute).
+follows the visitor's choice in Settings → Theme (Light, Dark and six themed looks),
+set on `<html data-theme="dark">` (light has no attribute). There's no Auto button
+since 2026-12-05 (Parth): until a visitor picks, the site follows the device's
+light or dark setting, and the row shows whichever is on screen.
 
 **Themed looks ("skins", since 2026-12-05).** A themed look sits on top of light
 or dark: `settings.js` sets `<html data-skin="…">` and, for a dark one,
@@ -54,6 +56,25 @@ line in `SKINS`, an option in the Theme row, its Hinglish line.
   white), soft round corners, rose-tinted shadows and a flowering branch drawn
   in code in the top corner. Headings in EB Garamond, the rest in the system
   font. Untinted project labels and the LAN group turn pink.
+- **Gryffindor** (since 2026-12-05, on dark): scarlet and gold by the fire. Deep
+  red-brown stone, crimson cards, cream text, gold links and rules, a scarlet
+  accent, a fireplace glow with embers drawn in code. Cinzel headings and EB
+  Garamond, like Slytherin. A label only, like Slytherin.
+- **Sketchbook** (`sketch`, since 2026-12-05, on light): a doodled school
+  notebook. Ruled paper with a red margin, black-ink card outlines with offset
+  ink shadows, wobbly corners (`--radius-md/lg/xl` are 8-value radii here, so
+  never use them inside another `border-radius` list), a blue ballpoint accent,
+  a highlighter selection, **Patrick Hand** (OFL) for everything, and a stick
+  figure, star and arrow doodle drawn in code. A general doodle-diary look: no
+  book's own font or characters.
+- **Empire** (since 2026-12-05, on dark): black, red and blue. Black steel with
+  cold-blue edges, a red accent, a red glowing line under the top bar, a
+  starfield with a red and a blue glow, headings in spaced capitals. No logos,
+  crests or helmets.
+
+The home map and the Music charts follow any skin's tokens with one rule each
+(`:root[data-skin] .hd`, `:root[data-skin] .mu`); a skin only adds its dots and
+wires.
 
 ## 2. Colour palette and roles
 
@@ -99,8 +120,9 @@ IDs and file names. **`--font-serif`** (EB Garamond) is for the Wallpaper
 page's LOVELESS plates. The LOVELESS and Slytherin themes make it the font for
 everything by setting `--font-sans` to it. **`--font-display`** is for headings
 (`h1`–`h3`): the same as `--font-sans` except in Cherry Blossom (EB Garamond) and
-Slytherin, where it's **Cinzel** 600 (carved Roman capitals; OFL, cut down to Latin in
-`wallpaper-files/fonts/`).
+Slytherin and Gryffindor, where it's **Cinzel** 600 (carved Roman capitals; OFL, cut down to Latin in
+`wallpaper-files/fonts/`). Sketchbook sets `--font-sans` to **Patrick Hand**
+(handwriting, OFL, the same folder).
 
 Sizes come from one scale (rem, so they follow the browser's text size):
 

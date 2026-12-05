@@ -230,6 +230,14 @@ h1 {
     background: #b8325f;
 }
 
+:root[data-skin="gryffindor"] .badge--lan {
+    background: #d0473a;
+}
+
+:root[data-skin="empire"] .badge--lan {
+    background: #e0303f;
+}
+
 :root[data-skin="slytherin"] .badge--lan {
     background: #2f8f5a;
 }

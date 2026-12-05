@@ -34,6 +34,15 @@ main.projects {
   --pj-tint: hsl(var(--hue, 340) 60% 45%);
 }
 
+/* Gryffindor and Empire (tokens.css): where no project sets a hue, gold and red */
+:root[data-skin="gryffindor"] main.projects {
+  --pj-tint: hsl(var(--hue, 42) 75% 62%);
+}
+
+:root[data-skin="empire"] main.projects {
+  --pj-tint: hsl(var(--hue, 354) 85% 66%);
+}
+
 /* Slytherin theme (tokens.css): where no project sets a hue, the tint is green, not blue */
 :root[data-skin="slytherin"] main.projects {
   --pj-tint: hsl(var(--hue, 148) 60% 62%);

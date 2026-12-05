@@ -229,6 +229,15 @@ section p {
   --group-colour: #b8325f;
 }
 
+/* Gryffindor and Empire (tokens.css): the LAN group in their red */
+:root[data-skin="gryffindor"] .card-group--lan {
+  --group-colour: #d0473a;
+}
+
+:root[data-skin="empire"] .card-group--lan {
+  --group-colour: #e0303f;
+}
+
 /* Slytherin theme (tokens.css): the LAN group in emerald (the label still says LAN) */
 :root[data-skin="slytherin"] .card-group--lan {
   --group-colour: #2f8f5a;

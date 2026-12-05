@@ -121,6 +121,27 @@ footer {
     color: var(--text);
 }
 
+/* Gryffindor theme (tokens.css): a scarlet banner with a gold edge */
+:root[data-skin="gryffindor"] .profile-header {
+    background: linear-gradient(135deg, #3a0d0c 0%, #a8201f 100%);
+    color: var(--chrome-text);
+    border-bottom: 1px solid var(--accent-line);
+}
+
+/* Sketchbook theme (tokens.css): the name written on the paper, underlined in ink */
+:root[data-skin="sketch"] .profile-header {
+    background: transparent;
+    color: var(--text);
+    border-bottom: 2px solid var(--text);
+}
+
+/* Empire theme (tokens.css): black with the red line */
+:root[data-skin="empire"] .profile-header {
+    background: linear-gradient(135deg, #000000 0%, #161b24 100%);
+    color: var(--chrome-text);
+    border-bottom: 1px solid var(--accent-line);
+}
+
 /* Slytherin theme (tokens.css): a green banner with a silver edge */
 :root[data-skin="slytherin"] .profile-header {
     background: linear-gradient(135deg, #06100b 0%, #1a5a36 100%);
