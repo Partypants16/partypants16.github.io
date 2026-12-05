@@ -203,11 +203,19 @@
   --shadow-lg: 0 2px 0 rgba(42, 27, 18, .14), 0 18px 30px -14px rgba(42, 27, 18, .45);
 }
 
-/* A little paper: light falling on the top of the page, the edges a shade darker. */
+/* A little paper: light falling on the top of the page, the edges a shade darker.
+   Art from Parth's hand-bound LOVELESS book (engravings drawn in code for it, since 2026-12-05):
+   the black feather plate lies in the bottom-right, the scattered feathers drift down near the
+   top-left. Both are faint ink in wallpaper-files/loveless/ and load only with this look. */
 :root[data-skin="loveless"] body {
   background-image:
+    url("wallpaper-files/loveless/black-feather.svg"),
+    url("wallpaper-files/loveless/falling-feathers.svg"),
     radial-gradient(120% 70% at 50% 0%, rgba(255, 250, 235, .55), transparent 70%),
     radial-gradient(140% 100% at 50% 100%, rgba(110, 80, 40, .14), transparent 70%);
+  background-repeat: no-repeat;
+  background-position: right 2vw bottom 2vh, left 1.5vw top 12vh, 0 0, 0 0;
+  background-size: auto min(340px, 46vh), min(280px, 34vw) auto, auto, auto;
   background-attachment: fixed;
 }
 

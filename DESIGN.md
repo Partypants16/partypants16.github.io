@@ -44,7 +44,11 @@ line in `SKINS`, an option in the Theme row, its Hinglish line.
 - **LOVELESS** (since 2026-12-04, on light): the whole site as an old hand-bound
   book, after the hand-bound LOVELESS book I made. Parchment pages, sepia ink,
   EB Garamond everywhere (a touch bigger), a wine-red accent with gilt lines,
-  near-square corners and soft ink shadows.
+  near-square corners and soft ink shadows. Since 2026-12-05 it also has the
+  book's own art, faint, on every page: the black feather plate in the
+  bottom-right corner and the scattered feathers drifting down near the top-left
+  (engravings drawn in code for the book, shrunk into `wallpaper-files/loveless/`;
+  they load only with this look).
 - **Slytherin** (since 2026-12-05, on dark): a green and silver room under the
   lake. Dark stone, bottle-green cards, silver text and rules, an emerald accent,
   green light from above and a faint serpent in the corner, drawn in code. The

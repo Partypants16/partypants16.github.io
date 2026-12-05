@@ -46,7 +46,7 @@
   --hd-panel: var(--card-bg);
 }
 
-:root[data-skin="loveless"] .hd { --hd-canvas: var(--bg); --hd-dot: rgba(42, 27, 18, 0.13); }
+:root[data-skin="loveless"] .hd { --hd-dot: rgba(42, 27, 18, 0.13); }
 :root[data-skin="blossom"] .hd { --hd-dot: rgba(184, 50, 95, 0.12); --hd-wire: #e9b8c7; }
 :root[data-skin="sketch"] .hd { --hd-dot: transparent; --hd-wire: #1c1c1c; }
 :root[data-skin="slytherin"] .hd { --hd-dot: rgba(201, 214, 207, 0.08); --hd-wire: #3d5f4d; }
