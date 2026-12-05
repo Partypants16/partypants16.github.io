@@ -133,6 +133,13 @@ def written_up():
 
 
 def main():
+    # Mridul's chats exist only on the dev laptop (his Windows account); elsewhere there's nothing to import
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "_workspace" / "hub"))
+    from machine import machine
+    if machine() not in ("dev", "unknown"):
+        print(f"import_mridul.py: skipped on {machine()} (Mridul's chats are on the dev laptop only)")
+        print("To write up: nothing, no new or continued chats.")
+        return
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
