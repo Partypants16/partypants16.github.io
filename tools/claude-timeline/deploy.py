@@ -2,8 +2,8 @@
 
 usage (from my-website/):  python tools/claude-timeline/deploy.py [--no-build]
 
-Needs PuTTY (plink/pscp). The box password comes from the REMOTE_BOX_PW environment
-variable, or is asked for. It is never stored here.
+Logs in with the SSH key (alias parthbox, OpenSSH). With REMOTE_BOX_PW set it uses PuTTY (plink/pscp)
+and that password instead; with neither, it asks. The password is never stored here.
 
 What it does: build.py -> zip dist/ -> upload it with Caddyfile, docker-compose.yml and
 update_site.py to ~/claude-timeline/ -> update_site.py swaps the site in place ->
@@ -50,16 +50,27 @@ if "--no-build" not in sys.argv:
     refresh_snapshot()
     subprocess.run([sys.executable, os.path.join(HERE, "build.py")], check=True)
 
-password = os.environ.get("REMOTE_BOX_PW") or getpass.getpass("Password for %s: " % HOST)
+# Since 2026-12-05: with REMOTE_BOX_PW unset, log in with the hub's SSH key (alias parthbox in ~/.ssh/config,
+# OpenSSH). With it set, PuTTY and the password as before. No key and no password: ask for the password.
+KEY_HOST = "parthbox"
+SSH_OPTS = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=15"]
+password = os.environ.get("REMOTE_BOX_PW")
+if not password and subprocess.run(["ssh", *SSH_OPTS, KEY_HOST, "true"], stdin=subprocess.DEVNULL,
+                                   capture_output=True).returncode != 0:
+    password = getpass.getpass("Password for %s: " % HOST)
 
 
 def ssh(command):
     print("box>", command)
-    subprocess.run([os.path.join(PUTTY, "plink.exe"), "-ssh", "-batch", "-pw", password, HOST, command], check=True)
+    argv = ([os.path.join(PUTTY, "plink.exe"), "-ssh", "-batch", "-pw", password, HOST, command] if password
+            else ["ssh", *SSH_OPTS, KEY_HOST, command])
+    subprocess.run(argv, check=True, stdin=subprocess.DEVNULL)
 
 
 def upload(paths):
-    subprocess.run([os.path.join(PUTTY, "pscp.exe"), "-batch", "-q", "-pw", password, *paths, HOST + ":" + REMOTE_DIR + "/"], check=True)
+    argv = ([os.path.join(PUTTY, "pscp.exe"), "-batch", "-q", "-pw", password, *paths, HOST + ":" + REMOTE_DIR + "/"]
+            if password else ["scp", "-q", *SSH_OPTS, *paths, KEY_HOST + ":" + REMOTE_DIR + "/"])
+    subprocess.run(argv, check=True, stdin=subprocess.DEVNULL)
 
 
 CONFLUENCE = "encyclopedia/confluence"
