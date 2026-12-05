@@ -261,9 +261,27 @@
     }
   });
 
+  // ---------- The bar's height, for things that stick below it ----------
+  // The bar stays at the top while the page scrolls (tokens.css). --topbar-h tells other sticky
+  // things and #anchor jumps how far down to sit. Only a sticky bar counts: the Wallpaper page's
+  // floats over the picture on purpose. Kept up to date as the bar wraps on narrow windows.
+  function trackHeight() {
+    const bar = document.querySelector("body > header");
+    if (!bar) return;
+    const root = document.documentElement;
+    const update = () => {
+      const h = getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0;
+      root.style.setProperty("--topbar-h", h + "px");
+    };
+    update();
+    if (window.ResizeObserver) new ResizeObserver(update).observe(bar);
+    else window.addEventListener("resize", update);
+  }
+
   function start() {
     addButton();
     addStatusDot();
+    trackHeight();
   }
   // i18n.js adds the language button (and its .nav-tools wrapper) on DOMContentLoaded, so wait for it.
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(start, 0));

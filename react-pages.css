@@ -111,8 +111,8 @@ main.rx {
   grid-column: 2;
   grid-row: 1;
   position: sticky;
-  top: 1rem;
-  scroll-margin-top: 1rem;
+  top: calc(var(--topbar-h, 0px) + 1rem);
+  scroll-margin-top: calc(var(--topbar-h, 0px) + 1rem);
 }
 
 .rx-main {

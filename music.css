@@ -276,7 +276,7 @@
 /* ---------- Year switcher: a sticky glass bar with a sliding pill ---------- */
 .mu-yearbar {
   position: sticky;
-  top: .75rem;
+  top: calc(var(--topbar-h, 0px) + .75rem);
   z-index: 20;
   display: flex;
   justify-content: center;

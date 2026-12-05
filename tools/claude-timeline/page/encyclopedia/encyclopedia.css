@@ -32,8 +32,8 @@ html:has(main.encyclopedia) {
 
 .enc-side {
   position: sticky;
-  top: 1rem;
-  max-height: calc(100vh - 2rem);
+  top: calc(var(--topbar-h, 0px) + 1rem);
+  max-height: calc(100vh - var(--topbar-h, 0px) - 2rem);
   display: flex;
   flex-direction: column;
   gap: .75rem;

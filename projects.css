@@ -1372,7 +1372,7 @@ a.archive-row:focus-visible {
 .jump-nav {
   display: block;
   position: sticky;
-  top: 0;
+  top: var(--topbar-h, 0px);
   z-index: 5;
   margin: 0 -1.5rem 3rem;
   padding: .6rem 1.5rem;

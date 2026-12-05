@@ -164,6 +164,10 @@ links that act like buttons, 700 headings and labels. Small all-caps labels
   `topbar.js` / `settings.js` add. 3px `--accent-line` underneath. The page
   you're on has `aria-current="page"` (underlined). Change it on every page
   at once, plus the 8 box templates in `tools/claude-timeline/page/`.
+  It stays at the top while the page scrolls (sticky, in `tokens.css`; the
+  Wallpaper page's fading bar is the exception). Anything else that sticks
+  to the top uses `top: calc(var(--topbar-h, 0px) + …)`: `topbar.js` keeps
+  `--topbar-h` at the bar's height.
 - **Footer**: `--chrome-bg`, centred, 3px `--accent-line` on top.
 - **Card**: `--card-bg`, `1px solid var(--card-border)`, `--radius-md`,
   `--shadow-md`. A card that is a link lifts on hover: `translateY(-3px…-5px)`
@@ -231,7 +235,7 @@ but still use the tokens for text, surfaces and shadows:
 ## 8. Responsive behaviour
 
 - Breakpoints: **900px** (tablet: smaller hero, fewer columns) and **600px**
-  (phone: the top bar stacks, page titles drop to `--fs-3xl`, card grids go
+  (phone: the top bar is two rows, logo and buttons then links, page titles drop to `--fs-3xl`, card grids go
   to one column).
 - Tap targets are at least 44px.
 - The top bar's small-screen rule is at the end of `settings.css` (it fits 6

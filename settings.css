@@ -926,6 +926,39 @@ html[data-backdrop][data-skin="slytherin"] {
   background: rgba(8, 20, 14, 0.55); /* design-ok: the wash in Slytherin's own colour */
 }
 
+/* ---------- Top bar on phones: two rows, not three ----------
+   The bar stays on screen while the page scrolls (since 2026-12-06, tokens.css), so on a phone
+   it has to be short. The pages' own phone styles stacked logo, links and buttons in three rows
+   (about 157px); here the logo and buttons share the first row and the links go under them. */
+@media (max-width: 600px) {
+  header {
+    padding-top: .6rem;
+    padding-bottom: .6rem;
+  }
+
+  header nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  header nav .logo {
+    margin: 0 auto 0 0;
+  }
+
+  header nav .nav-tools,
+  header nav > .launcher-toggle,
+  header nav > .settings-toggle {
+    order: 2;
+  }
+
+  header nav ul {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
 /* ---------- Top bar on small phones ----------
    The top bar's five links (Home … Home Lab, since 2026-11-21; the PS logo is the way to
    Profile) and three buttons (search, language, settings) crowd one row at 360px with the pages' own phone styles, so on small screens

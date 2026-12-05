@@ -126,6 +126,25 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* The top bar stays at the top of the window while the page scrolls  */
+/* (since 2026-12-06), so its links and buttons are always in reach.  */
+/* Here because every page loads this file first: a page that places  */
+/* its bar another way (the Wallpaper page's fading bar is fixed)     */
+/* still wins. topbar.js keeps --topbar-h at the bar's height, so     */
+/* other sticky things (Music's year switcher, the jump bar, side     */
+/* panels) and jumps to #anchors land below the bar, not under it.    */
+/* ------------------------------------------------------------------ */
+:where(body > header) {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+html {
+  scroll-padding-top: calc(var(--topbar-h, 0px) + .5rem);
+}
+
+/* ------------------------------------------------------------------ */
 /* Themed looks ("skins", Settings → Theme). Each one sits on light   */
 /* or dark: settings.js sets <html data-skin="…"> and, for a dark     */
 /* one, data-theme="dark" too. So the pages' light or dark rules      */
