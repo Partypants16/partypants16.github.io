@@ -29,6 +29,11 @@ main.projects {
   --pj-tint: hsl(var(--hue, 220) 75% 70%);
 }
 
+/* Cherry Blossom theme (tokens.css): where no project sets a hue, the tint is pink */
+:root[data-skin="blossom"] main.projects {
+  --pj-tint: hsl(var(--hue, 340) 60% 45%);
+}
+
 /* Slytherin theme (tokens.css): where no project sets a hue, the tint is green, not blue */
 :root[data-skin="slytherin"] main.projects {
   --pj-tint: hsl(var(--hue, 148) 60% 62%);

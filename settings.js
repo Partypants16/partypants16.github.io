@@ -40,16 +40,17 @@ function removeSetting(key) {
   } catch (e) { /* nothing saved anyway */ }
 }
 
-// ---------- Theme: Auto / Light / Dark / LOVELESS / Slytherin ("theme" is the key older visits already saved) ----------
+// ---------- Theme: Auto / Light / Dark / LOVELESS / Slytherin / Cherry Blossom ("theme" is the key older visits already saved) ----------
 // <html data-theme="dark"> for dark, no attribute for light: pages and scripts only ever ask
 // "is it dark?". A themed look (a "skin", since 2026-12-05) sits on top of one of those as
 // <html data-skin="…">, and its tokens are in tokens.css: LOVELESS (the site as an old
-// hand-bound book, 2026-12-04) on light, Slytherin (green and silver, under the lake) on dark.
+// hand-bound book, 2026-12-04) and Cherry Blossom (baby pink and white, 2026-12-05) on light,
+// Slytherin (green and silver, under the lake, 2026-12-05) on dark.
 // So a skin gets the pages' light or dark rules and only changes the tokens.
 // A new skin: its tokens in tokens.css, a line here, an option in buildAppearance.
 
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-const SKINS = { loveless: "light", slytherin: "dark" }; // skin -> the theme it sits on
+const SKINS = { loveless: "light", slytherin: "dark", blossom: "light" }; // skin -> the theme it sits on
 const THEMES = ["light", "dark", ...Object.keys(SKINS)];
 
 function themeSetting() {
@@ -61,7 +62,7 @@ function isDark() {
   return document.documentElement.getAttribute("data-theme") === "dark";
 }
 
-// What a setting shows right now: "light", "dark" or a skin ("loveless", "slytherin").
+// What a setting shows right now: "light", "dark" or a skin ("loveless", "slytherin", "blossom").
 function themeFor(mode) {
   if (mode === "auto") return darkQuery.matches ? "dark" : "light";
   return mode;
@@ -315,9 +316,10 @@ function buildAppearance() {
     segmentedRow({
       id: "setting-theme",
       label: "Theme",
-      hint: "Auto follows your device's light or dark setting. LOVELESS turns the site into an old hand-bound book, and Slytherin into a green and silver room under the lake.",
+      hint: "Auto follows your device's light or dark setting. LOVELESS turns the site into an old hand-bound book, Slytherin into a green and silver room under the lake, and Cherry Blossom into baby pink and white.",
       options: [{ key: "auto", label: "Auto" }, { key: "light", label: "Light" }, { key: "dark", label: "Dark" },
-        { key: "loveless", label: "LOVELESS" }, { key: "slytherin", label: "Slytherin" }],
+        { key: "loveless", label: "LOVELESS" }, { key: "slytherin", label: "Slytherin" },
+        { key: "blossom", label: "Cherry Blossom" }],
       wide: true,
       get: themeSetting,
       set: setTheme

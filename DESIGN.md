@@ -24,8 +24,8 @@ frame every page in both themes. Colour is for meaning, not decoration. Charts,
 statuses and project tints carry it, while the chrome around them stays quiet.
 
 Light and dark are equal citizens. Every colour has both, and the page
-follows the visitor's choice (Auto / Light / Dark / LOVELESS / Slytherin in
-Settings), set on `<html data-theme="dark">` (light has no attribute).
+follows the visitor's choice (Auto / Light / Dark / LOVELESS / Slytherin / Cherry
+Blossom in Settings), set on `<html data-theme="dark">` (light has no attribute).
 
 **Themed looks ("skins", since 2026-12-05).** A themed look sits on top of light
 or dark: `settings.js` sets `<html data-skin="…">` and, for a dark one,
@@ -48,6 +48,12 @@ line in `SKINS`, an option in the Theme row, its Hinglish line.
   name is only a label: no crest, logo, film art or quotes (this is a public
   site). Headings in Cinzel, the rest in EB Garamond. Project tints with no hue
   of their own turn green, and the LAN group emerald.
+- **Cherry Blossom** (`blossom`, since 2026-12-05, on light): baby pink and white.
+  White cards on a blush page, plum-brown ink, a blossom-pink accent, a
+  cherry-wood top bar (it stays dark, because the top-bar buttons are drawn in
+  white), soft round corners, rose-tinted shadows and a flowering branch drawn
+  in code in the top corner. Headings in EB Garamond, the rest in the system
+  font. Untinted project labels and the LAN group turn pink.
 
 ## 2. Colour palette and roles
 
@@ -92,8 +98,8 @@ download, and it looks native on every device. **`--font-mono`** for code,
 IDs and file names. **`--font-serif`** (EB Garamond) is for the Wallpaper
 page's LOVELESS plates. The LOVELESS and Slytherin themes make it the font for
 everything by setting `--font-sans` to it. **`--font-display`** is for headings
-(`h1`–`h3`): the same as `--font-sans` except in Slytherin, where it's
-**Cinzel** 600 (carved Roman capitals; OFL, cut down to Latin in
+(`h1`–`h3`): the same as `--font-sans` except in Cherry Blossom (EB Garamond) and
+Slytherin, where it's **Cinzel** 600 (carved Roman capitals; OFL, cut down to Latin in
 `wallpaper-files/fonts/`).
 
 Sizes come from one scale (rem, so they follow the browser's text size):

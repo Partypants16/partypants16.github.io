@@ -225,6 +225,15 @@ h1 {
     background: #1464c0;
 }
 
+/* Themed looks (tokens.css): the LAN badge takes the theme's colour, as the Home Lab group does */
+:root[data-skin="blossom"] .badge--lan {
+    background: #b8325f;
+}
+
+:root[data-skin="slytherin"] .badge--lan {
+    background: #2f8f5a;
+}
+
 /* Online / Offline from service-status.js, same as the home page */
 .status-pill {
     position: absolute;

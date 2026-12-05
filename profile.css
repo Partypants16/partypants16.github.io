@@ -115,6 +115,12 @@ footer {
     color: var(--chrome-text);
 }
 
+/* Cherry Blossom theme (tokens.css): a pink banner, dark ink on it */
+:root[data-skin="blossom"] .profile-header {
+    background: linear-gradient(135deg, #fde4ec 0%, #f6b3c6 100%);
+    color: var(--text);
+}
+
 /* Slytherin theme (tokens.css): a green banner with a silver edge */
 :root[data-skin="slytherin"] .profile-header {
     background: linear-gradient(135deg, #06100b 0%, #1a5a36 100%);

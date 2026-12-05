@@ -863,6 +863,10 @@ html[data-backdrop][data-skin="slytherin"] {
   --card-bg: rgba(17, 34, 26, 0.82); /* design-ok: see-through Slytherin cards over a wallpaper */
 }
 
+:root[data-skin="blossom"] .site-wallpaper::after {
+  background: rgba(253, 242, 245, 0.74); /* design-ok: the wash in Cherry Blossom's own colour */
+}
+
 :root[data-skin="slytherin"] .site-wallpaper::after {
   background: rgba(8, 20, 14, 0.55); /* design-ok: the wash in Slytherin's own colour */
 }

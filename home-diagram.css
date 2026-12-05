@@ -46,6 +46,18 @@
   --hd-panel: var(--card-bg);
 }
 
+/* Cherry Blossom theme (tokens.css): the canvas is the blush page, its dots faint pink */
+:root[data-skin="blossom"] .hd {
+  --hd-canvas: transparent;
+  --hd-dot: rgba(184, 50, 95, 0.12);
+  --hd-node: var(--card-bg);
+  --hd-node-border: var(--card-border);
+  --hd-text: var(--text);
+  --hd-muted: var(--muted-text);
+  --hd-wire: #e9b8c7;
+  --hd-panel: var(--card-bg);
+}
+
 /* Slytherin theme (tokens.css): the canvas is the stone floor, its dots faint silver */
 :root[data-skin="slytherin"] .hd {
   --hd-canvas: transparent;

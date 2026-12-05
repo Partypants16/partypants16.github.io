@@ -132,6 +132,9 @@
 /* apply and a skin only changes the tokens. Its own accent shows     */
 /* unless the visitor picked an accent colour in Settings.            */
 /*                                                                    */
+/* Three so far: LOVELESS and Cherry Blossom on light, Slytherin on  */
+/* dark.                                                              */
+/*                                                                    */
 /* LOVELESS (since 2026-12-04, on light): the site as an old          */
 /* hand-bound book. Parchment pages, sepia ink, EB Garamond, wine-red */
 /* accent, gilt rules, near-square corners and soft ink shadows.      */
@@ -302,4 +305,79 @@
 :root[data-skin="slytherin"] ::selection {
   background: #2e7d4f;
   color: #f2f5f3;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cherry Blossom (since 2026-12-05, on light): baby pink and white.  */
+/* White cards on a blush page, plum-brown ink, a blossom-pink accent */
+/* and a cherry-wood top bar, soft round corners and rose-tinted      */
+/* shadows, a flowering branch drawn here in the top corner. Headings */
+/* in EB Garamond, the rest in the system font.                       */
+/* ------------------------------------------------------------------ */
+
+:root[data-skin="blossom"] {
+  color-scheme: light;
+
+  --bg: #fdf2f5;
+  --card-bg: #ffffff;
+  --card-border: #f4d5de;
+  --divider: #f0c9d5;
+  --chip-bg: #fde6ee;
+  --control-bg: #ffffff;
+  --control-border: #e9b8c7;
+  --text: #3b2430;
+  --muted-text: #7a4f60;
+  --link: var(--accent);
+  --tip-bg: #4a2231;
+  --tip-text: #ffe3ec;
+
+  --chrome-bg: #4a2231;
+  --chrome-text: #ffe3ec;
+
+  /* Blossom pink unless the visitor picked an accent */
+  --accent: #b8325f;
+  --accent-bright: #f48fb1;
+  --accent-line: #f6b3c6;
+  --accent-soft: #fde4ec;
+  --accent-soft-dark: #3a1d2c;
+
+  --status-up: #2f8a57;
+  --status-down: #c0392b;
+  --status-unknown: #a08a93;
+  --status-warn: #b07400;
+
+  --font-display: "EB Garamond", Garamond, Georgia, serif;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --shadow-sm: 0 1px 2px rgba(122, 47, 76, .06), 0 2px 8px rgba(214, 102, 140, .08);
+  --shadow-md: 0 1px 2px rgba(122, 47, 76, .05), 0 10px 28px rgba(214, 102, 140, .14);
+  --shadow-lg: 0 2px 4px rgba(122, 47, 76, .07), 0 20px 44px rgba(214, 102, 140, .24);
+}
+
+/* A soft pink glow from above and a flowering branch in the corner. */
+:root[data-skin="blossom"] body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%238a5566' stroke-linecap='round' opacity='.35'%3E%3Cpath d='M300 18C250 30 200 50 160 78S90 112 52 150' stroke-width='6'/%3E%3Cpath d='M168 74c-6 26-12 48-30 82' stroke-width='3.5'/%3E%3Cpath d='M250 30c8 18 10 40 10 58' stroke-width='3'/%3E%3C/g%3E%3Cg fill='%23f6b3c6' opacity='.75'%3E%3Cellipse cx='232' cy='27' rx='8.1' ry='12.3' transform='rotate(10 232 40)'/%3E%3Cellipse cx='232' cy='27' rx='8.1' ry='12.3' transform='rotate(82 232 40)'/%3E%3Cellipse cx='232' cy='27' rx='8.1' ry='12.3' transform='rotate(154 232 40)'/%3E%3Cellipse cx='232' cy='27' rx='8.1' ry='12.3' transform='rotate(226 232 40)'/%3E%3Cellipse cx='232' cy='27' rx='8.1' ry='12.3' transform='rotate(298 232 40)'/%3E%3Cellipse cx='176' cy='59' rx='6.8' ry='10.4' transform='rotate(40 176 70)'/%3E%3Cellipse cx='176' cy='59' rx='6.8' ry='10.4' transform='rotate(112 176 70)'/%3E%3Cellipse cx='176' cy='59' rx='6.8' ry='10.4' transform='rotate(184 176 70)'/%3E%3Cellipse cx='176' cy='59' rx='6.8' ry='10.4' transform='rotate(256 176 70)'/%3E%3Cellipse cx='176' cy='59' rx='6.8' ry='10.4' transform='rotate(328 176 70)'/%3E%3Cellipse cx='118' cy='80' rx='7.4' ry='11.4' transform='rotate(5 118 92)'/%3E%3Cellipse cx='118' cy='80' rx='7.4' ry='11.4' transform='rotate(77 118 92)'/%3E%3Cellipse cx='118' cy='80' rx='7.4' ry='11.4' transform='rotate(149 118 92)'/%3E%3Cellipse cx='118' cy='80' rx='7.4' ry='11.4' transform='rotate(221 118 92)'/%3E%3Cellipse cx='118' cy='80' rx='7.4' ry='11.4' transform='rotate(293 118 92)'/%3E%3Cellipse cx='70' cy='122' rx='6.2' ry='9.5' transform='rotate(30 70 132)'/%3E%3Cellipse cx='70' cy='122' rx='6.2' ry='9.5' transform='rotate(102 70 132)'/%3E%3Cellipse cx='70' cy='122' rx='6.2' ry='9.5' transform='rotate(174 70 132)'/%3E%3Cellipse cx='70' cy='122' rx='6.2' ry='9.5' transform='rotate(246 70 132)'/%3E%3Cellipse cx='70' cy='122' rx='6.2' ry='9.5' transform='rotate(318 70 132)'/%3E%3Cellipse cx='150' cy='129' rx='6.8' ry='10.4' transform='rotate(55 150 140)'/%3E%3Cellipse cx='150' cy='129' rx='6.8' ry='10.4' transform='rotate(127 150 140)'/%3E%3Cellipse cx='150' cy='129' rx='6.8' ry='10.4' transform='rotate(199 150 140)'/%3E%3Cellipse cx='150' cy='129' rx='6.8' ry='10.4' transform='rotate(271 150 140)'/%3E%3Cellipse cx='150' cy='129' rx='6.8' ry='10.4' transform='rotate(343 150 140)'/%3E%3Cellipse cx='262' cy='83' rx='5.6' ry='8.5' transform='rotate(20 262 92)'/%3E%3Cellipse cx='262' cy='83' rx='5.6' ry='8.5' transform='rotate(92 262 92)'/%3E%3Cellipse cx='262' cy='83' rx='5.6' ry='8.5' transform='rotate(164 262 92)'/%3E%3Cellipse cx='262' cy='83' rx='5.6' ry='8.5' transform='rotate(236 262 92)'/%3E%3Cellipse cx='262' cy='83' rx='5.6' ry='8.5' transform='rotate(308 262 92)'/%3E%3C/g%3E%3Cg fill='%23d94f78' opacity='.7'%3E%3Ccircle cx='232' cy='40' r='3.6'/%3E%3Ccircle cx='176' cy='70' r='3.1'/%3E%3Ccircle cx='118' cy='92' r='3.4'/%3E%3Ccircle cx='70' cy='132' r='2.8'/%3E%3Ccircle cx='150' cy='140' r='3.1'/%3E%3Ccircle cx='262' cy='92' r='2.5'/%3E%3Ccircle cx='96' cy='112' r='4.5'/%3E%3Ccircle cx='205' cy='58' r='4.5'/%3E%3Ccircle cx='128' cy='168' r='4.5'/%3E%3C/g%3E%3Cg fill='%23f6b3c6' opacity='.55'%3E%3Cellipse cx='60' cy='210' rx='5' ry='8' transform='rotate(30 60 210)'/%3E%3Cellipse cx='130' cy='250' rx='5' ry='8' transform='rotate(-20 130 250)'/%3E%3Cellipse cx='200' cy='200' rx='5' ry='8' transform='rotate(60 200 200)'/%3E%3Cellipse cx='30' cy='280' rx='5' ry='8' transform='rotate(10 30 280)'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, .8), transparent 70%),
+    radial-gradient(140% 100% at 50% 100%, rgba(246, 179, 198, .28), transparent 70%);
+  background-repeat: no-repeat;
+  background-position: right 0 top 84px, 0 0, 0 0;
+  background-size: min(300px, 42vw) auto, auto, auto;
+  background-attachment: fixed;
+}
+
+:root[data-skin="blossom"] :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+:root[data-skin="blossom"] ::selection {
+  background: #f9c9d7;
+  color: #3b2430;
 }
