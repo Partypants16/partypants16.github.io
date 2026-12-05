@@ -131,6 +131,7 @@ const HINGLISH = {
     "The sequel: real 3D circuits with hills, jumps, banked turns and a flyover, split screen for up to four players, medals to win and a track editor. Plays right here in your browser.": "Sequel: asli 3D circuits, pahadiyon, jumps, banked turns aur flyover ke saath, chaar players tak split screen, jeetne ke liye medals aur track editor. Yahin browser mein khelo.",
     "My games, in your browser": "Mere games, aapke browser mein",
     "Play on itch.io": "itch.io pe khelo",
+    "Where my PS5 streams go live": "Jahan mere PS5 streams live hote hain",
     "My first Unity game: a three-lane runner where the runner is a 3D scan of me. Change lanes and jump to dodge what's coming. It's me, so it stays on the home Wi-Fi.": "Mera pehla Unity game: teen lane wala runner jismein daudne wala main khud hoon, ek 3D scan ke roop mein. Lane badlo aur jump karke aane wali cheezon se bacho. Isme main hoon, isliye yeh ghar ke Wi-Fi pe hi rehta hai.",
     "The first version of my arcade racer, with Sonic characters, art and music from the fan game Ring Racers. That art isn't mine, so it stays on the home Wi-Fi. Takes you to the copy on the home server.":"Mere arcade racer ka pehla version, fan game Ring Racers ke Sonic characters, art aur music ke saath. Woh art mera nahi hai, isliye yeh ghar ke Wi-Fi pe hi rehta hai. Ghar ke server wali copy pe le jaata hai.",
     "Track your favorite sports and teams! Analytics????": "Apne favourite sports aur teams track karo! Analytics????",

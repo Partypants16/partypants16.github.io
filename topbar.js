@@ -23,7 +23,7 @@
   // [name, link, group, extra words to match, lan?]
   const ENTRIES = [
     ["Home", SITE + "index.html", "Pages", "start welcome"],
-    ["Games", SITE + "gaming.html", "Pages", "platforms playstation xbox steam epic itch"],
+    ["Games", SITE + "gaming.html", "Pages", "platforms playstation xbox steam epic itch twitch"],
     ["Media", SITE + "media.html", "Pages", "watch listen"],
     ["Movies", SITE + "movies.html", "Pages", "films lists franchises"],
     ["Movie Tracker", SITE + "movie-tracker.html", "Pages", "films ticks watched"],
@@ -51,6 +51,7 @@
     ["Checkpoint Journal", SITE + "checkpoint-journal.html", "Games", "gaming journal demo ps5 twitch"],
     ["My gaming journal", BOX + ":8114", "Games", "checkpoint journal sessions where stopped", true],
     ["itch.io", "https://partypants16.itch.io/", "Games", "itch profile"],
+    ["Twitch", "https://www.twitch.tv/partypants16", "Games", "twitch streams live ps5 partypants16"],
     ["Immich", "http://192.168.212.160:2283/", "Home Lab", "photos pictures family library", true],
     ["Khane main Kya hai?", BOX + ":8095", "Home Lab", "food meals menu khana", true],
     ["Vikunja", BOX + ":3456", "Home Lab", "tasks todo kanban lists", true],
