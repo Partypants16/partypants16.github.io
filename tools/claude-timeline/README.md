@@ -109,8 +109,8 @@ never be committed.
 From `my-website/`:
 
 ```
-python tools/claude-timeline/deploy.py          # build + deploy (asks for the box password,
-                                                # or set REMOTE_BOX_PW)
+python tools/claude-timeline/deploy.py          # build + deploy (SSH key login, alias parthbox;
+                                                # REMOTE_BOX_PW set = PuTTY + password instead)
 python tools/claude-timeline/build.py           # build only, to look at dist/ locally
 python tools/claude-timeline/build.py --strict  # warnings stop the build
 python tools/claude-timeline/import_chatgpt.py  # bring in new Codex chats (see below)
