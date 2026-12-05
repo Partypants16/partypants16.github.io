@@ -1,0 +1,211 @@
+/* The LOVELESS book reader (loveless-book.html). Layout and buttons come from
+   projects.css; this file is the open book itself. The page pictures are
+   white, so they're multiplied onto ivory to look like the paper: the paper
+   stays ivory in every theme, like the real book (the one colour that isn't a
+   token, on purpose). */
+
+.lb-page {
+  --lb-paper: #f4eedd;
+  /* one page's width: half the room across, or what fits the screen's height */
+  --lb-leaf: min(calc((100vw - 3rem) / 2), 30rem, calc((100vh - 25rem) * var(--ratio, .705)));
+}
+
+.lb-head h1 {
+  margin: .4rem 0 0;
+  letter-spacing: .35em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.lb-lead {
+  margin-top: .3rem;
+  color: var(--muted-text);
+}
+
+.lb-reader {
+  margin: 1.5rem auto 0;
+  padding: 1.6rem 1rem 1.2rem;
+  border-radius: var(--radius-lg);
+  background: var(--chip-bg);
+  border: 1px solid var(--card-border);
+}
+
+.lb-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.lb-spread {
+  display: grid;
+  grid-template-columns: var(--lb-leaf) var(--lb-leaf);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lb-leaf {
+  position: relative;
+  margin: 0;
+  background: var(--lb-paper);
+  box-shadow: var(--shadow-md);
+}
+
+.lb-leaf.is-left { grid-column: 1; }
+.lb-leaf.is-right { grid-column: 2; }
+
+/* the gutter: a soft shadow where the pages meet the spine */
+.lb-leaf.is-left::after,
+.lb-leaf.is-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9%;
+  pointer-events: none;
+}
+
+.lb-leaf.is-left::after {
+  right: 0;
+  background: linear-gradient(to left, rgb(0 0 0 / .14), transparent);
+}
+
+.lb-leaf.is-right::after {
+  left: 0;
+  background: linear-gradient(to right, rgb(0 0 0 / .14), transparent);
+}
+
+.lb-page-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio, .705);
+  mix-blend-mode: multiply;
+  color: transparent; /* no alt text flashing up while a page loads */
+}
+
+/* each page's text, for screen readers only */
+.lb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre-wrap;
+}
+
+/* the page turn: a short slide and fade, only when motion is welcome
+   (the script also skips it when the site's transitions are Off) */
+@media (prefers-reduced-motion: no-preference) {
+  .lb-spread.turn-next { animation: lb-in-next .28s ease-out; }
+  .lb-spread.turn-prev { animation: lb-in-prev .28s ease-out; }
+}
+
+@keyframes lb-in-next {
+  from { opacity: .35; translate: 14px 0; }
+}
+
+@keyframes lb-in-prev {
+  from { opacity: .35; translate: -14px 0; }
+}
+
+.lb-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.lb-turn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--control-border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity .2s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: scale .15s ease, opacity .2s ease;
+  }
+}
+
+.lb-turn:hover:not(:disabled) { scale: 1.08; }
+.lb-turn:disabled { opacity: .35; cursor: default; }
+
+.lb-turn:focus-visible,
+.lb-slider:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.lb-count {
+  min-width: 10rem;
+  margin: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.lb-slider {
+  display: block;
+  width: min(28rem, 100%);
+  margin: .8rem auto 0;
+  accent-color: var(--accent);
+}
+
+.lb-text {
+  max-width: 40rem;
+  margin: 1rem auto 0;
+}
+
+.lb-text summary {
+  width: fit-content;
+  margin: 0 auto;
+  cursor: pointer;
+  color: var(--muted-text);
+  font-weight: 600;
+}
+
+.lb-text-page { margin-top: 1rem; }
+
+.lb-text-num {
+  margin: 0 0 .3rem;
+  color: var(--muted-text);
+  font-size: var(--fs-xs);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.lb-text pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--font-serif);
+  line-height: 1.6;
+}
+
+.lb-credit {
+  max-width: 60ch;
+  margin: 1.5rem auto 0;
+  text-align: center;
+  color: var(--muted-text);
+  font-size: var(--fs-sm);
+}
+
+/* phones: one page at a time */
+@media (max-width: 760px) {
+  .lb-page {
+    --lb-leaf: min(calc(100vw - 3rem), 26rem, calc((100vh - 14rem) * var(--ratio, .705)));
+  }
+
+  .lb-reader { padding: 1rem .5rem; }
+  .lb-spread { grid-template-columns: var(--lb-leaf); }
+  .lb-leaf.is-left,
+  .lb-leaf.is-right { grid-column: 1; }
+  .lb-leaf.is-left::after,
+  .lb-leaf.is-right::after { display: none; }
+}

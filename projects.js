@@ -65,6 +65,7 @@
     back: '<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>',
     external: '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     chevron: '<path d="M9 6l6 6-6 6"/>',
+    book: '<path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v14"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     commit: '<circle cx="12" cy="12" r="3.5"/><path d="M3 12h5.5"/><path d="M15.5 12H21"/>',
     chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
@@ -462,6 +463,12 @@
 
   function actions(p) {
     const row = el("div", "story-actions");
+    if (p.read) {
+      // something to read on the site itself (the LOVELESS book)
+      const read = button("pj-btn--dark", "book", p.read.label || "Read it");
+      read.href = p.read.href;
+      row.append(read);
+    }
     if (repoUrl(p)) {
       row.append(externalLink(button("pj-btn--dark", "github", "View the code on GitHub"), repoUrl(p)));
     } else if (p.repo) {

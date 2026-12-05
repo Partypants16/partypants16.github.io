@@ -438,6 +438,17 @@ const HINGLISH = {
     "Moments": "Pal",
     "Lessons": "Sabak",
     "Read the story": "Kahaani padho",
+    "Read the book": "Kitaab padho",
+    // ---------- LOVELESS book reader (loveless-book.html) ----------
+    "The LOVELESS story": "LOVELESS ki kahaani",
+    "The hand-bound book, page by page. Turn pages with the arrows, the arrow keys, a swipe, or by tapping either side of the book.": "Haath se baandhi kitaab, panna dar panna. Panne arrows, arrow keys, swipe se, ya kitaab ki kisi bhi side tap karke palto.",
+    "Previous page": "Pichhla panna",
+    "Next page": "Agla panna",
+    "Go to page": "Panne pe jao",
+    "Show text": "Text dikhao",
+    "Turn on JavaScript to read the book.": "Kitaab padhne ke liye JavaScript on karo.",
+    "The book's pages didn't load. Try reloading the page.": "Kitaab ke panne load nahi hue. Page reload karke dekho.",
+    "LOVELESS text © Square Enix (Crisis Core: Final Fantasy VII). This edition's layout and engravings are by Parth. A non-commercial fan piece.": "LOVELESS ka text © Square Enix (Crisis Core: Final Fantasy VII). Is edition ka layout aur engravings Parth ke hain. Bina kamaai ka fan piece.",
     "Code is private": "Code private hai",
     "Story coming soon": "Kahaani jaldi aa rahi hai",
     "Idea": "Idea",
@@ -1407,5 +1418,9 @@ const HINGLISH = {
     [/^([\d,]+) of ([\d,]+)$/, "$2 mein se $1"],
     [/^Undo my (\d+) changes$/, "Mere $1 badlaav wapas lo"],
     [/^(\d+) thoughts$/, "$1 raay"],
+    // LOVELESS book reader: "Page 1 of 64", "Pages 2–3 of 64", "Page 5"
+    [/^Page (\d+) of (\d+)$/, "$2 mein se panna $1"],
+    [/^Pages (\d+)–(\d+) of (\d+)$/, "$3 mein se panne $1–$2"],
+    [/^Page (\d+)$/, "Panna $1"],
   ]
 };

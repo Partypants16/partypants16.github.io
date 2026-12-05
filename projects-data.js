@@ -35,6 +35,8 @@
 //   Optional `demo` (since 2026-12-05): "checkpoint-journal" puts the live demo
 //   (how it works, demo journals, scores, the server; checkpoint-journal.js) in
 //   the story, before the journey.
+//   Optional `read` ({ href, label }) adds a button to the story's action row
+//   that opens something to read on this site (the LOVELESS book reader).
 //
 // Event fields: id, date, type (milestone | decision | experiment | problem |
 //   deadend | refactor | direction | release | pause | resume), title, summary,
@@ -1203,6 +1205,7 @@ const PROJECTS_DATA = {
       technologies: ["Python", "Typesetting", "Bookbinding"],
       repo: null,
       claudeProject: "Physical projects",
+      read: { href: "loveless-book.html", label: "Read the book" },
       commits: 4,
       sessions: 4,
 

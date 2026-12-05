@@ -32,6 +32,7 @@
     ["Music Explorer", SITE + "music-explorer.html", "Pages", "spotify artists songs years"],
     ["Wallpaper", SITE + "wallpaper.html", "Pages", "start page backgrounds"],
     ["Projects", SITE + "projects.html", "Pages", "showcase stories work"],
+    ["LOVELESS book", SITE + "loveless-book.html", "Pages", "read crisis core genesis poem engravings"],
     ["Home Lab", SITE + "homelab.html", "Pages", "lan services home server"],
     ["Profile", SITE + "profile.html", "Pages", "about me psn"],
     ["Car Shows", SITE + "car-events.html", "Pages", "cars meets track days events"],
