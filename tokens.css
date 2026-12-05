@@ -132,8 +132,8 @@
 /* apply and a skin only changes the tokens. Its own accent shows     */
 /* unless the visitor picked an accent colour in Settings.            */
 /*                                                                    */
-/* On light: LOVELESS, Cherry Blossom, Sketchbook. On dark:          */
-/* Slytherin, Gryffindor, Empire.                                     */
+/* On light: LOVELESS, Hufflepuff, Cherry Blossom, Sketchbook. On    */
+/* dark: Gryffindor, Slytherin, Ravenclaw, Empire.                    */
 /*                                                                    */
 /* LOVELESS (since 2026-12-04, on light): the site as an old          */
 /* hand-bound book. Parchment pages, sepia ink, EB Garamond, wine-red */
@@ -608,5 +608,160 @@
 
 :root[data-skin="empire"] ::selection {
   background: #1f6feb;
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hufflepuff (since 2026-12-05, on light): yellow and black, warm    */
+/* and earthy. Honey parchment, cream cards, near-black ink, a black  */
+/* top bar with a bright yellow line, a deep honey accent, rounder    */
+/* corners and a leafy vine climbing the corner (drawn here, not      */
+/* anyone's crest). Cinzel headings and EB Garamond, like the other   */
+/* houses.                                                            */
+/* ------------------------------------------------------------------ */
+
+:root[data-skin="hufflepuff"] {
+  color-scheme: light;
+  font-size: 106.25%; /* Garamond runs small */
+
+  --bg: #f6edd3;
+  --card-bg: #fffaee;
+  --card-border: #e3cf9a;
+  --divider: #d9c088;
+  --chip-bg: #efdca4;
+  --control-bg: #fffdf6;
+  --control-border: #c9ae6c;
+  --text: #241e12;
+  --muted-text: #62512f;
+  --link: var(--accent);
+  --tip-bg: #1c1810;
+  --tip-text: #f5d76e;
+
+  --chrome-bg: #1c1810;
+  --chrome-text: #f5d76e;
+
+  /* Deep honey unless the visitor picked an accent; the line under the top bar is bright yellow */
+  --accent: #7a5200;
+  --accent-bright: #f0c419;
+  --accent-line: #f0c419;
+  --accent-soft: #fbefc4;
+  --accent-soft-dark: #3a2e10;
+
+  --status-up: #3f7a2e;
+  --status-down: #b3261e;
+  --status-unknown: #8f8166;
+  --status-warn: #9a6a12;
+
+  --font-sans: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --font-display: "Cinzel", "EB Garamond", Georgia, serif;
+
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --shadow-sm: 0 1px 2px rgba(60, 44, 10, .08), 0 2px 6px rgba(60, 44, 10, .08);
+  --shadow-md: 0 1px 2px rgba(60, 44, 10, .08), 0 10px 24px rgba(60, 44, 10, .12);
+  --shadow-lg: 0 2px 4px rgba(60, 44, 10, .1), 0 18px 40px rgba(60, 44, 10, .2);
+}
+
+/* Sunlight from above, earth at the bottom, and a vine climbing the bottom-left corner. */
+:root[data-skin="hufflepuff"] body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 310'%3E%3Cpath d='M20 300 Q16 275 40 250 Q49 225 30 200 Q31 180 60 160 Q69 135 50 110 Q54 92 85 75 Q96 52 80 30' fill='none' stroke='%236b5a2e' stroke-width='4' stroke-linecap='round' opacity='.45'/%3E%3Cg fill='%237a9a3c' opacity='.5'%3E%3Cellipse cx='26' cy='246' rx='13' ry='6' transform='rotate(39 26 246)'/%3E%3Cellipse cx='54' cy='246' rx='13' ry='6' transform='rotate(-39 54 246)'/%3E%3Cellipse cx='16' cy='196' rx='13' ry='6' transform='rotate(48 16 196)'/%3E%3Cellipse cx='44' cy='196' rx='13' ry='6' transform='rotate(-41 44 196)'/%3E%3Cellipse cx='46' cy='156' rx='13' ry='6' transform='rotate(40 46 156)'/%3E%3Cellipse cx='74' cy='156' rx='13' ry='6' transform='rotate(-38 74 156)'/%3E%3Cellipse cx='36' cy='106' rx='13' ry='6' transform='rotate(34 36 106)'/%3E%3Cellipse cx='64' cy='106' rx='13' ry='6' transform='rotate(-40 64 106)'/%3E%3Cellipse cx='71' cy='71' rx='13' ry='6' transform='rotate(43 71 71)'/%3E%3Cellipse cx='99' cy='71' rx='13' ry='6' transform='rotate(-34 99 71)'/%3E%3Cellipse cx='66' cy='26' rx='13' ry='6' transform='rotate(32 66 26)'/%3E%3Cellipse cx='94' cy='26' rx='13' ry='6' transform='rotate(-44 94 26)'/%3E%3C/g%3E%3Cg fill='%23f0c419' opacity='.8'%3E%3Ccircle cx='62' cy='158' r='4'/%3E%3Ccircle cx='48' cy='248' r='4'/%3E%3Ccircle cx='88' cy='72' r='4'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 236, 160, .45), transparent 70%),
+    radial-gradient(140% 100% at 50% 100%, rgba(120, 90, 30, .14), transparent 70%);
+  background-repeat: no-repeat;
+  background-position: left 0 bottom 0, 0 0, 0 0;
+  background-size: min(140px, 26vw) auto, auto, auto;
+  background-attachment: fixed;
+}
+
+:root[data-skin="hufflepuff"] :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+:root[data-skin="hufflepuff"] ::selection {
+  background: #f5d76e;
+  color: #241e12;
+}
+
+/* ------------------------------------------------------------------ */
+/* Ravenclaw (since 2026-12-05, on dark): blue and bronze, a tower    */
+/* room at night. Night-blue stone, deep blue cards, silver-white     */
+/* text, bronze links and rules, a blue accent, a starry ceiling, and */
+/* a crescent moon with a quill in the corner (drawn here). Cinzel    */
+/* headings and EB Garamond, like the other houses.                   */
+/* ------------------------------------------------------------------ */
+
+:root[data-skin="ravenclaw"] {
+  color-scheme: dark;
+  font-size: 106.25%; /* Garamond runs small */
+
+  --bg: #0a1120;
+  --card-bg: #111b2e;
+  --card-border: #26375a;
+  --divider: #26375a;
+  --chip-bg: #18243c;
+  --control-bg: #0d1526;
+  --control-border: #34496f;
+  --text: #e4e9f2;
+  --muted-text: #a6b2c8;
+  --link: var(--accent-bright);
+  --tip-bg: #18243c;
+  --tip-text: #e8c39e;
+
+  --chrome-bg: #060b16;
+  --chrome-text: #e8c39e;
+
+  /* Blue, with bronze for links on the dark pages, unless the visitor picked an accent */
+  --accent: #1f4fa0;
+  --accent-bright: #d9a066;
+  --accent-line: #b87333;
+  --accent-soft: #e6eefb;
+  --accent-soft-dark: #1a2a4a;
+
+  --status-up: #4cc38a;
+  --status-down: #ff6b6b;
+  --status-unknown: #64728c;
+  --status-warn: #e0a526;
+
+  --font-sans: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --font-display: "Cinzel", "EB Garamond", Georgia, serif;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4), 0 2px 6px rgba(2, 6, 18, .4);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 26px rgba(2, 6, 18, .55);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .45), 0 20px 44px rgba(2, 6, 18, .65), 0 0 0 1px rgba(217, 160, 102, .14);
+}
+
+/* The starry ceiling, moonlight from the top corner, and the moon and quill in the bottom-right. */
+:root[data-skin="ravenclaw"] body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 260'%3E%3Cpath d='M190 30a42 42 0 1 0 30 62a34 34 0 1 1-30-62z' fill='%23e8c39e' opacity='.22'/%3E%3Cg opacity='.3'%3E%3Cpath d='M40 250C70 190 110 130 168 70c-8 40-30 86-70 128c-18 18-36 32-58 52z' fill='%23c9d6f0'/%3E%3Cpath d='M40 250C80 200 120 140 160 82' fill='none' stroke='%230a1120' stroke-width='2.5'/%3E%3Cpath d='M74 200l-14-6M92 176l-16-6M110 152l-16-6M128 128l-14-5M96 184l12 2M114 160l12 1M132 136l10 0' stroke='%230a1120' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(70% 60% at 100% 0%, rgba(120, 150, 220, .16), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 360'%3E%3Ccircle cx='33' cy='291' r='0.5' fill='%23dfe8ff' opacity='0.54'/%3E%3Ccircle cx='143' cy='163' r='0.7' fill='%23dfe8ff' opacity='0.55'/%3E%3Ccircle cx='299' cy='23' r='0.7' fill='%23e8c39e' opacity='0.54'/%3E%3Ccircle cx='280' cy='117' r='0.7' fill='%23dfe8ff' opacity='0.51'/%3E%3Ccircle cx='231' cy='180' r='1.1' fill='%23dfe8ff' opacity='0.56'/%3E%3Ccircle cx='146' cy='198' r='0.5' fill='%23dfe8ff' opacity='0.58'/%3E%3Ccircle cx='113' cy='83' r='0.5' fill='%23e8c39e' opacity='0.53'/%3E%3Ccircle cx='39' cy='39' r='0.5' fill='%23e8c39e' opacity='0.68'/%3E%3Ccircle cx='305' cy='0' r='0.5' fill='%23e8c39e' opacity='0.49'/%3E%3Ccircle cx='353' cy='143' r='0.7' fill='%23e8c39e' opacity='0.61'/%3E%3Ccircle cx='97' cy='31' r='1.1' fill='%23dfe8ff' opacity='0.60'/%3E%3Ccircle cx='42' cy='89' r='0.5' fill='%23e8c39e' opacity='0.49'/%3E%3Ccircle cx='175' cy='246' r='0.7' fill='%23e8c39e' opacity='0.69'/%3E%3Ccircle cx='277' cy='151' r='1.1' fill='%23dfe8ff' opacity='0.47'/%3E%3Ccircle cx='77' cy='97' r='0.9' fill='%23dfe8ff' opacity='0.70'/%3E%3Ccircle cx='7' cy='67' r='0.5' fill='%23dfe8ff' opacity='0.32'/%3E%3Ccircle cx='53' cy='159' r='0.9' fill='%23e8c39e' opacity='0.63'/%3E%3Ccircle cx='139' cy='27' r='0.7' fill='%23e8c39e' opacity='0.31'/%3E%3Ccircle cx='133' cy='224' r='1.1' fill='%23e8c39e' opacity='0.63'/%3E%3Ccircle cx='49' cy='139' r='0.9' fill='%23dfe8ff' opacity='0.66'/%3E%3Ccircle cx='294' cy='90' r='0.7' fill='%23e8c39e' opacity='0.57'/%3E%3Ccircle cx='140' cy='174' r='0.5' fill='%23e8c39e' opacity='0.34'/%3E%3Ccircle cx='14' cy='347' r='1.1' fill='%23e8c39e' opacity='0.40'/%3E%3Ccircle cx='297' cy='215' r='0.7' fill='%23e8c39e' opacity='0.67'/%3E%3Ccircle cx='352' cy='46' r='0.5' fill='%23dfe8ff' opacity='0.41'/%3E%3Ccircle cx='330' cy='73' r='0.9' fill='%23e8c39e' opacity='0.46'/%3E%3Ccircle cx='90' cy='17' r='0.7' fill='%23e8c39e' opacity='0.34'/%3E%3Ccircle cx='50' cy='162' r='0.7' fill='%23dfe8ff' opacity='0.54'/%3E%3Ccircle cx='332' cy='171' r='0.9' fill='%23dfe8ff' opacity='0.69'/%3E%3Ccircle cx='8' cy='229' r='0.9' fill='%23dfe8ff' opacity='0.43'/%3E%3Ccircle cx='360' cy='27' r='0.5' fill='%23dfe8ff' opacity='0.66'/%3E%3Ccircle cx='265' cy='253' r='0.9' fill='%23dfe8ff' opacity='0.44'/%3E%3Ccircle cx='247' cy='324' r='1.1' fill='%23dfe8ff' opacity='0.68'/%3E%3Ccircle cx='11' cy='180' r='1.1' fill='%23e8c39e' opacity='0.45'/%3E%3Ccircle cx='4' cy='26' r='0.5' fill='%23e8c39e' opacity='0.70'/%3E%3Ccircle cx='317' cy='262' r='1.1' fill='%23dfe8ff' opacity='0.48'/%3E%3Ccircle cx='302' cy='30' r='0.5' fill='%23dfe8ff' opacity='0.42'/%3E%3Ccircle cx='32' cy='8' r='0.5' fill='%23dfe8ff' opacity='0.50'/%3E%3Ccircle cx='221' cy='331' r='0.5' fill='%23e8c39e' opacity='0.45'/%3E%3Ccircle cx='52' cy='220' r='0.9' fill='%23dfe8ff' opacity='0.56'/%3E%3Cpath d='M70 83L71.6 88.4L77 90L71.6 91.6L70 97L68.4 91.6L63 90L68.4 88.4Z' fill='%23e8c39e' opacity='.55'/%3E%3Cpath d='M250 223L251.6 228.4L257 230L251.6 231.6L250 237L248.4 231.6L243 230L248.4 228.4Z' fill='%23e8c39e' opacity='.55'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-position: right 2vw bottom 2vh, 0 0, 0 0;
+  background-size: min(220px, 34vw) auto, auto, 360px 360px;
+  background-attachment: fixed;
+}
+
+:root[data-skin="ravenclaw"] :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+:root[data-skin="ravenclaw"] ::selection {
+  background: #b87333;
   color: #ffffff;
 }

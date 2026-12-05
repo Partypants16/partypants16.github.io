@@ -25,7 +25,8 @@ statuses and project tints carry it, while the chrome around them stays quiet.
 
 Light and dark are equal citizens. Every colour has both, and the page
 follows the visitor's choice in Settings → Theme (Light, Dark and six themed looks),
-set on `<html data-theme="dark">` (light has no attribute). There's no Auto button
+set on `<html data-theme="dark">` (light has no attribute). Light, Dark and eight
+themed looks since 2026-12-05. There's no Auto button
 since 2026-12-05 (Parth): until a visitor picks, the site follows the device's
 light or dark setting, and the row shows whichever is on screen.
 
@@ -56,6 +57,13 @@ line in `SKINS`, an option in the Theme row, its Hinglish line.
   white), soft round corners, rose-tinted shadows and a flowering branch drawn
   in code in the top corner. Headings in EB Garamond, the rest in the system
   font. Untinted project labels and the LAN group turn pink.
+- **Hufflepuff** (since 2026-12-05, on light): yellow and black, warm and earthy.
+  Honey parchment, cream cards, near-black ink, a black top bar with a bright
+  yellow line, a deep honey accent, rounder corners and a leafy vine drawn in
+  code. Cinzel headings and EB Garamond, like the other houses.
+- **Ravenclaw** (since 2026-12-05, on dark): blue and bronze, a tower room at
+  night. Night-blue stone, deep blue cards, bronze links and rules, a blue
+  accent, a starry ceiling, and a crescent moon with a quill drawn in code.
 - **Gryffindor** (since 2026-12-05, on dark): scarlet and gold by the fire. Deep
   red-brown stone, crimson cards, cream text, gold links and rules, a scarlet
   accent, a fireplace glow with embers drawn in code. Cinzel headings and EB
@@ -120,7 +128,7 @@ IDs and file names. **`--font-serif`** (EB Garamond) is for the Wallpaper
 page's LOVELESS plates. The LOVELESS and Slytherin themes make it the font for
 everything by setting `--font-sans` to it. **`--font-display`** is for headings
 (`h1`–`h3`): the same as `--font-sans` except in Cherry Blossom (EB Garamond) and
-Slytherin and Gryffindor, where it's **Cinzel** 600 (carved Roman capitals; OFL, cut down to Latin in
+the four houses, where it's **Cinzel** 600 (carved Roman capitals; OFL, cut down to Latin in
 `wallpaper-files/fonts/`). Sketchbook sets `--font-sans` to **Patrick Hand**
 (handwriting, OFL, the same folder).
 

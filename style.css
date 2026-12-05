@@ -234,6 +234,14 @@ section p {
   --group-colour: #d0473a;
 }
 
+:root[data-skin="hufflepuff"] .card-group--lan {
+  --group-colour: #7a5200;
+}
+
+:root[data-skin="ravenclaw"] .card-group--lan {
+  --group-colour: #4a7bc8;
+}
+
 :root[data-skin="empire"] .card-group--lan {
   --group-colour: #e0303f;
 }

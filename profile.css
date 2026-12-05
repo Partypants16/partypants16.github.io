@@ -135,6 +135,20 @@ footer {
     border-bottom: 2px solid var(--text);
 }
 
+/* Hufflepuff theme (tokens.css): black with a yellow edge */
+:root[data-skin="hufflepuff"] .profile-header {
+    background: linear-gradient(135deg, #1c1810 0%, #3a2e10 100%);
+    color: var(--chrome-text);
+    border-bottom: 3px solid var(--accent-line);
+}
+
+/* Ravenclaw theme (tokens.css): night blue with a bronze edge */
+:root[data-skin="ravenclaw"] .profile-header {
+    background: linear-gradient(135deg, #060b16 0%, #1f4fa0 100%);
+    color: var(--chrome-text);
+    border-bottom: 1px solid var(--accent-line);
+}
+
 /* Empire theme (tokens.css): black with the red line */
 :root[data-skin="empire"] .profile-header {
     background: linear-gradient(135deg, #000000 0%, #161b24 100%);

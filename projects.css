@@ -39,6 +39,14 @@ main.projects {
   --pj-tint: hsl(var(--hue, 42) 75% 62%);
 }
 
+:root[data-skin="hufflepuff"] main.projects {
+  --pj-tint: hsl(var(--hue, 40) 90% 28%);
+}
+
+:root[data-skin="ravenclaw"] main.projects {
+  --pj-tint: hsl(var(--hue, 28) 60% 64%);
+}
+
 :root[data-skin="empire"] main.projects {
   --pj-tint: hsl(var(--hue, 354) 85% 66%);
 }

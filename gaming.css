@@ -248,6 +248,14 @@ h1 {
     background: #d0473a;
 }
 
+:root[data-skin="hufflepuff"] .badge--lan {
+    background: #7a5200;
+}
+
+:root[data-skin="ravenclaw"] .badge--lan {
+    background: #4a7bc8;
+}
+
 :root[data-skin="empire"] .badge--lan {
     background: #e0303f;
 }

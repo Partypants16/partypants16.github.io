@@ -23,7 +23,7 @@ Some tabs under Projects (Memory, To do, Encyclopedia) only work on my home netw
 
 ## Features
 
-- **Settings panel** (the gear in the top bar): light or dark, or a themed look: **LOVELESS** (an old hand-bound book), **Slytherin** (green and silver), **Gryffindor** (scarlet and gold), **Cherry Blossom** (baby pink and white), **Sketchbook** (a doodled notebook) or **Empire** (black, red and blue), accent colour, a wallpaper behind every page, language, page transitions and keyboard shortcuts, all saved in your browser.
+- **Settings panel** (the gear in the top bar): light or dark, or a themed look: **LOVELESS** (an old hand-bound book), **Gryffindor** (scarlet and gold), **Slytherin** (green and silver), **Hufflepuff** (yellow and black), **Ravenclaw** (blue and bronze), **Cherry Blossom** (baby pink and white), **Sketchbook** (a doodled notebook) or **Empire** (black, red and blue), accent colour, a wallpaper behind every page, language, page transitions and keyboard shortcuts, all saved in your browser.
 - **Hinglish mode**: the whole site can switch between English and Hinglish.
 - **Page transitions** in four levels: Off, Subtle (default), Full and Extreme.
 - Works on phones down to 360px wide.

@@ -44,15 +44,16 @@ function removeSetting(key) {
 // <html data-theme="dark"> for dark, no attribute for light: pages and scripts only ever ask
 // "is it dark?". A themed look (a "skin", since 2026-12-05) sits on top of one of those as
 // <html data-skin="…">, and its tokens are in tokens.css: LOVELESS (the site as an old
-// hand-bound book, 2026-12-04), Cherry Blossom (baby pink and white) and Sketchbook (a doodled
-// notebook) on light; Slytherin (green and silver), Gryffindor (scarlet and gold) and Empire
-// (black, red and blue) on dark (all 2026-12-05).
+// hand-bound book, 2026-12-04), Hufflepuff (yellow and black), Cherry Blossom (baby pink and white)
+// and Sketchbook (a doodled notebook) on light; Gryffindor (scarlet and gold), Slytherin (green and
+// silver), Ravenclaw (blue and bronze) and Empire (black, red and blue) on dark (all 2026-12-05).
 // So a skin gets the pages' light or dark rules and only changes the tokens.
 // A new skin: its tokens in tokens.css, a line here, an option in buildAppearance.
 
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 // skin -> the theme it sits on
-const SKINS = { loveless: "light", slytherin: "dark", gryffindor: "dark", blossom: "light", sketch: "light", empire: "dark" };
+const SKINS = { loveless: "light", gryffindor: "dark", slytherin: "dark", hufflepuff: "light", ravenclaw: "dark",
+  blossom: "light", sketch: "light", empire: "dark" };
 const THEMES = ["light", "dark", ...Object.keys(SKINS)];
 
 function themeSetting() {
@@ -324,8 +325,9 @@ function buildAppearance() {
       // No Auto button since 2026-12-05 (Parth): a first visit still follows the device,
       // and the row shows whichever theme is on screen.
       options: [{ key: "light", label: "Light" }, { key: "dark", label: "Dark" },
-        { key: "loveless", label: "LOVELESS" }, { key: "slytherin", label: "Slytherin" },
-        { key: "gryffindor", label: "Gryffindor" }, { key: "blossom", label: "Cherry Blossom" },
+        { key: "loveless", label: "LOVELESS" }, { key: "gryffindor", label: "Gryffindor" },
+        { key: "slytherin", label: "Slytherin" }, { key: "hufflepuff", label: "Hufflepuff" },
+        { key: "ravenclaw", label: "Ravenclaw" }, { key: "blossom", label: "Cherry Blossom" },
         { key: "sketch", label: "Sketchbook" }, { key: "empire", label: "Empire" }],
       wide: true,
       get: () => themeFor(themeSetting()),

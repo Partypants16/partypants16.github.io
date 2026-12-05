@@ -42,6 +42,16 @@
   --settings-accent: var(--accent);
 }
 
+:root[data-skin="ravenclaw"] {
+  --settings-bg: #111b2e; /* design-ok: the Ravenclaw card colour, solid */
+  --settings-switch-off: #34496f;
+  --settings-accent: var(--accent);
+}
+
+:root[data-skin="hufflepuff"] {
+  --settings-bg: #fffaee; /* design-ok: the Hufflepuff card colour, solid */
+}
+
 :root[data-skin="empire"] {
   --settings-bg: #101218; /* design-ok: the Empire card colour, solid */
   --settings-switch-off: #2f3846;
@@ -876,6 +886,10 @@ html[data-backdrop][data-skin="gryffindor"] {
   --card-bg: rgba(42, 18, 18, 0.82); /* design-ok: see-through Gryffindor cards over a wallpaper */
 }
 
+html[data-backdrop][data-skin="ravenclaw"] {
+  --card-bg: rgba(17, 27, 46, 0.82); /* design-ok: see-through Ravenclaw cards over a wallpaper */
+}
+
 html[data-backdrop][data-skin="empire"] {
   --card-bg: rgba(16, 18, 24, 0.82); /* design-ok: see-through Empire cards over a wallpaper */
 }
@@ -890,6 +904,14 @@ html[data-backdrop][data-skin="slytherin"] {
 
 :root[data-skin="gryffindor"] .site-wallpaper::after {
   background: rgba(26, 11, 11, 0.55); /* design-ok: the wash in Gryffindor's own colour */
+}
+
+:root[data-skin="hufflepuff"] .site-wallpaper::after {
+  background: rgba(246, 237, 211, 0.74); /* design-ok: the wash in Hufflepuff's own colour */
+}
+
+:root[data-skin="ravenclaw"] .site-wallpaper::after {
+  background: rgba(10, 17, 32, 0.55); /* design-ok: the wash in Ravenclaw's own colour */
 }
 
 :root[data-skin="empire"] .site-wallpaper::after {

@@ -37,6 +37,8 @@ const HINGLISH = {
     "Auto follows your device's light or dark setting.": "Auto mein aapke device ki light ya dark setting follow hoti hai.",
     "Until you pick one, the site follows your device's light or dark setting.": "Jab tak aap koi nahi chunte, site aapke device ki light ya dark setting follow karti hai.",
     "Gryffindor": "Gryffindor",
+    "Hufflepuff": "Hufflepuff",
+    "Ravenclaw": "Ravenclaw",
     "Sketchbook": "Sketchbook",
     "Empire": "Empire",
     "Cherry Blossom": "Cherry Blossom",
