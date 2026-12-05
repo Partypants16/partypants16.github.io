@@ -1,4 +1,7 @@
-// Checkpoint Journal demo (checkpoint-journal.html): draws data/checkpoint-journal-demo.json.
+// Checkpoint Journal demo: draws data/checkpoint-journal-demo.json inside the project's story
+// (project.html?p=checkpoint-journal, since 2026-12-05; before that its own page, which now forwards
+// there). projects.js asks window.CheckpointDemo.sections() for the story's demo sections, then
+// calls start() once they're on the page.
 // That file and the frames in images/projects/checkpoint-journal/ are written by
 // ai/checkpoint-journal/eval/export_demo.py from journals made on the home server. Never hand-edit them.
 // The journal's own sentences, game names, video titles and creators are data: translate="no".
@@ -187,11 +190,50 @@
     facts(d);
   }
 
-  fetch("data/checkpoint-journal-demo.json", { cache: "no-cache" })
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(d => { $("cj-loading").hidden = true; show(d); })
-    .catch(() => { $("cj-loading").hidden = true; $("cj-error").hidden = false; });
+  function start() {
+    fetch("data/checkpoint-journal-demo.json", { cache: "no-cache" })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(d => {
+        $("cj-loading").hidden = true;
+        show(d);
+        // The demo pushes everything below it down, so a link to a later section lands short: jump again.
+        const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+      })
+      .catch(() => { $("cj-loading").hidden = true; $("cj-error").hidden = false; });
+  }
 
-  const year = $("year");
-  if (year) year.textContent = new Date().getFullYear();
+  function block(html) {
+    const node = el("div", "cj");
+    node.innerHTML = html;
+    return node;
+  }
+
+  // The story's demo sections, as projects.js draws sections: [id, jump-bar label, heading, lead, content].
+  function sections() {
+    return [
+      ["how-it-works", "How it works", "How it works", "From a stream to a journal, overnight, on the home server.", () => block(
+        '<ol class="cj-steps">' +
+        '<li class="cj-step"><span class="cj-step-icon" aria-hidden="true">🎮</span><b>Recording</b><span>I stream from the PS5 to Twitch. The server notices when a stream ends and downloads it.</span></li>' +
+        '<li class="cj-step"><span class="cj-step-icon" aria-hidden="true">👂</span><b>Listen and read</b><span>Speech-to-text writes down the dialogue, and text recognition reads subtitles, place names, objectives and boss names off the screen.</span></li>' +
+        '<li class="cj-step"><span class="cj-step-icon" aria-hidden="true">📝</span><b>Notes</b><span>A small local model takes notes on every five minutes. Each note has to point at what was heard or seen, or it&#39;s thrown away.</span></li>' +
+        '<li class="cj-step"><span class="cj-step-icon" aria-hidden="true">📓</span><b>Journal</b><span>The notes become a recap, highlights spread over the session, and where I stopped, with the last lines said word for word. Then the video is deleted.</span></li>' +
+        '</ol>')],
+      ["demo", "Demo", "Demo journals", "The journals below are a demo on other people's public no-commentary playthroughs, with credit and a link to each one. My own journals stay on the home Wi-Fi.", () => block(
+        '<div class="cj-tabs" id="cj-tabs" role="tablist" aria-label="Demo journals" hidden></div>' +
+        '<div id="cj-journal" aria-live="polite"></div>' +
+        '<p class="pj-empty" id="cj-loading">Loading the demo…</p>' +
+        '<p class="pj-empty" id="cj-error" hidden>Couldn&#39;t load the demo. Try again later.</p>')],
+      ["test-results", "Test results", "How good is it?", "I wrote an answer key for each test video (the key moments and where the player really stopped), then marked every sentence the journal wrote as true or false. These are the scores from the first full-length run and from the latest one, on the same games, and from games it never saw while I tuned it.", () => block(
+        '<div id="cj-score-section" hidden>' +
+        '<div class="cj-table-wrap"><table class="cj-table" id="cj-table"></table></div>' +
+        '<p class="cj-note" id="cj-games"></p>' +
+        '<p class="cj-note" id="cj-honest"></p>' +
+        '</div>')],
+      ["on-the-server", "The server", "On the home server", "What a session costs the server, from the real runs.", () => block(
+        '<div id="cj-box-section" hidden><ul class="cj-facts" id="cj-facts"></ul></div>')]
+    ];
+  }
+
+  window.CheckpointDemo = { sections, start };
 })();

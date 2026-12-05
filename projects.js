@@ -346,6 +346,9 @@
     if ((p.photos || []).length) {
       sections.push(["photos", "Photos", "Photos", "What it actually looks like.", () => photos(p.photos)]);
     }
+    // A live demo inside the story (`demo` in projects-data.js): its sections come from its own script.
+    const demo = p.demo === "checkpoint-journal" ? window.CheckpointDemo : null;
+    if (demo) sections.push(...demo.sections());
     if ((p.evolution || []).length) {
       sections.push(["journey", "Journey", "The journey", "How the idea turned into what it is now.", () => journey(p)]);
     }
@@ -395,6 +398,7 @@
     });
 
     root.append(storyEnd(p));
+    if (demo) demo.start();
     watchSections(nav, sections.map(s => s[0]));
     const match = location.hash.match(/^#e-(.+)$/);
     if (match) requestAnimationFrame(() => showEvent(decodeURIComponent(match[1])));

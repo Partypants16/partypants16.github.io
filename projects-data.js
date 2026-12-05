@@ -1,7 +1,7 @@
 // The projects shown on projects.html and project.html (projects.js draws them).
 //
-// The ten stories (PAT-AI, Claire, Apex Dash, LOVELESS book, Sonic laptop,
-// Parth's Palace, PrintPlace, NovaDiagnostics, SkyWardrobe, Sonic) are simplified versions of their
+// The eleven stories (PAT-AI, Claire, Apex Dash, LOVELESS book, Sonic laptop,
+// Parth's Palace, PrintPlace, NovaDiagnostics, SkyWardrobe, Sonic, Checkpoint Journal) are simplified versions of their
 // real history (git, session logs and project docs). Parth approved the layout on 2026-10-22, so `sample`
 // is off; setting it to true brings back the "Sample data" note and badges.
 // Later this file will be generated from the project history files (see the
@@ -32,6 +32,9 @@
 //   green Play button. Optional `sequels` (only with `showcase`): [{ name,
 //   tagline, summary, status, started, updated, technologies, claudeProject,
 //   focus, showcase }], each drawn as a second store page before the journey.
+//   Optional `demo` (since 2026-12-05): "checkpoint-journal" puts the live demo
+//   (how it works, demo journals, scores, the server; checkpoint-journal.js) in
+//   the story, before the journey.
 //
 // Event fields: id, date, type (milestone | decision | experiment | problem |
 //   deadend | refactor | direction | release | pause | resume), title, summary,
@@ -2186,18 +2189,249 @@ const PROJECTS_DATA = {
       ]
     },
     {
-      slug: "gaming-archive",
+      slug: "checkpoint-journal",
       name: "Checkpoint Journal",
       icon: "📓",
       hue: 120,
-      tagline: "My PS5 streams, turned into a gaming journal overnight by the home server: a recap, highlights and where I stopped. Demo on public playthroughs on the Games page.",
-      status: "building",
+      tagline: "My PS5 streams, turned into a gaming journal overnight by my home server: a recap, highlights with screenshots and exactly where I stopped.",
+      summary: "After I stream a game, my home server watches the recording overnight and writes a journal: what happened, the big moments with screenshots, and where I stopped, with the last lines said quoted word for word. Everything runs on the server itself with small local models, and nothing is sent to an AI service. Below is a demo on other people's public playthroughs; my own journals stay on the home Wi-Fi.",
+      status: "usable",
+      featured: true,
       kind: "Personal",
       categories: ["AI", "Gaming"],
       started: "2026-10-21",
-      technologies: ["Python", "faster-whisper", "RapidOCR", "Ollama"],
+      technologies: ["Python", "faster-whisper", "RapidOCR", "Ollama", "yt-dlp", "SQLite", "systemd"],
       repo: null,
-      claudeProject: "Gaming Archive"
+      claudeProject: "Checkpoint Journal",
+      commits: 12,
+      sessions: 2,
+      demo: "checkpoint-journal",
+
+      evolution: [
+        { label: "The idea", text: "Stream from the PS5, and let the home server write down what happened while I sleep, so I always know where I stopped." },
+        { label: "First build", text: "A plan and benchmark scripts for speech-to-text, screen reading and a small model, tested on a made-up clip. Then it sat parked for six weeks." },
+        { label: "What got in the way", text: "The server is an old laptop with 8 GB of RAM that already runs everything else, and the small model invents things and mixes up who said what." },
+        { label: "Change of direction", text: "Quality had to come from the pipeline, not a bigger model: every note must point at what was heard or seen, highlights are picked in code, and the ending is quoted, not guessed." },
+        { label: "Now", text: "Running on the server every 10 minutes and watching my Twitch channel. About two thirds of what it writes is true on the games it was tuned on, and 41% on a game it never saw." }
+      ],
+
+      events: [
+        {
+          id: "the-plan",
+          date: "2026-10-21",
+          type: "milestone",
+          title: "Where it started: a gameplay summariser for the home server",
+          summary: "My own concept doc: PS5 to Twitch, then the server listens, reads the screen and takes notes overnight, and keeps a history of every session.",
+          context: "I wanted to come back to a game after a week and know what happened last time and where I stopped, without spoilers from the internet. The server already runs my other home services, so it had to fit around them.",
+          outcome: "A phased plan and a set of benchmark scripts (speech-to-text, screen text, a small model writing notes that must cite their evidence), tested on a fake clip.",
+          sources: [
+            { type: "claude", ref: "2026-10-21-sonic-gaming-archive-plan", label: "Plan and benchmark scripts" }
+          ]
+        },
+        {
+          id: "twitch-public",
+          date: "2026-10-21",
+          type: "decision",
+          key: true,
+          title: "Stream to Twitch, in public",
+          summary: "The recordings come from Twitch, even though Twitch streams are always public.",
+          context: "My concept doc said the recordings would stay private. Twitch has no private streams, and past broadcasts stay up for 7 days on a normal account.",
+          options: [
+            { text: "Twitch, public streams", chosen: true, note: "The PS5 streams to it directly, and the server only needs the channel name to download." },
+            { text: "YouTube unlisted or private", chosen: false, note: "Private, but automatic downloads from YouTube break more often." }
+          ],
+          why: "I'm fine with the stream and the 7-day recording being public. Deleting the recording on Twitch after the journal is made stays an option, off for now.",
+          outcome: "The server finds my past broadcasts with yt-dlp alone: no Twitch app, keys or login.",
+          sources: [
+            { type: "claude", ref: "2026-10-21-sonic-gaming-archive-plan", label: "Plan and benchmark scripts" }
+          ]
+        },
+        {
+          id: "no-mic",
+          date: "2026-10-21",
+          type: "decision",
+          title: "Mic and party chat off, always",
+          summary: "The only sound on the recording is the game itself.",
+          context: "Party chat would put friends' voices on a public stream and in the journal, and talking in Hinglish would rule out the English speech models.",
+          why: "With only the game's audio, the small English speech models are enough, and nobody else ends up in my journal.",
+          outcome: "It's on my checklist before every stream. A later test on someone else's stream, where the streamer talks over the game, showed why: that journal was poor.",
+          sources: [
+            { type: "claude", ref: "2026-10-21-sonic-gaming-archive-plan", label: "Plan and benchmark scripts" }
+          ]
+        },
+        {
+          id: "parked",
+          date: "2026-10-21",
+          type: "pause",
+          title: "Parked before anything was installed",
+          summary: "The plan and scripts were ready, but I put it aside to come back to later.",
+          outcome: "Nothing went on the server. It came back six weeks later under a new name.",
+          sources: [
+            { type: "claude", ref: "2026-10-21-sonic-gaming-archive-plan", label: "Plan and benchmark scripts" }
+          ]
+        },
+        {
+          id: "back-on",
+          date: "2026-12-04",
+          type: "resume",
+          title: "Back on, as Checkpoint Journal",
+          summary: "Renamed from the SONIC Gaming Archive, and this time the goal was a finished thing: ready on the server, tested, and a journal I'd actually want to read.",
+          context: "I asked for it to be ready on the home server: I give it my Twitch channel, stream, and get a journal of my own play. All the testing happens on the server, and the demo goes on my website.",
+          outcome: "A plan in eight phases: server setup, test videos with answer keys, a quality loop with a scorecard, automation, the archive page, the public demo and a handover checklist.",
+          sources: [
+            { type: "git", ref: "b3f2889", label: "Box pipeline, Twitch worker, archive page" },
+            { type: "claude", ref: "2026-12-04-checkpoint-journal-box-build", label: "Ready on the box" }
+          ]
+        },
+        {
+          id: "ram-floor",
+          date: "2026-12-04",
+          type: "decision",
+          key: true,
+          title: "Only the home server, with 1.5 GB of RAM always free",
+          summary: "No gaming laptop and no cloud: it runs on the server, and never squeezes my other services.",
+          context: "The server is an old laptop with about 8 GB of RAM, running my photo library, meal planner, music and more. My gaming laptop has a real GPU, but it isn't always on.",
+          options: [
+            { text: "Use the gaming laptop's GPU", chosen: false, note: "Much faster, but it's off half the time, so journals would wait." },
+            { text: "Send it to a cloud AI", chosen: false, note: "Better writing, but my play sessions would leave the house." },
+            { text: "The home server, small models, a hard RAM floor", chosen: true, note: "Slow overnight is fine, as long as nothing else suffers." }
+          ],
+          why: "I said more than 1 GB had to stay free; 1.5 GB gives a margin. A guard checks free memory before every heavy step and waits if it's too low.",
+          outcome: "Quality had to come from the pipeline, not from a bigger model. A 2.5-hour session takes about 2 hours to process, with at least 2.6 GB free the whole time.",
+          sources: [
+            { type: "claude", ref: "2026-12-04-checkpoint-journal-box-build", label: "Ready on the box" }
+          ]
+        },
+        {
+          id: "answer-keys",
+          date: "2026-12-04",
+          type: "decision",
+          title: "Test on public playthroughs, with answer keys",
+          summary: "Five no-commentary PS5 playthroughs from YouTube, each with an answer key: the key moments and where the player really stopped.",
+          context: "I hadn't streamed anything yet, and I didn't want to judge it by feel.",
+          why: "Every sentence a journal writes gets marked true or false against the key, so each change shows up as a number. One video (Spider-Man: Miles Morales) was held back and never used for tuning, so the final score isn't flattering.",
+          outcome: "God of War Ragnarök, FF7 Rebirth and Jedi: Survivor for tuning, Spider-Man as the unseen check. Only story and action games: racing, sports and platformers aren't the target.",
+          sources: [
+            { type: "claude", ref: "2026-12-04-checkpoint-journal-box-build", label: "Ready on the box" }
+          ]
+        },
+        {
+          id: "bigger-model",
+          date: "2026-12-05",
+          type: "experiment",
+          title: "Tried a bigger model, and it broke the RAM floor",
+          summary: "A 4-billion-parameter model instead of the 1.7b one, on the same 24-minute clip.",
+          context: "The small model keeps adding its own interpretation and mixing up who said what. On paper the bigger one fitted, with 1.8 GB to spare.",
+          why: "If it wrote much better journals, a tighter fit might be worth it.",
+          outcome: "65% true, and it got where I stopped right, but it took 2.4 times as long and free RAM fell to 1.26 GB, below the floor. It was removed from the server; the 1.7b model stays.",
+          lesson: "On a shared machine, the limit is the other services, not the benchmark.",
+          sources: [
+            { type: "git", ref: "8b65ae9", label: "Rounds 5-7: 4b ruled out" },
+            { type: "claude", ref: "2026-12-04-checkpoint-journal-box-build", label: "Ready on the box" }
+          ]
+        },
+        {
+          id: "quote-the-ending",
+          date: "2026-12-05",
+          type: "decision",
+          key: true,
+          title: "Quote the last lines instead of guessing where I stopped",
+          summary: "\"Where you stopped\" shows the last lines said, word for word, and \"next\" is only an objective the game itself showed on screen.",
+          context: "Where I stopped is the whole point of the journal, and the small model's own sentence about it was unreliable. Its guess at the next goal was wrong in 4 of 6 rounds.",
+          options: [
+            { text: "Keep asking the model to write it", chosen: false, note: "Reads nicely, but too often wrong." },
+            { text: "Quote the ending and the game's own objective", chosen: true, note: "Less polished, but always checkable." }
+          ],
+          why: "No next step beats a wrong one. A quote can be checked against the game; a guess can't.",
+          outcome: "In the next round the last quote was exactly the answer key's final moment, and \"where you stopped\" was right in every full-length run after that on the tuned games.",
+          sources: [
+            { type: "git", ref: "8b65ae9", label: "Last words verbatim, next goal from the screen" },
+            { type: "claude", ref: "2026-12-04-checkpoint-journal-box-build", label: "Ready on the box" }
+          ]
+        },
+        {
+          id: "cache-breach",
+          date: "2026-12-05",
+          type: "problem",
+          title: "The RAM floor broke in the first full-length run",
+          summary: "On an hour-long session, free memory sat at 1.14 GB for about 7 minutes.",
+          context: "The model server keeps a cache of earlier prompts in memory, and it grew with every call. The guard only checked once, before the stage started.",
+          why: "The floor is the one rule that protects everything else on the server, so the runs were stopped at once.",
+          outcome: "Free memory is now checked before every model call; near the floor the model is unloaded (which clears the cache) and the job waits. It's also unloaded every two calls. After the fix the lowest free memory in a full run was 2.9 GB.",
+          sources: [
+            { type: "git", ref: "c67c9b3", label: "Check before every model call" },
+            { type: "claude", ref: "2026-12-04-checkpoint-journal-box-build", label: "Ready on the box" }
+          ]
+        },
+        {
+          id: "filters",
+          date: "2026-12-05",
+          type: "refactor",
+          title: "Grading every sentence, and filtering what's made up",
+          summary: "Each full run was graded line by line, and each kind of mistake got a rule in code.",
+          context: "The model gave unlabelled lines to whoever was named most (\"Atreus says…\"), turned a speech loop into a highlight, read shop menus and HUD text as story, and took misheard words for places.",
+          why: "The model can't be fixed, but what it's allowed to say can.",
+          outcome: "Heard speech never gets a speaker, places must be the game's own area banner on screen, highlights skip menus and single misheard lines, and spare highlights go where the journal is thinnest. On the two hour-long tuned games, true went from 46% to 67% and junk from 26% to 16%.",
+          sources: [
+            { type: "git", ref: "c7dd908", label: "Full-length fixes from God of War" },
+            { type: "git", ref: "87bfd2c", label: "Round f4" },
+            { type: "claude", ref: "2026-12-04-checkpoint-journal-box-build", label: "Ready on the box" }
+          ]
+        },
+        {
+          id: "stop-tuning",
+          date: "2026-12-05",
+          type: "decision",
+          title: "Stop tuning, and keep the unseen score honest",
+          summary: "Each new rule fixed one or two lines and moved the mistakes somewhere else, so tuning stopped. The held-back game was run once, and nothing was changed after seeing it.",
+          context: "What's left is the small model itself: it gets who-said-what backwards, reads a dialogue choice as a speaker, writes a vague recap and misses story that's only shown, not said.",
+          why: "More rules would have been noise, and tuning on the held-back game would make its score meaningless.",
+          outcome: "41% true on Spider-Man, a game it never saw: below the target, and said plainly on this page. It did quote the real last two lines.",
+          sources: [
+            { type: "git", ref: "857f843", label: "Final scores" },
+            { type: "claude", ref: "2026-12-04-checkpoint-journal-box-build", label: "Ready on the box" }
+          ]
+        },
+        {
+          id: "on-the-server",
+          date: "2026-12-05",
+          type: "release",
+          title: "Running on the home server, with a public demo",
+          summary: "A timer every 10 minutes checks Twitch, downloads new broadcasts, writes the journal, deletes the video and updates the archive page.",
+          context: "Tested end to end on someone else's public 4-hour stream: the worker was killed halfway and restarted, and it carried on without redoing the transcript.",
+          outcome: "The archive page runs on the home Wi-Fi only. The demo, on two public playthroughs with credit and links, went on the Games page.",
+          sources: [
+            { type: "git", ref: "3c2ac56", label: "README for the box" },
+            { type: "claude", ref: "2026-12-04-checkpoint-journal-box-build", label: "Ready on the box" }
+          ]
+        },
+        {
+          id: "watching",
+          date: "2026-12-05",
+          type: "milestone",
+          title: "Watching my channel",
+          summary: "My Twitch channel is set, and every broadcast from now on becomes a journal.",
+          outcome: "No saved broadcasts yet: the next stream I play will be the first real journal.",
+          sources: [
+            { type: "git", ref: "2a9e884", label: "Watching my channel" },
+            { type: "claude", ref: "2026-12-04-checkpoint-journal-box-build", label: "Ready on the box" }
+          ]
+        }
+      ],
+
+      lessons: [
+        { title: "Make it checkable", text: "Every sentence points at what was heard or seen, and the ending is quoted. When it's wrong, I can see why." },
+        { title: "Measure it, don't feel it", text: "Answer keys and a held-back game turned \"seems better\" into a number, and kept that number honest." },
+        { title: "Share the machine politely", text: "A hard RAM floor ruled out the bigger model, and that pushed the quality work into the pipeline, where it belonged." },
+        { title: "Know when to stop", text: "When each new rule only moved the mistakes around, tuning was done." }
+      ],
+
+      focus: "Streaming for real: the next broadcast becomes the first journal of my own play.",
+      next: [
+        "Turn on Store past broadcasts on Twitch, keep mic and party chat off, and stream",
+        "Read the first real journal and see what it gets wrong on my own play",
+        "A bigger model if the server ever gets more memory: that's the clear way past 41% on new games"
+      ]
     },
     {
       slug: "apex-dash",
