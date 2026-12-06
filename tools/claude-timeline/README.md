@@ -165,14 +165,19 @@ that isn't on the lists) still shows up, using its heading, with a
 ## The Eunomia page
 
 `eunomia.html` (since 2026-11-01) shows what Claude and Codex have saved in
-Eunomia, the shared memory on the laptop (`parth_project/_workspace/eunomia/`).
-Eunomia only listens on the laptop, so the page reads a **snapshot**:
+Eunomia, the shared memory (on the box since 2026-12-05, behind a gate that
+answers only the two laptops). The page reads a **snapshot**:
 `python _workspace/eunomia/scripts/eunomia.py snapshot` (from the workspace
-root, with Eunomia running) writes `.cache/eunomia.json`, and the next build
+root) writes `.cache/eunomia.json`, and the next build
 copies it to `dist/eunomia-data.json`. The page says when it was taken and
 warns once it's over 7 days old. `deploy.py` takes a new snapshot first when
 the last one is more than a day old (Parth, 2026-11-01), so every session
 close keeps it fresh. If Eunomia is down, it warns and deploys the old one.
+The snapshot works on the dev laptop (through the gate) and on the box (its
+own loopback, since 2026-12-06: before that a deploy from the box's clone was
+refused by the gate and blanked the page). On a machine that can take none
+and has none (LEGION has no ops token; `.cache/` is git-ignored), the deploy
+carries over the snapshot the box serves now instead of deploying without one.
 
 - **What's in it:** every memory in the 16 vaults listed in
   `workspace-map.yaml` (never Personal or the `zz-backup-canary` test vault),
