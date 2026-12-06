@@ -19,7 +19,7 @@
 // Project fields:
 //   slug, name, icon (emoji), hue (0-360, the project's colour), tagline,
 //   summary, status (idea | planning | building | usable | improving | paused |
-//   complete | archived), featured, kind, categories, started (YYYY-MM-DD),
+//   complete | archived; "usable" shows no tag on the cards since 2026-12-06), featured, kind, categories, started (YYYY-MM-DD),
 //   technologies, repo ({ name, private } or null; a private one can leave out
 //   its name), claudeProject (its name on the Claude page, or null). A project
 //   with `events` gets a full story page; the others are rows in the archive.

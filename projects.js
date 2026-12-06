@@ -142,10 +142,14 @@
     return node;
   }
 
-  function stagePill(p) {
+  // The card's tag. No "Usable" tag since 2026-12-06 (Parth): nearly every active project is
+  // usable, so it said nothing. Sections, filters and the story's progress bar still use it.
+  const HIDDEN_TAGS = ["usable"];
+  function stagePills(p) {
+    if (HIDDEN_TAGS.includes(p.status)) return [];
     const pill = el("span", "stage-pill", stage(p)[0]);
     pill.dataset.stageGroup = stage(p)[1];
-    return pill;
+    return [pill];
   }
 
   function tagList(items) {
@@ -224,7 +228,7 @@
 
     const body = el("div", "feature-body");
     const top = el("div", "feature-top");
-    top.append(stagePill(p));
+    top.append(...stagePills(p));
     if (DATA.sample) top.append(el("span", "sample-badge", "Sample"));
     body.append(top, data("h3", "", p.name), data("p", "feature-tagline", p.tagline));
 
@@ -340,7 +344,7 @@
 
     const body = el("div", "feature-body");
     const top = el("div", "feature-top");
-    top.append(stagePill(p));
+    top.append(...stagePills(p));
     body.append(top, data("h3", "", p.name), data("p", "feature-tagline", p.tagline), tagList(p.categories));
 
     if (story || repo) {

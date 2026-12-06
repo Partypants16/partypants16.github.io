@@ -679,6 +679,11 @@ a.pj-btn:hover {
   padding: 1.25rem 1.4rem 1.4rem;
 }
 
+/* No tag to show (Usable, since 2026-12-06): no empty row either */
+.feature-top:empty {
+  display: none;
+}
+
 .feature-top {
   display: flex;
   flex-wrap: wrap;
