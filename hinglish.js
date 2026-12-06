@@ -1295,6 +1295,7 @@ const HINGLISH = {
     "My PS5 streams, turned into a gaming journal overnight by my home server: a recap, highlights with screenshots and where I stopped. See the demo on public playthroughs.": "Mere PS5 streams, jinhe mera home server raat bhar mein gaming journal bana deta hai: recap, screenshots ke saath highlights aur main kahan ruka. Public playthroughs pe demo dekho.",
     "My own gaming journals: every stream I play, written up overnight with where I stopped and what's next. They're about me, so they stay on the home Wi-Fi.": "Mere apne gaming journals: jo bhi stream main khelta hoon, raat bhar mein likha hua, main kahan ruka aur aage kya hai. Yeh mere baare mein hain, isliye ghar ke Wi-Fi pe hi rehte hain.",
     "My gaming journal": "Mera gaming journal",
+    "Gaming Projects": "Gaming wale projects",
     "My PS5 streams, written up overnight by my home server: a recap, the big moments and exactly where I stopped.": "Meri PS5 streams, raat bhar mein mere home server ne likh di: ek recap, bade moments aur main theek kahan ruka.",
     "How it works, with a demo and test results": "Yeh kaise kaam karta hai, demo aur test results ke saath",
     "My journals": "Mere journals",
