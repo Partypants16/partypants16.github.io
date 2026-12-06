@@ -58,7 +58,7 @@
     ["Sonic Apex Dash", BOX + ":8110", "Games", "racer ring racers", true],
     ["Scan Runner", BOX + ":8113", "Games", "unity runner scan", true],
     ["Checkpoint Journal", SITE + "project.html?p=checkpoint-journal", "Pages", "gaming journal story demo test results ps5 twitch"],
-    ["My gaming journal", BOX + ":8114", "Games", "checkpoint journal sessions where stopped", true],
+    ["My gaming journal", SITE + "journal.html", "Games", "checkpoint journal sessions where stopped", true],
     ["itch.io", "https://partypants16.itch.io/", "Games", "itch profile"],
     ["Twitch", "https://www.twitch.tv/partypants16", "Games", "twitch streams live ps5 partypants16"],
     ["Immich", "http://192.168.212.160:2283/", "Home Lab", "photos pictures family library", true],
