@@ -1,10 +1,12 @@
 // The home page (index.html) as an interactive diagram, since 2026-11-21.
 //
 // A centre node (the Palace, with Melbourne's live clock and weather) wired to nodes for the rest of
-// the site. Click a node for a detail panel; on a computer, drag nodes around and the wires follow.
+// the site that the top bar doesn't already cover (Play, Watch & Listen, Home Lab and Projects were
+// nodes until 2026-12-06; they're top-bar links). Click a node for a detail panel; on a computer, drag nodes
+// around and the wires follow.
 // Data: Melbourne weather from OpenWeatherMap, fetched by the home server and published to the
-// service-status gist as weather.json (the website can't hold an API key); home-service status from
-// the same gist; the next car shows from data/car-events.json. No LAN addresses on this page.
+// service-status gist as weather.json (the website can't hold an API key); the next car shows
+// from data/car-events.json. No LAN addresses on this page.
 (function () {
   const GIST = "https://gist.githubusercontent.com/Partypants16/bed5059789305f00ccb304cca1d13034/raw/";
   const TZ = "Australia/Melbourne";
@@ -22,7 +24,7 @@
   const isPhone = () => matchMedia("(max-width: 760px)").matches;
 
   // Each live source is undefined while loading, null if it couldn't be fetched, else its data.
-  const state = { weather: undefined, status: undefined, events: undefined };
+  const state = { weather: undefined, events: undefined };
   const WEATHER_STALE_MIN = 60;  // the home server sends it every 15 minutes
 
   // "5 min", "2 h", "3 days": how long ago an ISO time was (the Hinglish patterns translate the unit).
@@ -85,14 +87,6 @@
     const d = new Date(e.start + "T12:00:00");
     return d.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" });
   }
-  function statusSummary() {
-    const s = state.status;
-    if (!s) return null;  // still loading, or couldn't be fetched
-    const list = Object.entries(s.services || {});
-    const stale = Date.now() - new Date(s.checked_at) > ((s.heartbeat_minutes || 15) * 2 + 10) * 60000;
-    const up = list.filter(([, v]) => v.up).length;
-    return { list, up, total: list.length, stale, state: stale ? "unknown" : up === list.length ? "up" : "some-down" };
-  }
   function showSubtitles() {
     const ev = nextEvents(1)[0];
     const carSub = root.querySelector('[data-node="cars"] .hd-sub');
@@ -104,17 +98,6 @@
         : state.events === null ? t("Couldn't load car shows")
         : ev ? (onNow ? t("On now:") : t("Next:")) + " " + ev.name + (onNow ? "" : " · " + eventDate(ev))
         : t("No shows coming up");
-    }
-    const lab = statusSummary();
-    const labSub = root.querySelector('[data-node="homelab"] .hd-sub');
-    if (labSub) {
-      labSub.dataset.live = state.status === undefined ? "loading" : lab ? "ok" : "missing";
-      labSub.replaceChildren();
-      if (state.status === undefined) { labSub.textContent = t("Loading…"); return; }
-      const dot = document.createElement("span");
-      dot.className = "hd-dot";
-      dot.dataset.state = lab ? lab.state : "unknown";
-      labSub.append(dot, " " + (!lab ? t("Status unavailable") : lab.stale ? t("Home server not reporting") : lab.up + " / " + lab.total + " " + t("online")));
     }
   }
   function warn(text) { const p = para(text); p.className = "hd-warn"; return p; }
@@ -172,21 +155,6 @@
       }
       return out;
     },
-    play() {
-      return [para(t("My games, playable in the browser.")), links([
-        ["Apex Dash", "play/apex-dash/", t("Arcade racer")],
-        ["Apex Dash 3D Masters", "play/apex-dash-3d-masters/", t("The 3D sequel")],
-        [t("All games and platforms"), "gaming.html"],
-        ["itch.io", "https://partypants16.itch.io/"]
-      ])];
-    },
-    media() {
-      return [para(t("What I watch, what I listen to, and the wallpapers I made.")), links([
-        [t("Movies"), "movies.html", t("Lists and franchise trackers")],
-        [t("Music"), "music.html", t("Years of listening, in charts")],
-        ["Wallpaper", "wallpaper.html", t("Fifteen live wallpapers")]
-      ])];
-    },
     cars() {
       const out = [para(t("Car shows, meets and track days around Melbourne and Victoria."))];
       const list = nextEvents(3);
@@ -202,28 +170,6 @@
       out.push(links([[t("All car shows"), "car-events.html"]]));
       return out;
     },
-    homelab() {
-      const lab = statusSummary();
-      const out = [para(t("Everything running on the home server. It only opens on the home Wi-Fi."))];
-      if (state.status === undefined) out.push(warn(t("Loading…")));
-      else if (!lab) out.push(warn(t("Couldn't load the service status right now.")));
-      else if (lab.stale) out.push(warn(t("Last report " + since(state.status.checked_at) + " ago.")));
-      if (lab) {
-        const ul = document.createElement("ul"); ul.className = "hd-services";
-        lab.list.forEach(([id, v]) => {
-          const li = document.createElement("li");
-          const dot = document.createElement("span"); dot.className = "hd-dot"; dot.dataset.state = lab.stale ? "unknown" : v.up ? "up" : "some-down";
-          const name = document.createElement("span"); name.textContent = SERVICE_NAMES[id] || id; name.setAttribute("translate", "no");
-          li.append(dot, name); ul.appendChild(li);
-        });
-        out.push(ul);
-      }
-      out.push(links([[t("Open Home Lab"), "homelab.html"]]));
-      return out;
-    },
-    projects() {
-      return [para(t("The stories behind what I've built: the journey, the big calls and what I learned.")), links([[t("See my projects"), "projects.html"]])];
-    },
     scanviewer() {
       return [para(t("Open an STL file or a 3D scan and see it in full colour and light. Your file never leaves your device.")),
         para(t("Works with STL, GLB, PLY and USDZ files.")),
@@ -238,10 +184,6 @@
       return [para(t("Who I am, what I use and how to reach me.")), links([[t("Profile"), "profile.html"], ["GitHub", "https://github.com/Partypants16"]])];
     }
   };
-  const SERVICE_NAMES = { immich: "Immich", khane: "Khane", vikunja: "Vikunja", katha: "Katha Sankalp", skywardrobe: "SkyWardrobe",
-    staysafe: "StaySafe", navidrome: "Navidrome", crosspaste: "CrossPaste", searxng: "SearXNG", n8n: "n8n", netdata: "Netdata",
-    codeserver: "Code Server", apexdash: "Sonic Apex Dash", scanrunner: "Scan Runner", portfolio: "Portfolio", discordbot: "Discord bot" };
-
   let openNode = null;
   function openPanel(node) {
     const key = node.dataset.node;
@@ -277,8 +219,8 @@
   // ---------- Layout and wires ----------
   // Where each node sits, as a fraction of the stage (centre = hub). Dragging changes these.
   const SPOTS = {
-    play: [0.2, 0.15], media: [0.2, 0.38], cars: [0.2, 0.62], scanviewer: [0.2, 0.85],
-    homelab: [0.8, 0.15], projects: [0.8, 0.38], vibe: [0.8, 0.62], about: [0.8, 0.85]
+    cars: [0.17, 0.3], scanviewer: [0.17, 0.7],
+    vibe: [0.83, 0.3], about: [0.83, 0.7]
   };
   const pos = {};
   function place() {
@@ -402,8 +344,6 @@
   // A failed fetch leaves null, so each spot can say so instead of staying blank.
   getJSON(GIST + "weather.json?t=" + minute).then(w => { state.weather = w || null; }, () => { state.weather = null; })
     .finally(() => { showWeather(); refreshPanel(); });
-  getJSON(GIST + "status.json?t=" + minute).then(s => { state.status = s && s.checked_at ? s : null; }, () => { state.status = null; })
-    .finally(() => { showSubtitles(); refreshPanel(); });
   getJSON("data/car-events.json").then(d => { state.events = (d && d.events) || []; }, () => { state.events = null; })
     .finally(() => { showSubtitles(); refreshPanel(); });
   function refreshPanel() { if (openNode && panel.classList.contains("is-open")) panelBody.replaceChildren(...PANELS[openNode.dataset.node]()); }

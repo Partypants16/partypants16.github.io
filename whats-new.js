@@ -16,7 +16,7 @@
   const API = "https://api.github.com/repos/" + REPO + "/commits?per_page=60";
   const CACHE_KEY = "whats-new";
   const CACHE_MS = 30 * 60 * 1000;
-  const SHOW = 5;
+  const SHOW = 8;  // the column beside the map on a computer has room for eight
   const MAX_CHARS = 110;
 
   // Internal work: the home server's pages and tools, docs, design plumbing.

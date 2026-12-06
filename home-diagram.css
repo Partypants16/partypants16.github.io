@@ -59,7 +59,7 @@
   position: relative;
   width: 100%;
   height: calc(100svh - 72px);
-  min-height: 640px;
+  min-height: 560px;
 }
 
 .hd-wires {
@@ -244,11 +244,12 @@
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   transform: translateX(calc(100% + 24px));
-  transition: transform .28s ease;
+  visibility: hidden;  /* closed: out of view and out of the Tab order */
+  transition: transform .28s ease, visibility 0s .28s;
   z-index: 5;
 }
 
-.hd-panel.is-open { transform: none; }
+.hd-panel.is-open { transform: none; visibility: visible; transition: transform .28s ease; }
 
 .hd-panel-head {
   display: flex;
@@ -410,7 +411,8 @@
   }
 }
 
-/* ---------- What's new (below the map; whats-new.js fills it from GitHub's commit list) ---------- */
+/* ---------- What's new (whats-new.js fills it from GitHub's commit list): below the map on narrower
+   screens, beside it on a computer (see the dashboard rule after this block) ---------- */
 .hd-news {
   position: relative;
   padding: 0 var(--space-5) var(--space-6);
@@ -504,6 +506,52 @@ a.hd-news-text:hover .hd-news-label { border-color: var(--hd-wire-live); }
 @media (max-width: 760px) {
   .hd-news { padding: 0 16px 24px; }
   .hd-news-list li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ---------- Computer: one screen, like a dashboard (2026-12-06) ----------
+   The map on the left, What's new in a column on the right, both the height of the window, so
+   nothing needs scrolling. The column keeps its space while the commits load, so the map
+   doesn't jump; a long list scrolls inside the card. */
+@media (min-width: 1100px) {
+  .hd {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 400px);
+  }
+
+  /* the closed detail panel waits just past the map's right edge: keep it off the column */
+  .hd-stage { overflow: hidden; }
+
+  .hd-news {
+    height: calc(100svh - 72px);
+    min-height: 560px;
+    /* the bottom gap leaves room for the chat bubble under the card */
+    padding: var(--space-4) var(--space-4) 84px 0;
+    box-sizing: border-box;
+  }
+
+  .hd-news[hidden] { display: block; visibility: hidden; }
+
+  .hd-news-card {
+    height: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hd-news-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .hd-news-head { flex-direction: column; align-items: flex-start; }
+}
+
+/* Smaller laptops: slimmer nodes, so the side ones stay clear of the centre one */
+@media (min-width: 1100px) and (max-width: 1299px) {
+  .hd-node { width: 186px; padding: 12px 12px 12px 12px; }
+  .hd-node--hub { width: 244px; }
 }
 
 /* Live spots while loading or when their data is missing (home-diagram.js) */
