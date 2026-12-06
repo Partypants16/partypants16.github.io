@@ -515,18 +515,47 @@ a.pj-btn:hover {
   gap: 20px;
 }
 
-/* Section headings, like the Home Lab page's, in the tag's own colour */
+/* Section headings in the tag's own colour. Bigger since 2026-12-06, because the cards
+   no longer carry Usable / Complete / Paused tags: the heading says it for them. */
 .feature-group-head {
-  margin: 1.75rem 0 .75rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 2.5rem 0 1rem;
   color: var(--stage-ink);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.feature-group-head::before {
+  content: "";
+  flex: none;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: var(--stage);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--stage) 22%, transparent);
+}
+
+.feature-group-head::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--stage) 30%, transparent);
+}
+
+.feature-group-count {
+  padding: .1rem .6rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--stage) 14%, transparent);
   font-size: var(--fs-sm);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
 }
 
 .feature-group-head:first-child {
-  margin-top: .5rem;
+  margin-top: .75rem;
 }
 
 .feature-card {

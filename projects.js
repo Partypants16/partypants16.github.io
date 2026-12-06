@@ -142,9 +142,10 @@
     return node;
   }
 
-  // The card's tag. No "Usable" tag since 2026-12-06 (Parth): nearly every active project is
-  // usable, so it said nothing. Sections, filters and the story's progress bar still use it.
-  const HIDDEN_TAGS = ["usable"];
+  // The card's tag. No "Usable", "Complete" or "Paused" tag since 2026-12-06 (Parth): the
+  // section a card sits in already says it. Sections, filters and the story's progress bar
+  // still use them.
+  const HIDDEN_TAGS = ["usable", "complete", "paused"];
   function stagePills(p) {
     if (HIDDEN_TAGS.includes(p.status)) return [];
     const pill = el("span", "stage-pill", stage(p)[0]);
@@ -198,8 +199,9 @@
     GROUPS.filter(([id]) => id !== "all").forEach(([id, label]) => {
       const cards = featured.filter(p => stage(p)[1] === id);
       if (!cards.length) return;
-      const head = el("h3", "feature-group-head", label);
+      const head = el("h3", "feature-group-head");
       head.dataset.stageGroup = id;
+      head.append(el("span", "", label), el("span", "feature-group-count", String(cards.length)));
       const list = el("div", "feature-list");
       cards.forEach(p => list.append(featureCard(p)));
       $("featured-list").append(head, list);
