@@ -1985,7 +1985,7 @@ const PROJECTS_DATA = {
       hue: 240,
       tagline: "My own assistant on the home server. It wakes up when I open it and goes back to sleep after ten idle minutes.",
       summary: "Sonic is my own chat assistant. It runs a small local model on my home server, can search the web when it needs to, and keeps my chats in the browser. The server is an old laptop with no GPU, so Sonic can't stay loaded all day. Now it starts when I open the page and shuts itself down, model and all, after ten quiet minutes.",
-      status: "usable",
+      status: "complete",
       featured: true,
       kind: "Personal",
       categories: ["AI"],
