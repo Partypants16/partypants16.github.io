@@ -42,8 +42,25 @@ def refresh_snapshot():
         print("Eunomia snapshot is %.1f hours old, kept" % (age / 3600))
         return
     print("Eunomia snapshot is", "missing" if age is None else "%.1f hours old" % (age / 3600), "- taking a new one")
-    if subprocess.run([sys.executable, EUNOMIA, "snapshot"]).returncode:
+    if not subprocess.run([sys.executable, EUNOMIA, "snapshot"]).returncode:
+        return
+    if os.path.isfile(SNAPSHOT):
         print("WARNING: Eunomia snapshot failed (is Eunomia running?); deploying the last one")
+        return
+    # No snapshot on this machine (.cache/ is git-ignored, so LEGION or a fresh clone has none) and none
+    # could be taken: carry over the one the box serves now, so the deploy never blanks the Eunomia page
+    # (it did on 2026-12-06, from the box's clone).
+    try:
+        with urllib.request.urlopen(urllib.request.Request(URL + "eunomia-data.json", headers={"Accept-Encoding": "identity"}),
+                                    timeout=15) as response:
+            live = json.loads(response.read())
+        os.makedirs(os.path.dirname(SNAPSHOT), exist_ok=True)
+        with open(SNAPSHOT, "w", encoding="utf-8") as f:
+            json.dump(live, f, ensure_ascii=False)
+        os.utime(SNAPSHOT, (0, 0))   # dated as old, so the next deploy tries a fresh one first
+        print("WARNING: Eunomia snapshot failed; carried over the box's current one (%s)" % live.get("generated_at"))
+    except (OSError, ValueError) as e:
+        print("WARNING: Eunomia snapshot failed and the box has none to carry over (%s): the Eunomia page will be empty" % e)
 
 
 if "--no-build" not in sys.argv:
