@@ -142,10 +142,10 @@
     return node;
   }
 
-  // The card's tag. No "Usable", "Complete" or "Paused" tag since 2026-12-06 (Parth): the
-  // section a card sits in already says it. Sections, filters and the story's progress bar
-  // still use them.
-  const HIDDEN_TAGS = ["usable", "complete", "paused"];
+  // The card's tag. No "Usable", "Complete", "Paused" or "Idea" tag since 2026-12-06 (Parth):
+  // the section or filter a card sits in already says it. Sections, filters and the story's
+  // progress bar still use them.
+  const HIDDEN_TAGS = ["usable", "complete", "paused", "idea"];
   function stagePills(p) {
     if (HIDDEN_TAGS.includes(p.status)) return [];
     const pill = el("span", "stage-pill", stage(p)[0]);
