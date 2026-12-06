@@ -74,7 +74,7 @@
     ["n8n", BOX + ":5678", "Home Lab", "automation workflows", true],
     ["Netdata", BOX + ":19999", "Home Lab", "server health cpu memory", true],
     ["Code Server", BOX + ":8080", "Home Lab", "vs code editor", true],
-    ["Sonic", BOX + ":8000", "Vibe Testing Zone", "assistant ai old history not in use", true]
+    ["Sonic", SITE + "project.html?p=sonic", "Vibe Testing Zone", "assistant ai old history retired story"]
   ].map(([name, url, group, words, lan]) => ({ name, url, group, words: words || "", lan: !!lan }));
 
   // ---------- 1. Status dot on Home Lab ----------

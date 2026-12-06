@@ -23,8 +23,10 @@
 //   technologies, repo ({ name, private } or null; a private one can leave out
 //   its name), claudeProject (its name on the Claude page, or null). A project
 //   with `events` gets a full story page; the others are rows in the archive.
-//   Optional `photos` ([{ src, alt, caption }], files in images/projects/<slug>/,
+//   Optional `photos` ([{ src, alt, caption, screenshot? }], files in images/projects/<slug>/,
 //   resized and with their metadata stripped) adds a Photos section to the story.
+//   `screenshot: true` shows a picture whole in a 16:10 frame instead of cropped
+//   to 3:4 (Sonic's screenshots, 2026-12-06).
 //   Optional `showcase` (games) swaps the story's hero for a Steam-style store
 //   page: { breadcrumb, developer, header, trailer: { src, poster },
 //   screenshots: [{ src, thumb, alt }], tags, features, requirements:
@@ -1983,10 +1985,13 @@ const PROJECTS_DATA = {
       name: "Sonic",
       icon: "🦔",
       hue: 240,
-      tagline: "My own assistant on the home server. It wakes up when I open it and goes back to sleep after ten idle minutes.",
-      summary: "Sonic is my own chat assistant. It runs a small local model on my home server, can search the web when it needs to, and keeps my chats in the browser. The server is an old laptop with no GPU, so Sonic can't stay loaded all day. Now it starts when I open the page and shuts itself down, model and all, after ten quiet minutes.",
+      tagline: "My own assistant on the home server, now retired. It woke up when I opened it and went back to sleep after ten idle minutes.",
+      summary: "Sonic was my own chat assistant. It ran a small local model on my home server, could search the web when it needed to, and kept my chats in the browser. The server is an old laptop with no GPU, so Sonic couldn't stay loaded all day: it started when I opened the page and shut itself down, model and all, after ten quiet minutes. I stopped using it, so in December 2026 it was retired and taken off the server. The screenshots below show what it looked like.",
       status: "complete",
       featured: true,
+      // Retired 2026-12-06: not on the showcase any more, but the story stays at
+      // project.html?p=sonic (the Vibe Testing Zone's Sonic card links here).
+      unlisted: true,
       kind: "Personal",
       categories: ["AI"],
       started: "2026-09-20",
@@ -2174,6 +2179,19 @@ const PROJECTS_DATA = {
             { type: "claude", ref: "2026-11-01-vikunja-home-card", label: "Sonic found broken and fixed" },
             { type: "note", ref: "deploy/ollama-url.conf", label: "The model server address setting" }
           ]
+        },
+        {
+          id: "retired",
+          date: "2026-12-06",
+          type: "milestone",
+          title: "Retired",
+          summary: "I wasn't using Sonic any more, so it came off the server. The code is kept, and these screenshots were taken first.",
+          key: true,
+          why: "The website's chat and my events bot already use the same small model, so Sonic had nothing left to do.",
+          outcome: "Its card moved from my Home Lab page to the Vibe Testing Zone, and its program was removed from the server so it can't be started there. The model stays, because the other two still use it.",
+          sources: [
+            { type: "claude", ref: "2026-12-06-vibe-zone-topbar-story-grid", label: "Sonic retired" }
+          ]
         }
       ],
 
@@ -2184,11 +2202,12 @@ const PROJECTS_DATA = {
         { title: "Checking can be the problem", text: "A status check every five minutes would have kept Sonic awake forever, so its card has no dot." }
       ],
 
-      focus: "Keeping it working as it is: small, private, and only awake when I'm using it.",
-      next: [
-        "Make replies stream as they're written, instead of arriving all at once",
-        "Check that it still wakes up properly after the server reboots",
-        "Let Sonic answer questions from the gaming archive, once that's built"
+      focus: "Nothing: Sonic is retired. Its code is kept, but it doesn't run on the server any more. The same small model lives on in the website's chat and my events bot.",
+
+      photos: [
+        { screenshot: true, src: "images/projects/sonic/start.jpg", alt: "Sonic's chat page in its dark theme: a New chat button and chat list on the left, the title Sonic Local, 'Private assistant running locally', a green 'Online · qwen3:1.7b' badge, and Sonic's greeting 'Hello. What would you like to work on?' above an empty message box.", caption: "6 Dec, the day it was retired: Sonic just woken up, with the model loaded and ready." },
+        { screenshot: true, src: "images/projects/sonic/chat-dark.jpg", alt: "A chat in the dark theme: asked for three quick tips for good first layers on a 3D printer, Sonic answers with a numbered list in bold headings and offers to search for more, with a Copy button under the reply.", caption: "A short chat: about 20 seconds for an answer on the server's CPU, with the reply drawn as Markdown and a Copy button." },
+        { screenshot: true, src: "images/projects/sonic/chat-light.jpg", alt: "The same chat in the light theme, with two saved chats listed on the left.", caption: "The same chat in the light theme. Chats were kept in the browser, listed on the left." }
       ]
     },
     {

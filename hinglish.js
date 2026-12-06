@@ -936,9 +936,9 @@ const HINGLISH = {
     "A sandbox for trying new tech and AI-assisted development. Nothing here is a finished product.": "Nayi tech aur AI ki madad se development try karne ka sandbox. Yahan kuch bhi poora bana hua product nahi hai.",
     "Browse bulk-data categories and open a mini dashboard for each dataset.": "Bulk-data categories dekho aur har dataset ka chhota dashboard kholo.",
     "Open Explorer": "Explorer kholo",
-    "Not in use": "Ab use nahi hota",
-    "My first local AI assistant, running on the home server. I don't use it any more, but it's kept here for history. It starts up when you open it, so the first load takes a few seconds.": "Mera pehla local AI assistant, ghar ke server pe chalta hai. Ab main ise use nahi karta, par history ke liye yahan rakha hai. Kholte hi start hota hai, toh pehli baar load hone mein kuch second lagte hain.",
-    "Open Sonic": "Sonic kholo",
+    "Retired": "Retire ho gaya",
+    "My first local AI assistant, which ran on the home server. I don't use it any more, so it's been retired. Its story, with screenshots of what it looked like, is kept for history.": "Mera pehla local AI assistant, jo ghar ke server pe chalta tha. Ab main ise use nahi karta, isliye retire kar diya. Iski kahaani, screenshots ke saath ki ye kaisa dikhta tha, history ke liye rakhi hai.",
+    "Read its story": "Iski kahaani padho",
 
     // ---------- Wallpaper page: picker, buttons ----------
     "Choose a wallpaper": "Wallpaper chuno",

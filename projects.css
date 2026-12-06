@@ -2036,6 +2036,13 @@ a.evidence-chip:hover {
   transition: transform .3s ease;
 }
 
+/* Screenshots (`screenshot: true`): shown whole, in a screen's shape */
+.photo-card--screen img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #000;
+}
+
 .photo-card a:hover img,
 .photo-card a:focus-visible img {
   transform: scale(1.03);

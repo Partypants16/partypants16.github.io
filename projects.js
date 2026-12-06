@@ -14,6 +14,9 @@
 (function () {
   const DATA = typeof PROJECTS_DATA === "undefined" ? { projects: [] } : PROJECTS_DATA;
   const PROJECTS = DATA.projects || [];
+  // `unlisted` projects (retired ones, like Sonic since 2026-12-06) keep their story page
+  // but aren't on the showcase.
+  const LISTED = PROJECTS.filter(p => !p.unlisted);
 
   // status → [label, showcase filter]
   const STAGES = {
@@ -171,10 +174,10 @@
     const $ = id => document.getElementById(id);
     if (DATA.sample) $("sample-slot").append(sampleNote());
 
-    const decisions = PROJECTS.reduce((n, p) => n + (p.events || []).filter(isDecision).length, 0);
-    [[PROJECTS.length, "Projects"],
-     [PROJECTS.filter(p => stage(p)[1] === "active").length, "Active now"],
-     [PROJECTS.filter(p => stage(p)[1] === "complete").length, "Finished"],
+    const decisions = LISTED.reduce((n, p) => n + (p.events || []).filter(isDecision).length, 0);
+    [[LISTED.length, "Projects"],
+     [LISTED.filter(p => stage(p)[1] === "active").length, "Active now"],
+     [LISTED.filter(p => stage(p)[1] === "complete").length, "Finished"],
      [decisions, "Decisions written up"]].forEach(([number, label]) => {
       const tile = el("div", "pj-stat");
       tile.append(el("span", "pj-stat-num", String(number)), el("span", "pj-stat-label", label));
@@ -184,7 +187,7 @@
     // Sections like the Home Lab page's (since 2026-12-06): one per tag group (Active, Ideas,
     // Complete, Paused, Archived: the filter chips' groups), and inside one, the tags in
     // SECTION_ORDER (Improving, Usable, Building, ...). One section per tag left half-empty rows.
-    const featured = PROJECTS.filter(isFeatured);
+    const featured = LISTED.filter(isFeatured);
     $("featured").hidden = featured.length === 0;
     const order = status => (SECTION_ORDER.indexOf(status) + 1 || SECTION_ORDER.length + 1);
     featured.sort((a, b) => order(a.status) - order(b.status));
@@ -253,7 +256,7 @@
 
   function renderArchive(list, filters, empty) {
     // Only the projects without a featured story. Newest start first, in one block per year.
-    const others = PROJECTS.filter(p => !isFeatured(p));
+    const others = LISTED.filter(p => !isFeatured(p));
     const sorted = others.slice().sort((a, b) => String(b.started).localeCompare(String(a.started)));
     const years = new Map();
     sorted.forEach(p => {
@@ -782,7 +785,7 @@
   function photos(items) {
     const grid = el("div", "photo-grid");
     items.forEach(photo => {
-      const figure = el("figure", "photo-card");
+      const figure = el("figure", "photo-card" + (photo.screenshot ? " photo-card--screen" : ""));
       const link = el("a");
       externalLink(link, photo.src);
       const img = el("img");
