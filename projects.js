@@ -27,6 +27,8 @@
     archived: ["Archived", "archived"]
   };
   const LIFECYCLE = ["idea", "planning", "building", "usable", "improving", "complete"];
+  // The order of the sections under "The full story": the live ones first
+  const SECTION_ORDER = ["improving", "usable", "building", "planning", "idea", "complete", "paused", "archived"];
   const GROUPS = [["all", "All"], ["active", "Active"], ["ideas", "Ideas"], ["complete", "Complete"],
                   ["paused", "Paused"], ["archived", "Archived"]];
 
@@ -179,9 +181,22 @@
       $("stats").append(tile);
     });
 
+    // Sections like the Home Lab page's (since 2026-12-06): one per tag group (Active, Ideas,
+    // Complete, Paused, Archived: the filter chips' groups), and inside one, the tags in
+    // SECTION_ORDER (Improving, Usable, Building, ...). One section per tag left half-empty rows.
     const featured = PROJECTS.filter(isFeatured);
     $("featured").hidden = featured.length === 0;
-    featured.forEach(p => $("featured-list").append(featureCard(p)));
+    const order = status => (SECTION_ORDER.indexOf(status) + 1 || SECTION_ORDER.length + 1);
+    featured.sort((a, b) => order(a.status) - order(b.status));
+    GROUPS.filter(([id]) => id !== "all").forEach(([id, label]) => {
+      const cards = featured.filter(p => stage(p)[1] === id);
+      if (!cards.length) return;
+      const head = el("h3", "feature-group-head", label);
+      head.dataset.stageGroup = id;
+      const list = el("div", "feature-list");
+      cards.forEach(p => list.append(featureCard(p)));
+      $("featured-list").append(head, list);
+    });
 
     renderArchive($("archive"), $("filters"), $("archive-empty"));
   }

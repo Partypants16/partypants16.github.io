@@ -515,6 +515,20 @@ a.pj-btn:hover {
   gap: 20px;
 }
 
+/* Section headings, like the Home Lab page's, in the tag's own colour */
+.feature-group-head {
+  margin: 1.75rem 0 .75rem;
+  color: var(--stage-ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.feature-group-head:first-child {
+  margin-top: .5rem;
+}
+
 .feature-card {
   display: grid;
   grid-template-rows: auto 1fr;
