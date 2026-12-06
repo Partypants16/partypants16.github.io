@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="hinglish.js"></script>
+  <script src="i18n.js"></script>
+  <script src="settings.js"></script>
+  <script src="motion.js"></script>
+  <title>Ask about Parth | Parth</title>
+  <meta name="description" content="Ask a small AI about Parth and his projects. It runs on the home server, so it only works on home Wi-Fi.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="Ask about Parth | Parth">
+  <meta property="og:description" content="Ask a small AI about Parth and his projects. It runs on the home server, so it only works on home Wi-Fi.">
+  <meta property="og:url" content="https://partypants16.github.io/chat.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="movies.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="motion.css">
+</head>
+
+<!-- The chat bubble's popup (topbar.js). Like the other gateways it forwards to the home server
+     (the site chat, tools/site-chat/) or says it only works on home Wi-Fi. No top bar or footer:
+     it's a small window. -->
+<body data-no-chat class="chat-gateway">
+  <main class="gateway" data-lan-url="http://192.168.212.60:8115/">
+    <h1>Ask about Parth</h1>
+
+    <div class="gateway-card" id="checking">
+      <span class="gateway-spinner" aria-hidden="true"></span>
+      <p>Opening the chat on the home server…</p>
+    </div>
+
+    <div class="gateway-card" id="offline" hidden>
+      <div class="gateway-icon" aria-hidden="true">📶</div>
+      <p><strong>The chat only works on Parth's home Wi-Fi.</strong></p>
+      <p>It's a small AI running on the home server, so it can't be reached from anywhere else.</p>
+      <div class="gateway-actions">
+        <button type="button" id="retry">Try again</button>
+        <a id="direct" href="http://192.168.212.60:8115/">Open the address anyway</a>
+      </div>
+      <p class="gateway-small">On home Wi-Fi and still seeing this? The home server might be off.</p>
+    </div>
+  </main>
+
+  <script src="lan-gateway.js"></script>
+</body>
+
+</html>

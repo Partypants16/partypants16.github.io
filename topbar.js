@@ -6,6 +6,9 @@
 //    few minutes per tab so moving between pages doesn't fetch it again.
 // 2. A quick launcher: the search button next to the language button, or "/" (also Ctrl+K),
 //    opens a box to type part of a page, game or home service and jump to it.
+// 6. A chat bubble in the bottom-right corner (since 2026-12-06): opens a small window that asks
+//    the site chat on the home server (tools/site-chat/) through chat.html, so off the home
+//    Wi-Fi it says "only on home Wi-Fi" like the other LAN gateways.
 //
 // Also used by the box's pages (:8120, copied there by tools/claude-timeline/build.py), where
 // links have to point back at the website, so they get SITE in front.
@@ -45,6 +48,7 @@
     ["Encyclopedia", SITE + "encyclopedia.html", "Pages", "docs reference", true],
     ["Usage", SITE + "usage.html", "Pages", "claude tokens", true],
     ["Eunomia", SITE + "eunomia.html", "Pages", "memory facts", true],
+    ["Ask about Parth", SITE + "chat.html", "Pages", "chat ai assistant questions bot ask", true],
     ["Apex Dash", SITE + "play/apex-dash/", "Games", "racer racing cars play"],
     ["Apex Dash 3D Masters", SITE + "play/apex-dash-3d-masters/", "Games", "racer racing sequel play"],
     ["Sonic Apex Dash", BOX + ":8110", "Games", "racer ring racers", true],
@@ -374,6 +378,36 @@
     footer.replaceChildren(map, bottom);
   }
 
+  // ---------- 6. The chat bubble ----------
+  // A round button in the bottom-right corner. It opens chat.html in a small popup window, which
+  // forwards to the site chat on the home server (port 8115) or, off the home Wi-Fi, says it only
+  // works there (lan-gateway.js). On the box's own pages it opens the chat directly. A page can
+  // opt out with <body data-no-chat>; full-screen tools are left alone.
+  const CHAT_URL = onSite ? SITE + "chat.html" : BOX + ":8115/";
+  const NO_CHAT = /\/(wallpaper|stl-viewer|avatar-lab|chat)\.html$/;
+
+  function openChat() {
+    const w = 420, h = 640;
+    const left = Math.max(0, window.screenX + window.outerWidth - w - 24);
+    const top = Math.max(0, window.screenY + window.outerHeight - h - 24);
+    const popup = window.open(CHAT_URL, "parth-chat", `popup,width=${w},height=${h},left=${left},top=${top}`);
+    if (popup) popup.focus();
+    else location.href = CHAT_URL; // popups blocked: open it here instead
+  }
+
+  function addChatBubble() {
+    if (document.querySelector(".chat-bubble") || document.body.hasAttribute("data-no-chat")) return;
+    if (NO_CHAT.test(location.pathname)) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chat-bubble";
+    button.setAttribute("aria-label", t("Ask about Parth"));
+    button.title = t("Ask about Parth (home Wi-Fi only)");
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/><circle cx="8.5" cy="9.5" r="1.2" fill="var(--chat-bubble-dots)"/><circle cx="12" cy="9.5" r="1.2" fill="var(--chat-bubble-dots)"/><circle cx="15.5" cy="9.5" r="1.2" fill="var(--chat-bubble-dots)"/></svg>';
+    button.addEventListener("click", openChat);
+    document.body.appendChild(button);
+  }
+
   // ---------- 5. Install as an app (the service worker) ----------
   // manifest.webmanifest + the icons let a phone add the site to its home screen. The service
   // worker (sw.js) only keeps a copy of pages already visited, for when there's no signal; it
@@ -389,12 +423,18 @@
     addStatusDot();
     trackHeight();
     buildFooter();
+    addChatBubble();
     registerWorker();
   }
   document.addEventListener("languagechange", () => {
     buildFooter();
     const skip = document.querySelector(".skip-link");
     if (skip) skip.textContent = t("Skip to content");
+    const bubble = document.querySelector(".chat-bubble");
+    if (bubble) {
+      bubble.setAttribute("aria-label", t("Ask about Parth"));
+      bubble.title = t("Ask about Parth (home Wi-Fi only)");
+    }
   });
   // i18n.js adds the language button (and its .nav-tools wrapper) on DOMContentLoaded, so wait for it.
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(start, 0));

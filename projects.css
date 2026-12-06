@@ -2422,3 +2422,12 @@ html[data-backdrop] .tl-event.is-current .tl-node {
   from { opacity: .35; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
+
+/* The chat bubble's popup (chat.html): a small window, so less space above the card. */
+.chat-gateway .gateway {
+  padding-top: var(--space-5);
+}
+
+.chat-gateway .gateway h1 {
+  font-size: var(--fs-2xl);
+}

@@ -1,0 +1,12 @@
+# Started by site-chat.socket. Passes connections from port 8115 to the app on
+# 127.0.0.1:8116 and exits after 10 minutes with no connections. The app is
+# bound to this unit, so it stops along with it.
+[Unit]
+Description=Site chat proxy (stops the chat after 10 idle minutes)
+BindsTo=site-chat-app.service
+After=site-chat-app.service
+Requires=site-chat.socket
+After=site-chat.socket
+
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --exit-idle-time=10min 127.0.0.1:8116

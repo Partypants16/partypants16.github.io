@@ -1,0 +1,15 @@
+# systemd user unit (installed by deploy.py into ~/.config/systemd/user/).
+# Holds port 8115 open at all times, which costs next to nothing. The first
+# connection starts site-chat-proxy.service, which starts the app; after 10
+# quiet minutes both stop again and this socket keeps listening.
+# Same pattern as sonic-local (ai/sonic-local/deploy/), but as user units,
+# because the box's sudo is Parth's.
+[Unit]
+Description=Site chat (port 8115, wakes the chat on the first visit)
+
+[Socket]
+ListenStream=8115
+Service=site-chat-proxy.service
+
+[Install]
+WantedBy=sockets.target

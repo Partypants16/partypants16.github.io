@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- The website's own files (copied in by deploy.py), so this window looks,
+       themes and translates like the site. handoff.js first: it copies the
+       visitor's settings out of the link the website's chat.html sent. -->
+  <script src="/site/handoff.js"></script>
+  <script src="/site/hinglish.js"></script>
+  <script src="/site/i18n.js"></script>
+  <script src="/site/settings.js"></script>
+  <title>Ask about Parth</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+  <link rel="stylesheet" href="/site/tokens.css">
+  <link rel="stylesheet" href="/static/chat.css">
+</head>
+
+<body>
+  <div class="chat-shell">
+    <header class="chat-header">
+      <div class="chat-title">
+        <h1>Ask about Parth</h1>
+        <p>A small AI on the home server, so it only works on home Wi-Fi.</p>
+      </div>
+      <div class="chat-header-actions">
+        <span id="status" class="chat-status" role="status">Checking…</span>
+        <button id="new-chat" type="button" class="chat-quiet-button">New chat</button>
+      </div>
+    </header>
+
+    <section id="conversation" class="chat-log" role="log" aria-label="Conversation"></section>
+
+    <div id="suggestions" class="chat-suggestions" aria-label="Try asking">
+      <button type="button" data-q="What games has Parth made?">What games has Parth made?</button>
+      <button type="button" data-q="What's running on his home server?">What's running on his home server?</button>
+      <button type="button" data-q="How can I contact him?">How can I contact him?</button>
+    </div>
+
+    <form id="chat-form" class="chat-form">
+      <label for="message" class="visually-hidden">Your question</label>
+      <textarea id="message" rows="1" maxlength="1000" placeholder="Ask about Parth or his projects…" required></textarea>
+      <button id="send" type="submit" class="chat-send">Send</button>
+    </form>
+    <p class="chat-note">Answers come from a small model and can be wrong. Nothing you type leaves the home server.</p>
+  </div>
+
+  <script src="/static/vendor/marked.min.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+  <script src="/static/chat.js"></script>
+</body>
+</html>

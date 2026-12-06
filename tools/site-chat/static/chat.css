@@ -1,0 +1,222 @@
+/* The chat window. Sized for a small popup (about 420 x 640) but works as a
+   full phone tab too. Only the site's tokens (tokens.css): see DESIGN.md. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+}
+
+button, textarea { font: inherit; }
+
+.chat-shell {
+  --chat-accent: var(--accent);
+  height: 100dvh;
+  max-width: var(--text-width);
+  margin: 0 auto;
+  padding: var(--space-3);
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+  gap: var(--space-3);
+}
+
+:root[data-theme="dark"] .chat-shell { --chat-accent: var(--accent-bright); }
+
+.chat-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.chat-title h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+}
+
+.chat-title p {
+  margin: var(--space-1) 0 0;
+  color: var(--muted-text);
+  font-size: var(--fs-xs);
+}
+
+.chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.chat-status {
+  font-size: var(--fs-2xs);
+  padding: 2px var(--space-2);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-pill);
+  color: var(--muted-text);
+  white-space: nowrap;
+}
+
+.chat-status::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--status-unknown);
+  vertical-align: 1px;
+}
+
+.chat-status[data-state="up"]::before { background: var(--status-up); }
+.chat-status[data-state="wait"]::before { background: var(--status-warn); }
+.chat-status[data-state="down"]::before { background: var(--status-down); }
+
+.chat-quiet-button,
+.chat-suggestions button {
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.chat-quiet-button:hover,
+.chat-suggestions button:hover { border-color: var(--chat-accent); }
+
+button:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--chat-accent);
+  outline-offset: 2px;
+}
+
+button:disabled { opacity: .6; cursor: not-allowed; }
+
+.chat-log {
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-3);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.chat-message {
+  max-width: 88%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  line-height: 1.5;
+  font-size: var(--fs-ui);
+}
+
+.from-you {
+  align-self: flex-end;
+  background: var(--accent-soft);
+}
+
+:root[data-theme="dark"] .from-you { background: var(--accent-soft-dark); }
+
+.from-bot {
+  align-self: flex-start;
+  background: var(--chip-bg);
+}
+
+.chat-message.is-error {
+  border: 1px solid var(--status-down);
+}
+
+.chat-label {
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  color: var(--muted-text);
+  margin-bottom: 2px;
+}
+
+.chat-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat-body.markdown { white-space: normal; }
+.chat-body.markdown > :first-child { margin-top: 0; }
+.chat-body.markdown > :last-child { margin-bottom: 0; }
+.chat-body p, .chat-body ul, .chat-body ol { margin: .5em 0; }
+.chat-body ul, .chat-body ol { padding-left: 1.3em; }
+.chat-body a { color: var(--link); }
+
+.chat-body code {
+  font-family: var(--font-mono);
+  font-size: .9em;
+  background: var(--card-bg);
+  padding: 1px 4px;
+  border-radius: var(--radius-xs);
+}
+
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chat-suggestions[hidden] { display: none; }
+
+.chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.chat-form textarea {
+  flex: 1;
+  /* Grows with the question (field-sizing), up to about five lines. Browsers
+     without it keep one line and scroll, which is fine. */
+  field-sizing: content;
+  height: auto;
+  min-block-size: calc(1lh + 2 * var(--space-2) + 2px);
+  max-block-size: calc(5lh + 2 * var(--space-2));
+  resize: none;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  background: var(--control-bg);
+  color: var(--text);
+}
+
+.chat-send {
+  border: 1px solid var(--chat-accent);
+  background: var(--chat-accent);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-4);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:root[data-theme="dark"] .chat-send { color: #111; }
+
+.chat-note {
+  margin: 0;
+  color: var(--muted-text);
+  font-size: var(--fs-2xs);
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

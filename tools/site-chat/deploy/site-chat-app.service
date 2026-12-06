@@ -1,0 +1,15 @@
+# The site chat FastAPI app. Never enabled on its own: site-chat-proxy.service
+# pulls it in on demand, and StopWhenUnneeded stops it when the proxy exits.
+# deploy.py fills in @DIR@.
+[Unit]
+Description=Site chat app (127.0.0.1:8116, started on demand)
+StopWhenUnneeded=yes
+
+[Service]
+WorkingDirectory=@DIR@
+Environment=SITE_CHAT_OLLAMA_URL=http://172.17.0.1:11434
+ExecStart=@DIR@/.venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8116
+# Only count the app as started once it accepts connections, so the proxy
+# never forwards the first visit to a port nobody is listening on yet.
+ExecStartPost=/bin/bash -c 'until (exec 3<>/dev/tcp/127.0.0.1/8116) 2>/dev/null; do sleep 0.2; done'
+TimeoutStartSec=90
