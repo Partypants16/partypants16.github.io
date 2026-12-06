@@ -7,7 +7,7 @@ about Parth, his games and his projects, using a small AI on the home server.
 ## How it fits together
 
 ```
-any page ── chat bubble (topbar.js) ── click ──► small popup: chat.html (on the website, HTTPS)
+any page ── chat bubble (topbar.js) ── click ──► side window: chat.html (on the website, HTTPS)
                                                     └─ lan-gateway.js ──► http://192.168.212.60:8115/  (the box, LAN)
                                                                             │ same address, so the page can talk to it
                                                                             ▼
@@ -16,8 +16,12 @@ any page ── chat bubble (topbar.js) ── click ──► small popup: chat
 
 - The website is HTTPS and the box is plain HTTP, so a website page can't send
   messages to the box itself (browsers block it). It can *go* there, though, as
-  the Claude page's gateway does. So the bubble opens `chat.html` in a small
-  window, which goes straight to the chat on the box. Off the home Wi-Fi the
+  the Claude page's gateway does. So the bubble opens `chat.html` in its own
+  window, docked to the right edge of the screen at full height (420 px wide)
+  like a side panel, so the site stays visible beside it; on a phone it's a new
+  tab. It goes straight to the chat on the box. (An in-page drawer would need
+  the box on HTTPS too, e.g. a DuckDNS name + certificate: an HTTP iframe inside
+  an HTTPS page is blocked as well. Considered and not chosen, 2026-12-06.) Off the home Wi-Fi the
   address doesn't answer, and after 3 seconds `chat.html` says the chat only
   works on home Wi-Fi.
 - Nothing is exposed to the internet: no port forward, no Funnel.

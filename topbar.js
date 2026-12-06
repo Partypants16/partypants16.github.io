@@ -7,7 +7,8 @@
 // 2. A quick launcher: the search button next to the language button, or "/" (also Ctrl+K),
 //    opens a box to type part of a page, game or home service and jump to it.
 // 6. A chat bubble in the bottom-right corner (since 2026-12-06): opens a small window that asks
-//    the site chat on the home server (tools/site-chat/) through chat.html, so off the home
+//    the site chat on the home server (tools/site-chat/) through chat.html, docked to the right
+//    edge of the screen like a side panel, so off the home
 //    Wi-Fi it says "only on home Wi-Fi" like the other LAN gateways.
 //
 // Also used by the box's pages (:8120, copied there by tools/claude-timeline/build.py), where
@@ -379,18 +380,23 @@
   }
 
   // ---------- 6. The chat bubble ----------
-  // A round button in the bottom-right corner. It opens chat.html in a small popup window, which
+  // A round button in the bottom-right corner. It opens chat.html in a tall side window, which
   // forwards to the site chat on the home server (port 8115) or, off the home Wi-Fi, says it only
   // works there (lan-gateway.js). On the box's own pages it opens the chat directly. A page can
   // opt out with <body data-no-chat>; full-screen tools are left alone.
   const CHAT_URL = onSite ? SITE + "chat.html" : BOX + ":8115/";
   const NO_CHAT = /\/(wallpaper|stl-viewer|avatar-lab|chat)\.html$/;
 
+  // The window docks to the right edge of the screen at full height, like a side panel, so the
+  // site stays in view beside it. (A real in-page panel can't reach the box: an HTTPS page may
+  // not load the box's plain-HTTP chat, even in an iframe.) Phones ignore the size: a new tab.
   function openChat() {
-    const w = 420, h = 640;
-    const left = Math.max(0, window.screenX + window.outerWidth - w - 24);
-    const top = Math.max(0, window.screenY + window.outerHeight - h - 24);
-    const popup = window.open(CHAT_URL, "parth-chat", `popup,width=${w},height=${h},left=${left},top=${top}`);
+    const scr = window.screen;
+    const availLeft = scr.availLeft || 0, availTop = scr.availTop || 0;
+    const w = Math.min(420, scr.availWidth);
+    const h = scr.availHeight;
+    const left = availLeft + scr.availWidth - w;
+    const popup = window.open(CHAT_URL, "parth-chat", `popup,width=${w},height=${h},left=${left},top=${availTop}`);
     if (popup) popup.focus();
     else location.href = CHAT_URL; // popups blocked: open it here instead
   }
