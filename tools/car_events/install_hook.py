@@ -18,10 +18,10 @@ MARK = "# car-events pre-commit hook (tools/car_events/install_hook.py)"
 HOOK = MARK + """
 # 1. No 3D model files outside play/ and vendor/ (the repo is public; scans can be private).
 #    This one does block the commit.
-if command -v python >/dev/null 2>&1; then PY=python; else PY=py; fi
+if command -v python >/dev/null 2>&1; then PY=python; elif command -v python3 >/dev/null 2>&1; then PY=python3; else PY=py; fi
 $PY tools/model_guard.py || exit 1
 # 2. Adds the latest data/car-events.json from n8n to this commit. Never blocks the commit.
-python tools/car_events/pull_car_events.py --stage || py tools/car_events/pull_car_events.py --stage || true
+$PY tools/car_events/pull_car_events.py --stage || true
 # 3. Design check (DESIGN.md) on the stylesheets being committed. Warns only, never blocks.
 CSS=$(git diff --cached --name-only --diff-filter=ACM -- '*.css')
 if [ -n "$CSS" ]; then $PY tools/design_check.py $CSS || true; fi

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-04T17:00:26.346Z",
+  "generatedAt": "2026-12-05T17:00:25.942Z",
   "sources": [
     {
       "id": "trading-garage",
       "name": "Trading Garage",
       "url": "https://www.tradinggarage.com/events?state=vic",
-      "lastOk": "2026-12-04T17:00:26.346Z",
+      "lastOk": "2026-12-05T17:00:25.942Z",
       "count": 12,
       "status": "ok"
     },
@@ -13,7 +13,7 @@
       "id": "drivesome",
       "name": "Drivesome",
       "url": "https://drivesome.com/events/in/victoria",
-      "lastOk": "2026-12-04T17:00:26.346Z",
+      "lastOk": "2026-12-05T17:00:25.942Z",
       "count": 25,
       "status": "ok",
       "note": "first 25 listed (what the page publishes for search engines)"
@@ -22,8 +22,8 @@
       "id": "shannons",
       "name": "Shannons Club",
       "url": "https://club.shannons.com.au/club/events/search/?mode=upcoming&postcodeorsuburb=3000&distance=100",
-      "lastOk": "2026-12-04T17:00:26.346Z",
-      "count": 10,
+      "lastOk": "2026-12-05T17:00:25.942Z",
+      "count": 9,
       "status": "ok"
     }
   ],
@@ -42,129 +42,6 @@
         {
           "source": "trading-garage",
           "url": "https://tradinggarage.com/events/aasa-6-hours-of-sandown"
-        }
-      ]
-    },
-    {
-      "id": "speed-parts-grand-reopening-meet-2026-12-05",
-      "name": "Speed Parts Grand Reopening Meet",
-      "start": "2026-12-05",
-      "end": null,
-      "time": "9:00 am",
-      "venue": "Speed Parts",
-      "suburb": "Hallam",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmx4i234u00091axq0kaka6xw.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/speed-parts-grand-reopening-meet"
-        }
-      ]
-    },
-    {
-      "id": "rotary-revival-calder-park-2026-12-05",
-      "name": "Rotary Revival, Calder Park",
-      "start": "2026-12-05",
-      "end": null,
-      "time": "10:00 am",
-      "venue": "Calder Park Raceway",
-      "suburb": "Calder Park",
-      "category": "Other",
-      "image": null,
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/rotary-revival-calder-park"
-        }
-      ]
-    },
-    {
-      "id": "seymour-cars-coffee-2026-12-05",
-      "name": "Seymour Cars n Coffee",
-      "start": "2026-12-05",
-      "end": null,
-      "time": "11:00 am",
-      "venue": null,
-      "suburb": "Seymour",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmu6riah600253ole4w8xoy40.webp",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/seymour-cars-n-coffee"
-        }
-      ]
-    },
-    {
-      "id": "round-australian-production-enduro-championship-hours-sandow-2026-12-05",
-      "name": "Round 5 - Australian Production Car Enduro Championship: 6 Hours of Sandown",
-      "start": "2026-12-05",
-      "end": null,
-      "time": "11:00 am",
-      "venue": "Sandown Raceway",
-      "suburb": "Springvale",
-      "category": "Motorsport",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmrhmnyzy00mpd5noyawimzho.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/round-5-australian-production-car-enduro-championship-6-hours-of-sandown"
-        }
-      ]
-    },
-    {
-      "id": "mr-excited-s-beautiful-yarra-farm-fresh-2026-12-05",
-      "name": "Mr Excited's Car Show, Beautiful Yarra Farm Fresh",
-      "start": "2026-12-05",
-      "end": null,
-      "time": "5:00 pm",
-      "venue": "Yarra Farm Fresh",
-      "suburb": "Coldstream",
-      "category": "Car Show",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozjel01nr9qg9uuusjwsx.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/mr-excited-s-car-show-beautiful-yarra-farm-fresh"
-        }
-      ]
-    },
-    {
-      "id": "supercharged-link-up-missen-burgers-2026-12-05",
-      "name": "Supercharged Link-Up at Missen Link Burgers",
-      "start": "2026-12-05",
-      "end": null,
-      "time": "5:30 pm",
-      "venue": "Missen Link Burgers",
-      "suburb": "Traralgon",
-      "category": "Other",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmuc68aw8008rkv3zjinigt4p.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/supercharged-link-up-traralgon"
-        }
-      ]
-    },
-    {
-      "id": "melbourne-bike-night-2026-12-05",
-      "name": "Melbourne Bike Night",
-      "start": "2026-12-05",
-      "end": null,
-      "time": "6:00 pm",
-      "venue": "Shannons Showroom",
-      "suburb": "Heatherton",
-      "category": "Other",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreoywz2017h9qg91y17u3zn.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/melbourne-bike-night"
-        },
-        {
-          "source": "shannons",
-          "url": "https://club.shannons.com.au/club/events/melbourne-bike-night-1/"
         }
       ]
     },
@@ -492,6 +369,125 @@
         {
           "source": "drivesome",
           "url": "https://drivesome.com/events/pratty-s-patch-show-n-shine"
+        }
+      ]
+    },
+    {
+      "id": "pub-park-up-royal-hotel-seymour-2026-12-12",
+      "name": "Pub Park Up Show n Shine, Royal Hotel Seymour",
+      "start": "2026-12-12",
+      "end": null,
+      "time": "1:00 pm",
+      "venue": "The Royal Hotel",
+      "suburb": "Seymour",
+      "category": "Car Show",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08diu005lrmwpjbz4pmff.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/pub-park-up-show-n-shine-royal-hotel-seymour"
+        }
+      ]
+    },
+    {
+      "id": "cruise-into-christmas-meet-up-2026-12-12",
+      "name": "Cruise into Christmas Car Meet-Up",
+      "start": "2026-12-12",
+      "end": null,
+      "time": "4:00 pm",
+      "venue": "Yesterford",
+      "suburb": "Bayswater North",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08cmy0051rmwp7bb76gpm.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/cruise-into-christmas-car-meet-up"
+        }
+      ]
+    },
+    {
+      "id": "yea-cruise-night-five-year-anniversary-2026-12-12",
+      "name": "Yea Cruise Night #30, Five Year Anniversary",
+      "start": "2026-12-12",
+      "end": null,
+      "time": "5:00 pm",
+      "venue": null,
+      "suburb": "Yea",
+      "category": "Drive/Cruise",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmx4i23yt00111axqs7ld5c8p.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/yea-cruise-night-30-five-year-anniversary"
+        }
+      ]
+    },
+    {
+      "id": "tuffstreetvictoria-x-hooligoon-melbourne-s-best-cars-superbi-2026-12-12",
+      "name": "TuffStreetVictoria x Hooligoon - Melbourne's Best Cars N SuperBikes Meet",
+      "start": "2026-12-12",
+      "end": null,
+      "time": "7:00 pm",
+      "venue": "Harvey Norman Thomastown",
+      "suburb": "Thomastown",
+      "category": "Car Meet",
+      "image": null,
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/tuffstreetvictoria-hooligoon-melbourne-dec"
+        }
+      ]
+    },
+    {
+      "id": "proradialnation-bunnings-keysborough-2026-12-12",
+      "name": "ProRadialNation Car Show, Bunnings Keysborough",
+      "start": "2026-12-12",
+      "end": null,
+      "time": "8:00 pm",
+      "venue": "Bunnings Keysborough",
+      "suburb": "Keysborough",
+      "category": "Car Show",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmx4i23uc000x1axqf7ozlp5f.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/proradialnation-car-show-bunnings-keysborough"
+        }
+      ]
+    },
+    {
+      "id": "coffee-cars-gembrook-2026-12-13",
+      "name": "Coffee and Cars Gembrook",
+      "start": "2026-12-13",
+      "end": null,
+      "time": "9:00 am",
+      "venue": "Main Street",
+      "suburb": "Gembrook",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08ele0065rmwpxdiozah1.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/coffee-and-cars-gembrook"
+        }
+      ]
+    },
+    {
+      "id": "classic-muscle-cars-coffee-2026-12-13",
+      "name": "Classic Muscle Cars and Coffee",
+      "start": "2026-12-13",
+      "end": null,
+      "time": "9:00 am",
+      "venue": "Bonnie & Duke Cafe",
+      "suburb": null,
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozix301n19qg99jw9gvjy.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/classic-muscle-cars-and-coffee"
         }
       ]
     },
