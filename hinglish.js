@@ -1304,10 +1304,47 @@ const HINGLISH = {
     "Demo": "Demo",
     "From a stream to a journal, overnight, on the home server.": "Stream se journal tak, raat bhar mein, home server pe.",
     "What a session costs the server, from the real runs.": "Ek session server ko kitna padta hai, asli runs se.",
-    "My PS5 streams, turned into a gaming journal overnight by the home server: a recap, highlights and where I stopped. Demo on public playthroughs on the Games page.": "Mere PS5 streams, jinhe home server raat bhar mein gaming journal bana deta hai: recap, highlights aur main kahan ruka. Games page pe public playthroughs ka demo hai."
+    "My PS5 streams, turned into a gaming journal overnight by the home server: a recap, highlights and where I stopped. Demo on public playthroughs on the Games page.": "Mere PS5 streams, jinhe home server raat bhar mein gaming journal bana deta hai: recap, highlights aur main kahan ruka. Games page pe public playthroughs ka demo hai.",
+    // ---------- News (news.html and the box's :8116 page, 2026-12-06) ----------
+    "News": "Khabrein",
+    "News | Parth": "Khabrein | Parth",
+    "News sections": "Khabron ke hisse",
+    "Today": "Aaj",
+    "Yesterday": "Kal",
+    "Big stories": "Badi khabrein",
+    "World": "Duniya",
+    "Australia": "Australia",
+    "Business": "Business",
+    "Tech": "Tech",
+    "Explained": "Samjhaya hua",
+    "World, Australian, business and tech news from free sites. Open it when you want to catch up, and close it when you're done.": "Free sites se duniya, Australia, business aur tech ki khabrein. Jab update hona ho tab kholo, aur ho jaaye to band karo.",
+    "World, Australian, business and tech news from free sites, gathered every hour by n8n on the home server.": "Free sites se duniya, Australia, business aur tech ki khabrein, jo home server pe n8n har ghante ikattha karta hai.",
+    "World, Australian, business and tech news from free sites, gathered every hour on the home server. It only opens on home Wi-Fi.": "Free sites se duniya, Australia, business aur tech ki khabrein, jo home server pe har ghante ikatthi hoti hain. Yeh sirf ghar ke Wi-Fi pe khulta hai.",
+    "Loading the news…": "Khabrein load ho rahi hain…",
+    "That's today's news. ✓": "Aaj ki khabrein bas itni. ✓",
+    "No news from the last day yet.": "Pichhle din ki abhi koi khabar nahi.",
+    "Stories that several sites ran this week, the most widely covered first. They're matched by the words in their headlines, so it's rough.": "Woh khabrein jo is hafte kai sites ne chalayi, sabse zyada chhapi hui pehle. Headlines ke shabdon se milaayi gayi hain, isliye andaaza hi hai.",
+    "Nothing has been covered by more than one site yet.": "Abhi tak koi khabar ek se zyada site pe nahi aayi.",
+    "Also on": "Yahan bhi",
+    "Show more": "Aur dikhao",
+    "That's the whole week.": "Poora hafta bas itna.",
+    "Sites:": "Sites:",
+    ". All free to read.": ". Sab free mein padh sakte ho.",
+    "Not updating right now:": "Abhi update nahi ho rahi:",
+    "No news yet: n8n's News reader workflow hasn't run. Publish it in n8n and it fills in within the hour.": "Abhi koi khabar nahi: n8n ka News reader workflow abhi chala nahi. n8n mein publish karo, ghante bhar mein bhar jaayega.",
+    "Couldn't load the news. Try reloading the page.": "Khabrein load nahi hui. Page reload karke dekho."
   },
 
   patterns: [
+    // ---------- News (2026-12-06): before the general "Updated …" and "… ago" ones below ----------
+    [/^Updated (.+) · (\d+) stories from (\d+) sites$/, (m, t) => t("Updated " + m[1]) + " · " + m[3] + " sites se " + m[2] + " khabrein"],
+    [/^(\d+) min ago$/, "$1 min pehle"],
+    [/^(\d+) h ago$/, "$1 ghante pehle"],
+    [/^(\d+) days? ago$/, "$1 din pehle"],
+    [/^All of (.+) →$/, (m, t) => t(m[1]) + " ki saari khabrein →"],
+    [/^(\d+) sites$/, "$1 sites"],
+    [/^No (.+) stories this week yet\.$/, (m, t) => "Is hafte abhi tak " + t(m[1]) + " ki koi khabar nahi."],
+    [/^n8n hasn't refreshed the news for (.+)\. Check that the News reader workflow is published in n8n\.$/, "n8n ne $1 se khabrein refresh nahi ki. Dekho ki n8n mein News reader workflow published hai."],
     // ---------- Home page: What's new and live data states (2026-12-06) ----------
     // "5 min" / "2 h" / "3 days" come from since() in home-diagram.js.
     [/^The home server last sent the weather (\d+) (min|h|days) ago\.$/, m => "Ghar ke server ne aakhri baar mausam " + m[1] + " " + { min: "minute", h: "ghante", days: "din" }[m[2]] + " pehle bheja tha."],

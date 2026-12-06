@@ -1,0 +1,15 @@
+# Serves the News page (site/, mounted at /srv) on the remote box. LAN only, plain HTTP.
+# data/news.json is n8n's file (~/n8n/news/, mounted read-only at /srv/data).
+{
+	admin off
+}
+
+:80 {
+	root * /srv
+	encode gzip
+	file_server
+
+	# The page changes on deploy and the news every hour: always revalidate.
+	header Cache-Control "no-cache"
+	header X-Robots-Tag "noindex, nofollow"
+}

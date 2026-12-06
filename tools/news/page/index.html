@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <script src="handoff.js"></script>
+  <script src="hinglish.js"></script>
+  <script src="i18n.js"></script>
+  <script src="settings.js"></script>
+  <script src="motion.js"></script>
+  <script src="topbar.js" defer></script>
+  <title>News | Parth</title>
+  <meta name="description" content="World, Australian, business and tech news from free sites, gathered every hour by n8n on the home server.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📰</text></svg>">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="movies.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="news.css">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="https://partypants16.github.io/profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="https://partypants16.github.io/index.html">Home</a></li>
+        <li><a href="https://partypants16.github.io/news.html" aria-current="page">News</a></li>
+        <li><a href="https://partypants16.github.io/gaming.html">Games</a></li>
+        <li><a href="https://partypants16.github.io/media.html">Media</a></li>
+        <li><a href="https://partypants16.github.io/projects.html">Projects</a></li>
+        <li><a href="https://partypants16.github.io/homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <!-- The News page (since 2026-12-06), on the home server at :8116. n8n's "News reader"
+       workflow writes data/news.json every hour; this page only reads it. Source:
+       apps/my-website/tools/news/ (README there). -->
+  <main class="projects news">
+    <section class="lists-intro">
+      <h1>News</h1>
+      <p>World, Australian, business and tech news from free sites. Open it when you want to catch up, and close it when you're done.</p>
+    </section>
+
+    <nav class="section-tabs news-tabs" id="tabs" aria-label="News sections">
+      <a href="#today" data-view="today" aria-current="page">Today</a>
+      <a href="#big" data-view="big">Big stories</a>
+      <a href="#world" data-view="world">World</a>
+      <a href="#australia" data-view="australia">Australia</a>
+      <a href="#business" data-view="business">Business</a>
+      <a href="#tech" data-view="tech">Tech</a>
+      <a href="#explained" data-view="explained">Explained</a>
+    </nav>
+
+    <p class="news-status" id="status" role="status"></p>
+    <p class="news-warning" id="warning" hidden></p>
+    <div class="news-view" id="view"></div>
+    <p class="news-sources" id="sources"></p>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Parth</p>
+  </footer>
+
+  <script src="news.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>

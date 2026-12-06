@@ -30,6 +30,7 @@
   // [name, link, group, extra words to match, lan?]
   const ENTRIES = [
     ["Home", SITE + "index.html", "Pages", "start welcome"],
+    ["News", SITE + "news.html", "Pages", "world australia business tech headlines current events", true],
     ["Games", SITE + "gaming.html", "Pages", "platforms playstation xbox steam epic itch twitch"],
     ["Media", SITE + "media.html", "Pages", "watch listen"],
     ["Movies", SITE + "movies.html", "Pages", "films lists franchises"],
@@ -312,7 +313,7 @@
     ["Play", [["Games", "gaming.html"], ["Apex Dash", "play/apex-dash/"], ["Apex Dash 3D Masters", "play/apex-dash-3d-masters/"]]],
     ["Watch & Listen", [["Movies", "movies.html"], ["Music", "music-people.html"], ["Wallpaper", "wallpaper.html"]]],
     ["Made by me", [["Projects", "projects.html"], ["LOVELESS book", "loveless-book.html"], ["3D Scan Viewer", "stl-viewer.html"], ["Avatar Lab", "avatar-lab.html"]]],
-    ["Around", [["Home Lab", "homelab.html"], ["Car Shows", "car-events.html"], ["Profile", "profile.html"]]]
+    ["Around", [["News", "news.html"], ["Home Lab", "homelab.html"], ["Car Shows", "car-events.html"], ["Profile", "profile.html"]]]
   ];
   // From the site's root, so the links work on any page (the 404 page shows at any address).
   const LINK_BASE = SITE;

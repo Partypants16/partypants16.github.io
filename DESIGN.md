@@ -177,8 +177,8 @@ links that act like buttons, 700 headings and labels. Small all-caps labels
 ## 4. Component styles
 
 - **Top bar** (`<header><nav>`, the same HTML on every page): `--chrome-bg`,
-  white text, PS logo (opens Profile), links Home · Games · Media · Projects ·
-  Home Lab, then the language, search and settings buttons that
+  white text, PS logo (opens Profile), links Home · News · Games · Media ·
+  Projects · Home Lab (News since 2026-12-06, home Wi-Fi only), then the language, search and settings buttons that
   `topbar.js` / `settings.js` add. 3px `--accent-line` underneath. The page
   you're on has `aria-current="page"` (underlined). Change it on every page
   at once, plus the 8 box templates in `tools/claude-timeline/page/`.

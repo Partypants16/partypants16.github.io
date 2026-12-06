@@ -5,6 +5,9 @@ Book.xlsx
 # The Claude page build: the full, unfiltered session logs. LAN only, never commit.
 tools/claude-timeline/dist/
 
+# The News page build (tools/news/deploy.py): page + copies of the shared files. Built, never committed.
+tools/news/dist/
+
 # The Encyclopedia's rendered Confluence section, cached between builds (Coles content: never commit)
 tools/claude-timeline/.cache/
 
