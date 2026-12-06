@@ -782,11 +782,26 @@ a.archive-row:hover .archive-action .pj-icon {
   background: var(--card-border);
 }
 
+/* "Other projects" as cards like the full-story ones (since 2026-12-06) */
 .archive-list {
-  display: flex;
-  flex-direction: column;
-  gap: .6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
   list-style: none;
+}
+
+.archive-list > li {
+  display: grid;
+}
+
+/* A card with nowhere to go doesn't lift */
+div.feature-card:hover {
+  transform: none;
+  box-shadow: var(--shadow-md);
+}
+
+.rest-soon {
+  margin: 0;
 }
 
 .archive-row {

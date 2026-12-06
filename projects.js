@@ -306,36 +306,49 @@
     apply(current, false);
   }
 
+  // Since 2026-12-06 a card like the full-story ones (Parth's ask): the same coloured cover,
+  // with "Story coming soon" where the story's dots would be.
   function archiveRow(p) {
     const item = el("li");
     item.dataset.group = stage(p)[1];
     const story = hasStory(p);
     const repo = repoUrl(p);
-    const row = el(story || repo ? "a" : "div", "archive-row");
-    if (story) row.href = storyUrl(p);
-    else if (repo) externalLink(row, repo);
-    row.style.setProperty("--hue", p.hue);
+    const card = el(story || repo ? "a" : "div", "feature-card rest-card");
+    if (story) card.href = storyUrl(p);
+    else if (repo) externalLink(card, repo);
+    card.style.setProperty("--hue", p.hue);
 
-    const main = el("span");
-    main.append(data("span", "archive-name", p.name), data("span", "archive-tagline", p.tagline));
-
-    const tags = el("span", "archive-tags");
-    tags.append(stagePill(p));
-    (p.categories || []).forEach(category => tags.append(data("span", "tag", category)));
-
-    const action = el("span", "archive-action");
+    const cover = el("div", "feature-cover pj-cover");
+    cover.append(emoji(p.icon, "cover-icon"));
     if (story) {
-      action.append(el("span", "", "Read the story"), icon("arrow"));
-    } else if (repo) {
-      action.append(icon("github"), el("span", "", "GitHub"), icon("external"));
+      const strip = el("div");
+      const dots = el("ol", "story-strip");
+      dots.setAttribute("aria-hidden", "true");
+      sortEvents(p.events).forEach(e => {
+        const dot = el("li", e.key ? "is-key" : "");
+        dot.dataset.type = typeOf(e);
+        dots.append(dot);
+      });
+      strip.append(el("span", "story-strip-caption", "The story so far"), dots);
+      cover.append(strip);
     } else {
-      action.classList.add("is-muted");
-      if (p.repo) action.append(icon("lock"), el("span", "", "Code is private"));
-      else action.append(el("span", "", "Story coming soon"));
+      cover.append(el("span", "story-strip-caption rest-soon", "Story coming soon"));
     }
 
-    row.append(emoji(p.icon, "archive-icon"), main, tags, action);
-    item.append(row);
+    const body = el("div", "feature-body");
+    const top = el("div", "feature-top");
+    top.append(stagePill(p));
+    body.append(top, data("h3", "", p.name), data("p", "feature-tagline", p.tagline), tagList(p.categories));
+
+    if (story || repo) {
+      const cta = el("span", "feature-cta");
+      if (story) cta.append(el("span", "", "Read the story"), icon("arrow"));
+      else cta.append(icon("github"), el("span", "", "GitHub"), icon("external"));
+      body.append(cta);
+    }
+
+    card.append(cover, body);
+    item.append(card);
     return item;
   }
 
