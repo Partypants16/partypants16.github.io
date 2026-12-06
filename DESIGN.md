@@ -168,6 +168,11 @@ links that act like buttons, 700 headings and labels. Small all-caps labels
   Wallpaper page's fading bar is the exception). Anything else that sticks
   to the top uses `top: calc(var(--topbar-h, 0px) + …)`: `topbar.js` keeps
   `--topbar-h` at the bar's height.
+- **Link previews** (since 2026-12-06): every page's `<head>` has a block of
+  share tags (title, description, `images/share.png`) between two markers,
+  written by `python tools/build_share_tags.py` from the page's own `<title>`
+  and description. Run it after adding a page or changing either; `--check`
+  lists pages that are out of date. Never edit the block by hand.
 - **Footer**: `--chrome-bg`, centred, 3px `--accent-line` on top.
 - **Card**: `--card-bg`, `1px solid var(--card-border)`, `--radius-md`,
   `--shadow-md`. A card that is a link lifts on hover: `translateY(-3px…-5px)`
