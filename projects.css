@@ -507,15 +507,17 @@ a.pj-btn:hover {
   font-weight: 700;
 }
 
+/* A grid like the Home Lab cards (since 2026-12-06): three across on a computer, the
+   coloured cover on top of each card, so the page needs far less scrolling */
 .feature-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
 }
 
 .feature-card {
   display: grid;
-  grid-template-columns: minmax(250px, 2fr) 3fr;
+  grid-template-rows: auto 1fr;
   overflow: hidden;
   border-radius: var(--radius-xl);
   border: 1px solid var(--card-border);
@@ -576,9 +578,29 @@ a.pj-btn:hover {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 2rem;
-  min-height: 280px;
-  padding: 2rem;
+  gap: 1.1rem;
+  padding: 1.25rem 1.4rem;
+}
+
+.feature-cover .cover-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg);
+  font-size: var(--fs-3xl);
+}
+
+.feature-cover .story-strip-caption {
+  margin-bottom: .55rem;
+}
+
+.feature-cover .story-strip li {
+  width: 10px;
+  height: 10px;
+}
+
+.feature-cover .story-strip li.is-key {
+  width: 13px;
+  height: 13px;
 }
 
 .cover-icon {
@@ -639,8 +661,8 @@ a.pj-btn:hover {
 .feature-body {
   display: flex;
   flex-direction: column;
-  gap: .9rem;
-  padding: 2rem 2.25rem;
+  gap: .7rem;
+  padding: 1.25rem 1.4rem 1.4rem;
 }
 
 .feature-top {
@@ -660,14 +682,13 @@ a.pj-btn:hover {
 }
 
 .feature-body h3 {
-  font-size: var(--fs-3xl);
+  font-size: var(--fs-2xl);
   line-height: 1.1;
   letter-spacing: -.01em;
 }
 
 .feature-tagline {
   color: var(--muted-text);
-  font-size: var(--fs-lg);
 }
 
 .feature-call {
@@ -691,13 +712,13 @@ a.pj-btn:hover {
 .feature-counts {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.75rem;
+  gap: 1.25rem;
   list-style: none;
 }
 
 .feature-counts b {
   display: block;
-  font-size: var(--fs-xl);
+  font-size: var(--fs-lg);
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
@@ -2175,16 +2196,6 @@ a.proof-tile:hover {
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 860px) {
-  .feature-card {
-    grid-template-columns: 1fr;
-  }
-
-  .feature-cover {
-    min-height: 0;
-    gap: 1.5rem;
-    padding: 1.5rem;
-  }
-
   .journey {
     grid-template-columns: 1fr;
     gap: 0;
@@ -2258,14 +2269,6 @@ a.proof-tile:hover {
 
   .section-tabs a {
     padding: .45rem .75rem;
-  }
-
-  .feature-body {
-    padding: 1.5rem;
-  }
-
-  .feature-body h3 {
-    font-size: var(--fs-2xl);
   }
 
   .story-hero {

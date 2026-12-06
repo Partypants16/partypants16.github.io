@@ -7,6 +7,7 @@
     <script src="../i18n.js"></script>
     <script src="../settings.js"></script>
     <script src="../motion.js"></script>
+    <script src="../topbar.js" defer></script>
     <title>Vibe Testing Zone | Parth</title>
     <meta
       name="description"
@@ -25,11 +26,10 @@
         <p class="logo"><a href="../profile.html" title="Profile">PS</a></p>
         <ul>
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../wallpaper.html">Wallpaper</a></li>
           <li><a href="../gaming.html">Games</a></li>
           <li><a href="../media.html">Media</a></li>
           <li><a href="../projects.html">Projects</a></li>
-          <li><a href="../portfolio.html">Portfolio</a></li>
+          <li><a href="../homelab.html">Home Lab</a></li>
         </ul>
         <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
       </nav>
@@ -47,6 +47,16 @@
           <h2>TutuBee Explorer</h2>
           <p>Browse bulk-data categories and open a mini dashboard for each dataset.</p>
           <a class="button" href="./ProjectTutuBee/tuutuubee.html">Open Explorer</a>
+        </div>
+
+        <!-- Sonic moved here from the Home Lab page on 2026-12-06: Parth doesn't use it any more,
+             but keeps it running for the record. Its address is on the home Wi-Fi only. -->
+        <div class="experiment-card">
+          <span class="badge badge--retired">Not in use</span>
+          <h2 translate="no">Sonic</h2>
+          <p>My first local AI assistant, running on the home server. I don't use it any more, but it's kept here for history. It starts up when you open it, so the first load takes a few seconds.</p>
+          <a class="button" href="http://192.168.212.60:8000" target="_blank" rel="noopener noreferrer">Open Sonic</a>
+          <p class="card-note">Home Wi-Fi only</p>
         </div>
       </div>
     </main>

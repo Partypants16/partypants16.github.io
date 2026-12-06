@@ -19,7 +19,10 @@
   const CACHE_MS = 3 * 60 * 1000;
   const host = location.hostname;
   const onSite = location.protocol === "file:" || host.endsWith("github.io") || host === "localhost" || host === "127.0.0.1";
-  const SITE = onSite ? "" : "https://partypants16.github.io/";
+  // On the site, the site's root is where this script lives, so links work from pages in a
+  // folder too (vibe-testing-zone/, the 404 page at any address).
+  const HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, "") : "";
+  const SITE = onSite ? HERE : "https://partypants16.github.io/";
   const BOX = "http://192.168.212.60";
   const t = text => (window.SiteI18n ? window.SiteI18n.translate(text) : text);
 
@@ -67,11 +70,11 @@
     ["Navidrome", BOX + ":4533", "Home Lab", "music car songs", true],
     ["CrossPaste", BOX, "Home Lab", "clipboard copy paste files", true],
     ["SearXNG", BOX + ":8081", "Home Lab", "search engine", true],
-    ["Sonic", BOX + ":8000", "Home Lab", "assistant ai", true],
     ["Portfolio", BOX + ":8112", "Home Lab", "shares stocks etf stake money", true],
     ["n8n", BOX + ":5678", "Home Lab", "automation workflows", true],
     ["Netdata", BOX + ":19999", "Home Lab", "server health cpu memory", true],
-    ["Code Server", BOX + ":8080", "Home Lab", "vs code editor", true]
+    ["Code Server", BOX + ":8080", "Home Lab", "vs code editor", true],
+    ["Sonic", BOX + ":8000", "Vibe Testing Zone", "assistant ai old history not in use", true]
   ].map(([name, url, group, words, lan]) => ({ name, url, group, words: words || "", lan: !!lan }));
 
   // ---------- 1. Status dot on Home Lab ----------
@@ -312,7 +315,7 @@
     ["Around", [["Home Lab", "homelab.html"], ["Car Shows", "car-events.html"], ["Profile", "profile.html"]]]
   ];
   // From the site's root, so the links work on any page (the 404 page shows at any address).
-  const LINK_BASE = location.protocol === "file:" ? "" : onSite ? "/" : SITE;
+  const LINK_BASE = SITE;
   const ELSEWHERE = [
     ["GitHub", "https://github.com/Partypants16"],
     ["itch.io", "https://partypants16.itch.io/"],
