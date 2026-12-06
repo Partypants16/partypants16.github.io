@@ -1,4 +1,4 @@
-# The News page on the remote box (parth@192.168.212.60), from ~/news/, on :8116.
+# The News page on the remote box (parth@192.168.212.60), from ~/news/, on :8117.
 # A static file server only: n8n's "News reader" workflow writes news.json into ~/n8n/news/,
 # mounted here read-only. caddy:2-alpine because the box already has it.
 services:
@@ -7,7 +7,7 @@ services:
     container_name: news
     restart: unless-stopped
     ports:
-      - "8116:80"
+      - "8117:80"
     mem_limit: 64m
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro

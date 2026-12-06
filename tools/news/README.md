@@ -1,4 +1,4 @@
-# News page (home server :8116, since 2026-12-06)
+# News page (home server :8117, since 2026-12-06)
 
 A reading page for news, opened on purpose: World, Australia, Business, Tech and
 Explained, from **free-to-read sites only**. It sits in the website's top bar as **News**
@@ -8,7 +8,7 @@ and language along (`lan-gateway.js`, like `claude.html` and `journal.html`), or
 to connect to home Wi-Fi.
 
 ```
-n8n "News reader" (every hour)  ──►  ~/n8n/news/news.json  ──►  this page (:8116, Caddy, read-only mount)
+n8n "News reader" (every hour)  ──►  ~/n8n/news/news.json  ──►  this page (:8117, Caddy, read-only mount)
   free RSS feeds, a week kept                               └──►  Discord bot: !news (read-only mount)
 ```
 

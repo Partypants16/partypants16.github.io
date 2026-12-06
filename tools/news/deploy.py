@@ -1,4 +1,4 @@
-"""Put the News page live on the remote box (http://192.168.212.60:8116/, LAN only), or update it.
+"""Put the News page live on the remote box (http://192.168.212.60:8117/, LAN only), or update it.
 
 usage (from apps/my-website/):  python tools/news/deploy.py          build + deploy
                                 python tools/news/deploy.py --build  only build dist/ (to check it locally)
@@ -17,7 +17,7 @@ import os, shutil, subprocess, sys, tempfile, time, urllib.request, zipfile
 
 HOST = "parth@192.168.212.60"
 REMOTE_DIR = "/home/parth/news"
-URL = "http://192.168.212.60:8116/"
+URL = "http://192.168.212.60:8117/"
 PUTTY = r"C:\Program Files\PuTTY"
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, "..", ".."))     # apps/my-website

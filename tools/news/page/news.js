@@ -1,4 +1,4 @@
-// The News page (home server :8116, LAN only, since 2026-12-06).
+// The News page (home server :8117, LAN only, since 2026-12-06).
 //
 // n8n's "News reader" workflow (apps/n8n-home/workflows/news-reader.json) reads free news
 // sites every hour and keeps a week of stories in news.json, which the box serves here as
