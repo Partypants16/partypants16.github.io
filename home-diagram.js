@@ -21,7 +21,19 @@
   const motionOff = () => document.documentElement.dataset.motion === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isPhone = () => matchMedia("(max-width: 760px)").matches;
 
-  const state = { weather: null, status: null, events: null };
+  // Each live source is undefined while loading, null if it couldn't be fetched, else its data.
+  const state = { weather: undefined, status: undefined, events: undefined };
+  const WEATHER_STALE_MIN = 60;  // the home server sends it every 15 minutes
+
+  // "5 min", "2 h", "3 days": how long ago an ISO time was (the Hinglish patterns translate the unit).
+  function since(iso) {
+    const min = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000));
+    if (min < 60) return min + " min";
+    const h = Math.round(min / 60);
+    if (h < 48) return h + " h";
+    return Math.round(h / 24) + " days";
+  }
+  const minutesSince = iso => (Date.now() - new Date(iso)) / 60000;
 
   // ---------- Live clock ----------
   function hour12() { return window.SiteClock ? window.SiteClock.hour12() : true; }
@@ -48,10 +60,18 @@
   function timeOf(iso) {
     return new Date(iso).toLocaleTimeString("en-AU", { timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: hour12() });
   }
-  function showWeather() {
+  // The weather counts as missing if it couldn't be fetched or is over an hour old.
+  function weatherStale() {
     const w = state.weather;
+    return !!(w && (!w.fetched_at || isNaN(new Date(w.fetched_at)) || minutesSince(w.fetched_at) > WEATHER_STALE_MIN));
+  }
+  function freshWeather() { return state.weather && !weatherStale() ? state.weather : null; }
+  function showWeather() {
+    const w = freshWeather();
     root.querySelectorAll("[data-weather]").forEach(el => {
-      el.textContent = w ? skyIcon(w) + " " + Math.round(w.temp) + "°C · " + t(sentence(w.description)) : t("Weather unavailable");
+      el.dataset.live = state.weather === undefined ? "loading" : w ? "ok" : "missing";
+      el.textContent = state.weather === undefined ? t("Loading…")
+        : w ? skyIcon(w) + " " + Math.round(w.temp) + "°C · " + t(sentence(w.description)) : t("Weather unavailable");
     });
   }
 
@@ -67,7 +87,7 @@
   }
   function statusSummary() {
     const s = state.status;
-    if (!s) return null;
+    if (!s) return null;  // still loading, or couldn't be fetched
     const list = Object.entries(s.services || {});
     const stale = Date.now() - new Date(s.checked_at) > ((s.heartbeat_minutes || 15) * 2 + 10) * 60000;
     const up = list.filter(([, v]) => v.up).length;
@@ -78,17 +98,26 @@
     const carSub = root.querySelector('[data-node="cars"] .hd-sub');
     const today = new Date().toLocaleDateString("en-CA", { timeZone: TZ });
     const onNow = ev && ev.start <= today;
-    if (carSub) carSub.textContent = ev ? (onNow ? t("On now:") : t("Next:")) + " " + ev.name + (onNow ? "" : " · " + eventDate(ev)) : t("See what's coming up");
+    if (carSub) {
+      carSub.dataset.live = state.events === undefined ? "loading" : state.events === null ? "missing" : "ok";
+      carSub.textContent = state.events === undefined ? t("Loading…")
+        : state.events === null ? t("Couldn't load car shows")
+        : ev ? (onNow ? t("On now:") : t("Next:")) + " " + ev.name + (onNow ? "" : " · " + eventDate(ev))
+        : t("No shows coming up");
+    }
     const lab = statusSummary();
     const labSub = root.querySelector('[data-node="homelab"] .hd-sub');
-    if (labSub && lab) {
-      labSub.innerHTML = "";
+    if (labSub) {
+      labSub.dataset.live = state.status === undefined ? "loading" : lab ? "ok" : "missing";
+      labSub.replaceChildren();
+      if (state.status === undefined) { labSub.textContent = t("Loading…"); return; }
       const dot = document.createElement("span");
       dot.className = "hd-dot";
-      dot.dataset.state = lab.state;
-      labSub.append(dot, " " + (lab.stale ? t("Home server not reporting") : lab.up + " / " + lab.total + " " + t("online")));
+      dot.dataset.state = lab ? lab.state : "unknown";
+      labSub.append(dot, " " + (!lab ? t("Status unavailable") : lab.stale ? t("Home server not reporting") : lab.up + " / " + lab.total + " " + t("online")));
     }
   }
+  function warn(text) { const p = para(text); p.className = "hd-warn"; return p; }
 
   // ---------- Detail panels ----------
   function links(items) {
@@ -124,7 +153,7 @@
       const big = document.createElement("div"); big.className = "hd-big-clock"; big.dataset.clock = "seconds"; big.textContent = clockText(true);
       const date = para(dateText()); date.dataset.date = "";
       out.push(big, date);
-      const w = state.weather;
+      const w = freshWeather();
       if (w) {
         const line = para(skyIcon(w) + " " + t(sentence(w.description)));
         const facts = document.createElement("div"); facts.className = "hd-facts";
@@ -134,8 +163,12 @@
         const src = para(t("Weather from OpenWeatherMap, updated every 15 minutes by the home server."));
         src.style.fontSize = ".8rem";
         out.push(line, facts, src);
+      } else if (state.weather === undefined) {
+        out.push(warn(t("Loading…")));
+      } else if (weatherStale() && state.weather.fetched_at && !isNaN(new Date(state.weather.fetched_at))) {
+        out.push(warn(t("The home server last sent the weather " + since(state.weather.fetched_at) + " ago.")));
       } else {
-        out.push(para(t("The weather isn't available right now.")));
+        out.push(warn(t("The weather isn't available right now.")));
       }
       return out;
     },
@@ -163,13 +196,18 @@
         const s = document.createElement("span"); s.textContent = eventDate(e) + (e.venue ? " · " + e.venue : "");
         d.append(b, s); out.push(d);
       });
-      if (!list.length) out.push(para(t("Nothing coming up right now.")));
+      if (state.events === undefined) out.push(warn(t("Loading…")));
+      else if (state.events === null) out.push(warn(t("Couldn't load the car shows right now.")));
+      else if (!list.length) out.push(para(t("Nothing coming up right now.")));
       out.push(links([[t("All car shows"), "car-events.html"]]));
       return out;
     },
     homelab() {
       const lab = statusSummary();
       const out = [para(t("Everything running on the home server. It only opens on the home Wi-Fi."))];
+      if (state.status === undefined) out.push(warn(t("Loading…")));
+      else if (!lab) out.push(warn(t("Couldn't load the service status right now.")));
+      else if (lab.stale) out.push(warn(t("Last report " + since(state.status.checked_at) + " ago.")));
       if (lab) {
         const ul = document.createElement("ul"); ul.className = "hd-services";
         lab.list.forEach(([id, v]) => {
@@ -361,9 +399,13 @@
     return fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   const minute = Math.floor(Date.now() / 60000);
-  getJSON(GIST + "weather.json?t=" + minute).then(w => { state.weather = w; }).catch(() => {}).finally(() => { showWeather(); refreshPanel(); });
-  getJSON(GIST + "status.json?t=" + minute).then(s => { state.status = s; showSubtitles(); refreshPanel(); }).catch(() => {});
-  getJSON("data/car-events.json").then(d => { state.events = d.events || []; showSubtitles(); refreshPanel(); }).catch(() => {});
+  // A failed fetch leaves null, so each spot can say so instead of staying blank.
+  getJSON(GIST + "weather.json?t=" + minute).then(w => { state.weather = w || null; }, () => { state.weather = null; })
+    .finally(() => { showWeather(); refreshPanel(); });
+  getJSON(GIST + "status.json?t=" + minute).then(s => { state.status = s && s.checked_at ? s : null; }, () => { state.status = null; })
+    .finally(() => { showSubtitles(); refreshPanel(); });
+  getJSON("data/car-events.json").then(d => { state.events = (d && d.events) || []; }, () => { state.events = null; })
+    .finally(() => { showSubtitles(); refreshPanel(); });
   function refreshPanel() { if (openNode && panel.classList.contains("is-open")) panelBody.replaceChildren(...PANELS[openNode.dataset.node]()); }
 
   // Text this script writes (weather line, node subtitles, an open panel) is redrawn in the new language.
@@ -371,6 +413,10 @@
 
   tick();
   setInterval(tick, 1000);
+  showWeather();
+  showSubtitles();
+  // Re-check staleness now and then, for a page left open.
+  setInterval(() => { showWeather(); showSubtitles(); }, 5 * 60000);
   place();
   intro();
   window.addEventListener("resize", place);

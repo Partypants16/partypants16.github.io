@@ -2353,3 +2353,72 @@ a.proof-tile:hover {
   transition: none !important;
   animation: none !important;
 }
+
+/* ---------- The timeline follows your scroll (since 2026-12-06) ----------
+   projects.js marks the moment in the middle of the window .is-current: its dot grows and
+   glows in its type's colour and its card gets an edge in the same colour. Where the browser
+   has scroll-driven animations (and motion isn't off), the line fills in as you pass each
+   month and cards ease in as they arrive. Reduced motion keeps only the still highlight. */
+.tl-node,
+.tl-card {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.tl-event.is-current .tl-node {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 5px var(--bg), 0 0 0 8px color-mix(in srgb, var(--ev) 35%, transparent);
+}
+
+html[data-backdrop] .tl-event.is-current .tl-node {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ev) 35%, transparent);
+}
+
+.tl-event.is-current .tl-card {
+  border-color: color-mix(in srgb, var(--ev) 60%, var(--card-border));
+  box-shadow: var(--shadow-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-node,
+  .tl-card {
+    transition: none;
+  }
+
+  .tl-event.is-current .tl-node {
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="off"]) .tl-list::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--tl-date) + var(--tl-gap) + var(--tl-node) / 2 - 1px);
+      width: 2px;
+      background: var(--accent);
+      transform-origin: top;
+      animation: tl-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 60%;
+    }
+
+    :root:not([data-motion="off"]) .tl-card {
+      animation: tl-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes tl-fill {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes tl-arrive {
+  from { opacity: .35; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}

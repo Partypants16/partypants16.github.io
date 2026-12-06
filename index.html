@@ -22,6 +22,9 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
   <!-- /share-tags -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏰</text></svg>">
   <link rel="stylesheet" href="tokens.css">
@@ -47,6 +50,8 @@
   </header>
 
   <main class="hd">
+    <!-- The page's heading, for screen readers and search engines: the map shows it as the centre node. -->
+    <h1 class="topbar-sr-only" translate="no">Parth's Palace</h1>
     <!-- The Palace map: a centre node with Melbourne's clock and weather, wired to the rest of the site.
          Built by home-diagram.js (data: the service-status gist's weather.json and status.json, data/car-events.json). -->
     <div class="hd-stage" role="region" aria-label="The Palace map">
@@ -108,17 +113,32 @@
       </button>
 
       <p class="hd-hint">Click a node to open it. On a computer you can drag them around.</p>
+
+      <aside class="hd-panel" id="hd-panel" role="dialog" aria-label="Details" aria-hidden="true">
+        <div class="hd-panel-head">
+          <span class="hd-icon hd-panel-icon" aria-hidden="true"></span>
+          <h2></h2>
+          <button type="button" class="hd-close" aria-label="Close">×</button>
+        </div>
+        <div class="hd-panel-body"></div>
+      </aside>
     </div>
 
-    <aside class="hd-panel" id="hd-panel" role="dialog" aria-label="Details" aria-hidden="true">
-      <div class="hd-panel-head">
-        <span class="hd-icon hd-panel-icon" aria-hidden="true"></span>
-        <h2></h2>
-        <button type="button" class="hd-close" aria-label="Close">×</button>
+    <!-- What's new: the latest visitor-facing commits, read from GitHub by whats-new.js (rules at its top). -->
+    <section class="hd-news" aria-labelledby="hd-news-title" hidden>
+      <div class="hd-news-card">
+        <div class="hd-news-head">
+          <h2 id="hd-news-title">What's new</h2>
+          <a class="hd-news-all" href="https://github.com/Partypants16/partypants16.github.io/commits/main" target="_blank" rel="noopener noreferrer">See everything on GitHub</a>
+        </div>
+        <ol class="hd-news-list"></ol>
+        <p class="hd-news-note" hidden></p>
       </div>
-      <div class="hd-panel-body"></div>
-    </aside>
+    </section>
+    <script src="whats-new.js" defer></script>
   </main>
+
+  <footer></footer>
 
   <script src="home-diagram.js"></script>
 </body>

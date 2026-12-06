@@ -1,4 +1,4 @@
-"""Link previews for every page (since 2026-12-06).
+"""Link previews and app tags for every page (since 2026-12-06).
 
 When a link to the site is pasted into Discord, WhatsApp, LinkedIn, iMessage and so on, the app
 reads a few <meta> tags to draw a card: title, description and a picture. This tool keeps them.
@@ -12,6 +12,10 @@ reads a few <meta> tags to draw a card: title, description and a picture. This t
    page's description, from the page's own <title> and <meta name="description">. Change those
    two and run this again; never edit the block by hand. Pages that only forward elsewhere
    (a meta refresh) are skipped.
+
+3. It draws the app icons in images/icons/ (192, 512, a "maskable" 512 for Android's shapes and
+   the 180 Apple touch icon) and puts the manifest, theme colour and icons in the same block,
+   so the site can be added to a phone's home screen (manifest.webmanifest, sw.js).
 
 The crawlers that read the tags don't run JavaScript, so project.html?p=... gets the Projects
 page's card, not one per project. Run it after adding a page (the pre-commit design check
@@ -94,6 +98,39 @@ def draw_image(path: Path) -> None:
     img.resize((W, H), Image.LANCZOS).save(path, optimize=True)
 
 
+def draw_icons(folder: Path) -> None:
+    from PIL import Image, ImageDraw, ImageFont
+
+    folder.mkdir(parents=True, exist_ok=True)
+
+    def bold(size: int):
+        for p in ["/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+                  "C:/Windows/Fonts/segoeuib.ttf"]:
+            if Path(p).exists():
+                return ImageFont.truetype(p, size)
+        return ImageFont.load_default(size)
+
+    def icon(size: int, maskable: bool, out: str) -> None:
+        S = 4
+        n = size * S
+        img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        if maskable or out.startswith("apple"):
+            d.rectangle((0, 0, n, n), fill="#1464c0")  # full bleed: the phone cuts its own shape
+            text = 0.30
+        else:
+            d.rounded_rectangle((0, 0, n - 1, n - 1), radius=int(n * 0.22), fill="#1464c0")
+            d.rounded_rectangle((n * .03, n * .03, n * .97, n * .97), radius=int(n * 0.2), outline="#5b9be0", width=max(2, n // 64))
+            text = 0.42
+        d.text((n / 2, n / 2), "PS", font=bold(int(n * text)), fill="#ffffff", anchor="mm")
+        img.resize((size, size), Image.LANCZOS).save(folder / out, optimize=True)
+
+    icon(192, False, "icon-192.png")
+    icon(512, False, "icon-512.png")
+    icon(512, True, "icon-maskable-512.png")
+    icon(180, True, "apple-touch-icon.png")
+
+
 # ---------------------------------------------------------------- the tags
 
 def attr(text: str) -> str:
@@ -121,6 +158,9 @@ def tags_for(page: Path, text: str) -> list[str] | None:
         f'<meta property="og:image:height" content="630">',
         f'<meta property="og:image:alt" content="{attr(IMAGE_ALT)}">',
         f'<meta name="twitter:card" content="summary_large_image">',
+        f'<link rel="manifest" href="/manifest.webmanifest">',
+        f'<meta name="theme-color" content="#111111">',
+        f'<link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">',
         END,
     ]
     return lines
@@ -163,7 +203,8 @@ def main() -> int:
         print("share tags: all current")
         return 0
     draw_image(ROOT / IMAGE)
-    print(f"share tags written to {len(stale)} page(s); picture drawn at {IMAGE}")
+    draw_icons(ROOT / "images" / "icons")
+    print(f"share tags written to {len(stale)} page(s); picture drawn at {IMAGE}; icons in images/icons/")
     return 0
 
 

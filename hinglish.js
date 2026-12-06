@@ -30,6 +30,17 @@ const HINGLISH = {
     "Parth | Movie Lists": "Parth | Filmon ki Lists",
     "Coming Soon | Parth": "Jaldi aa raha hai | Parth",
 
+    // ---------- Skip link and footer, every page (topbar.js, 2026-12-06) ----------
+    "Skip to content": "Seedha content par jao",
+    "Site map": "Site ka naksha",
+    "Made by me": "Maine banaya",
+    "Around": "Aur bhi",
+    "Page updated": "Page update hua",
+    "Back to top": "Upar jao",
+    "LOVELESS book": "LOVELESS ki kitaab",
+    "Wallpaper": "Wallpaper",
+    "Home Lab": "Home Lab",
+
     // ---------- Settings panel ----------
     "Settings are saved in this browser only.": "Settings sirf is browser mein save hoti hain.",
     "Appearance": "Look",
@@ -44,6 +55,9 @@ const HINGLISH = {
     "Cherry Blossom": "Cherry Blossom",
     "LOVELESS": "LOVELESS",
     "Slytherin": "Slytherin",
+    // ---------- Liquid Glass and Claymorphism themes (2026-12-06) ----------
+    "Liquid Glass": "Liquid Glass",
+    "Claymorphism": "Claymorphism",
     "Accent colour": "Accent rang",
     "For buttons, links and the line under the top bar.": "Buttons, links aur top bar ke neeche wali line ke liye.",
     "Blue": "Neela",
@@ -181,8 +195,19 @@ const HINGLISH = {
     "Fifteen live wallpapers and a start page with a clock. Pick one to sit behind every page of this site.": "Pandrah live wallpapers aur ghadi wala ek start page. Ek chuno aur woh is site ke har page ke peeche lag jaayega.",
     "Open Wallpaper": "Wallpaper kholo",
 
+    // ---------- Home page: What's new and live data states (2026-12-06) ----------
+    "What's new": "Naya kya hai",
+    "See everything on GitHub": "Sab kuch GitHub pe dekho",
+    "Couldn't load the latest changes.": "Naye badlaav load nahi ho paaye.",
+    "Loading…": "Load ho raha hai…",
+    "Couldn't load car shows": "Car shows load nahi ho paaye",
+    "No shows coming up": "Abhi koi show nahi aa raha",
+    "Couldn't load the car shows right now.": "Abhi car shows load nahi ho paaye.",
+    "Status unavailable": "Status nahi mil raha",
+    "Couldn't load the service status right now.": "Abhi services ka status load nahi ho paaya.",
+
     // ---------- Home page diagram (index.html + home-diagram.js) ----------
-    "Works with STL, GLB, PLY and USDZ files.": "STL, GLB, PLY aur USDZ files ke saath chalta hai.",
+    "Works with STL, GLB, PLY and USDZ files.":"STL, GLB, PLY aur USDZ files ke saath chalta hai.",
     "Vibe Testing Zone": "Vibe Testing Zone",
     "Play": "Khelo",
     "Watch & Listen": "Dekho aur Suno",
@@ -1251,6 +1276,10 @@ const HINGLISH = {
   },
 
   patterns: [
+    // ---------- Home page: What's new and live data states (2026-12-06) ----------
+    // "5 min" / "2 h" / "3 days" come from since() in home-diagram.js.
+    [/^The home server last sent the weather (\d+) (min|h|days) ago\.$/, m => "Ghar ke server ne aakhri baar mausam " + m[1] + " " + { min: "minute", h: "ghante", days: "din" }[m[2]] + " pehle bheja tha."],
+    [/^Last report (\d+) (min|h|days) ago\.$/, m => "Aakhri report " + m[1] + " " + { min: "minute", h: "ghante", days: "din" }[m[2]] + " pehle aayi thi."],
     // ---------- Checkpoint Journal (checkpoint-journal.html) ----------
     [/^Length: (\d+) h (\d+) min$/, "Lambai: $1 ghante $2 min"],
     [/^Length: (\d+) min$/, "Lambai: $1 min"],

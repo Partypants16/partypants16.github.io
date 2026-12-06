@@ -327,3 +327,9 @@ h1 {
     font-size: var(--fs-3xl);
   }
 }
+/* The PlayStation and Epic logos are black, so on a dark theme (or skin) they turn white
+   (since 2026-12-06; they all but vanished on dark cards before). */
+:root[data-theme="dark"] .platform-card img[src*="playstationlogo"],
+:root[data-theme="dark"] .platform-card img[src*="epicgameslogo"] {
+  filter: invert(1);
+}

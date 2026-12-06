@@ -144,6 +144,15 @@ html {
   scroll-padding-top: calc(var(--topbar-h, 0px) + .5rem);
 }
 
+/* A picked accent on a light skin (since 2026-12-06). A skin's own accent is chosen to read on
+   its background, but an accent picked in Settings replaces it, and some (orange, green, teal)
+   are too faint on parchment or honey. So on a light skin a picked accent's links lean a little
+   toward the skin's ink. settings.js sets data-accent when one is picked (blue = none).
+   tools/contrast_check.py checks it (its PICKED_MIX is the 78% here: keep them in step). */
+:root[data-accent][data-skin]:not([data-theme="dark"]) {
+  --link: color-mix(in srgb, var(--accent) 78%, var(--text));
+}
+
 /* ------------------------------------------------------------------ */
 /* Themed looks ("skins", Settings → Theme). Each one sits on light   */
 /* or dark: settings.js sets <html data-skin="…"> and, for a dark     */
@@ -151,8 +160,9 @@ html {
 /* apply and a skin only changes the tokens. Its own accent shows     */
 /* unless the visitor picked an accent colour in Settings.            */
 /*                                                                    */
-/* On light: LOVELESS, Hufflepuff, Cherry Blossom, Sketchbook. On    */
-/* dark: Gryffindor, Slytherin, Ravenclaw, Empire.                    */
+/* On light: LOVELESS, Hufflepuff, Cherry Blossom, Sketchbook,       */
+/* Claymorphism. On dark: Gryffindor, Slytherin, Ravenclaw, Empire,   */
+/* Liquid Glass.                                                      */
 /*                                                                    */
 /* LOVELESS (since 2026-12-04, on light): the site as an old          */
 /* hand-bound book. Parchment pages, sepia ink, EB Garamond, wine-red */
@@ -791,4 +801,198 @@ html {
 :root[data-skin="ravenclaw"] ::selection {
   background: #b87333;
   color: #ffffff;
+}
+
+/* ------------------------------------------------------------------ */
+/* Liquid Glass (`glass`, since 2026-12-06, on dark): frosted glass   */
+/* over soft colour. A deep navy page with four big colour glows      */
+/* (violet, cyan, pink, teal) drawn as gradients, fixed behind        */
+/* everything. Cards, the top bar and the settings panel are          */
+/* see-through dark glass that blurs what's behind it, with a thin    */
+/* bright edge on top and soft depth shadows. The cards stay dark     */
+/* enough that text passes AA even over the brightest glow. A name    */
+/* for the style only: no one's logo or art.                          */
+/* ------------------------------------------------------------------ */
+
+:root[data-skin="glass"] {
+  color-scheme: dark;
+
+  --bg: #0b0e1c;
+  --card-bg: rgba(18, 22, 40, .62);
+  --card-border: rgba(255, 255, 255, .14);
+  --divider: rgba(255, 255, 255, .12);
+  --chip-bg: rgba(255, 255, 255, .08);
+  --control-bg: rgba(10, 12, 24, .55);
+  --control-border: rgba(255, 255, 255, .2);
+  --text: #f3f5fb;
+  --muted-text: #b8c0d6;
+  --link: var(--accent-bright);
+  --tip-bg: rgba(16, 19, 36, .92);
+  --tip-text: #f3f5fb;
+
+  --chrome-bg: rgba(10, 12, 24, .72);
+  --chrome-text: #ffffff;
+
+  /* Indigo, with a soft periwinkle for links, unless the visitor picked an accent */
+  --accent: #4f46e5;
+  --accent-bright: #9db8ff;
+  --accent-line: rgba(157, 184, 255, .55);
+  --accent-soft: #e9ecff;
+  --accent-soft-dark: rgba(79, 70, 229, .32);
+
+  --status-up: #4cd99a;
+  --status-down: #ff6b81;
+  --status-unknown: #6f7896;
+  --status-warn: #f0b429;
+
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+
+  /* Depth below, a bright rim along the top edge */
+  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 8px rgba(2, 4, 16, .35);
+  --shadow-md: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 30px rgba(2, 4, 16, .45);
+  --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, .22), 0 22px 50px rgba(2, 4, 16, .6), 0 0 0 1px rgba(255, 255, 255, .06);
+
+  --glass-blur: blur(18px) saturate(160%);
+}
+
+/* The colour glows, fixed so the glass slides over them as the page scrolls. */
+:root[data-skin="glass"] body {
+  background-image:
+    radial-gradient(45% 40% at 12% 8%, rgba(124, 92, 255, .38), transparent 70%),
+    radial-gradient(40% 38% at 92% 22%, rgba(34, 200, 255, .26), transparent 70%),
+    radial-gradient(48% 42% at 78% 96%, rgba(255, 90, 170, .26), transparent 70%),
+    radial-gradient(38% 36% at 4% 86%, rgba(42, 220, 170, .2), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Frosted surfaces: the top bar, the settings panel and the common cards. */
+:root[data-skin="glass"] :is(body > header, .settings-panel, .card, .platform-card, .feature-card, .gateway-card,
+  .journey-card, .tl-card, .call-card, .lesson-card, .next-card, .franchise-card, .person-card, .ce-card,
+  .rx-card, .cj-journal, .hd-node) {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+:root[data-skin="glass"] body > header {
+  border-bottom-width: 1px;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .08), 0 8px 24px rgba(2, 4, 16, .35);
+}
+
+:root[data-skin="glass"] ::selection {
+  background: rgba(157, 184, 255, .4);
+  color: #ffffff;
+}
+
+/* Anyone who asked their device for less see-through: solid glass-coloured surfaces. */
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-skin="glass"] {
+    --card-bg: #161a2e;
+    --chip-bg: #20253c;
+    --control-bg: #10131f;
+    --chrome-bg: #0a0c18;
+    --tip-bg: #10131f;
+    --glass-blur: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Claymorphism (`clay`, since 2026-12-06, on light): soft, puffy,    */
+/* moulded clay. A pale lavender page with faint pastel glows, near-  */
+/* white cards with big round corners and double shadows (a soft drop */
+/* shadow outside, a light rim and a gentle dent inside), a plum top  */
+/* bar with rounded bottom corners, a violet accent, and buttons that */
+/* sink in when pressed. A rounded system font where the device has   */
+/* one (nothing is downloaded).                                       */
+/* ------------------------------------------------------------------ */
+
+:root[data-skin="clay"] {
+  color-scheme: light;
+
+  --bg: #eef0fa;
+  --card-bg: #fbfaff;
+  --card-border: #ffffff;
+  --divider: #dcdcf0;
+  --chip-bg: #ecebfb;
+  --control-bg: #ffffff;
+  --control-border: #d6d5ee;
+  --text: #2b2940;
+  --muted-text: #5b587a;
+  --link: var(--accent);
+  --tip-bg: #3a3363;
+  --tip-text: #fff4fa;
+
+  --chrome-bg: #3a3363;
+  --chrome-text: #ffffff;
+
+  /* Violet, with a pastel pink line under the top bar, unless the visitor picked an accent */
+  --accent: #5443c9;
+  --accent-bright: #a99cff;
+  --accent-line: #ffb5d2;
+  --accent-soft: #ebe8ff;
+  --accent-soft-dark: #2a2550;
+
+  --status-up: #1f8a4c;
+  --status-down: #c43d4b;
+  --status-unknown: #9a98b4;
+  --status-warn: #a86b00;
+
+  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-sans);
+
+  --radius-xs: 8px;
+  --radius-sm: 14px;
+  --radius-md: 24px;
+  --radius-lg: 30px;
+  --radius-xl: 36px;
+
+  /* Clay: a soft drop shadow down-right, a light glow up-left, and inside a bright rim and a gentle dent */
+  --shadow-sm: 4px 5px 10px rgba(96, 88, 160, .18), -3px -3px 8px rgba(255, 255, 255, .85),
+    inset 1px 1px 2px rgba(255, 255, 255, .8), inset -2px -2px 4px rgba(96, 88, 160, .08);
+  --shadow-md: 10px 12px 24px rgba(96, 88, 160, .22), -6px -6px 16px rgba(255, 255, 255, .9),
+    inset 4px 4px 10px rgba(255, 255, 255, .85), inset -4px -5px 10px rgba(96, 88, 160, .12);
+  --shadow-lg: 16px 20px 40px rgba(96, 88, 160, .28), -8px -8px 20px rgba(255, 255, 255, .9),
+    inset 5px 5px 12px rgba(255, 255, 255, .9), inset -5px -6px 12px rgba(96, 88, 160, .14);
+  --clay-press: inset 3px 4px 8px rgba(96, 88, 160, .28), inset -2px -2px 6px rgba(255, 255, 255, .7);
+}
+
+/* Faint pastel glows: pink, mint and peach. */
+:root[data-skin="clay"] body {
+  background-image:
+    radial-gradient(45% 40% at 90% 6%, rgba(255, 184, 217, .45), transparent 70%),
+    radial-gradient(40% 38% at 6% 40%, rgba(168, 236, 214, .4), transparent 70%),
+    radial-gradient(45% 40% at 70% 100%, rgba(255, 214, 170, .4), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* The top bar is a puffy slab too: rounded underneath, with a soft shadow. */
+:root[data-skin="clay"] body > header {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: 0 10px 24px rgba(58, 51, 99, .28), inset 0 -4px 10px rgba(255, 255, 255, .08);
+}
+
+:root[data-skin="clay"] :is(h1, h2, h3) {
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+/* Buttons and pills sink in when pressed. */
+:root[data-skin="clay"] :is(button, .button, .btn, [role="button"]) {
+  transition: box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease,
+    background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+:root[data-skin="clay"] :is(button, .button, .btn, [role="button"]):active {
+  box-shadow: var(--clay-press);
+  transform: translateY(1px);
+}
+
+:root[data-skin="clay"] ::selection {
+  background: #ffd1e3;
+  color: #2b2940;
 }

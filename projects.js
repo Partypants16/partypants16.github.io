@@ -616,6 +616,37 @@
       syncToggle();
     });
     wrap.addEventListener("toggle", syncToggle, true); // "toggle" doesn't bubble, so listen on the way down
+    followScroll(wrap);
+  }
+
+  // The moment in the middle of the window is "current" (since 2026-12-06): its dot and card
+  // light up as you scroll, so the timeline reads like a story. projects.css also fills the line
+  // and fades cards in with scroll-driven CSS where the browser has it (and motion isn't off).
+  function followScroll(wrap) {
+    if (!("IntersectionObserver" in window)) return;
+    let current = null;
+    const seen = new Map();
+    const pick = () => {
+      // Of the moments crossing the middle band, the one nearest the middle wins.
+      const mid = window.innerHeight / 2;
+      let best = null;
+      let bestGap = Infinity;
+      seen.forEach((on, item) => {
+        if (!on || item.hidden) return;
+        const box = item.getBoundingClientRect();
+        const gap = Math.abs(box.top + Math.min(box.height, 160) / 2 - mid);
+        if (gap < bestGap) { best = item; bestGap = gap; }
+      });
+      if (best === current) return;
+      if (current) current.classList.remove("is-current");
+      current = best;
+      if (current) current.classList.add("is-current");
+    };
+    const watcher = new IntersectionObserver(entries => {
+      entries.forEach(entry => seen.set(entry.target, entry.isIntersecting));
+      pick();
+    }, { rootMargin: "-35% 0px -35% 0px" });
+    wrap.querySelectorAll(".tl-event").forEach(item => watcher.observe(item));
   }
 
   function eventItem(p, e) {

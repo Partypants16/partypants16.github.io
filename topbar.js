@@ -278,11 +278,124 @@
     else window.addEventListener("resize", update);
   }
 
+  // ---------- 3. Skip link ----------
+  // The first thing Tab reaches: jumps past the top bar to the page's content (the <main>, or
+  // whatever comes after the bar on a page without one). Hidden until it has keyboard focus.
+  function addSkipLink() {
+    if (document.querySelector(".skip-link")) return;
+    const bar = document.querySelector("body > header");
+    const target = document.querySelector("main") || (bar && bar.nextElementSibling);
+    if (!target) return;
+    if (!target.id) target.id = "content";
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    const link = document.createElement("a");
+    link.className = "skip-link";
+    link.href = "#" + target.id;
+    link.textContent = t("Skip to content");
+    document.body.prepend(link);
+  }
+
+  // ---------- 4. The footer ----------
+  // Every page's <footer> becomes a small map of the site: links in groups, Parth elsewhere on
+  // the web, when the page was last updated (the file's own date from the server) and back to
+  // the top. The groups are FOOTER_GROUPS below: add a new page there too. Built here so every
+  // page (and the box's pages) gets the same one; redrawn when the language changes.
+  const FOOTER_GROUPS = [
+    ["Play", [["Games", "gaming.html"], ["Apex Dash", "play/apex-dash/"], ["Apex Dash 3D Masters", "play/apex-dash-3d-masters/"]]],
+    ["Watch & Listen", [["Movies", "movies.html"], ["Music", "music-people.html"], ["Wallpaper", "wallpaper.html"]]],
+    ["Made by me", [["Projects", "projects.html"], ["LOVELESS book", "loveless-book.html"], ["3D Scan Viewer", "stl-viewer.html"], ["Avatar Lab", "avatar-lab.html"]]],
+    ["Around", [["Home Lab", "homelab.html"], ["Car Shows", "car-events.html"], ["Profile", "profile.html"]]]
+  ];
+  // From the site's root, so the links work on any page (the 404 page shows at any address).
+  const LINK_BASE = location.protocol === "file:" ? "" : onSite ? "/" : SITE;
+  const ELSEWHERE = [
+    ["GitHub", "https://github.com/Partypants16"],
+    ["itch.io", "https://partypants16.itch.io/"],
+    ["Twitch", "https://www.twitch.tv/partypants16"],
+    ["LinkedIn", "https://www.linkedin.com/in/parth-shrivastava-a19b922b5/"]
+  ];
+
+  function buildFooter() {
+    const footer = document.querySelector("body > footer");
+    if (!footer) return;
+    footer.classList.add("site-footer");
+    const el = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    };
+    const linkTo = (name, href, external) => {
+      const a = el("a", null, external || name === "Apex Dash" || name === "Apex Dash 3D Masters" ? name : t(name));
+      a.href = external ? href : LINK_BASE + href;
+      if (external) { a.rel = "noopener noreferrer"; a.target = "_blank"; a.translate = false; }
+      return a;
+    };
+    const map = el("div", "footer-map");
+    map.setAttribute("role", "navigation");
+    map.setAttribute("aria-label", t("Site map"));
+    const groups = FOOTER_GROUPS.concat([["Elsewhere", ELSEWHERE.map(e => e.concat(true))]]);
+    groups.forEach(([heading, links]) => {
+      const group = el("div", "footer-group");
+      group.appendChild(el("p", "footer-head", t(heading)));
+      const ul = el("ul");
+      links.forEach(([name, href, external]) => {
+        const li = el("li");
+        li.appendChild(linkTo(name, href, external));
+        ul.appendChild(li);
+      });
+      group.appendChild(ul);
+      map.appendChild(group);
+    });
+
+    const bottom = el("div", "footer-bottom");
+    const year = new Date().getFullYear();
+    bottom.appendChild(el("p", null, "© " + year + " Parth"));
+    const updated = new Date(document.lastModified);
+    if (!isNaN(updated)) {
+      const when = updated.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "Australia/Melbourne" });
+      const p = el("p", null, t("Page updated") + " ");
+      const time = el("time", null, when);
+      time.dateTime = updated.toISOString().slice(0, 10);
+      p.appendChild(time);
+      bottom.appendChild(p);
+    }
+    const top = el("a", "footer-top", t("Back to top") + " ↑");
+    top.href = "#";
+    top.addEventListener("click", event => {
+      event.preventDefault();
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+      const skip = document.querySelector(".skip-link");
+      if (skip) skip.focus({ preventScroll: true });
+    });
+    bottom.appendChild(top);
+
+    footer.replaceChildren(map, bottom);
+  }
+
+  // ---------- 5. Install as an app (the service worker) ----------
+  // manifest.webmanifest + the icons let a phone add the site to its home screen. The service
+  // worker (sw.js) only keeps a copy of pages already visited, for when there's no signal; it
+  // always asks the network first, so a change shows straight away. Only on the website itself.
+  function registerWorker() {
+    if (!("serviceWorker" in navigator) || !onSite || location.protocol === "file:") return;
+    navigator.serviceWorker.register("/sw.js").catch(() => { /* the site works without it */ });
+  }
+
   function start() {
+    addSkipLink();
     addButton();
     addStatusDot();
     trackHeight();
+    buildFooter();
+    registerWorker();
   }
+  document.addEventListener("languagechange", () => {
+    buildFooter();
+    const skip = document.querySelector(".skip-link");
+    if (skip) skip.textContent = t("Skip to content");
+  });
   // i18n.js adds the language button (and its .nav-tools wrapper) on DOMContentLoaded, so wait for it.
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(start, 0));
   else setTimeout(start, 0);

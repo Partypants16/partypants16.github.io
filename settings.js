@@ -46,14 +46,16 @@ function removeSetting(key) {
 // <html data-skin="…">, and its tokens are in tokens.css: LOVELESS (the site as an old
 // hand-bound book, 2026-12-04), Hufflepuff (yellow and black), Cherry Blossom (baby pink and white)
 // and Sketchbook (a doodled notebook) on light; Gryffindor (scarlet and gold), Slytherin (green and
-// silver), Ravenclaw (blue and bronze) and Empire (black, red and blue) on dark (all 2026-12-05).
+// silver), Ravenclaw (blue and bronze) and Empire (black, red and blue) on dark (all 2026-12-05);
+// Liquid Glass (frosted glass over soft colour) on dark and Claymorphism (soft moulded clay) on light
+// (both 2026-12-06).
 // So a skin gets the pages' light or dark rules and only changes the tokens.
 // A new skin: its tokens in tokens.css, a line here, an option in buildAppearance.
 
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 // skin -> the theme it sits on
 const SKINS = { loveless: "light", gryffindor: "dark", slytherin: "dark", hufflepuff: "light", ravenclaw: "dark",
-  blossom: "light", sketch: "light", empire: "dark" };
+  blossom: "light", sketch: "light", empire: "dark", glass: "dark", clay: "light" };
 const THEMES = ["light", "dark", ...Object.keys(SKINS)];
 
 function themeSetting() {
@@ -130,7 +132,9 @@ function applyAccent(key) {
   const style = document.documentElement.style;
   const accent = ACCENTS.find(a => a.key === key);
   ["--accent", "--accent-bright", "--accent-line", "--accent-soft", "--accent-soft-dark"].forEach(name => style.removeProperty(name));
-  if (!accent || accent.key === "blue") return;
+  // data-accent says one was picked: on a light skin, tokens.css then leans links toward the ink.
+  if (!accent || accent.key === "blue") { document.documentElement.removeAttribute("data-accent"); return; }
+  document.documentElement.setAttribute("data-accent", accent.key);
   style.setProperty("--accent", accent.main);
   style.setProperty("--accent-bright", accent.bright);
   style.setProperty("--accent-line", accent.line);
@@ -328,7 +332,8 @@ function buildAppearance() {
         { key: "loveless", label: "LOVELESS" }, { key: "gryffindor", label: "Gryffindor" },
         { key: "slytherin", label: "Slytherin" }, { key: "hufflepuff", label: "Hufflepuff" },
         { key: "ravenclaw", label: "Ravenclaw" }, { key: "blossom", label: "Cherry Blossom" },
-        { key: "sketch", label: "Sketchbook" }, { key: "empire", label: "Empire" }],
+        { key: "sketch", label: "Sketchbook" }, { key: "empire", label: "Empire" },
+        { key: "glass", label: "Liquid Glass" }, { key: "clay", label: "Claymorphism" }],
       wide: true,
       get: () => themeFor(themeSetting()),
       set: setTheme

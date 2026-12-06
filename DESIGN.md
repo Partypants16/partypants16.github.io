@@ -83,6 +83,24 @@ line in `SKINS`, an option in the Theme row, its Hinglish line.
   cold-blue edges, a red accent, a red glowing line under the top bar, a
   starfield with a red and a blue glow, headings in spaced capitals. No logos,
   crests or helmets.
+- **Liquid Glass** (`glass`, since 2026-12-06, on dark): frosted glass over soft
+  colour. A deep navy page with four big colour glows (violet, cyan, pink, teal)
+  drawn as fixed gradients; cards, the top bar and the settings panel are
+  see-through dark glass (`--card-bg` and `--chrome-bg` are rgba here) blurred
+  with `backdrop-filter` (`--glass-blur`), a thin bright rim on top, bigger
+  rounding and soft depth shadows. An indigo accent with periwinkle links. The
+  cards stay dark enough for AA text over the brightest glow; a device that asks
+  for less see-through (`prefers-reduced-transparency`) gets solid cards. Only the
+  common card classes are frosted (the list is in `tokens.css`); other surfaces
+  are just see-through, which reads the same over the soft glows. The name is a
+  label for the style only.
+- **Claymorphism** (`clay`, since 2026-12-06, on light): soft, puffy, moulded
+  clay. A pale lavender page with faint pink, mint and peach glows, near-white
+  cards with big round corners, and double shadows (a soft drop shadow outside,
+  a light rim and a gentle dent inside, all in the `--shadow-*` tokens, so they
+  include `inset` parts here). A plum top bar rounded underneath, a violet
+  accent, buttons that sink in when pressed, and a rounded system font where the
+  device has one (`ui-rounded`; nothing is downloaded).
 
 The home map and the Music charts follow any skin's tokens with one rule each
 (`:root[data-skin] .hd`, `:root[data-skin] .mu`); a skin only adds its dots and
@@ -173,7 +191,27 @@ links that act like buttons, 700 headings and labels. Small all-caps labels
   written by `python tools/build_share_tags.py` from the page's own `<title>`
   and description. Run it after adding a page or changing either; `--check`
   lists pages that are out of date. Never edit the block by hand.
-- **Footer**: `--chrome-bg`, centred, 3px `--accent-line` on top.
+- **What's new** (since 2026-12-06): a card under the home map listing the
+  latest 5 visitor-facing commits, read from GitHub at runtime by
+  `whats-new.js` (cached 30 min in localStorage `whats-new`). Its allow/deny
+  lists and label → page links are at the top of that file. To give a commit a
+  friendlier line, add a line `Visitors: <text>` to its message body;
+  `Visitors: skip` hides it.
+- **Footer** (since 2026-12-06): `--chrome-bg`, 3px `--accent-line` on top.
+  `topbar.js` fills every page's `<footer>`: link groups (`FOOTER_GROUPS`:
+  add a new page there as well as in the launcher's `ENTRIES`), Parth
+  elsewhere, "Page updated" (the file's own date) and Back to top. A page
+  only needs an empty `<footer></footer>`.
+- **Skip link** (since 2026-12-06): `topbar.js` adds "Skip to content" as the
+  first thing Tab reaches; it jumps to `<main>` (or what follows the top bar).
+- **Install as an app** (since 2026-12-06): `manifest.webmanifest`, icons in
+  `images/icons/` (drawn by `tools/build_share_tags.py`, which also puts the
+  manifest and icon tags in every page) and `sw.js`, a network-first service
+  worker that keeps visited pages for offline use only. Change its `CACHE`
+  name to drop every saved copy.
+- **Contrast** (since 2026-12-06): `python tools/contrast_check.py` checks
+  text against its background in every theme and skin (and every accent from
+  Settings) for WCAG AA 4.5:1. Run it after adding or changing a skin.
 - **Card**: `--card-bg`, `1px solid var(--card-border)`, `--radius-md`,
   `--shadow-md`. A card that is a link lifts on hover: `translateY(-3px…-5px)`
   and `--shadow-lg`. Big feature cards (store pages, the music hero) may use

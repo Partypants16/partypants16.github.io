@@ -409,3 +409,104 @@
     z-index: 900;
   }
 }
+
+/* ---------- What's new (below the map; whats-new.js fills it from GitHub's commit list) ---------- */
+.hd-news {
+  position: relative;
+  padding: 0 var(--space-5) var(--space-6);
+}
+
+.hd-news-card {
+  max-width: var(--text-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5);
+  background: var(--hd-node);
+  border: 1.5px solid var(--hd-node-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--hd-shadow);
+}
+
+.hd-news-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: var(--space-2);
+}
+
+.hd-news-head h2 {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.hd-news-all {
+  color: var(--hd-wire-live);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hd-news-all:hover { text-decoration: underline; }
+
+.hd-news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hd-news-list li {
+  display: grid;
+  grid-template-columns: 4.2em 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px solid var(--hd-node-border);
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+}
+
+.hd-news-list li:first-child { border-top: 0; }
+
+.hd-news-date {
+  color: var(--hd-muted);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hd-news-text { color: inherit; text-decoration: none; }
+a.hd-news-text:hover { color: var(--hd-wire-live); }
+a.hd-news-text:hover .hd-news-label { border-color: var(--hd-wire-live); }
+
+.hd-news-label {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--hd-node-border);
+  border-radius: var(--radius-pill);
+  background: var(--chip-bg);
+  color: var(--hd-muted);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: .03em;
+  line-height: 1.7;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.hd-news-note {
+  margin: 0;
+  color: var(--hd-muted);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 760px) {
+  .hd-news { padding: 0 16px 24px; }
+  .hd-news-list li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* Live spots while loading or when their data is missing (home-diagram.js) */
+.hd-sub[data-live="loading"],
+[data-weather][data-live="loading"] { opacity: .7; }
+.hd-panel-body .hd-warn { color: var(--hd-muted); font-style: italic; }

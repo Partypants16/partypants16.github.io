@@ -58,6 +58,27 @@
   --settings-accent: var(--accent);
 }
 
+/* Liquid Glass: the one panel that's see-through on purpose (frosted by tokens.css), but dark
+   enough that its text passes AA over the brightest glow. Solid when the device asks for less
+   see-through. */
+:root[data-skin="glass"] {
+  --settings-bg: rgba(16, 19, 36, 0.82); /* design-ok: Liquid Glass's frosted panel */
+  --settings-switch-off: #3a4263;
+  --settings-accent: var(--accent);
+  --settings-backdrop: rgba(4, 6, 16, 0.4);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-skin="glass"] {
+    --settings-bg: #161a2e; /* design-ok: Liquid Glass's card colour, solid */
+  }
+}
+
+:root[data-skin="clay"] {
+  --settings-bg: #fbfaff; /* design-ok: the Claymorphism card colour, solid */
+  --settings-switch-off: #c9c7e0;
+}
+
 /* The gear in the top bar, where the dark mode button used to be */
 .settings-toggle {
   display: inline-flex;
@@ -898,6 +919,14 @@ html[data-backdrop][data-skin="slytherin"] {
   --card-bg: rgba(17, 34, 26, 0.82); /* design-ok: see-through Slytherin cards over a wallpaper */
 }
 
+html[data-backdrop][data-skin="glass"] {
+  --card-bg: rgba(18, 22, 40, 0.72); /* design-ok: Liquid Glass cards over a wallpaper, a little thicker */
+}
+
+html[data-backdrop][data-skin="clay"] {
+  --card-bg: rgba(251, 250, 255, 0.88); /* design-ok: see-through Claymorphism cards over a wallpaper */
+}
+
 :root[data-skin="blossom"] .site-wallpaper::after {
   background: rgba(253, 242, 245, 0.74); /* design-ok: the wash in Cherry Blossom's own colour */
 }
@@ -924,6 +953,14 @@ html[data-backdrop][data-skin="slytherin"] {
 
 :root[data-skin="slytherin"] .site-wallpaper::after {
   background: rgba(8, 20, 14, 0.55); /* design-ok: the wash in Slytherin's own colour */
+}
+
+:root[data-skin="glass"] .site-wallpaper::after {
+  background: rgba(11, 14, 28, 0.55); /* design-ok: the wash in Liquid Glass's own colour */
+}
+
+:root[data-skin="clay"] .site-wallpaper::after {
+  background: rgba(238, 240, 250, 0.76); /* design-ok: the wash in Claymorphism's own colour */
 }
 
 /* ---------- Top bar on phones: two rows, not three ----------
@@ -976,5 +1013,124 @@ html[data-backdrop][data-skin="slytherin"] {
 
   header nav ul a {
     font-size: var(--fs-xs);
+  }
+}
+
+/* ---------- Skip link (topbar.js, since 2026-12-06) ----------
+   The first thing Tab reaches on every page. Off-screen until it has keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 1002;
+  padding: .6rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main:focus,
+[id="content"]:focus {
+  outline: none;
+}
+
+/* ---------- The footer (topbar.js builds it, since 2026-12-06) ----------
+   Links in groups, Parth elsewhere, when the page was updated, back to the top. Still the dark
+   chrome colours of the top bar, from the pages' own footer rules. */
+footer.site-footer {
+  text-align: left;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 1.25rem;
+}
+
+.footer-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-head {
+  margin: 0 0 .5rem;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--chrome-text) 65%, transparent);
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .35rem;
+}
+
+.site-footer a {
+  color: var(--chrome-text);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  max-width: 1100px;
+  margin: 1.75rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--chrome-text) 18%, transparent);
+  font-size: var(--fs-xs);
+  color: color-mix(in srgb, var(--chrome-text) 75%, transparent);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.site-footer .footer-top {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .footer-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer .footer-top {
+    margin-left: 0;
+  }
+}
+
+/* Footer links on a phone: room for a thumb (tap targets of about 44px, DESIGN.md). */
+@media (max-width: 600px) {
+  .site-footer ul {
+    gap: 0;
+  }
+
+  .site-footer li a {
+    display: inline-block;
+    padding: .55rem 0;
   }
 }
