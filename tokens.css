@@ -1230,6 +1230,145 @@ html {
   color: var(--text);
 }
 
+/* ---------- More of the menu suite (since 2026-12-08: Parth wanted "as much of the suite as
+   possible"). The pieces follow materia-ui's components (MIT); its orb, socket and slider
+   pictures are copied from the game, so the orbs here are pixel art drawn in code instead. ---------- */
+
+/* Five orbs, 16 × 16 pixel art (green, yellow, purple, blue, red), made by a small script and
+   pasted in: a dark rim, three shades and a white glint top-left. */
+:root[data-skin="materia"] {
+  --mt-orb-green: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230b3a14' d='M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h2v1h-2zM12 3h2v1h-2zM2 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h2v1h-2zM12 12h2v1h-2zM3 13h2v1h-2zM11 13h2v1h-2zM5 14h6v1h-6z'/%3E%3Cpath fill='%23b8ffc0' d='M5 2h2v1h-2zM4 3h4v1h-4zM3 4h2v1h-2zM7 4h2v1h-2zM2 5h2v1h-2zM7 5h2v1h-2zM3 6h6v1h-6zM3 7h5v1h-5z'/%3E%3Cpath fill='%233fd65a' d='M7 2h4v1h-4zM8 3h3v1h-3zM9 4h3v1h-3zM9 5h3v1h-3zM2 6h1v1h-1zM9 6h2v1h-2zM2 7h1v1h-1zM8 7h3v1h-3zM2 8h9v1h-9zM2 9h8v1h-8zM3 10h5v1h-5z'/%3E%3Cpath fill='%231a8a30' d='M11 3h1v1h-1zM12 4h1v1h-1zM12 5h2v1h-2zM11 6h3v1h-3zM11 7h3v1h-3zM11 8h3v1h-3zM10 9h4v1h-4zM2 10h1v1h-1zM8 10h6v1h-6zM3 11h10v1h-10zM4 12h8v1h-8zM5 13h6v1h-6z'/%3E%3Cpath fill='%23ffffff' d='M5 4h2v1h-2zM4 5h3v1h-3z'/%3E%3C/svg%3E");
+  --mt-orb-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%234a3a04' d='M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h2v1h-2zM12 3h2v1h-2zM2 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h2v1h-2zM12 12h2v1h-2zM3 13h2v1h-2zM11 13h2v1h-2zM5 14h6v1h-6z'/%3E%3Cpath fill='%23fff6a8' d='M5 2h2v1h-2zM4 3h4v1h-4zM3 4h2v1h-2zM7 4h2v1h-2zM2 5h2v1h-2zM7 5h2v1h-2zM3 6h6v1h-6zM3 7h5v1h-5z'/%3E%3Cpath fill='%23e8c93a' d='M7 2h4v1h-4zM8 3h3v1h-3zM9 4h3v1h-3zM9 5h3v1h-3zM2 6h1v1h-1zM9 6h2v1h-2zM2 7h1v1h-1zM8 7h3v1h-3zM2 8h9v1h-9zM2 9h8v1h-8zM3 10h5v1h-5z'/%3E%3Cpath fill='%239a7a10' d='M11 3h1v1h-1zM12 4h1v1h-1zM12 5h2v1h-2zM11 6h3v1h-3zM11 7h3v1h-3zM11 8h3v1h-3zM10 9h4v1h-4zM2 10h1v1h-1zM8 10h6v1h-6zM3 11h10v1h-10zM4 12h8v1h-8zM5 13h6v1h-6z'/%3E%3Cpath fill='%23ffffff' d='M5 4h2v1h-2zM4 5h3v1h-3z'/%3E%3C/svg%3E");
+  --mt-orb-purple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%2326104a' d='M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h2v1h-2zM12 3h2v1h-2zM2 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h2v1h-2zM12 12h2v1h-2zM3 13h2v1h-2zM11 13h2v1h-2zM5 14h6v1h-6z'/%3E%3Cpath fill='%23e2c8ff' d='M5 2h2v1h-2zM4 3h4v1h-4zM3 4h2v1h-2zM7 4h2v1h-2zM2 5h2v1h-2zM7 5h2v1h-2zM3 6h6v1h-6zM3 7h5v1h-5z'/%3E%3Cpath fill='%23a066f0' d='M7 2h4v1h-4zM8 3h3v1h-3zM9 4h3v1h-3zM9 5h3v1h-3zM2 6h1v1h-1zM9 6h2v1h-2zM2 7h1v1h-1zM8 7h3v1h-3zM2 8h9v1h-9zM2 9h8v1h-8zM3 10h5v1h-5z'/%3E%3Cpath fill='%235a2aa0' d='M11 3h1v1h-1zM12 4h1v1h-1zM12 5h2v1h-2zM11 6h3v1h-3zM11 7h3v1h-3zM11 8h3v1h-3zM10 9h4v1h-4zM2 10h1v1h-1zM8 10h6v1h-6zM3 11h10v1h-10zM4 12h8v1h-8zM5 13h6v1h-6z'/%3E%3Cpath fill='%23ffffff' d='M5 4h2v1h-2zM4 5h3v1h-3z'/%3E%3C/svg%3E");
+  --mt-orb-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230a2448' d='M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h2v1h-2zM12 3h2v1h-2zM2 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h2v1h-2zM12 12h2v1h-2zM3 13h2v1h-2zM11 13h2v1h-2zM5 14h6v1h-6z'/%3E%3Cpath fill='%23c4e6ff' d='M5 2h2v1h-2zM4 3h4v1h-4zM3 4h2v1h-2zM7 4h2v1h-2zM2 5h2v1h-2zM7 5h2v1h-2zM3 6h6v1h-6zM3 7h5v1h-5z'/%3E%3Cpath fill='%234aa2f2' d='M7 2h4v1h-4zM8 3h3v1h-3zM9 4h3v1h-3zM9 5h3v1h-3zM2 6h1v1h-1zM9 6h2v1h-2zM2 7h1v1h-1zM8 7h3v1h-3zM2 8h9v1h-9zM2 9h8v1h-8zM3 10h5v1h-5z'/%3E%3Cpath fill='%231a5aa8' d='M11 3h1v1h-1zM12 4h1v1h-1zM12 5h2v1h-2zM11 6h3v1h-3zM11 7h3v1h-3zM11 8h3v1h-3zM10 9h4v1h-4zM2 10h1v1h-1zM8 10h6v1h-6zM3 11h10v1h-10zM4 12h8v1h-8zM5 13h6v1h-6z'/%3E%3Cpath fill='%23ffffff' d='M5 4h2v1h-2zM4 5h3v1h-3z'/%3E%3C/svg%3E");
+  --mt-orb-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23480808' d='M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h2v1h-2zM12 3h2v1h-2zM2 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h2v1h-2zM12 12h2v1h-2zM3 13h2v1h-2zM11 13h2v1h-2zM5 14h6v1h-6z'/%3E%3Cpath fill='%23ffc4c4' d='M5 2h2v1h-2zM4 3h4v1h-4zM3 4h2v1h-2zM7 4h2v1h-2zM2 5h2v1h-2zM7 5h2v1h-2zM3 6h6v1h-6zM3 7h5v1h-5z'/%3E%3Cpath fill='%23f04a4a' d='M7 2h4v1h-4zM8 3h3v1h-3zM9 4h3v1h-3zM9 5h3v1h-3zM2 6h1v1h-1zM9 6h2v1h-2zM2 7h1v1h-1zM8 7h3v1h-3zM2 8h9v1h-9zM2 9h8v1h-8zM3 10h5v1h-5z'/%3E%3Cpath fill='%23a01818' d='M11 3h1v1h-1zM12 4h1v1h-1zM12 5h2v1h-2zM11 6h3v1h-3zM11 7h3v1h-3zM11 8h3v1h-3zM10 9h4v1h-4zM2 10h1v1h-1zM8 10h6v1h-6zM3 11h10v1h-10zM4 12h8v1h-8zM5 13h6v1h-6z'/%3E%3Cpath fill='%23ffffff' d='M5 4h2v1h-2zM4 5h3v1h-3z'/%3E%3C/svg%3E");
+}
+
+/* Plain bulleted lists in a page: an orb for each item, the five colours in turn. */
+:root[data-skin="materia"] main ul:not([class]) > li {
+  list-style-image: var(--mt-orb-green);
+}
+:root[data-skin="materia"] main ul:not([class]) > li:nth-child(5n+2) { list-style-image: var(--mt-orb-yellow); }
+:root[data-skin="materia"] main ul:not([class]) > li:nth-child(5n+3) { list-style-image: var(--mt-orb-purple); }
+:root[data-skin="materia"] main ul:not([class]) > li:nth-child(5n+4) { list-style-image: var(--mt-orb-blue); }
+:root[data-skin="materia"] main ul:not([class]) > li:nth-child(5n) { list-style-image: var(--mt-orb-red); }
+
+/* A card's small label above its title starts with an orb. */
+:root[data-skin="materia"] .pj-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: .45em;
+  vertical-align: -4px;
+  background: var(--mt-orb-green) center / 16px 16px no-repeat;
+}
+
+/* Checkboxes and round options are empty orb sockets; picked, an orb sits in the socket
+   (green for a tick, blue for the chosen option). */
+:root[data-skin="materia"] :is(input[type="checkbox"], input[type="radio"]) {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #0a0a1e 0 55%, #23254a 100%);
+  box-shadow: inset 0 0 0 2px #989aa8, inset 0 0 0 3px #181a48, 0 0 0 1px #101016;
+  cursor: var(--mt-hand) 34 6, pointer;
+}
+
+:root[data-skin="materia"] input[type="checkbox"]:checked {
+  background: var(--mt-orb-green) center / 16px 16px no-repeat,
+    radial-gradient(circle at 50% 40%, #0a0a1e 0 55%, #23254a 100%);
+}
+
+:root[data-skin="materia"] input[type="radio"]:checked {
+  background: var(--mt-orb-blue) center / 16px 16px no-repeat,
+    radial-gradient(circle at 50% 40%, #0a0a1e 0 55%, #23254a 100%);
+}
+
+:root[data-skin="materia"] :is(input[type="checkbox"], input[type="radio"]):focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* The loading spinner (gateway pages): three orbs taking turns to hop. */
+:root[data-skin="materia"] .gateway-spinner {
+  width: 60px;
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+  background-image: var(--mt-orb-green), var(--mt-orb-yellow), var(--mt-orb-red);
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  background-position: 0 6px, 22px 6px, 44px 6px;
+  animation: mt-orb-hop .9s step-end infinite;
+}
+
+@keyframes mt-orb-hop {
+  0% { background-position: 0 0, 22px 6px, 44px 6px; }
+  33% { background-position: 0 6px, 22px 0, 44px 6px; }
+  66% { background-position: 0 6px, 22px 6px, 44px 0; }
+}
+
+:root[data-skin="materia"][data-motion="off"] .gateway-spinner {
+  animation: none;
+}
+
+/* Progress and chart bars are health gauges: a blue-to-silver fill in a dark, square track. */
+:root[data-skin="materia"] :is(.mt-progress-bar, .mu-bar-track) {
+  border-radius: 0;
+  background: #1c1e38;
+  box-shadow: inset 0 1px 0 #000000, 0 1px 0 #44466c;
+}
+
+:root[data-skin="materia"] :is(.mt-progress-bar span, .mu-bar-fill) {
+  border-radius: 0;
+  background: linear-gradient(90deg, #2444dc, #6088f4 70%, #c4ccff);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(0, 0, 0, .35);
+}
+
+/* Dividers are the silver seam between two windows. */
+:root[data-skin="materia"] hr {
+  height: 3px;
+  border: 0;
+  background: linear-gradient(to bottom, #181828 0%, #e8e8ee 45%, #363862 100%);
+}
+
+/* Table headings and term labels in the menus' cyan. */
+:root[data-skin="materia"] :is(th, dt) {
+  color: #84e6f5;
+}
+
+:root[data-skin="materia"] :is(th, td) {
+  border-color: #44466c;
+}
+
+/* Buttons are small windows. */
+:root[data-skin="materia"] .fancy-button {
+  background: var(--mt-window);
+  color: var(--text);
+  border: 2px solid var(--card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  text-shadow: 2px 2px 0 #000000;
+}
+
+:root[data-skin="materia"] .fancy-button:is(:hover, :focus-visible) {
+  filter: brightness(1.2);
+}
+
+/* Sliders, scrollbars and form ticks in the menus' colours. */
+:root[data-skin="materia"] {
+  scrollbar-color: #989aa8 #000020;
+}
+
+:root[data-skin="materia"] input[type="range"] {
+  accent-color: #38c8e8;
+}
+
 :root[data-skin="materia"] ::selection {
   background: #38c8e8;
   color: #000000;

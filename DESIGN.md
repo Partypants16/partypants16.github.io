@@ -132,6 +132,16 @@ line in `SKINS`, an option in the Theme drop-down, its Hinglish line.
   lighter secondary text and links, so text passes AA on all six (checked by
   hand: `contrast_check.py` only knows skins, not presets). Project eyebrows
   default to a light cyan in Materia (`projects.css`).
+  **More of the suite** (since 2026-12-08, Parth: "as much of the suite as
+  possible"): five **orb icons** (green, yellow, purple, blue, red), 16 × 16
+  pixel art drawn by a script into `--mt-orb-*` (materia-ui's own orbs are
+  sprites copied from the game, so not used). Orbs are the bullets of plain
+  lists in `main` (`ul:not([class])`, colours in turn), start every
+  `.pj-eyebrow`, sit in checkbox and radio sockets when picked (green tick,
+  blue option), and hop in turn as the gateway spinner. Also: progress and
+  chart bars as blue-to-silver health gauges (`.mt-progress-bar`,
+  `.mu-bar-track`/`-fill`), `hr` as the silver window seam, cyan `th`/`dt`,
+  `.fancy-button` as a small window, a grey-on-navy scrollbar, cyan sliders.
   **Background music** (since 2026-12-08, Parth's ask): `SiteMusic` in
   `settings.js` plays an original 16-bar menu tune written note by note (not
   materia-ui's track, which is the game's music) with Web Audio: triangle
