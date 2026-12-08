@@ -58,6 +58,8 @@ const HINGLISH = {
     // ---------- Liquid Glass and Claymorphism themes (2026-12-06) ----------
     "Liquid Glass": "Liquid Glass",
     "Claymorphism": "Claymorphism",
+    // ---------- Materia theme (2026-12-08) ----------
+    "Materia": "Materia",
     "Accent colour": "Accent rang",
     "For buttons, links and the line under the top bar.": "Buttons, links aur top bar ke neeche wali line ke liye.",
     "Blue": "Neela",

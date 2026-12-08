@@ -162,7 +162,7 @@ html {
 /*                                                                    */
 /* On light: LOVELESS, Hufflepuff, Cherry Blossom, Sketchbook,       */
 /* Claymorphism. On dark: Gryffindor, Slytherin, Ravenclaw, Empire,   */
-/* Liquid Glass.                                                      */
+/* Liquid Glass, Materia.                                             */
 /*                                                                    */
 /* LOVELESS (since 2026-12-04, on light): the site as an old          */
 /* hand-bound book. Parchment pages, sepia ink, EB Garamond, wine-red */
@@ -995,4 +995,168 @@ html {
 :root[data-skin="clay"] ::selection {
   background: #ffd1e3;
   color: #2b2940;
+}
+
+/* ------------------------------------------------------------------ */
+/* Materia (since 2026-12-08, on dark): the menus of a 1990s          */
+/* PlayStation RPG. A black page, every card a deep-blue window       */
+/* shaded from four corners with a silver bevelled frame, white pixel */
+/* text with a hard black drop shadow, cyan links, a pixel pointing   */
+/* hand for the mouse and beside the current page in the top bar, and */
+/* five glowing orbs in the corner. Everything in Pixelify Sans (OFL, */
+/* wallpaper-files/fonts/). The window colours and bevel follow       */
+/* materia-ui's framework-free CSS (MIT, github.com/bruceblay/        */
+/* materia-ui); the hand and orbs are drawn here, and no game's font, */
+/* sprites, logo or names are used.                                   */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("wallpaper-files/fonts/PixelifySans-400.woff") format("woff");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("wallpaper-files/fonts/PixelifySans-700.woff") format("woff");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root[data-skin="materia"] {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --card-bg: #00009c;          /* the windows' middle blue (the gradient is drawn below) */
+  --card-border: #eceef2;      /* the bright edge of the silver bevel */
+  --divider: #7e808a;
+  --chip-bg: #000060;
+  --control-bg: #000040;
+  --control-border: #989aa8;
+  --text: #f0f0f4;
+  --muted-text: #b8bce0;
+  --link: var(--accent-bright);
+  --tip-bg: #000070;
+  --tip-text: #f0f0f4;
+
+  --chrome-bg: #000070;
+  --chrome-text: #f0f0f4;
+
+  /* Cyan, with a silver line under the top bar, unless the visitor picked an accent */
+  --accent: #0b6fa4;
+  --accent-bright: #7cf4ff;
+  --accent-line: #c8cad4;
+  --accent-soft: #e0f8fc;
+  --accent-soft-dark: #102a8a;
+
+  --status-up: #5ce46c;
+  --status-down: #ff6a6a;
+  --status-unknown: #8c8ea8;
+  --status-warn: #f0e442;
+
+  --font-sans: "Pixelify Sans", ui-monospace, Consolas, monospace;
+  --font-display: var(--font-sans);
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 7px;
+  --radius-xl: 8px;
+
+  /* The bevel: grey and navy steps inside the bright edge, a grey then near-black ring outside it */
+  --mt-bevel: inset 0 0 0 1px #989aa8, inset 0 0 0 2px #44466c, inset 0 0 0 3px #181a48,
+    0 0 0 1px #7e808a, 0 0 0 2px #101016;
+  --shadow-sm: var(--mt-bevel), 0 3px 8px rgba(0, 0, 0, .7);
+  --shadow-md: var(--mt-bevel), 0 6px 16px rgba(0, 0, 0, .75);
+  --shadow-lg: var(--mt-bevel), 0 10px 28px rgba(0, 0, 0, .8);
+
+  /* The four corners of a window */
+  --mt-win-tl: #0000b0;
+  --mt-win-tr: #000080;
+  --mt-win-bl: #000050;
+  --mt-win-br: #000020;
+  --mt-window:
+    radial-gradient(ellipse 95% 95% at 0% 0%, var(--mt-win-tl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 0%, var(--mt-win-tr) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 0% 100%, var(--mt-win-bl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 100%, var(--mt-win-br) 0%, transparent 74%),
+    linear-gradient(135deg, var(--mt-win-tl), var(--mt-win-br));
+  --mt-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24' viewBox='0 0 18 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23101016' d='M4 0h5v1h-5zM3 1h1v1h-1zM9 1h8v1h-8zM0 2h3v1h-3zM17 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM17 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM9 4h8v1h-8zM0 5h1v1h-1zM2 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM9 6h3v1h-3zM0 7h1v1h-1zM2 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM9 8h3v1h-3zM0 9h3v1h-3zM11 9h1v1h-1zM3 10h1v1h-1zM9 10h2v1h-2zM4 11h5v1h-5z'/%3E%3Cpath fill='%23f4f4f8' d='M4 1h5v1h-5zM3 2h14v1h-14zM3 3h12v1h-12zM3 4h6v1h-6zM3 5h8v1h-8zM3 6h5v1h-5zM3 7h8v1h-8zM3 8h5v1h-5zM3 9h7v1h-7zM6 10h2v1h-2z'/%3E%3Cpath fill='%239a9cae' d='M1 3h1v1h-1zM15 3h2v1h-2zM1 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM8 8h1v1h-1zM10 9h1v1h-1zM4 10h2v1h-2zM8 10h1v1h-1z'/%3E%3C/svg%3E");
+}
+
+/* White pixel text with the hard black shadow, unsmoothed like an old TV menu.
+   Five glowing orbs (green, yellow, purple, blue, red) rest in the bottom-right corner. */
+:root[data-skin="materia"] body {
+  text-shadow: 2px 2px 0 #000000;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 180'%3E%3Cdefs%3E%3CradialGradient id='o0' cx='.35' cy='.32' r='.75'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.18' stop-color='%23b8ffc0'/%3E%3Cstop offset='.6' stop-color='%233fd65a'/%3E%3Cstop offset='1' stop-color='%230b5a1c'/%3E%3C/radialGradient%3E%3CradialGradient id='g0'%3E%3Cstop offset='0' stop-color='%233fd65a' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%233fd65a' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='o1' cx='.35' cy='.32' r='.75'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.18' stop-color='%23fff6a8'/%3E%3Cstop offset='.6' stop-color='%23e8c93a'/%3E%3Cstop offset='1' stop-color='%236a5208'/%3E%3C/radialGradient%3E%3CradialGradient id='g1'%3E%3Cstop offset='0' stop-color='%23e8c93a' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23e8c93a' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='o2' cx='.35' cy='.32' r='.75'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.18' stop-color='%23e2c8ff'/%3E%3Cstop offset='.6' stop-color='%23a066f0'/%3E%3Cstop offset='1' stop-color='%233a1670'/%3E%3C/radialGradient%3E%3CradialGradient id='g2'%3E%3Cstop offset='0' stop-color='%23a066f0' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23a066f0' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='o3' cx='.35' cy='.32' r='.75'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.18' stop-color='%23c4e6ff'/%3E%3Cstop offset='.6' stop-color='%234aa2f2'/%3E%3Cstop offset='1' stop-color='%230c3c78'/%3E%3C/radialGradient%3E%3CradialGradient id='g3'%3E%3Cstop offset='0' stop-color='%234aa2f2' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%234aa2f2' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='o4' cx='.35' cy='.32' r='.75'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.18' stop-color='%23ffc4c4'/%3E%3Cstop offset='.6' stop-color='%23f04a4a'/%3E%3Cstop offset='1' stop-color='%23701010'/%3E%3C/radialGradient%3E%3CradialGradient id='g4'%3E%3Cstop offset='0' stop-color='%23f04a4a' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23f04a4a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg opacity='.5'%3E%3Ccircle cx='40' cy='150' r='34' fill='url(%23g0)'/%3E%3Ccircle cx='40' cy='150' r='13' fill='url(%23o0)'/%3E%3Ccircle cx='78' cy='124' r='26' fill='url(%23g1)'/%3E%3Ccircle cx='78' cy='124' r='10' fill='url(%23o1)'/%3E%3Ccircle cx='112' cy='140' r='39' fill='url(%23g2)'/%3E%3Ccircle cx='112' cy='140' r='15' fill='url(%23o2)'/%3E%3Ccircle cx='150' cy='112' r='29' fill='url(%23g3)'/%3E%3Ccircle cx='150' cy='112' r='11' fill='url(%23o3)'/%3E%3Ccircle cx='178' cy='146' r='31' fill='url(%23g4)'/%3E%3Ccircle cx='178' cy='146' r='12' fill='url(%23o4)'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem bottom 1rem;
+  background-size: 260px auto;
+  background-attachment: fixed;
+}
+
+/* Every common surface is a window: the four-corner blue. */
+:root[data-skin="materia"] :is(.settings-panel, .card, .platform-card, .feature-card, .gateway-card,
+  .journey-card, .tl-card, .call-card, .lesson-card, .next-card, .franchise-card, .person-card, .ce-card,
+  .rx-card, .cj-journal, .hd-node) {
+  background-image: var(--mt-window);
+}
+
+/* The top bar is a long window too, with the silver line under it. */
+:root[data-skin="materia"] :is(body > header, body > footer) {
+  background-image: linear-gradient(180deg, #0000b0, #000040);
+  box-shadow: inset 0 0 0 1px #44466c, 0 4px 14px rgba(0, 0, 0, .7);
+}
+
+:root[data-skin="materia"] :is(h1, h2, h3) {
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+/* The pointing hand: the mouse pointer over anything clickable... */
+:root[data-skin="materia"] :is(a, button, summary, label, select, [role="button"], [role="tab"]) {
+  cursor: var(--mt-hand) 34 6, pointer;
+}
+
+/* ...and beside the current page in the top bar, in place of the underline. */
+@media (min-width: 700px) {
+  :root[data-skin="materia"] nav ul {
+    gap: 2rem; /* room for the hand between two links */
+  }
+
+  :root[data-skin="materia"] nav a[aria-current="page"] {
+    position: relative;
+    text-decoration: none;
+  }
+
+  :root[data-skin="materia"] nav a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 5px);
+    width: 18px;
+    height: 12px;
+    margin-top: -6px;
+    background: var(--mt-hand) center / 18px 12px no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+}
+
+/* Drop-downs and text boxes are small dark windows, not the dark theme's grey. */
+:root[data-skin="materia"] :is(select, input:not([type="checkbox"], [type="radio"], [type="range"]), textarea) {
+  background-color: var(--control-bg);
+  border-color: var(--control-border);
+  color: var(--text);
+}
+
+:root[data-skin="materia"] ::selection {
+  background: #38c8e8;
+  color: #000000;
+  text-shadow: none;
 }

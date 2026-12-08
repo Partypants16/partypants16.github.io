@@ -24,9 +24,9 @@ frame every page in both themes. Colour is for meaning, not decoration. Charts,
 statuses and project tints carry it, while the chrome around them stays quiet.
 
 Light and dark are equal citizens. Every colour has both, and the page
-follows the visitor's choice in Settings → Theme (Light, Dark and six themed looks),
-set on `<html data-theme="dark">` (light has no attribute). Light, Dark and eight
-themed looks since 2026-12-05. There's no Auto button
+follows the visitor's choice in Settings → Theme (Light, Dark and eleven themed looks,
+in a drop-down since 2026-12-08: there were too many for the old grid of buttons),
+set on `<html data-theme="dark">` (light has no attribute). There's no Auto option
 since 2026-12-05 (Parth): until a visitor picks, the site follows the device's
 light or dark setting, and the row shows whichever is on screen.
 
@@ -39,7 +39,7 @@ dark rules apply and a skin only changes the tokens (the bottom of
 Music charts and the Profile banner do). A picked accent colour still wins over a
 skin's own accent. JavaScript that checks the theme should only ask "is it
 dark?" (`data-theme === "dark"`). Adding a skin: its tokens in `tokens.css`, a
-line in `SKINS`, an option in the Theme row, its Hinglish line.
+line in `SKINS`, an option in the Theme drop-down, its Hinglish line.
 
 - **LOVELESS** (since 2026-12-04, on light): the whole site as an old hand-bound
   book, after the hand-bound LOVELESS book I made. Parchment pages, sepia ink,
@@ -101,6 +101,19 @@ line in `SKINS`, an option in the Theme row, its Hinglish line.
   include `inset` parts here). A plum top bar rounded underneath, a violet
   accent, buttons that sink in when pressed, and a rounded system font where the
   device has one (`ui-rounded`; nothing is downloaded).
+- **Materia** (`materia`, since 2026-12-08, on dark): the menus of a 1990s
+  PlayStation RPG. A black page; every common card (the same list as Liquid
+  Glass), the settings panel, the top bar and the footer are deep-blue windows
+  shaded from four corners (`--mt-window`) with a silver bevelled frame (the
+  bevel is in the `--shadow-*` tokens, so they include `inset` parts here, like
+  Claymorphism). White text with a hard 2px black drop shadow, unsmoothed;
+  **Pixelify Sans** (OFL, `wallpaper-files/fonts/`) for everything, which Parth
+  asked for ("the full feel"). Cyan links, a silver line under the top bar, a
+  pixel pointing hand (drawn in code) as the mouse pointer over anything
+  clickable and beside the current page in the top bar (wider than 700px), and
+  five faint glowing orbs in the bottom-right corner. The window colours and
+  bevel follow materia-ui's MIT CSS (github.com/bruceblay/materia-ui); its exact
+  game font (Reactor7, CC BY-NC-SA), sprites and names are deliberately not used.
 
 The home map and the Music charts follow any skin's tokens with one rule each
 (`:root[data-skin] .hd`, `:root[data-skin] .mu`); a skin only adds its dots and
@@ -152,7 +165,8 @@ everything by setting `--font-sans` to it. **`--font-display`** is for headings
 (`h1`–`h3`): the same as `--font-sans` except in Cherry Blossom (EB Garamond) and
 the four houses, where it's **Cinzel** 600 (carved Roman capitals; OFL, cut down to Latin in
 `wallpaper-files/fonts/`). Sketchbook sets `--font-sans` to **Patrick Hand**
-(handwriting, OFL, the same folder).
+(handwriting, OFL, the same folder), and Materia to **Pixelify Sans** (pixel
+letters, OFL, the same folder; headings in its bold).
 
 Sizes come from one scale (rem, so they follow the browser's text size):
 

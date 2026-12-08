@@ -74,6 +74,13 @@
   }
 }
 
+/* Materia: the panel is a blue window (tokens.css draws its four-corner shading over this). */
+:root[data-skin="materia"] {
+  --settings-bg: #000070; /* design-ok: the Materia window blue, solid */
+  --settings-switch-off: #44466c;
+  --settings-accent: var(--accent);
+}
+
 :root[data-skin="clay"] {
   --settings-bg: #fbfaff; /* design-ok: the Claymorphism card colour, solid */
   --settings-switch-off: #c9c7e0;
@@ -377,7 +384,7 @@ html.settings-open .settings-panel {
   gap: 3px;
 }
 
-/* More options than one row holds (Theme): three to a row */
+/* More options than one row holds: three to a row (Theme used it until it became a drop-down, 2026-12-08) */
 .settings-segments--wrap {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

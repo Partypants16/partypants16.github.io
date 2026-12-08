@@ -48,14 +48,15 @@ function removeSetting(key) {
 // and Sketchbook (a doodled notebook) on light; Gryffindor (scarlet and gold), Slytherin (green and
 // silver), Ravenclaw (blue and bronze) and Empire (black, red and blue) on dark (all 2026-12-05);
 // Liquid Glass (frosted glass over soft colour) on dark and Claymorphism (soft moulded clay) on light
-// (both 2026-12-06).
+// (both 2026-12-06); Materia (old PlayStation RPG menus: blue bevelled windows, pixel text) on dark
+// (2026-12-08).
 // So a skin gets the pages' light or dark rules and only changes the tokens.
-// A new skin: its tokens in tokens.css, a line here, an option in buildAppearance.
+// A new skin: its tokens in tokens.css, a line here, an option in the Theme drop-down in buildAppearance.
 
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 // skin -> the theme it sits on
 const SKINS = { loveless: "light", gryffindor: "dark", slytherin: "dark", hufflepuff: "light", ravenclaw: "dark",
-  blossom: "light", sketch: "light", empire: "dark", glass: "dark", clay: "light" };
+  blossom: "light", sketch: "light", empire: "dark", glass: "dark", clay: "light", materia: "dark" };
 const THEMES = ["light", "dark", ...Object.keys(SKINS)];
 
 function themeSetting() {
@@ -101,11 +102,16 @@ function setTheme(mode, origin) {
 }
 
 applyTheme(themeFor(themeSetting()));
+// Keep the Theme drop-down (when the settings panel has been built) in step with the page.
+function showThemeChoice(theme) {
+  const select = document.getElementById("setting-theme");
+  if (select) select.value = theme;
+}
 // Until the visitor picks a theme, follow the device when it switches between light and dark.
 darkQuery.addEventListener("change", () => {
   if (themeSetting() !== "auto") return;
   applyTheme(themeFor("auto"));
-  document.querySelectorAll('input[name="setting-theme"]').forEach(input => { input.checked = input.value === themeFor("auto"); });
+  showThemeChoice(themeFor("auto"));
 });
 
 // ---------- Accent colour ----------
@@ -322,19 +328,20 @@ const SETTINGS_SECTIONS = [
 
 function buildAppearance() {
   const rows = [
-    segmentedRow({
+    // A drop-down since 2026-12-08 (Parth): with Materia there were 13 looks, too many for a grid.
+    selectRow({
       id: "setting-theme",
       label: "Theme",
       hint: "Until you pick one, the site follows your device's light or dark setting.",
-      // No Auto button since 2026-12-05 (Parth): a first visit still follows the device,
-      // and the row shows whichever theme is on screen.
+      // No Auto option since 2026-12-05 (Parth): a first visit still follows the device,
+      // and the drop-down shows whichever theme is on screen.
       options: [{ key: "light", label: "Light" }, { key: "dark", label: "Dark" },
-        { key: "loveless", label: "LOVELESS" }, { key: "gryffindor", label: "Gryffindor" },
-        { key: "slytherin", label: "Slytherin" }, { key: "hufflepuff", label: "Hufflepuff" },
-        { key: "ravenclaw", label: "Ravenclaw" }, { key: "blossom", label: "Cherry Blossom" },
-        { key: "sketch", label: "Sketchbook" }, { key: "empire", label: "Empire" },
-        { key: "glass", label: "Liquid Glass" }, { key: "clay", label: "Claymorphism" }],
-      wide: true,
+        { key: "loveless", label: "LOVELESS" }, { key: "materia", label: "Materia" },
+        { key: "gryffindor", label: "Gryffindor" }, { key: "slytherin", label: "Slytherin" },
+        { key: "hufflepuff", label: "Hufflepuff" }, { key: "ravenclaw", label: "Ravenclaw" },
+        { key: "blossom", label: "Cherry Blossom" }, { key: "sketch", label: "Sketchbook" },
+        { key: "empire", label: "Empire" }, { key: "glass", label: "Liquid Glass" },
+        { key: "clay", label: "Claymorphism" }],
       get: () => themeFor(themeSetting()),
       set: setTheme
     }),
@@ -682,7 +689,7 @@ document.addEventListener("DOMContentLoaded", () => {
       window.SiteI18n.toggle();
     } else if (event.key === "d" || event.key === "D") {
       setTheme(isDark() ? "light" : "dark");
-      document.querySelectorAll('input[name="setting-theme"]').forEach(input => { input.checked = input.value === themeSetting(); });
+      showThemeChoice(themeSetting());
     }
   });
 
