@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="title"></title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- The night market fills the screen: your stall, the rival stalls, the price board and a chart of
+     the market's rule. The trays you can bring sit in the bottom band; reports are short lines. -->
+<div id="world" data-ga-world data-ga-art-stage>
+  <canvas id="stage"></canvas>
+</div>
+<header id="hud" class="ga-hud band top">
+  <strong id="market"></strong>
+  <span id="status"></span>
+  <button class="ga-button" id="pause" type="button" data-i18n="pause"></button>
+</header>
+<section id="goal" class="ga-panel" aria-live="polite">
+  <p id="goal-text"></p>
+  <p id="need" class="small"></p>
+  <p id="note" class="note"></p>
+</section>
+<footer id="controls" class="band bottom" data-ga-hud="critical">
+  <p id="last" class="small" aria-live="polite"></p>
+  <p id="ask" data-i18n="ask"></p>
+  <div id="trays" role="group" aria-labelledby="ask"></div>
+  <p id="rule" class="small" data-i18n="rule"></p>
+</footer>
+<section id="debrief" class="ga-menu" hidden aria-labelledby="debrief-title">
+  <h2 id="debrief-title"></h2>
+  <p id="debrief-score"></p>
+  <p id="debrief-body"></p>
+  <p id="debrief-hint" class="small"></p>
+  <button type="button" class="ga-button" data-primary id="debrief-go"></button>
+</section>
+<div class="ga-toast" id="ceremony" aria-live="polite"></div>
+<script src="ga-kernel.js"></script>
+<script src="rules.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

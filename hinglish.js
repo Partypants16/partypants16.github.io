@@ -180,6 +180,11 @@ const HINGLISH = {
     // ---------- Games ----------
     "Gaming Platforms": "Mere Gaming Platforms",
     "My Games": "Mere Games",
+    // My Educational Games (2026-12-08)
+    "My Educational Games": "Mere Educational Games",
+    "Pilot": "Trial",
+    "A trial: not tested by me yet": "Ek trial: maine abhi tak test nahi kiya",
+    "Run a dumpling stall at a night market and decide how many trays to bring. Four short markets teach the Cournot equilibrium, why cartels fall apart, what more rivals do to the price, and the first mover's edge. Plays right here in your browser.": "Night market mein dumpling ka stall chalao aur decide karo kitni trays laani hain. Chaar chhote markets sikhate hain Cournot equilibrium, cartels kyun toot jaate hain, zyada rivals aane se price ka kya hota hai, aur pehle chalne waale ka fayda. Yahin aapke browser mein chalta hai.",
 
     // ---------- 404 page ----------
     "Page not found | Parth": "Page nahi mila | Parth",

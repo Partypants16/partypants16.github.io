@@ -1,0 +1,11 @@
+Cournot Duel: Night Market
+A pilot learning game on oligopoly: Cournot, cartels, N-firm Cournot and Stackelberg.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Economics sources: MIT 14.01 (Fall 2023) Lectures 13-14,
+McAfee & Lewis 17.1-17.2, Yale ECON 159 Lecture 6.

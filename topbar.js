@@ -56,6 +56,7 @@
     ["Ask about Parth", SITE + "chat.html", "Pages", "chat ai assistant questions bot ask", true],
     ["Apex Dash", SITE + "play/apex-dash/", "Games", "racer racing cars play"],
     ["Apex Dash 3D Masters", SITE + "play/apex-dash-3d-masters/", "Games", "racer racing sequel play"],
+    ["Cournot Duel", SITE + "play/cournot-duel/", "Games", "economics study learning oligopoly cartel stackelberg educational pilot"],
     ["Sonic Apex Dash", BOX + ":8110", "Games", "racer ring racers", true],
     ["Scan Runner", BOX + ":8113", "Games", "unity runner scan", true],
     ["Checkpoint Journal", SITE + "project.html?p=checkpoint-journal", "Pages", "gaming journal story demo test results ps5 twitch"],

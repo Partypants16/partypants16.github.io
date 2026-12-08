@@ -239,6 +239,11 @@ h1 {
     background: #1464c0;
 }
 
+/* My Educational Games (2026-12-08): a game still on trial */
+.badge--pilot {
+    background: #7c5cff;
+}
+
 /* Themed looks (tokens.css): the LAN badge takes the theme's colour, as the Home Lab group does */
 :root[data-skin="blossom"] .badge--lan {
     background: #b8325f;
