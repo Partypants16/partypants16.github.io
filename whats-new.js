@@ -1,8 +1,14 @@
 // "What's new" on the home page (index.html), since 2026-12-06.
 //
-// The latest visitor-facing changes, read at runtime from this repo's commits on GitHub (no build
-// step). The API allows 60 unauthenticated requests an hour per visitor, so the answer is kept in
-// localStorage ("whats-new") for 30 minutes, and an older copy is used if GitHub can't be reached.
+// What's new across all of Parth's projects, from two sources merged newest first:
+//   - this repo's commits, read at runtime from GitHub (no build step). The API allows 60
+//     unauthenticated requests an hour per visitor, so the answer is kept in localStorage
+//     ("whats-new") for 30 minutes, and an older copy is used if GitHub can't be reached;
+//   - data/whats-new.json (since 2026-12-08): lines for every other project, which are mostly
+//     private or not on GitHub. tools/build_whats_new.py writes it from the session logs'
+//     `visitors:` lines (opt-in, written for the public); the pre-commit hook rebuilds it.
+// A session line "Label: …" hides that day's commits with the same label (the session already
+// says it), and only the newest commit per label per day shows, so one busy day can't fill the list.
 //
 // Which commits show:
 //   1. A commit whose message has a line "Visitors: <text>" always shows, with that text instead of
@@ -14,6 +20,7 @@
 (function () {
   const REPO = "Partypants16/partypants16.github.io";
   const API = "https://api.github.com/repos/" + REPO + "/commits?per_page=60";
+  const SESSIONS = "data/whats-new.json";
   const CACHE_KEY = "whats-new";
   const CACHE_MS = 30 * 60 * 1000;
   const SHOW = 8;  // the column beside the map on a computer has room for eight
@@ -31,6 +38,7 @@
     [/^loveless theme/i, "settings"],
     [/^settings/i, "settings"],
     [/^loveless/i, "loveless-book.html"],
+    [/^music explorer/i, "music-explorer.html"],
     [/^music/i, "music-people.html"],
     [/^(movies?|movie tracker)/i, "movies.html"],
     [/^checkpoint journal/i, "project.html?p=checkpoint-journal"],
@@ -39,11 +47,19 @@
     [/^3d scan viewer/i, "stl-viewer.html"],
     [/^car shows/i, "car-events.html"],
     [/^wallpaper/i, "wallpaper.html"],
-    [/^(top bar|link previews)/i, null]
+    [/^claire/i, "project.html?p=claire"],
+    [/^iris/i, "project.html?p=iris"],
+    [/^pat-ai/i, "project.html?p=pat-ai"],
+    [/^skywardrobe/i, "project.html?p=skywardrobe"],
+    [/^crosspaste/i, "project.html?p=crosspaste"],
+    [/^staysafe/i, "project.html?p=staysafe"],
+    [/^news/i, "news.html"],
+    [/^profile/i, "profile.html"],
+    [/^(top bar|link previews|what's new|automation|chat)/i, null]
   ];
 
   // For tests in Node: module.exports is the filter.
-  if (typeof module !== "undefined" && module.exports) module.exports = { toItem, pick };
+  if (typeof module !== "undefined" && module.exports) module.exports = { toItem, pick, merge };
   if (typeof document === "undefined") return;
   const section = document.querySelector(".hd-news");
   if (!section) return;
@@ -80,7 +96,30 @@
     if (DENY_WORDS.some(re => re.test(subject))) return null;
     return { date: c.date, label, text: shorten(text), href: linkFor(label, text) };
   }
-  function pick(commits) { return commits.map(toItem).filter(Boolean).slice(0, SHOW); }
+  // A session line: written for the public on purpose, so no deny lists.
+  function sessionItem(s) {
+    const { label, text } = split(String(s.message || ""));
+    return text ? { date: s.date, label, text: shorten(text), href: linkFor(label, text) } : null;
+  }
+  function dayKey(iso) { return new Date(iso).toLocaleDateString("en-CA", { timeZone: "Australia/Melbourne" }); }
+  function sameLabel(a, b) {
+    return !!a && !!b && (a.toLowerCase().startsWith(b.toLowerCase()) || b.toLowerCase().startsWith(a.toLowerCase()));
+  }
+  function merge(commitItems, sessionItems) {
+    const seen = new Set();
+    const commits = commitItems.filter(c => {
+      if (sessionItems.some(s => dayKey(s.date) === dayKey(c.date) && sameLabel(s.label, c.label))) return false;
+      if (!c.label) return true;
+      const key = dayKey(c.date) + "|" + c.label.toLowerCase();
+      if (seen.has(key)) return false;  // commits arrive newest first: keep the first
+      seen.add(key);
+      return true;
+    });
+    return commits.concat(sessionItems).sort((a, b) => new Date(b.date) - new Date(a.date));
+  }
+  function pick(commits, sessions) {
+    return merge(commits.map(toItem).filter(Boolean), (sessions || []).map(sessionItem).filter(Boolean)).slice(0, SHOW);
+  }
 
   // ---------- Cache and fetch ----------
   function readCache() {
@@ -88,6 +127,12 @@
   }
   function writeCache(commits) {
     try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), commits })); } catch (e) { /* private mode */ }
+  }
+  function loadSessions() {
+    return fetch(SESSIONS, { cache: "no-cache" })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(data => (Array.isArray(data.items) ? data.items : []))
+      .catch(() => []);
   }
   function load() {
     const cached = readCache();
@@ -139,7 +184,10 @@
     }));
   }
 
-  load().then(commits => { items = pick(commits); }).catch(() => { items = []; }).finally(() => { section.hidden = false; draw(); });
+  Promise.all([load().catch(() => []), loadSessions()])
+    .then(([commits, sessions]) => { items = pick(commits, sessions); })
+    .catch(() => { items = []; })
+    .finally(() => { section.hidden = false; draw(); });
   // The note is fixed text: redraw it in the new language (the commit lines are data, left as they are).
   document.addEventListener("languagechange", draw);
 })();

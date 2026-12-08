@@ -5,7 +5,8 @@ usage (from apps/my-website/):  python tools/car_events/install_hook.py
 Git hooks aren't part of the repo, so run this once per clone. It writes
 .git/hooks/pre-commit, which first runs tools/model_guard.py (blocks a commit that adds a 3D
 model file outside play/ or vendor/), then pull_car_events.py --stage. That second script
-never fails, so a commit goes through with or without fresh events. Last, tools/design_check.py lists
+never fails, so a commit goes through with or without fresh events. Then build_whats_new.py
+--stage rebuilds the home page's What's new lines from the session logs (never fails either). Last, tools/design_check.py lists
 anything in the stylesheets being committed that doesn't use tokens.css (DESIGN.md); it only warns.
 If a pre-commit hook already exists
 and isn't ours, it stops instead of overwriting it.
@@ -22,6 +23,9 @@ if command -v python >/dev/null 2>&1; then PY=python; elif command -v python3 >/
 $PY tools/model_guard.py || exit 1
 # 2. Adds the latest data/car-events.json from n8n to this commit. Never blocks the commit.
 $PY tools/car_events/pull_car_events.py --stage || true
+# 2b. Rebuilds data/whats-new.json (What's new, every project) from the session logs' visitors lines
+#     and adds it. Does nothing outside parth_project. Never blocks the commit.
+$PY tools/build_whats_new.py --stage || true
 # 3. Design check (DESIGN.md) on the stylesheets being committed. Warns only, never blocks.
 CSS=$(git diff --cached --name-only --diff-filter=ACM -- '*.css')
 if [ -n "$CSS" ]; then $PY tools/design_check.py $CSS || true; fi

@@ -191,12 +191,17 @@ links that act like buttons, 700 headings and labels. Small all-caps labels
   written by `python tools/build_share_tags.py` from the page's own `<title>`
   and description. Run it after adding a page or changing either; `--check`
   lists pages that are out of date. Never edit the block by hand.
-- **What's new** (since 2026-12-06): a card under the home map listing the
-  latest 5 visitor-facing commits, read from GitHub at runtime by
-  `whats-new.js` (cached 30 min in localStorage `whats-new`). Its allow/deny
-  lists and label → page links are at the top of that file. To give a commit a
-  friendlier line, add a line `Visitors: <text>` to its message body;
-  `Visitors: skip` hides it.
+- **What's new** (since 2026-12-06): a card beside (or under) the home map
+  listing the latest 8 changes, merged newest first by `whats-new.js`:
+  this site's visitor-facing commits, read from GitHub at runtime (cached
+  30 min in localStorage `whats-new`), and since 2026-12-08 every other
+  project's lines from `data/whats-new.json`. That file is built by
+  `python tools/build_whats_new.py` (and the pre-commit hook) from the session
+  logs' opt-in `visitors:` frontmatter lines; never edit it by hand. A session
+  line hides that day's commits with the same label, and only the newest
+  commit per label per day shows. Allow/deny lists and label → page links are
+  at the top of `whats-new.js`. To give a commit a friendlier line, add a line
+  `Visitors: <text>` to its message body; `Visitors: skip` hides it.
 - **Footer** (since 2026-12-06): `--chrome-bg`, 3px `--accent-line` on top.
   `topbar.js` fills every page's `<footer>`: link groups (`FOOTER_GROUPS`:
   add a new page there as well as in the launcher's `ENTRIES`), Parth

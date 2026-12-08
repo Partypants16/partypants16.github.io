@@ -1,0 +1,185 @@
+{
+ "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
+ "items": [
+  {
+   "date": "2026-12-08T14:05:00+11:00",
+   "source": "claude",
+   "message": "What's new: now covers all my projects, not just this website"
+  },
+  {
+   "date": "2026-12-07T17:05:00+11:00",
+   "source": "claude",
+   "message": "Checkpoint Journal: real game names and cover art"
+  },
+  {
+   "date": "2026-12-06T23:31:00+11:00",
+   "source": "claude",
+   "message": "News: a calm news page from 16 free sites, refreshed hourly (home Wi-Fi only)"
+  },
+  {
+   "date": "2026-12-06T23:05:00+11:00",
+   "source": "claude",
+   "message": "SkyWardrobe: outfit of the day now plans around the whole day's forecast"
+  },
+  {
+   "date": "2026-12-06T22:55:00+11:00",
+   "source": "claude",
+   "message": "Projects: stories now laid out as card grids, and Sonic retired"
+  },
+  {
+   "date": "2026-12-06T21:10:00+11:00",
+   "source": "claude",
+   "message": "Home page: What's new now sits beside the map, so it all fits on one screen"
+  },
+  {
+   "date": "2026-12-06T18:30:00+11:00",
+   "source": "claude",
+   "message": "Chat: a chat bubble to ask about me (home Wi-Fi only for now)"
+  },
+  {
+   "date": "2026-12-06T18:02:00+11:00",
+   "source": "claude",
+   "message": "Automation: the Discord bot can answer questions with a small AI running at home"
+  },
+  {
+   "date": "2026-12-05T21:40:00+11:00",
+   "source": "claude",
+   "message": "LOVELESS: read my hand-made book page by page on the site"
+  },
+  {
+   "date": "2026-12-05T16:45:00+11:00",
+   "source": "claude",
+   "message": "Settings: seven new themes, including the four houses, Cherry Blossom, Sketchbook and Empire"
+  },
+  {
+   "date": "2026-12-05T16:45:00+11:00",
+   "source": "claude",
+   "message": "Checkpoint Journal: its full story, with the demo and test results"
+  },
+  {
+   "date": "2026-12-05T15:05:00+11:00",
+   "source": "claude",
+   "message": "Claire: can use the laptop like Iris does, and you can now call her"
+  },
+  {
+   "date": "2026-12-04T21:50:00+11:00",
+   "source": "claude",
+   "message": "Iris: clicks buttons and types into apps by name, and asks before sending or deleting"
+  },
+  {
+   "date": "2026-12-04T21:25:00+11:00",
+   "source": "claude",
+   "message": "Settings: a LOVELESS theme, and one consistent look across the whole site"
+  },
+  {
+   "date": "2026-12-04T19:50:00+11:00",
+   "source": "claude",
+   "message": "Claire: one app now opens Claire, Iris and PAT-AI"
+  },
+  {
+   "date": "2026-12-04T14:30:00+11:00",
+   "source": "claude",
+   "message": "Checkpoint Journal: my PS5 streams turned into a gaming journal, with a demo on the Games page"
+  },
+  {
+   "date": "2026-12-02T22:20:00+11:00",
+   "source": "claude",
+   "message": "Music: works with Spotify's shorter one-year export too"
+  },
+  {
+   "date": "2026-11-30T22:05:00+11:00",
+   "source": "claude",
+   "message": "Claire: send her a photo and she can draw herself into it"
+  },
+  {
+   "date": "2026-11-30T21:12:00+11:00",
+   "source": "claude",
+   "message": "Iris: my voice assistant can open apps, switch tabs and control music"
+  },
+  {
+   "date": "2026-11-30T20:30:00+11:00",
+   "source": "claude",
+   "message": "Claire: now a Windows app, with separate chats and emoji"
+  },
+  {
+   "date": "2026-11-27T23:00:00+11:00",
+   "source": "claude",
+   "message": "Claire: my local AI companion can now text first, and has a new chat page"
+  },
+  {
+   "date": "2026-11-27T20:40:00+11:00",
+   "source": "claude",
+   "message": "Claire: reads my to-do list and the weather, and remembers things better"
+  },
+  {
+   "date": "2026-11-25T00:45:00+11:00",
+   "source": "claude",
+   "message": "Avatar Lab: better arms and shoulders, and every move redone"
+  },
+  {
+   "date": "2026-11-24T23:50:00+11:00",
+   "source": "claude",
+   "message": "Avatar Lab: try a rigged 3D avatar in your browser, with moves, face sliders and webcam tracking"
+  },
+  {
+   "date": "2026-11-24T23:45:00+11:00",
+   "source": "claude",
+   "message": "Music: friends' listening charts too, not just mine"
+  },
+  {
+   "date": "2026-11-21T20:42:00+11:00",
+   "source": "claude",
+   "message": "Home page: a new map-style home with Melbourne's live clock and weather"
+  },
+  {
+   "date": "2026-11-21T20:42:00+11:00",
+   "source": "claude",
+   "message": "Games: Apex Dash and Apex Dash 3D Masters are on itch.io too"
+  },
+  {
+   "date": "2026-11-21T15:07:00+11:00",
+   "source": "claude",
+   "message": "CrossPaste: history, search, pins, QR codes and copying text out of pictures"
+  },
+  {
+   "date": "2026-11-21T12:45:00+11:00",
+   "source": "claude",
+   "message": "3D Scan Viewer: open an STL, GLB or PLY file right in your browser, nothing uploaded"
+  },
+  {
+   "date": "2026-11-14T15:40:00+11:00",
+   "source": "claude",
+   "message": "Automation: a Discord bot that turns a quick message into a calendar event"
+  },
+  {
+   "date": "2026-11-11T11:36:00+11:00",
+   "source": "claude",
+   "message": "Car Shows: a new page of Melbourne car shows, updated every day"
+  },
+  {
+   "date": "2026-11-11T11:25:00+11:00",
+   "source": "claude",
+   "message": "Music Explorer: dig into any year, artist or song, and compare two years"
+  },
+  {
+   "date": "2026-11-11T11:25:00+11:00",
+   "source": "claude",
+   "message": "Movie Tracker: tick off franchise films and see what's next"
+  },
+  {
+   "date": "2026-11-10T07:52:00+11:00",
+   "source": "claude",
+   "message": "Music: the charts get a new dashboard look"
+  },
+  {
+   "date": "2026-11-09T21:25:00+11:00",
+   "source": "claude",
+   "message": "Music: my Spotify history since 2017, as charts with a year switcher"
+  },
+  {
+   "date": "2026-11-09T20:25:00+11:00",
+   "source": "claude",
+   "message": "CrossPaste: share files up to 500 MB"
+  }
+ ]
+}

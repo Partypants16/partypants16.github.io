@@ -156,6 +156,12 @@ summary: "Added a CrossPaste card to the home page ... (1-2 sentences, at most 2
   OpenRecall, Workspace. To add one, add it to `PROJECTS` in `build.py`.
 - **type**: Built, Improved, Fixed, Ideas, Research, Setup, Sync or Docs.
 - **status**: Done, Needs testing, Open or Parked.
+- **visitors** (optional, since 2026-12-08): `"Label: one friendly line"` or a
+  `["…", "…"]` list, written for the **public**. It isn't shown on the card: it goes
+  to the website home page's What's new via `tools/build_whats_new.py`
+  (`data/whats-new.json`), so the list covers every project, not just the site.
+  Rules (what to leave out, labels and links) are at the top of that script and in
+  `.claude/skills/close-session/SKILL.md`.
 
 The older logs also keep `project`, `participants` and `status_note` in the
 block. Those aren't shown on the card. A log without a block (or with a value

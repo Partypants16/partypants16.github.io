@@ -201,7 +201,7 @@ const HINGLISH = {
 
     // ---------- Home page: What's new and live data states (2026-12-06) ----------
     "What's new": "Naya kya hai",
-    "See everything on GitHub": "Sab kuch GitHub pe dekho",
+    "This site's changes on GitHub": "Is site ke changes GitHub pe",
     "Couldn't load the latest changes.": "Naye badlaav load nahi ho paaye.",
     "Loading…": "Load ho raha hai…",
     "Couldn't load car shows": "Car shows load nahi ho paaye",
