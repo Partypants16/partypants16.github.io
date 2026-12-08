@@ -76,7 +76,7 @@
 
 /* Materia: the panel is a blue window (tokens.css draws its four-corner shading over this). */
 :root[data-skin="materia"] {
-  --settings-bg: #000070; /* design-ok: the Materia window blue, solid */
+  --settings-bg: var(--mt-win-tr); /* the window colour's second corner, solid */
   --settings-switch-off: #44466c;
   --settings-accent: var(--accent);
 }

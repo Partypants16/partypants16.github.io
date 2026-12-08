@@ -122,6 +122,16 @@ line in `SKINS`, an option in the Theme drop-down, its Hinglish line.
   switches, a sweep when the panel opens. Only in Materia; Settings → Menu
   sounds turns them off (`sounds` = `off` in localStorage). Silent until the
   visitor first clicks or presses a key (browser rule).
+  **Window colour** (since 2026-12-08, Parth's ask): six presets in Settings,
+  like an old RPG's Config menu: Classic blue (the default, no attribute), Mako
+  green, Crimson, Amethyst, Midnight, Gold. `<html data-window="…">` (`window`
+  in localStorage, `WINDOW_COLOURS` in `settings.js`); each preset in
+  `tokens.css` swaps the four corners `--mt-win-*` and the surfaces under
+  them (top bar, panel, chips, controls). Corners follow materia-ui's presets;
+  Mako green and Gold are darker at the bright corner and have their own
+  lighter secondary text and links, so text passes AA on all six (checked by
+  hand: `contrast_check.py` only knows skins, not presets). Project eyebrows
+  default to a light cyan in Materia (`projects.css`).
   **Background music** (since 2026-12-08, Parth's ask): `SiteMusic` in
   `settings.js` plays an original 16-bar menu tune written note by note (not
   materia-ui's track, which is the game's music) with Web Audio: triangle

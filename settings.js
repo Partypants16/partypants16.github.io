@@ -175,6 +175,37 @@ const SiteClock = window.SiteClock = {
   }
 };
 
+// ---------- Window colour (the Materia theme only, since 2026-12-08) ----------
+// Like an old RPG's Config → Window colour: <html data-window="…"> (none = Classic blue).
+// tokens.css has each one's colours. The first colour here is its swatch (the bright corner).
+
+const WINDOW_COLOURS = [
+  { key: "classic", label: "Classic blue", color: "#0000b0" },
+  { key: "mako", label: "Mako green", color: "#00604a" },
+  { key: "crimson", label: "Crimson", color: "#941628" },
+  { key: "amethyst", label: "Amethyst", color: "#5c1c94" },
+  { key: "midnight", label: "Midnight", color: "#242636" },
+  { key: "gold", label: "Gold", color: "#765410" }
+];
+
+function windowSetting() {
+  const stored = readSetting("window");
+  return WINDOW_COLOURS.some(w => w.key === stored) ? stored : "classic";
+}
+
+function applyWindow(key) {
+  if (key === "classic") document.documentElement.removeAttribute("data-window");
+  else document.documentElement.setAttribute("data-window", key);
+}
+
+function setWindow(key) {
+  if (key === "classic") removeSetting("window");
+  else saveSetting("window", key);
+  applyWindow(key);
+}
+
+applyWindow(windowSetting());
+
 // ---------- Menu sounds (the Materia theme only, since 2026-12-08) ----------
 //
 // Little blips like an old console RPG's menus: a tick when the pointer or keyboard moves onto
@@ -561,7 +592,7 @@ document.addEventListener("motionchange", event => {
 
 // Everything the site saves. DATA_KEYS (and the wallpaper data cache) only go
 // when "Also delete my saved things" is ticked.
-const SETTING_KEYS = ["theme", "accent", "backdrop", "language", "clock", "transitions", "sounds", "music",
+const SETTING_KEYS = ["theme", "accent", "backdrop", "language", "clock", "transitions", "sounds", "music", "window",
   "wallpaper", "wp-clock", "wp-seconds", "wp-quote", "wp-dim", "wp-motion", "wp-search"];
 const DATA_KEYS = ["wp-focus", "wp-countdowns"];
 
@@ -607,6 +638,14 @@ function buildAppearance() {
         { key: "clay", label: "Claymorphism" }],
       get: () => themeFor(themeSetting()),
       set: setTheme
+    }),
+    swatchRow({
+      id: "setting-window",
+      label: "Window colour",
+      hint: "Only in the Materia theme: the colour of every window.",
+      options: WINDOW_COLOURS,
+      get: windowSetting,
+      set: setWindow
     }),
     segmentedRow({
       id: "setting-sounds",

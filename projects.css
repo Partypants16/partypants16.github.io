@@ -51,6 +51,12 @@ main.projects {
   --pj-tint: hsl(var(--hue, 354) 85% 66%);
 }
 
+/* Materia (tokens.css): where no project sets a hue, the old RPG menus' light cyan labels
+   (at least 4.5:1 on all six window colours) */
+:root[data-skin="materia"] main.projects {
+  --pj-tint: hsl(var(--hue, 188) 85% 74%);
+}
+
 /* Slytherin theme (tokens.css): where no project sets a hue, the tint is green, not blue */
 :root[data-skin="slytherin"] main.projects {
   --pj-tint: hsl(var(--hue, 148) 60% 62%);

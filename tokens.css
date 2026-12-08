@@ -1109,8 +1109,83 @@ html {
 
 /* The top bar is a long window too, with the silver line under it. */
 :root[data-skin="materia"] :is(body > header, body > footer) {
-  background-image: linear-gradient(180deg, #0000b0, #000040);
+  background-image: linear-gradient(180deg, var(--mt-win-tl), var(--mt-win-bl));
   box-shadow: inset 0 0 0 1px #44466c, 0 4px 14px rgba(0, 0, 0, .7);
+}
+
+/* Window colours (Settings → Window colour, since 2026-12-08): settings.js sets
+   <html data-window="…">; Classic blue sets nothing. The four corners follow materia-ui's presets
+   (MIT); Mako green and Gold are a shade darker at the bright corner, with their own lighter
+   secondary text and links, so text passes AA there too. */
+:root[data-skin="materia"][data-window="mako"] {
+  --mt-win-tl: #00604a;
+  --mt-win-tr: #005442;
+  --mt-win-bl: #003428;
+  --mt-win-br: #001812;
+  --card-bg: #005442;
+  --chip-bg: #003428;
+  --control-bg: #00241c;
+  --chrome-bg: #004434;
+  --tip-bg: #004434;
+  --muted-text: #d4eee4;
+  --accent-bright: #b0fff2;
+  --accent-soft-dark: #0a5a48;
+}
+
+:root[data-skin="materia"][data-window="crimson"] {
+  --mt-win-tl: #941628;
+  --mt-win-tr: #6e1020;
+  --mt-win-bl: #440814;
+  --mt-win-br: #20040a;
+  --card-bg: #6e1020;
+  --chip-bg: #440814;
+  --control-bg: #2c0610;
+  --chrome-bg: #5a0c1a;
+  --tip-bg: #5a0c1a;
+  --muted-text: #f2d0d6;
+  --accent-bright: #ffd0a0;
+  --accent-soft-dark: #7a1626;
+}
+
+:root[data-skin="materia"][data-window="amethyst"] {
+  --mt-win-tl: #5c1c94;
+  --mt-win-tr: #421270;
+  --mt-win-bl: #280a48;
+  --mt-win-br: #120424;
+  --card-bg: #421270;
+  --chip-bg: #280a48;
+  --control-bg: #1a0630;
+  --chrome-bg: #36105c;
+  --tip-bg: #36105c;
+  --accent-soft-dark: #4a1a80;
+}
+
+:root[data-skin="materia"][data-window="midnight"] {
+  --mt-win-tl: #242636;
+  --mt-win-tr: #181a26;
+  --mt-win-bl: #10121c;
+  --mt-win-br: #06070c;
+  --card-bg: #181a26;
+  --chip-bg: #10121c;
+  --control-bg: #0a0b12;
+  --chrome-bg: #14161f;
+  --tip-bg: #14161f;
+  --accent-soft-dark: #2a2e48;
+}
+
+:root[data-skin="materia"][data-window="gold"] {
+  --mt-win-tl: #765410;
+  --mt-win-tr: #684a0c;
+  --mt-win-bl: #402c06;
+  --mt-win-br: #1e1402;
+  --card-bg: #684a0c;
+  --chip-bg: #402c06;
+  --control-bg: #2a1c04;
+  --chrome-bg: #563c08;
+  --tip-bg: #563c08;
+  --muted-text: #f4e8c8;
+  --accent-bright: #fff2a8;
+  --accent-soft-dark: #6e500e;
 }
 
 :root[data-skin="materia"] :is(h1, h2, h3) {
