@@ -86,6 +86,7 @@ function applyTheme(theme) {
   else root.setAttribute("data-theme", base);
   if (SKINS[theme]) root.setAttribute("data-skin", theme);
   else root.removeAttribute("data-skin");
+  if (window.SiteMusic) window.SiteMusic.sync(); // Materia's music stops when you leave it
 }
 
 // origin: the control that was used, so Full/Extreme can wipe in from it.
@@ -275,7 +276,156 @@ const SiteSounds = window.SiteSounds = (() => {
     if (event.key === "Escape" && !(window.SiteSettings && window.SiteSettings.isOpen())) play("cancel");
   });
 
-  return { play, enabled };
+  // Make (or wake) the audio and resolve once the browser lets it run.
+  function wake() {
+    audio();
+    return ctx ? ctx.resume().catch(() => {}) : Promise.resolve();
+  }
+
+  return { play, enabled, audio, wake };
+})();
+
+// ---------- Background music (the Materia theme only, since 2026-12-08) ----------
+//
+// A short, calm menu tune on a loop, written here note by note (an original tune, not any
+// game's music) and played with Web Audio: a soft triangle bass, a twinkling square-wave
+// arpeggio and a simple melody. 16 bars at 84 bpm (about 46 seconds): the second 8 bars drop
+// the melody and lift the arpeggio an octave. Off until the visitor turns it on (the note button
+// in the top bar, shown only in Materia, or Settings → Background music). Browsers only allow
+// sound after a click or key press, so a page opened with it on starts at the first one. It picks
+// up at the same bar on the next page (sessionStorage), and pauses while the tab is hidden.
+
+const SiteMusic = window.SiteMusic = (() => {
+  const STEP = 60 / 84 / 2; // an eighth note
+  const STEPS = 128; // 16 bars of 8 eighths
+  const VOLUME = 0.05;
+
+  // One chord a bar (MIDI notes): Dmaj7, Bm7, Gmaj7, A, F#m7, Bm7, Em7, A7.
+  const CHORDS = [[62, 66, 69, 73], [59, 62, 66, 69], [55, 59, 62, 66], [57, 61, 64, 69],
+    [54, 57, 61, 64], [59, 62, 66, 69], [52, 55, 59, 62], [57, 61, 64, 67]];
+  const ARP = [0, 1, 2, 3, 2, 1, 2, 1]; // which chord note each eighth plays
+  // The melody, a bar at a time: [note, start eighth, length in eighths].
+  const MELODY = [
+    [[78, 0, 4], [76, 4, 2], [74, 6, 2]],
+    [[73, 0, 4], [74, 4, 2], [78, 6, 2]],
+    [[83, 0, 6], [81, 6, 2]],
+    [[76, 0, 4], [73, 4, 4]],
+    [[81, 0, 4], [78, 4, 2], [76, 6, 2]],
+    [[74, 0, 4], [78, 4, 4]],
+    [[79, 0, 2], [78, 2, 2], [76, 4, 4]],
+    [[73, 0, 4], [76, 4, 2], [79, 6, 2]]
+  ];
+
+  let ctx = null;
+  let master = null;
+  let timer = null;
+  let step = 0;
+  let nextTime = 0;
+
+  const hz = note => 440 * Math.pow(2, (note - 69) / 12);
+  const on = () => readSetting("music") === "on";
+  const wanted = () => on() && document.documentElement.getAttribute("data-skin") === "materia" && !document.hidden;
+
+  function voice(note, time, length, wave, volume) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = wave;
+    osc.frequency.setValueAtTime(hz(note), time);
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(volume, time + 0.012);
+    gain.gain.setValueAtTime(volume, time + length * 0.6);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + length);
+    osc.connect(gain).connect(master);
+    osc.start(time);
+    osc.stop(time + length + 0.02);
+  }
+
+  function playStep(s, time) {
+    const bar = Math.floor(s / 8) % 8;
+    const second = s >= 64; // the second half: no melody, the arpeggio an octave up
+    const eighth = s % 8;
+    const chord = CHORDS[bar];
+    voice(chord[ARP[eighth]] + (second ? 12 : 0), time, STEP * 0.9, "square", 0.22);
+    if (eighth % 4 === 0) voice(chord[0] - 24, time, STEP * 7.6, "triangle", 0.9);
+    if (!second) {
+      MELODY[bar].forEach(([note, start, length]) => {
+        if (start === eighth) voice(note, time, STEP * length * 0.95, "triangle", 0.55);
+      });
+    }
+  }
+
+  function tick() {
+    while (nextTime < ctx.currentTime + 0.15) {
+      playStep(step, nextTime);
+      nextTime += STEP;
+      step = (step + 1) % STEPS;
+    }
+  }
+
+  function start() {
+    if (timer) return;
+    ctx = SiteSounds.audio();
+    if (!ctx) return; // no click or key press yet: the listeners below try again
+    master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, ctx.currentTime);
+    master.gain.exponentialRampToValueAtTime(VOLUME, ctx.currentTime + 0.6);
+    master.connect(ctx.destination);
+    const saved = parseInt(sessionStorage.getItem("music-step"), 10);
+    step = Number.isInteger(saved) ? Math.floor((saved % STEPS) / 8) * 8 : 0; // from the top of the bar it was in
+    nextTime = ctx.currentTime + 0.05;
+    timer = setInterval(tick, 25);
+    tick();
+  }
+
+  function stop() {
+    if (!timer) return;
+    clearInterval(timer);
+    timer = null;
+    const fading = master;
+    fading.gain.cancelScheduledValues(ctx.currentTime);
+    fading.gain.setValueAtTime(fading.gain.value, ctx.currentTime);
+    fading.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+    setTimeout(() => fading.disconnect(), 400);
+    master = null;
+  }
+
+  function sync() {
+    if (wanted()) start(); else stop();
+    document.querySelectorAll(".music-toggle").forEach(button => button.setAttribute("aria-pressed", on() ? "true" : "false"));
+    document.querySelectorAll('input[name="setting-music"]').forEach(input => { input.checked = input.value === (on() ? "on" : "off"); });
+  }
+
+  function set(value) {
+    if (value === "on") saveSetting("music", "on");
+    else removeSetting("music");
+    SiteSounds.wake().then(sync); // a click turned it on, so the browser lets it play
+    sync();
+  }
+
+  ["pointerdown", "keydown"].forEach(type => document.addEventListener(type, () => { if (wanted() && !timer) SiteSounds.wake().then(sync); }, { capture: true, passive: true }));
+  document.addEventListener("visibilitychange", sync);
+  window.addEventListener("pagehide", () => {
+    if (timer) sessionStorage.setItem("music-step", String(step));
+  });
+
+  // The note button, next to the gear. CSS shows it only in Materia.
+  function addButton() {
+    const gear = document.getElementById("settingsToggle");
+    if (!gear || document.querySelector(".music-toggle")) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "music-toggle";
+    button.setAttribute("aria-label", "Background music");
+    button.title = "Background music";
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="music-note" d="M9 18V5l11-2v13"/><circle class="music-note" cx="6.5" cy="18" r="2.5"/><circle class="music-note" cx="17.5" cy="16" r="2.5"/><path class="music-off" d="M3 3l18 18"/></svg>';
+    button.addEventListener("click", () => set(on() ? "off" : "on"));
+    gear.parentNode.insertBefore(button, gear);
+    sync();
+  }
+  // After i18n.js has gathered the language button and the gear into .nav-tools.
+  document.addEventListener("DOMContentLoaded", () => setTimeout(addButton));
+
+  return { sync, set, on };
 })();
 
 function soundsSetting() {
@@ -411,7 +561,7 @@ document.addEventListener("motionchange", event => {
 
 // Everything the site saves. DATA_KEYS (and the wallpaper data cache) only go
 // when "Also delete my saved things" is ticked.
-const SETTING_KEYS = ["theme", "accent", "backdrop", "language", "clock", "transitions", "sounds",
+const SETTING_KEYS = ["theme", "accent", "backdrop", "language", "clock", "transitions", "sounds", "music",
   "wallpaper", "wp-clock", "wp-seconds", "wp-quote", "wp-dim", "wp-motion", "wp-search"];
 const DATA_KEYS = ["wp-focus", "wp-countdowns"];
 
@@ -465,6 +615,14 @@ function buildAppearance() {
       options: [{ key: "on", label: "On" }, { key: "off", label: "Off" }],
       get: soundsSetting,
       set: setSounds
+    }),
+    segmentedRow({
+      id: "setting-music",
+      label: "Background music",
+      hint: "Only in the Materia theme: a short, calm menu tune on a loop. Also the note button in the top bar.",
+      options: [{ key: "on", label: "On" }, { key: "off", label: "Off" }],
+      get: () => (SiteMusic.on() ? "on" : "off"),
+      set: value => SiteMusic.set(value)
     }),
     swatchRow({
       id: "setting-accent",

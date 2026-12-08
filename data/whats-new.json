@@ -2,9 +2,9 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
-   "date": "2026-12-08T15:02:00+11:00",
+   "date": "2026-12-08T15:18:00+11:00",
    "source": "claude",
-   "message": "Settings: a new Materia theme, like an old PlayStation RPG menu, with menu blips, and themes now pick from a drop-down"
+   "message": "Settings: a new Materia theme, like an old PlayStation RPG menu, with menu blips and its own background tune, and themes now pick from a drop-down"
   },
   {
    "date": "2026-12-08T14:30:00+11:00",

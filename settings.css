@@ -543,6 +543,52 @@ html.settings-open .settings-panel {
   transition: background-color .2s ease;
 }
 
+/* Materia's music button (settings.js), shown only in that theme. Struck through while off. */
+.music-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  padding: .35em .5em;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease;
+}
+
+:root[data-skin="materia"] .music-toggle {
+  display: inline-flex;
+}
+
+.music-toggle:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.music-toggle:focus-visible {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 2px;
+}
+
+.music-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.music-toggle[aria-pressed="true"] .music-off {
+  display: none;
+}
+
+.music-toggle[aria-pressed="false"] .music-note {
+  opacity: .6;
+}
+
 .launcher-toggle:hover {
   background: rgba(255, 255, 255, 0.15);
 }
@@ -993,6 +1039,7 @@ html[data-backdrop][data-skin="clay"] {
 
   header nav .nav-tools,
   header nav > .launcher-toggle,
+  header nav > .music-toggle,
   header nav > .settings-toggle {
     order: 2;
   }

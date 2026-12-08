@@ -61,6 +61,8 @@ const HINGLISH = {
     // ---------- Materia theme (2026-12-08) ----------
     "Materia": "Materia",
     "Menu sounds": "Menu ki awaazein",
+    "Background music": "Background music",
+    "Only in the Materia theme: a short, calm menu tune on a loop. Also the note button in the top bar.": "Sirf Materia theme mein: ek chhoti, shaant menu dhun jo baar-baar chalti hai. Top bar ka note button bhi yahi karta hai.",
     "On": "On",
     "Off": "Off",
     "Only in the Materia theme: little blips as you move between links, click and open menus.": "Sirf Materia theme mein: links ke beech jaate, click karte aur menu kholte waqt chhoti-chhoti beep.",

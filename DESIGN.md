@@ -122,6 +122,16 @@ line in `SKINS`, an option in the Theme drop-down, its Hinglish line.
   switches, a sweep when the panel opens. Only in Materia; Settings → Menu
   sounds turns them off (`sounds` = `off` in localStorage). Silent until the
   visitor first clicks or presses a key (browser rule).
+  **Background music** (since 2026-12-08, Parth's ask): `SiteMusic` in
+  `settings.js` plays an original 16-bar menu tune written note by note (not
+  materia-ui's track, which is the game's music) with Web Audio: triangle
+  bass, square arpeggio, triangle melody, 84 bpm, about 46 s a loop. **Off by
+  default**; a note button next to the gear (`.music-toggle`, only shown in
+  Materia, struck through while off) and Settings → Background music turn it
+  on (`music` = `on` in localStorage). It starts at the first click or key
+  press, carries on from the same bar on the next page (`music-step` in
+  sessionStorage), pauses while the tab is hidden, and stops when the theme
+  changes.
 
 The home map and the Music charts follow any skin's tokens with one rule each
 (`:root[data-skin] .hd`, `:root[data-skin] .mu`); a skin only adds its dots and
