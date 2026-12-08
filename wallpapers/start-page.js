@@ -27,7 +27,7 @@
       { name: "Immich", icon: "🖼️", href: "http://192.168.212.160:2283/", service: "immich" },
       { name: "Khane main Kya hai?", icon: "🍛", href: "http://192.168.212.60:8095", service: "khane" },
       { name: "SkyWardrobe", icon: "🧥", href: "http://192.168.212.60:3000", service: "skywardrobe" },
-      { name: "StaySafe", icon: "🛡️", href: "http://192.168.212.60:8100", service: "staysafe" },
+      { name: "StaySafe", icon: "🛡️", href: "http://192.168.212.158:8100", service: "staysafe" },
       { name: "CrossPaste", icon: "📋", href: "http://192.168.212.60", service: "crosspaste" },
       { name: "Code Server", icon: "💻", href: "http://192.168.212.60:8080", service: "codeserver" },
       { name: "Netdata", icon: "📈", href: "http://192.168.212.60:19999", service: "netdata" },

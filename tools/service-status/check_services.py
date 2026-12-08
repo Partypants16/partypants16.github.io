@@ -34,7 +34,7 @@ from pathlib import Path
 # id (matches data-service on the home page card), URL the card links to
 # (or docker:<container> for something with no web page)
 SERVICES = [
-    ("staysafe", "http://192.168.212.60:8100/"),
+    ("staysafe", "http://192.168.212.158:8100/"),
     ("skywardrobe", "http://192.168.212.60:3000/"),
     ("immich", "http://192.168.212.160:2283/"),
     ("navidrome", "http://192.168.212.60:4533/"),

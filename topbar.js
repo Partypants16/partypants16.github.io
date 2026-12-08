@@ -67,7 +67,7 @@
     ["Vikunja", BOX + ":3456", "Home Lab", "tasks todo kanban lists", true],
     ["Katha Sankalp", BOX + ":8090", "Home Lab", "katha planning guests", true],
     ["SkyWardrobe", BOX + ":3000", "Home Lab", "weather clothes wear", true],
-    ["StaySafe", BOX + ":8100", "Home Lab", "crime safety map victoria", true],
+    ["StaySafe", "http://192.168.212.158:8100/", "Home Lab", "crime safety map victoria", true],
     ["Navidrome", BOX + ":4533", "Home Lab", "music car songs", true],
     ["CrossPaste", BOX, "Home Lab", "clipboard copy paste files", true],
     ["SearXNG", BOX + ":8081", "Home Lab", "search engine", true],
