@@ -1,7 +1,7 @@
 // The projects shown on projects.html and project.html (projects.js draws them).
 //
-// The eleven stories (PAT-AI, Claire, Apex Dash, LOVELESS book, Sonic laptop,
-// Parth's Palace, PrintPlace, NovaDiagnostics, SkyWardrobe, Sonic, Checkpoint Journal) are simplified versions of their
+// The twelve stories (PAT-AI, Claire, Apex Dash, LOVELESS book, Sonic laptop,
+// Parth's Palace, PrintPlace, NovaDiagnostics, SkyWardrobe, Sonic, Checkpoint Journal, CrossPaste) are simplified versions of their
 // real history (git, session logs and project docs). Parth approved the layout on 2026-10-22, so `sample`
 // is off; setting it to true brings back the "Sample data" note and badges.
 // Later this file will be generated from the project history files (see the
@@ -810,13 +810,189 @@ const PROJECTS_DATA = {
       icon: "📋",
       hue: 150,
       tagline: "A shared clipboard for text and files across devices on the home network.",
+      summary: "CrossPaste replaces emailing things to myself. It's one shared clipboard: a text area, an image tray and a file tray, synced live to every device that has the page open. Paste on the laptop, open it on the phone, and it's there. It runs on my home server in Docker, with no accounts and no cloud. Since November it also keeps a history, reads the text in screenshots and takes files from the phone's share menu.",
       status: "usable",
+      featured: true,
       kind: "Personal",
       categories: ["Web"],
       started: "2026-08-06",
-      technologies: ["Node.js", "Caddy", "Docker"],
+      technologies: ["Node.js", "Express", "SQLite", "Server-Sent Events", "Caddy", "Docker", "tesseract.js"],
       repo: { name: "Partypants16/CrossPaste", private: false },
-      claudeProject: "CrossPaste"
+      claudeProject: "CrossPaste",
+      commits: 7,
+      sessions: 5,
+
+      evolution: [
+        { label: "The idea", text: "Stop emailing and messaging things to myself just to get them from one device to another." },
+        { label: "First build", text: "One shared text area and image tray, synced live to every open device, running in Docker on my home server. Files came the next day." },
+        { label: "What got in the way", text: "Big files: uploads were held in memory, timed out after five minutes, and downloads crawled for a reason that had nothing to do with the app." },
+        { label: "Change of direction", text: "Finding another app with the same name and better features, then taking its ideas and writing them myself instead of switching." },
+        { label: "Now", text: "Files up to 500 MB, a progress bar, history, search, pins, text read out of pictures, QR codes and a share menu on the phone." }
+      ],
+
+      events: [
+        {
+          id: "first-build",
+          date: "2026-08-06",
+          type: "milestone",
+          title: "One clipboard for all my devices",
+          summary: "The first commit was already the whole app: a rich-text editor, a tray for up to 10 images, and live sync to every device with the page open.",
+          context: "The text keeps its formatting when pasted from websites, Word, email or chat apps. Saving checks whether another device changed the text first, so two devices can't overwrite each other by accident. Each open page keeps one connection to the server, and every change is pushed down it straight away.",
+          outcome: "It runs as two Docker containers: the Node app, and Caddy in front of it. Everything (text, images, thumbnails, the database) lives in one folder on the server.",
+          sources: [
+            { type: "git", ref: "06fee8e", label: "First commit" },
+            { type: "note", ref: "README.md", label: "README" }
+          ]
+        },
+        {
+          id: "no-accounts",
+          date: "2026-08-06",
+          type: "decision",
+          key: true,
+          title: "No accounts, and no internet",
+          summary: "There's exactly one clipboard and no login. Anyone who can reach it on my home network or my own VPN can use it.",
+          context: "It's only ever my own devices, so accounts would just be something extra to type on every phone and laptop.",
+          options: [
+            { text: "Accounts and a login screen", chosen: false, note: "Safer on the open internet, but it never goes on the open internet." },
+            { text: "One shared clipboard, home network only", chosen: true, note: "With an optional shared access code, off by default." }
+          ],
+          why: "The network is the gate. It has no public address, no port forwarding and no cloud service, and the app contacts nothing outside. The security notes spell out exactly what that does and doesn't protect against.",
+          lesson: "Pick the security that fits who'll actually use it, and write down what it doesn't cover.",
+          sources: [
+            { type: "git", ref: "06fee8e", label: "First commit" },
+            { type: "note", ref: "SECURITY.md", label: "Security notes" }
+          ]
+        },
+        {
+          id: "files",
+          date: "2026-08-07",
+          type: "milestone",
+          title: "Files, not just text and pictures",
+          summary: "A third tray for up to 10 files of any type, with drag and drop, download and delete. A bug fix followed the same evening.",
+          outcome: "Files started at 25 MB each. That was enough for documents, but not for videos or zips.",
+          sources: [
+            { type: "git", ref: "5305df7", label: "File sharing" },
+            { type: "git", ref: "07e3532", label: "File sharing fixed" }
+          ]
+        },
+        {
+          id: "plain-http",
+          date: "2026-10-14",
+          type: "decision",
+          title: "Plain HTTP at home",
+          summary: "CrossPaste got a card on my website. It links to the plain HTTP address, not the HTTPS one.",
+          context: "The HTTPS address only answers to its own home-network name, with a certificate my devices would each have to be told to trust.",
+          options: [
+            { text: "HTTPS with the home-network name", chosen: false, note: "Full clipboard buttons, but every device needs that name and the certificate set up first." },
+            { text: "Plain HTTP", chosen: true, note: "Opens on any device straight away." }
+          ],
+          why: "It just works everywhere at home. The catch is that browsers only give the full clipboard features to secure pages, so over HTTP the copy buttons use a more limited fallback.",
+          sources: [
+            { type: "claude", ref: "2026-10-14-website-crosspaste-card", label: "Website card" }
+          ]
+        },
+        {
+          id: "200mb",
+          date: "2026-10-20",
+          type: "problem",
+          title: "200 MB, and a progress bar",
+          summary: "I wanted files up to 200 MB, and a progress bar so a big upload doesn't look stuck. Raising the number was the easy part.",
+          context: "Uploads were held whole in memory, on a small home server shared with a dozen other apps. And the server gave up on any request after five minutes, which a 200 MB upload over a slow link could easily take.",
+          options: [
+            { text: "Just raise the limit", chosen: false, note: "A few parallel uploads could eat the server's memory." },
+            { text: "Stream uploads to disk, with a longer timeout", chosen: true, note: "Files are written as they arrive, then moved into place." }
+          ],
+          why: "Memory stays flat however big the file is. The timeout went up to an hour, and anything a crash leaves half-written is cleared when the app starts.",
+          outcome: "The page shows the file name, a bar, speed and time left, with a Cancel button and a queue for files dropped mid-upload. A 199 MB upload went through in 92 seconds, and a 201 MB one was refused cleanly with nothing left behind.",
+          lesson: "A bigger limit is one line. The memory and the timeouts behind it are the actual work.",
+          sources: [
+            { type: "git", ref: "2d3e13b", label: "200 MB and a progress bar" },
+            { type: "claude", ref: "2026-10-20-crosspaste-200mb-progress-bar", label: "200 MB and a progress bar" }
+          ]
+        },
+        {
+          id: "500mb",
+          date: "2026-11-09",
+          type: "problem",
+          title: "500 MB, and a setting that ignored the code",
+          summary: "The code already allowed 500 MB, so the change was small. But the server's own settings file pinned the limit at 200, and that wins over the code.",
+          outcome: "The first rebuild still said 200. That was caught by asking the running app what its limit was, not by reading the code. Once the settings file was fixed too, the live app reported 500 MB.",
+          lesson: "Check what the live app says, not what the code says.",
+          sources: [
+            { type: "git", ref: "02c2e96", label: "500 MB default" },
+            { type: "claude", ref: "2026-11-09-crosspaste-500mb", label: "500 MB uploads" }
+          ]
+        },
+        {
+          id: "slow-downloads",
+          date: "2026-11-21",
+          type: "problem",
+          key: true,
+          title: "Slow downloads weren't the app's fault",
+          summary: "Uploads felt fine, but downloads were sometimes very slow. On the server itself the same file downloaded at about 370 MB/s. To my laptop it was about 2 MB/s.",
+          context: "So the app was fine, and the network was the problem. The server is only on 2.4 GHz Wi-Fi, which has power saving on by default, and that hurts sending most. Caddy was also telling browsers to try HTTP/3, on a port that wasn't open.",
+          options: [
+            { text: "Change how the app sends files", chosen: false, note: "It was already streaming them properly." },
+            { text: "Fix the Wi-Fi and Caddy", chosen: true, note: "Power saving off for the server's Wi-Fi, HTTP/3 off in Caddy." }
+          ],
+          outcome: "The same 75 MB download went from about 2 MB/s to a steady 4 MB/s, roughly twice as fast. Getting the server onto 5 GHz would be the next big jump.",
+          lesson: "Measure at both ends before touching the code.",
+          sources: [
+            { type: "git", ref: "0b85f10", label: "HTTP/3 off in Caddy" },
+            { type: "claude", ref: "2026-11-21-crosspaste-download-speed", label: "Faster downloads" }
+          ]
+        },
+        {
+          id: "ideas-not-code",
+          date: "2026-11-21",
+          type: "direction",
+          key: true,
+          title: "Borrow the ideas, not the code",
+          summary: "I found another app called CrossPaste: a desktop clipboard app with history, OCR and encryption. Could mine have those features too?",
+          context: "Theirs is under the AGPL licence and mine is MIT. Theirs also came first with the name.",
+          options: [
+            { text: "Copy their code", chosen: false, note: "My app would have to become AGPL too. And their desktop code doesn't carry over to a web app anyway." },
+            { text: "Switch to theirs", chosen: false, note: "No phone app, both devices have to be on at once, and it doesn't work over my VPN." },
+            { text: "Write the features myself, from scratch", chosen: true, note: "Ideas aren't covered by copyright. Only their README was read." }
+          ],
+          why: "My version covers the phone and works away from home, and theirs doesn't. Taking the ideas keeps both of those, and keeps mine MIT.",
+          outcome: "I picked 11 features from their list and kept the name CrossPaste.",
+          lesson: "Features are fair game. Code comes with its licence.",
+          sources: [
+            { type: "claude", ref: "2026-11-21-crosspaste-history-ocr-share", label: "History, OCR and more" }
+          ]
+        },
+        {
+          id: "history-ocr",
+          date: "2026-11-21",
+          type: "release",
+          title: "History, search, pins, OCR, QR and a share menu",
+          summary: "Eleven new features, written from scratch and live the same afternoon.",
+          context: "Every earlier version of the text is kept: typing updates one entry, and pasting something new starts another. Old entries are cleaned up after 200 or 30 days, and pinned ones are never removed. Search covers the history, image and file names, and the text inside images.",
+          why: "The text in screenshots is read on the server with a model that ships with the app, so no picture ever leaves my network. Each device gets a name, so you can see where things came from. It's a label, not a login. Links get Open, QR and Copy buttons, and colours get a swatch.",
+          outcome: "73 tests pass, including one that reads a real picture. On the phone, Share → CrossPaste can send text, photos and files straight in once it's installed as an app, which needs the HTTPS address.",
+          sources: [
+            { type: "git", ref: "2aff1d9", label: "History, search, pins, OCR, QR, share menu" },
+            { type: "claude", ref: "2026-11-21-crosspaste-history-ocr-share", label: "History, OCR and more" }
+          ]
+        }
+      ],
+
+      lessons: [
+        { title: "Fit the security to the users", text: "No accounts suits a home network with only my devices on it, as long as the limits are written down." },
+        { title: "Big files are about memory and time", text: "Raising the size limit only worked once uploads streamed to disk and the timeouts were long enough." },
+        { title: "Check the live app", text: "A settings file on the server overrode the code, and only asking the running app showed it." },
+        { title: "Measure both ends", text: "Slow downloads came from the Wi-Fi, not the app. A quick test on the server itself proved it." },
+        { title: "Ideas, not code", text: "Another app's features can be rebuilt freely. Its code would have brought its licence with it." }
+      ],
+
+      focus: "Trying the new features from my phone, especially Share → CrossPaste.",
+      next: [
+        "Give each device its name",
+        "Install it from the HTTPS address on my phone and try the share menu",
+        "Try a real 500 MB upload from the browser",
+        "Get the home server onto 5 GHz Wi-Fi for faster downloads"
+      ]
     },
     {
       slug: "printplace",
