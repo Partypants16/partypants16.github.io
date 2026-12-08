@@ -280,7 +280,7 @@ const SiteSounds = window.SiteSounds = (() => {
   function cursorOn(node) {
     const item = node && node.closest && node.closest(CLICKABLE);
     if (!item) { lastTarget = null; return; } // off anything clickable: the next one ticks again
-    if (item === lastTarget || item.disabled) return;
+    if (item === lastTarget || item.disabled || item.getAttribute("aria-disabled") === "true") return;
     lastTarget = item;
     const now = performance.now();
     if (now - lastCursor < 45) return; // sweeping across a row of links shouldn't buzz
@@ -294,7 +294,7 @@ const SiteSounds = window.SiteSounds = (() => {
   document.addEventListener("focusin", event => cursorOn(event.target));
   document.addEventListener("click", event => {
     const item = event.target.closest && event.target.closest(CLICKABLE);
-    if (!item || item.closest(OWN_SOUND) || event.target.closest(ON_CHANGE)) return;
+    if (!item || item.closest(OWN_SOUND) || event.target.closest(ON_CHANGE) || item.getAttribute("aria-disabled") === "true") return;
     play("confirm");
   }, { capture: true });
   document.addEventListener("change", event => {
@@ -316,93 +316,312 @@ const SiteSounds = window.SiteSounds = (() => {
   return { play, enabled, audio, wake };
 })();
 
-// ---------- Background music (the Materia theme only, since 2026-12-08) ----------
+// ---------- Background music (since 2026-12-08: Materia, then five more themes) ----------
 //
-// A short, calm menu tune on a loop, written here note by note (an original tune, not any
-// game's music) and played with Web Audio: a soft triangle bass, a twinkling square-wave
-// arpeggio and a simple melody. 16 bars at 84 bpm (about 46 seconds): the second 8 bars drop
-// the melody and lift the arpeggio an octave. Off until the visitor turns it on (the note button
-// in the top bar, shown only in Materia, or Settings → Background music). Browsers only allow
-// sound after a click or key press, so a page opened with it on starts at the first one. It picks
-// up at the same bar on the next page (sessionStorage), and pauses while the tab is hidden.
+// Each themed look with a tune has its own short loop, written here note by note (original
+// tunes, not any game's, film's or book's music) and played with Web Audio instruments made from
+// oscillators: no sound files. Materia: chiptune menu music. LOVELESS: a slow minstrel's harp in
+// D dorian. Cherry Blossom: koto-like plucks on a Japanese five-note scale with wind chimes.
+// Ravenclaw: a music-box waltz over a low hum. Liquid Glass: slow ambient pads and soft electric
+// piano. Sketchbook: a toy-piano and whistle tune.
+//
+// One setting for all of them ("music" = "on"), off by default. The note button by the gear shows
+// on every page; on a theme without a tune it stays off and can't be turned on (the setting is
+// kept, so the next theme with a tune plays). Browsers only allow sound after a click or key press,
+// so a page opened with it on starts at the first one. It picks up at the same bar on the next
+// page (sessionStorage, per theme), pauses while the tab is hidden, and changes tune with the theme.
 
 const SiteMusic = window.SiteMusic = (() => {
-  const STEP = 60 / 84 / 2; // an eighth note
-  const STEPS = 128; // 16 bars of 8 eighths
-  const VOLUME = 0.05;
+  // ---- The instruments. Each plays one note: (audio, output, time, note, seconds, volume). ----
+  const hz = note => 440 * Math.pow(2, (note - 69) / 12);
 
-  // One chord a bar (MIDI notes): Dmaj7, Bm7, Gmaj7, A, F#m7, Bm7, Em7, A7.
-  const CHORDS = [[62, 66, 69, 73], [59, 62, 66, 69], [55, 59, 62, 66], [57, 61, 64, 69],
+  function tone(ac, out, type, freq, time, attack, length, volume, endVolume = 0.0001) {
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, time);
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(volume, time + attack);
+    gain.gain.exponentialRampToValueAtTime(endVolume, time + length);
+    osc.connect(gain).connect(out);
+    osc.start(time);
+    osc.stop(time + length + 0.05);
+    return osc;
+  }
+
+  // A held note: rises, holds, then lets go (chip voices, pads, drones, the whistle).
+  function held(ac, out, type, freq, time, attack, length, volume, release) {
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, time);
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(volume, time + attack);
+    gain.gain.setValueAtTime(volume, time + Math.max(attack, length - release));
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + length);
+    osc.connect(gain).connect(out);
+    osc.start(time);
+    osc.stop(time + length + 0.05);
+    return osc;
+  }
+
+  function filtered(ac, out, from, to, time, length) {
+    const filter = ac.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(from, time);
+    filter.frequency.exponentialRampToValueAtTime(to, time + length);
+    filter.connect(out);
+    return filter;
+  }
+
+  const INSTRUMENTS = {
+    // Materia: square and triangle chip voices
+    chipSquare: (ac, out, t, n, s, v) => held(ac, out, "square", hz(n), t, 0.012, s, v, s * 0.4),
+    chipTri: (ac, out, t, n, s, v) => held(ac, out, "triangle", hz(n), t, 0.012, s, v, s * 0.4),
+    // A harp string: a bright pluck that rings and fades
+    harp: (ac, out, t, n, s, v) => {
+      const ring = Math.max(s, 1.6);
+      tone(ac, out, "triangle", hz(n), t, 0.004, ring, v);
+      tone(ac, out, "sine", hz(n) * 2, t, 0.004, ring * 0.5, v * 0.3);
+    },
+    // A koto string: a twangy pluck through a closing filter, with a tiny pitch drop
+    koto: (ac, out, t, n, s, v) => {
+      const ring = Math.max(s, 1.2);
+      const osc = tone(ac, filtered(ac, out, 3200, 500, t, ring), "sawtooth", hz(n) * 1.012, t, 0.003, ring, v);
+      osc.frequency.exponentialRampToValueAtTime(hz(n), t + 0.06);
+    },
+    // A wind chime / bell: a pure tone with a clangy overtone, a long ring
+    chime: (ac, out, t, n, s, v) => {
+      tone(ac, out, "sine", hz(n), t, 0.003, 2.6, v);
+      tone(ac, out, "sine", hz(n) * 2.76, t, 0.003, 1.2, v * 0.3);
+    },
+    // A music box / celesta: a soft bright ping
+    musicBox: (ac, out, t, n, s, v) => {
+      tone(ac, out, "sine", hz(n), t, 0.003, 1.1, v);
+      tone(ac, out, "sine", hz(n) * 4.01, t, 0.002, 0.25, v * 0.18);
+    },
+    // A soft low hum under everything
+    drone: (ac, out, t, n, s, v) => held(ac, out, "triangle", hz(n), t, 0.6, s, v, 0.8),
+    // An ambient pad: two slightly detuned saws, softened, slow to rise and fall
+    pad: (ac, out, t, n, s, v) => {
+      const soft = filtered(ac, out, 900, 700, t, s);
+      held(ac, soft, "sawtooth", hz(n) * 1.0035, t, 0.9, s + 0.8, v, 1.2);
+      held(ac, soft, "sawtooth", hz(n) * 0.9965, t, 0.9, s + 0.8, v, 1.2);
+    },
+    // A soft electric piano: a round tone with a gentle overtone that fades first
+    epiano: (ac, out, t, n, s, v) => {
+      tone(ac, out, "sine", hz(n), t, 0.006, Math.max(s, 1.8), v);
+      tone(ac, out, "sine", hz(n) * 2, t, 0.004, 0.6, v * 0.25);
+    },
+    subBass: (ac, out, t, n, s, v) => held(ac, out, "sine", hz(n), t, 0.05, s, v, 0.3),
+    // A toy piano: plinky, with a slightly out-of-tune metal overtone
+    toy: (ac, out, t, n, s, v) => {
+      tone(ac, out, "triangle", hz(n), t, 0.002, 0.6, v);
+      tone(ac, out, "sine", hz(n) * 4.2, t, 0.002, 0.15, v * 0.35);
+    },
+    // A whistle: a pure tone that wobbles a little once it's held
+    whistle: (ac, out, t, n, s, v) => {
+      const osc = held(ac, out, "sine", hz(n), t, 0.06, s, v, 0.1);
+      const wobble = ac.createOscillator();
+      const depth = ac.createGain();
+      wobble.frequency.value = 5.5;
+      depth.gain.setValueAtTime(0, t);
+      depth.gain.linearRampToValueAtTime(hz(n) * 0.006, t + Math.min(0.25, s));
+      wobble.connect(depth).connect(osc.frequency);
+      wobble.start(t);
+      wobble.stop(t + s + 0.05);
+    }
+  };
+
+  // ---- Writing a tune. Notes are MIDI numbers (60 = middle C); time is counted in eighths. ----
+  // Volumes were evened out by measuring each tune's loudness in a browser (2026-12-08).
+  // A track: { bpm (quarter notes a minute), bar (eighths a bar), bars, volume, parts: [[instrument, volume, notes]] },
+  // notes being [step, note, length in eighths]. These helpers write the notes.
+
+  // A chord broken into single notes, one an eighth: chords per bar ([a, b] = half a bar each).
+  function arp(chords, pattern, bar, { shift = 0, from = 0 } = {}) {
+    const notes = [];
+    chords.forEach((chord, i) => {
+      for (let e = 0; e < bar; e++) {
+        const c = Array.isArray(chord[0]) ? chord[e < bar / 2 ? 0 : 1] : chord;
+        notes.push([(from + i) * bar + e, c[pattern[e % pattern.length]] + shift, 1]);
+      }
+    });
+    return notes;
+  }
+
+  // The chords' lowest notes, at the given eighths of each bar.
+  function roots(chords, bar, at, length, { shift = -12, from = 0 } = {}) {
+    const notes = [];
+    chords.forEach((chord, i) => at.forEach(e => {
+      const c = Array.isArray(chord[0]) ? chord[e < bar / 2 ? 0 : 1] : chord;
+      notes.push([(from + i) * bar + e, c[0] + shift, length]);
+    }));
+    return notes;
+  }
+
+  // Whole chords held for a bar each.
+  function block(chords, bar, { shift = 0, from = 0 } = {}) {
+    const notes = [];
+    chords.forEach((chord, i) => chord.forEach(n => notes.push([(from + i) * bar, n + shift, bar])));
+    return notes;
+  }
+
+  // A melody: per bar, [note, start eighth, length].
+  function line(bars, bar, { shift = 0, from = 0 } = {}) {
+    const notes = [];
+    bars.forEach((list, i) => list.forEach(([n, start, length]) => notes.push([(from + i) * bar + start, n + shift, length])));
+    return notes;
+  }
+
+  // ---- The tunes ----
+
+  // Materia: Dmaj7 Bm7 Gmaj7 A F#m7 Bm7 Em7 A7, the melody first, then the arpeggio an octave up.
+  const MAT_CHORDS = [[62, 66, 69, 73], [59, 62, 66, 69], [55, 59, 62, 66], [57, 61, 64, 69],
     [54, 57, 61, 64], [59, 62, 66, 69], [52, 55, 59, 62], [57, 61, 64, 67]];
-  const ARP = [0, 1, 2, 3, 2, 1, 2, 1]; // which chord note each eighth plays
-  // The melody, a bar at a time: [note, start eighth, length in eighths].
-  const MELODY = [
-    [[78, 0, 4], [76, 4, 2], [74, 6, 2]],
-    [[73, 0, 4], [74, 4, 2], [78, 6, 2]],
-    [[83, 0, 6], [81, 6, 2]],
-    [[76, 0, 4], [73, 4, 4]],
-    [[81, 0, 4], [78, 4, 2], [76, 6, 2]],
-    [[74, 0, 4], [78, 4, 4]],
-    [[79, 0, 2], [78, 2, 2], [76, 4, 4]],
-    [[73, 0, 4], [76, 4, 2], [79, 6, 2]]
+  const MAT_MELODY = [
+    [[78, 0, 4], [76, 4, 2], [74, 6, 2]], [[73, 0, 4], [74, 4, 2], [78, 6, 2]],
+    [[83, 0, 6], [81, 6, 2]], [[76, 0, 4], [73, 4, 4]],
+    [[81, 0, 4], [78, 4, 2], [76, 6, 2]], [[74, 0, 4], [78, 4, 4]],
+    [[79, 0, 2], [78, 2, 2], [76, 4, 4]], [[73, 0, 4], [76, 4, 2], [79, 6, 2]]
   ];
+  const MAT_ARP = [0, 1, 2, 3, 2, 1, 2, 1];
+
+  // LOVELESS: 6/8, Dm C Bb C Dm Am Bb|C Dm, a harp arpeggio with a plucked tune over it.
+  const LOV_CHORDS = [[62, 65, 69, 74], [60, 64, 67, 72], [58, 62, 65, 70], [60, 64, 67, 72],
+    [62, 65, 69, 74], [57, 60, 64, 69], [[58, 62, 65, 70], [60, 64, 67, 72]], [62, 65, 69, 74]];
+  const LOV_MELODY = [
+    [[69, 0, 3], [74, 3, 3]], [[76, 0, 4], [74, 4, 2]], [[77, 0, 3], [76, 3, 1], [74, 4, 2]], [[76, 0, 6]],
+    [[81, 0, 3], [79, 3, 1], [77, 4, 2]], [[76, 0, 3], [72, 3, 3]], [[74, 0, 3], [76, 3, 3]], [[74, 0, 6]]
+  ];
+
+  // Cherry Blossom: the in scale on A (A Bb D E F), a koto tune over low open strings, chimes.
+  const BLO_MELODY = [
+    [[76, 0, 2], [77, 2, 1], [76, 3, 1], [74, 4, 4]], [[69, 0, 3], [70, 3, 1], [69, 4, 4]],
+    [[74, 0, 2], [76, 2, 2], [81, 4, 4]], [[77, 0, 2], [76, 2, 2], [74, 4, 2], [76, 6, 2]],
+    [[81, 0, 3], [77, 3, 1], [76, 4, 4]], [[74, 0, 2], [70, 2, 2], [69, 4, 4]],
+    [[64, 0, 2], [69, 2, 2], [70, 4, 2], [74, 6, 2]], [[76, 0, 8]]
+  ];
+  const BLO_LOW = Array.from({ length: 16 }, (_, i) => [[i * 8, 45, 8], [i * 8 + 4, 52, 4]]).flat();
+  const BLO_CHIMES = [[6, 93, 1], [17, 88, 1], [38, 86, 1], [59, 93, 1], [70, 88, 1], [85, 93, 1],
+    [94, 86, 1], [103, 88, 1], [113, 93, 1], [122, 86, 1]];
+
+  // Ravenclaw: a 3/4 music-box waltz in E minor, Em C G D Em Am B Em, over a low hum.
+  const RAV_CHORDS = [[64, 67, 71, 76], [60, 64, 67, 72], [62, 67, 71, 74], [62, 66, 69, 74],
+    [64, 67, 71, 76], [57, 60, 64, 69], [59, 63, 66, 71], [64, 67, 71, 76]];
+  const RAV_MELODY = [
+    [[83, 0, 2], [79, 2, 2], [76, 4, 2]], [[88, 0, 3], [86, 3, 1], [84, 4, 2]],
+    [[86, 0, 2], [83, 2, 2], [79, 4, 2]], [[81, 0, 4], [78, 4, 2]],
+    [[79, 0, 2], [81, 2, 2], [83, 4, 2]], [[84, 0, 3], [83, 3, 1], [81, 4, 2]],
+    [[78, 0, 2], [81, 2, 2], [87, 4, 2]], [[88, 0, 6]]
+  ];
+
+  // Liquid Glass: Fmaj7 Em7 Dm7 Cmaj7 Bbmaj7 Am7 Gsus Cmaj7 as slow pads, soft keys between.
+  const GLA_CHORDS = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59],
+    [46, 50, 53, 57], [45, 48, 52, 55], [43, 48, 50, 55], [48, 52, 55, 59]];
+  const GLA_KEYS = (chords, order, from) => chords.flatMap((c, i) =>
+    [0, 3, 6].map((e, j) => [(from + i) * 8 + e, c[order[j]] + 12, 4]));
+
+  // Sketchbook: C Am F G C Em F|G C, a whistled tune, then the toy piano plays it back.
+  const SKE_CHORDS = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62],
+    [60, 64, 67], [52, 55, 59], [[53, 57, 60], [55, 59, 62]], [60, 64, 67]];
+  const SKE_MELODY = [
+    [[76, 0, 2], [79, 2, 2], [84, 4, 3]], [[81, 0, 2], [79, 2, 2], [76, 4, 4]],
+    [[77, 0, 2], [81, 2, 2], [84, 4, 2], [81, 6, 2]], [[79, 0, 6]],
+    [[76, 0, 1], [77, 1, 1], [79, 2, 2], [76, 4, 2], [72, 6, 2]], [[71, 0, 2], [76, 2, 2], [79, 4, 4]],
+    [[81, 0, 2], [77, 2, 2], [79, 4, 2], [83, 6, 2]], [[84, 0, 6]]
+  ];
+  // The oom-pah: a low note on 1, a chord on the off-beats.
+  const SKE_STABS = (chords, from) => chords.flatMap((c, i) => [2, 6].flatMap(e => {
+    const chord = Array.isArray(c[0]) ? c[e < 4 ? 0 : 1] : c;
+    return chord.map(n => [(from + i) * 8 + e, n + 12, 1]);
+  }));
+
+  const TRACKS = {
+    materia: { bpm: 84, bar: 8, bars: 16, volume: 0.04, parts: [
+      ["chipSquare", 0.22, [...arp(MAT_CHORDS, MAT_ARP, 8), ...arp(MAT_CHORDS, MAT_ARP, 8, { shift: 12, from: 8 })]],
+      ["chipTri", 0.9, [...roots(MAT_CHORDS, 8, [0, 4], 7.6, { shift: -24 }), ...roots(MAT_CHORDS, 8, [0, 4], 7.6, { shift: -24, from: 8 })]],
+      ["chipTri", 0.55, line(MAT_MELODY, 8)]
+    ] },
+    loveless: { bpm: 70, bar: 6, bars: 16, volume: 0.13, parts: [
+      ["harp", 0.3, [...arp(LOV_CHORDS, [0, 1, 2, 3, 2, 1], 6), ...arp(LOV_CHORDS, [0, 2, 1, 3, 1, 2], 6, { from: 8 })]],
+      ["harp", 0.55, [...roots(LOV_CHORDS, 6, [0], 6, { shift: -24 }), ...roots(LOV_CHORDS, 6, [0], 6, { shift: -24, from: 8 })]],
+      ["harp", 0.5, [...line(LOV_MELODY, 6), ...line(LOV_MELODY.slice(0, 4), 6, { shift: -12, from: 12 })]]
+    ] },
+    blossom: { bpm: 60, bar: 8, bars: 16, volume: 0.16, parts: [
+      ["koto", 0.5, [...line(BLO_MELODY, 8), ...line(BLO_MELODY, 8, { shift: -12, from: 8 })]],
+      ["koto", 0.35, BLO_LOW],
+      ["chime", 0.12, BLO_CHIMES]
+    ] },
+    ravenclaw: { bpm: 90, bar: 6, bars: 16, volume: 0.13, parts: [
+      ["musicBox", 0.5, line(RAV_MELODY, 6)],
+      ["musicBox", 0.2, [...arp(RAV_CHORDS, [0, 2, 1, 2, 3, 2], 6, { shift: 12 }), ...arp(RAV_CHORDS, [0, 2, 1, 2, 3, 2], 6, { shift: 24, from: 8 })]],
+      ["drone", 0.25, [...roots(RAV_CHORDS, 6, [0], 6, { shift: -24 }), ...roots(RAV_CHORDS, 6, [0], 6, { shift: -24, from: 8 })]]
+    ] },
+    glass: { bpm: 70, bar: 8, bars: 16, volume: 0.056, parts: [
+      ["pad", 0.12, [...block(GLA_CHORDS, 8), ...block(GLA_CHORDS, 8, { from: 8 })]],
+      ["epiano", 0.35, [...GLA_KEYS(GLA_CHORDS, [2, 3, 1], 0), ...GLA_KEYS(GLA_CHORDS, [3, 1, 2], 8)]],
+      ["subBass", 0.5, [...roots(GLA_CHORDS, 8, [0], 8), ...roots(GLA_CHORDS, 8, [0], 8, { from: 8 })]]
+    ] },
+    sketch: { bpm: 112, bar: 8, bars: 16, volume: 0.09, parts: [
+      ["whistle", 0.35, line(SKE_MELODY, 8)],
+      ["toy", 0.55, line(SKE_MELODY, 8, { from: 8 })],
+      ["toy", 0.5, [...roots(SKE_CHORDS, 8, [0, 4], 1), ...roots(SKE_CHORDS, 8, [0, 4], 1, { from: 8 })]],
+      ["toy", 0.2, [...SKE_STABS(SKE_CHORDS, 0), ...SKE_STABS(SKE_CHORDS, 8)]]
+    ] }
+  };
+
+  // Each track's notes sorted by the eighth they start on: [[instrument, note, eighths, volume]].
+  const STEPS = {};
+  Object.entries(TRACKS).forEach(([key, track]) => {
+    const steps = Array.from({ length: track.bar * track.bars }, () => []);
+    track.parts.forEach(([instrument, volume, notes]) => notes.forEach(([step, note, length]) => {
+      steps[step % steps.length].push([instrument, note, length, volume]);
+    }));
+    STEPS[key] = steps;
+  });
+
+  // ---- Playing ----
 
   let ctx = null;
   let master = null;
   let timer = null;
+  let playing = null; // the theme whose tune is playing
   let step = 0;
   let nextTime = 0;
 
-  const hz = note => 440 * Math.pow(2, (note - 69) / 12);
+  const skin = () => document.documentElement.getAttribute("data-skin");
+  const hasTune = () => Boolean(TRACKS[skin()]);
   const on = () => readSetting("music") === "on";
-  const wanted = () => on() && document.documentElement.getAttribute("data-skin") === "materia" && !document.hidden;
-
-  function voice(note, time, length, wave, volume) {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = wave;
-    osc.frequency.setValueAtTime(hz(note), time);
-    gain.gain.setValueAtTime(0.0001, time);
-    gain.gain.exponentialRampToValueAtTime(volume, time + 0.012);
-    gain.gain.setValueAtTime(volume, time + length * 0.6);
-    gain.gain.exponentialRampToValueAtTime(0.0001, time + length);
-    osc.connect(gain).connect(master);
-    osc.start(time);
-    osc.stop(time + length + 0.02);
-  }
-
-  function playStep(s, time) {
-    const bar = Math.floor(s / 8) % 8;
-    const second = s >= 64; // the second half: no melody, the arpeggio an octave up
-    const eighth = s % 8;
-    const chord = CHORDS[bar];
-    voice(chord[ARP[eighth]] + (second ? 12 : 0), time, STEP * 0.9, "square", 0.22);
-    if (eighth % 4 === 0) voice(chord[0] - 24, time, STEP * 7.6, "triangle", 0.9);
-    if (!second) {
-      MELODY[bar].forEach(([note, start, length]) => {
-        if (start === eighth) voice(note, time, STEP * length * 0.95, "triangle", 0.55);
-      });
-    }
-  }
+  const wanted = () => on() && hasTune() && !document.hidden;
 
   function tick() {
+    const track = TRACKS[playing];
+    const eighth = 60 / track.bpm / 2;
     while (nextTime < ctx.currentTime + 0.15) {
-      playStep(step, nextTime);
-      nextTime += STEP;
-      step = (step + 1) % STEPS;
+      STEPS[playing][step].forEach(([instrument, note, length, volume]) => {
+        INSTRUMENTS[instrument](ctx, master, nextTime, note, length * eighth * 0.95, volume);
+      });
+      nextTime += eighth;
+      step = (step + 1) % STEPS[playing].length;
     }
   }
 
   function start() {
-    if (timer) return;
+    if (timer && playing === skin()) return;
+    stop();
     ctx = SiteSounds.audio();
     if (!ctx) return; // no click or key press yet: the listeners below try again
+    playing = skin();
     master = ctx.createGain();
     master.gain.setValueAtTime(0.0001, ctx.currentTime);
-    master.gain.exponentialRampToValueAtTime(VOLUME, ctx.currentTime + 0.6);
+    master.gain.exponentialRampToValueAtTime(TRACKS[playing].volume, ctx.currentTime + 0.8);
     master.connect(ctx.destination);
-    const saved = parseInt(sessionStorage.getItem("music-step"), 10);
-    step = Number.isInteger(saved) ? Math.floor((saved % STEPS) / 8) * 8 : 0; // from the top of the bar it was in
+    // From the top of the bar it was in, if this tune was playing on the last page.
+    const [savedSkin, savedStep] = (sessionStorage.getItem("music-step") || "").split(":");
+    const bar = TRACKS[playing].bar;
+    const saved = parseInt(savedStep, 10);
+    step = savedSkin === playing && Number.isInteger(saved) ? Math.floor((saved % STEPS[playing].length) / bar) * bar : 0;
     nextTime = ctx.currentTime + 0.05;
     timer = setInterval(tick, 25);
     tick();
@@ -412,34 +631,46 @@ const SiteMusic = window.SiteMusic = (() => {
     if (!timer) return;
     clearInterval(timer);
     timer = null;
+    playing = null;
     const fading = master;
     fading.gain.cancelScheduledValues(ctx.currentTime);
-    fading.gain.setValueAtTime(fading.gain.value, ctx.currentTime);
-    fading.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
-    setTimeout(() => fading.disconnect(), 400);
+    fading.gain.setValueAtTime(Math.max(fading.gain.value, 0.0001), ctx.currentTime);
+    fading.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.3);
+    setTimeout(() => fading.disconnect(), 500);
     master = null;
   }
 
   function sync() {
     if (wanted()) start(); else stop();
-    document.querySelectorAll(".music-toggle").forEach(button => button.setAttribute("aria-pressed", on() ? "true" : "false"));
-    document.querySelectorAll('input[name="setting-music"]').forEach(input => { input.checked = input.value === (on() ? "on" : "off"); });
+    const tune = hasTune();
+    document.querySelectorAll(".music-toggle").forEach(button => {
+      button.setAttribute("aria-pressed", on() && tune ? "true" : "false");
+      button.setAttribute("aria-disabled", tune ? "false" : "true");
+      button.title = tune ? "Background music" : "No music for this theme";
+    });
+    document.querySelectorAll('input[name="setting-music"]').forEach(input => {
+      input.checked = input.value === (on() && tune ? "on" : "off");
+      input.disabled = !tune;
+    });
   }
 
   function set(value) {
+    if (!hasTune()) { sync(); return; }
     if (value === "on") saveSetting("music", "on");
     else removeSetting("music");
     SiteSounds.wake().then(sync); // a click turned it on, so the browser lets it play
     sync();
   }
 
-  ["pointerdown", "keydown"].forEach(type => document.addEventListener(type, () => { if (wanted() && !timer) SiteSounds.wake().then(sync); }, { capture: true, passive: true }));
+  ["pointerdown", "keydown"].forEach(type => document.addEventListener(type, () => {
+    if (wanted() && (!timer || playing !== skin())) SiteSounds.wake().then(sync);
+  }, { capture: true, passive: true }));
   document.addEventListener("visibilitychange", sync);
   window.addEventListener("pagehide", () => {
-    if (timer) sessionStorage.setItem("music-step", String(step));
+    if (timer) sessionStorage.setItem("music-step", playing + ":" + step);
   });
 
-  // The note button, next to the gear. CSS shows it only in Materia.
+  // The note button, next to the gear, on every page.
   function addButton() {
     const gear = document.getElementById("settingsToggle");
     if (!gear || document.querySelector(".music-toggle")) return;
@@ -447,7 +678,6 @@ const SiteMusic = window.SiteMusic = (() => {
     button.type = "button";
     button.className = "music-toggle";
     button.setAttribute("aria-label", "Background music");
-    button.title = "Background music";
     button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="music-note" d="M9 18V5l11-2v13"/><circle class="music-note" cx="6.5" cy="18" r="2.5"/><circle class="music-note" cx="17.5" cy="16" r="2.5"/><path class="music-off" d="M3 3l18 18"/></svg>';
     button.addEventListener("click", () => set(on() ? "off" : "on"));
     gear.parentNode.insertBefore(button, gear);
@@ -456,7 +686,7 @@ const SiteMusic = window.SiteMusic = (() => {
   // After i18n.js has gathered the language button and the gear into .nav-tools.
   document.addEventListener("DOMContentLoaded", () => setTimeout(addButton));
 
-  return { sync, set, on };
+  return { sync, set, on, hasTune, tracks: Object.keys(TRACKS) };
 })();
 
 function soundsSetting() {
@@ -658,7 +888,7 @@ function buildAppearance() {
     segmentedRow({
       id: "setting-music",
       label: "Background music",
-      hint: "Only in the Materia theme: a short, calm menu tune on a loop. Also the note button in the top bar.",
+      hint: "For the themes with their own tune: Materia, LOVELESS, Cherry Blossom, Ravenclaw, Liquid Glass and Sketchbook. Also the note button in the top bar.",
       options: [{ key: "on", label: "On" }, { key: "off", label: "Off" }],
       get: () => (SiteMusic.on() ? "on" : "off"),
       set: value => SiteMusic.set(value)

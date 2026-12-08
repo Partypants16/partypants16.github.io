@@ -144,14 +144,29 @@ line in `SKINS`, an option in the Theme drop-down, its Hinglish line.
   `.fancy-button` as a small window, a grey-on-navy scrollbar, cyan sliders.
   **Background music** (since 2026-12-08, Parth's ask): `SiteMusic` in
   `settings.js` plays an original 16-bar menu tune written note by note (not
-  materia-ui's track, which is the game's music) with Web Audio: triangle
-  bass, square arpeggio, triangle melody, 84 bpm, about 46 s a loop. **Off by
-  default**; a note button next to the gear (`.music-toggle`, only shown in
-  Materia, struck through while off) and Settings → Background music turn it
-  on (`music` = `on` in localStorage). It starts at the first click or key
-  press, carries on from the same bar on the next page (`music-step` in
-  sessionStorage), pauses while the tab is hidden, and stops when the theme
-  changes.
+  materia-ui's track, which is the game's music). It's one of six theme tunes;
+  see **Theme music** below.
+
+**Theme music** (since 2026-12-08, Parth's ask). Six looks have their own
+original loop, written note by note in `TRACKS` in `settings.js` (`SiteMusic`)
+and played with instruments made from Web Audio oscillators (`INSTRUMENTS`; no
+sound files, nothing copied from a game, film or book): **Materia** (chiptune
+menu music), **LOVELESS** (a slow harp in D dorian, 6/8), **Cherry Blossom**
+(koto-like plucks on the in scale, low open strings, wind chimes), **Ravenclaw**
+(a music-box waltz in E minor over a low hum), **Liquid Glass** (slow pads, soft
+electric piano, sub bass) and **Sketchbook** (a whistled tune, then a toy piano
+playing it back over an oom-pah). Each is 16 bars; the second half changes the
+texture. Volumes were evened out by measuring loudness in a browser. One setting
+for all (`music` = `on`), **off by default**. The note button next to the gear
+(`.music-toggle`) is on every page: on a theme without a tune (Light, Dark, the
+other looks) it's faded, `aria-disabled`, titled "No music for this theme" and
+does nothing, and Settings → Background music's options are disabled; the saved
+"on" is kept, so the next theme with a tune plays. Switching themes switches the
+tune; the next page picks up at the same bar of the same tune
+(`music-step` = `theme:step` in sessionStorage); a hidden tab pauses it. A new
+tune: a track in `TRACKS` and its name in the setting's hint (and Hinglish).
+Empire was left without one on purpose: a slow minor brass march there would
+read as copying a famous film theme.
 
 The home map and the Music charts follow any skin's tokens with one rule each
 (`:root[data-skin] .hd`, `:root[data-skin] .mu`); a skin only adds its dots and

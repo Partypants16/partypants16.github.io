@@ -403,6 +403,12 @@ html.settings-open .settings-panel {
   pointer-events: none;
 }
 
+/* An option that can't be picked right now (Background music on a theme with no tune) */
+.settings-segment:has(input:disabled) {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
 .settings-segment span {
   display: block;
   padding: .35rem .3rem;
@@ -543,9 +549,10 @@ html.settings-open .settings-panel {
   transition: background-color .2s ease;
 }
 
-/* Materia's music button (settings.js), shown only in that theme. Struck through while off. */
+/* The background music button (settings.js), on every page. Struck through while off; faded
+   and inert on a theme with no tune. */
 .music-toggle {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   background: none;
@@ -558,11 +565,12 @@ html.settings-open .settings-panel {
   transition: background-color .2s ease;
 }
 
-:root[data-skin="materia"] .music-toggle {
-  display: inline-flex;
+.music-toggle[aria-disabled="true"] {
+  opacity: .45;
+  cursor: not-allowed;
 }
 
-.music-toggle:hover {
+.music-toggle:not([aria-disabled="true"]):hover {
   background: rgba(255, 255, 255, 0.15);
 }
 
