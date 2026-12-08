@@ -174,6 +174,119 @@ const SiteClock = window.SiteClock = {
   }
 };
 
+// ---------- Menu sounds (the Materia theme only, since 2026-12-08) ----------
+//
+// Little blips like an old console RPG's menus: a tick when the pointer or keyboard moves onto
+// something clickable, a two-note chirp on a click, a falling one to close or cancel, up/down
+// chirps for switches, and a sweep when the settings panel opens. All made here with Web Audio
+// oscillators: no sound files, and none of any game's own sounds. They only play in Materia,
+// unless Settings → Menu sounds is Off. Browsers keep a page silent until the visitor first
+// clicks or presses a key, so the first hover is quiet.
+
+const SiteSounds = window.SiteSounds = (() => {
+  const VOLUME = 0.09;
+  let ctx = null;
+  let lastCursor = 0;
+  let lastOther = 0; // when a non-tick sound last played
+  let lastTarget = null;
+
+  const enabled = () => document.documentElement.getAttribute("data-skin") === "materia" && readSetting("sounds") !== "off";
+
+  function audio() {
+    if (!ctx) {
+      const Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) return null;
+      try { ctx = new Ctor(); } catch (e) { return null; }
+    }
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx.state === "running" ? ctx : null;
+  }
+
+  // notes: [[frequency, start (s), length (s), wave, slide-to frequency?], ...]
+  function tones(notes, volume = 1) {
+    const ac = audio();
+    if (!ac) return;
+    const now = ac.currentTime + 0.005;
+    notes.forEach(([freq, start, length, wave, slideTo]) => {
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = wave || "square";
+      osc.frequency.setValueAtTime(freq, now + start);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + start + length);
+      gain.gain.setValueAtTime(0.0001, now + start);
+      gain.gain.exponentialRampToValueAtTime(VOLUME * volume, now + start + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + start + length);
+      osc.connect(gain).connect(ac.destination);
+      osc.start(now + start);
+      osc.stop(now + start + length + 0.02);
+    });
+  }
+
+  const SOUNDS = {
+    cursor: () => tones([[1568, 0, 0.035, "square"]], 0.55),
+    confirm: () => tones([[1046, 0, 0.05], [1568, 0.045, 0.09]]),
+    cancel: () => tones([[784, 0, 0.05], [523, 0.045, 0.09]], 0.9),
+    on: () => tones([[880, 0, 0.07, "square", 1760]], 0.8),
+    off: () => tones([[1760, 0, 0.07, "square", 880]], 0.8),
+    open: () => tones([[523, 0, 0.12, "triangle", 1568], [1046, 0.08, 0.1, "square"]], 1.1)
+  };
+
+  function play(name) {
+    if (!enabled() || !SOUNDS[name]) return;
+    // Focus moving after an open or close (to the close button, back to the gear) shouldn't tick too.
+    if (name === "cursor" && performance.now() - lastOther < 200) return;
+    if (name !== "cursor") lastOther = performance.now();
+    SOUNDS[name]();
+  }
+
+  // What counts as clickable, and what the settings panel's own code plays for.
+  const CLICKABLE = "a[href], button, summary, select, [role='button'], [role='tab'], .settings-segment, .settings-swatch, input[type='checkbox'], input[type='radio']";
+  const OWN_SOUND = "#settingsToggle, .settings-close, .settings-backdrop";
+  // Inputs and labels sound on their change, not their click (a label's click also clicks its input).
+  const ON_CHANGE = "label, input, select, textarea";
+
+  function cursorOn(node) {
+    const item = node && node.closest && node.closest(CLICKABLE);
+    if (!item) { lastTarget = null; return; } // off anything clickable: the next one ticks again
+    if (item === lastTarget || item.disabled) return;
+    lastTarget = item;
+    const now = performance.now();
+    if (now - lastCursor < 45) return; // sweeping across a row of links shouldn't buzz
+    lastCursor = now;
+    play("cursor");
+  }
+
+  // Wake the audio on the first click or key press, so hovers can sound after it.
+  ["pointerdown", "keydown"].forEach(type => document.addEventListener(type, () => { if (enabled()) audio(); }, { capture: true, passive: true }));
+  document.addEventListener("pointerover", event => { if (event.pointerType !== "touch") cursorOn(event.target); }, { passive: true });
+  document.addEventListener("focusin", event => cursorOn(event.target));
+  document.addEventListener("click", event => {
+    const item = event.target.closest && event.target.closest(CLICKABLE);
+    if (!item || item.closest(OWN_SOUND) || event.target.closest(ON_CHANGE)) return;
+    play("confirm");
+  }, { capture: true });
+  document.addEventListener("change", event => {
+    const input = event.target;
+    if (input.type === "checkbox") play(input.checked ? "on" : "off");
+    else if (input.type === "radio" || input.tagName === "SELECT") play("confirm");
+  });
+  document.addEventListener("keydown", event => {
+    // Escape anywhere is a cancel (the settings panel plays its own while open).
+    if (event.key === "Escape" && !(window.SiteSettings && window.SiteSettings.isOpen())) play("cancel");
+  });
+
+  return { play, enabled };
+})();
+
+function soundsSetting() {
+  return readSetting("sounds") === "off" ? "off" : "on";
+}
+
+function setSounds(value) {
+  if (value === "on") removeSetting("sounds");
+  else saveSetting("sounds", value);
+}
+
 // ---------- Transition levels (motion.js / motion.css do the animating) ----------
 
 const MOTION_LEVELS = [
@@ -298,7 +411,7 @@ document.addEventListener("motionchange", event => {
 
 // Everything the site saves. DATA_KEYS (and the wallpaper data cache) only go
 // when "Also delete my saved things" is ticked.
-const SETTING_KEYS = ["theme", "accent", "backdrop", "language", "clock", "transitions",
+const SETTING_KEYS = ["theme", "accent", "backdrop", "language", "clock", "transitions", "sounds",
   "wallpaper", "wp-clock", "wp-seconds", "wp-quote", "wp-dim", "wp-motion", "wp-search"];
 const DATA_KEYS = ["wp-focus", "wp-countdowns"];
 
@@ -344,6 +457,14 @@ function buildAppearance() {
         { key: "clay", label: "Claymorphism" }],
       get: () => themeFor(themeSetting()),
       set: setTheme
+    }),
+    segmentedRow({
+      id: "setting-sounds",
+      label: "Menu sounds",
+      hint: "Only in the Materia theme: little blips as you move between links, click and open menus.",
+      options: [{ key: "on", label: "On" }, { key: "off", label: "Off" }],
+      get: soundsSetting,
+      set: setSounds
     }),
     swatchRow({
       id: "setting-accent",
@@ -758,6 +879,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // section: jump to that section (its id without "settings-section-").
   function open(section) {
+    SiteSounds.play("open");
     // Keep the page from jumping sideways when its scrollbar is hidden.
     root.style.setProperty("--settings-scrollbar", (window.innerWidth - root.clientWidth) + "px");
     root.classList.add("settings-open");
@@ -774,6 +896,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function shut() {
+    SiteSounds.play("cancel");
     root.classList.remove("settings-open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.focus();

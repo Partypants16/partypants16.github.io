@@ -60,6 +60,10 @@ const HINGLISH = {
     "Claymorphism": "Claymorphism",
     // ---------- Materia theme (2026-12-08) ----------
     "Materia": "Materia",
+    "Menu sounds": "Menu ki awaazein",
+    "On": "On",
+    "Off": "Off",
+    "Only in the Materia theme: little blips as you move between links, click and open menus.": "Sirf Materia theme mein: links ke beech jaate, click karte aur menu kholte waqt chhoti-chhoti beep.",
     "Accent colour": "Accent rang",
     "For buttons, links and the line under the top bar.": "Buttons, links aur top bar ke neeche wali line ke liye.",
     "Blue": "Neela",

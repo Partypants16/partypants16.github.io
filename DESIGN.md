@@ -114,6 +114,14 @@ line in `SKINS`, an option in the Theme drop-down, its Hinglish line.
   five faint glowing orbs in the bottom-right corner. The window colours and
   bevel follow materia-ui's MIT CSS (github.com/bruceblay/materia-ui); its exact
   game font (Reactor7, CC BY-NC-SA), sprites and names are deliberately not used.
+  **Menu sounds** (since 2026-12-08, Parth's ask): `SiteSounds` in `settings.js`
+  plays little blips made with Web Audio oscillators (no sound files, none of
+  the game's own sounds, which materia-ui bundles as recordings): a tick on
+  hover or keyboard focus of anything clickable, a two-note chirp on a click,
+  a falling one on Escape or closing the settings panel, up/down chirps for
+  switches, a sweep when the panel opens. Only in Materia; Settings → Menu
+  sounds turns them off (`sounds` = `off` in localStorage). Silent until the
+  visitor first clicks or presses a key (browser rule).
 
 The home map and the Music charts follow any skin's tokens with one rule each
 (`:root[data-skin] .hd`, `:root[data-skin] .mu`); a skin only adds its dots and
