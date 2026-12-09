@@ -2,6 +2,11 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
+   "date": "2026-12-09T22:12:00+11:00",
+   "source": "claude",
+   "message": "Media: The recommendation lists now have tags and filter chips, so you can show just the horror films, the anime or the K-dramas."
+  },
+  {
    "date": "2026-12-09T15:24:00+11:00",
    "source": "claude",
    "message": "LED Matrix Painter: draw pictures and animations for an Arduino's 13 × 8 LED grid, then copy the code into your own sketch"
@@ -195,11 +200,6 @@
    "date": "2026-11-09T21:25:00+11:00",
    "source": "claude",
    "message": "Music: my Spotify history since 2017, as charts with a year switcher"
-  },
-  {
-   "date": "2026-11-09T20:25:00+11:00",
-   "source": "claude",
-   "message": "CrossPaste: share files up to 500 MB"
   }
  ]
 }
