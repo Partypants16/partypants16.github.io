@@ -223,7 +223,8 @@
   // ---------- Layout and wires ----------
   // Where each node sits, as a fraction of the stage (centre = hub). Dragging changes these.
   const SPOTS = {
-    cars: [0.17, 0.2], scanviewer: [0.17, 0.5], avatarlab: [0.17, 0.8],
+    // No node level with the hub: with a panel open the map squeezes left and the hub would cover it.
+    cars: [0.17, 0.22], scanviewer: [0.17, 0.72], avatarlab: [0.17, 0.9],
     vibe: [0.83, 0.3], about: [0.83, 0.7]
   };
   const pos = {};
