@@ -28,7 +28,7 @@
   <!-- /share-tags -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏰</text></svg>">
   <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="movies.css">
+  <link rel="stylesheet" href="movies.css?v=2026-12-09f">
   <link rel="stylesheet" href="settings.css">
   <link rel="stylesheet" href="motion.css">
 </head>
@@ -58,6 +58,8 @@
     </section>
 
     <p class="list-note" id="list-note" translate="no" hidden></p>
+
+    <div class="chip-row tag-filters" id="tag-filters" role="group" aria-label="Filter by tag" hidden></div>
 
     <ul class="movie-list" id="movie-list"></ul>
   </main>
@@ -138,9 +140,56 @@
           }
           item.appendChild(tagList);
         }
+        item.dataset.tags = JSON.stringify(tags);
 
         container.appendChild(item);
       }
+
+      // Filter chips, like the ones on the Projects page: All, then one per tag with how
+      // many entries have it (most first). The choice goes in the link (&tag=Horror).
+      const counts = new Map();
+      container.querySelectorAll(".movie").forEach(item => {
+        for (const tag of JSON.parse(item.dataset.tags)) counts.set(tag, (counts.get(tag) || 0) + 1);
+      });
+      const groups = [["all", "All", list.movies.length]].concat(
+        [...counts].filter(([, n]) => n < list.movies.length) // a tag on every entry filters nothing
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([tag, n]) => [tag, tag, n]));
+      const filters = document.getElementById("tag-filters");
+      const chips = [];
+      if (groups.length > 2) {
+        for (const [id, label, n] of groups) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "media-chip";
+          chip.dataset.tag = id;
+          const name = document.createElement("span");
+          name.textContent = label;
+          const count = document.createElement("span");
+          count.className = "count";
+          count.textContent = String(n);
+          chip.append(name, count);
+          chip.addEventListener("click", () => applyFilter(id, true));
+          chips.push(chip);
+          filters.appendChild(chip);
+        }
+        filters.hidden = false;
+      }
+
+      function applyFilter(id, remember) {
+        chips.forEach(chip => chip.setAttribute("aria-pressed", String(chip.dataset.tag === id)));
+        container.querySelectorAll(".movie").forEach(item => {
+          item.hidden = id !== "all" && !JSON.parse(item.dataset.tags).includes(id);
+        });
+        if (remember) {
+          const url = new URL(location.href);
+          if (id === "all") url.searchParams.delete("tag");
+          else url.searchParams.set("tag", id);
+          history.replaceState(null, "", url);
+        }
+      }
+      let current = new URLSearchParams(location.search).get("tag") || "all";
+      if (!groups.some(([id]) => id === current)) current = "all";
+      applyFilter(current, false);
     }
 
     document.getElementById("year").textContent = new Date().getFullYear();

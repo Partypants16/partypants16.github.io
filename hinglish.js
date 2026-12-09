@@ -314,6 +314,7 @@ const HINGLISH = {
     "Manga/Comic": "Manga/Comic",
     "Reading": "Padhne ke liye",
     // Media list tags (2026-12-09)
+    "Filter by tag": "Tag se chhaanto",
     "K-drama": "K-drama",
     "Anime": "Anime",
     "Webtoon": "Webtoon",

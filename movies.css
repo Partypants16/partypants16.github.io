@@ -253,6 +253,58 @@ a.person-card:hover {
   font-weight: 700;
 }
 
+/* Filter chips above the list: the same look as .pj-chip on the Projects page */
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin: 0 auto 1.5rem;
+}
+
+.tag-filters[hidden],
+.movie[hidden] {
+  display: none;
+}
+
+.media-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem .85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.media-chip .count {
+  color: var(--muted-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.media-chip[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.media-chip[aria-pressed="true"] .count {
+  color: inherit;
+  opacity: .7;
+}
+
+.media-chip:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
 .movie-rating {
   flex-shrink: 0;
   background: var(--rating-bg);
