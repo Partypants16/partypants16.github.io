@@ -57,5 +57,24 @@ const MOVIE_LISTS = {
       { title: "Trauma Code: Heroes on Call", comment: "Highly recommended." },
       { title: "Doctor X (Korean version)", comment: "There's a Japanese version too, but it's long. The villain is seriously twisted." }
     ]
+  },
+  parth: {
+    name: "Parth",
+    note: "What I've been watching and reading myself, September to December 2026: anime, one Korean drama, then manga, webtoons and a web novel. Taken from my browser history, so only the ones I kept coming back to.",
+    movies: [
+      { title: "Lovely Runner", comment: "Korean drama. Watched all 16 episodes." },
+      { title: "The Exiled Heavy Knight Knows How to Game the System", comment: "Anime. Up to episode 20 and still going." },
+      { title: "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World", comment: "Anime. Finished season 1, now on season 2." },
+      { title: "Love Unseen Beneath the Clear Night Sky", comment: "Anime. Watched to episode 12." },
+      { title: "My Stepmother and Stepsisters Aren't Wicked", comment: "Anime." },
+      { title: "Rich Girl Caretaker", comment: "Anime." },
+      { title: "Maybe Meant to Be", comment: "Webtoon. Read all 132 chapters in about ten days." },
+      { title: "The Spark in Your Eyes", comment: "Webtoon. Read to chapter 183 in four days." },
+      { title: "My Slain Dragon Bride", comment: "Web novel. Started the comic, then switched to the novel: up to chapter 171 and still going." },
+      { title: "Dealing with Mikadono Sisters Is a Breeze", comment: "Manga. Keeping up week by week, chapters 218 to 229." },
+      { title: "I Want to End This Love Game", comment: "Manga. Up to chapter 11." },
+      { title: "Everyone Else Became a Romance Fantasy Heroine, But I Became a Closet Monster", comment: "Webtoon. Read to chapter 23." },
+      { title: "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You", comment: "Manga. Read the first 8 chapters." }
+    ]
   }
 };
