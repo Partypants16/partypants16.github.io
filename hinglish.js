@@ -273,6 +273,8 @@ const HINGLISH = {
     "Who I am, what I use and how to reach me.": "Main kaun hoon, kya use karta hoon aur mujh tak kaise pahuncho.",
     "Profile": "Profile",
     "Open an STL or 3D scan": "STL ya 3D scan kholo",
+    "Make a rigged avatar move": "Rigged avatar ko hilao",
+    "Your file never leaves your device.": "Tumhari file tumhare device se bahar nahi jaati.",
     "Quick experiments": "Chhote experiments",
     "The Palace map": "Palace ka naksha",
     "Few clouds": "Thode baadal",

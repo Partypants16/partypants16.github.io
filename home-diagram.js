@@ -173,8 +173,12 @@
     scanviewer() {
       return [para(t("Open an STL file or a 3D scan and see it in full colour and light. Your file never leaves your device.")),
         para(t("Works with STL, GLB, PLY and USDZ files.")),
-        para(t("Rigged avatars (GLB or VRM) can move in Avatar Lab: animations, face expressions and webcam face tracking.")),
-        links([[t("Open the viewer"), "stl-viewer.html"], [t("Open Avatar Lab"), "avatar-lab.html"]])];
+        links([[t("Open the viewer"), "stl-viewer.html"]])];
+    },
+    avatarlab() {
+      return [para(t("Rigged avatars (GLB or VRM) can move in Avatar Lab: animations, face expressions and webcam face tracking.")),
+        para(t("Your file never leaves your device.")),
+        links([[t("Open Avatar Lab"), "avatar-lab.html"]])];
     },
     vibe() {
       return [para(t("Pure vibe coding to test the capabilities and experiment with new technologies. No fleshed out products.")),
@@ -219,7 +223,7 @@
   // ---------- Layout and wires ----------
   // Where each node sits, as a fraction of the stage (centre = hub). Dragging changes these.
   const SPOTS = {
-    cars: [0.17, 0.3], scanviewer: [0.17, 0.7],
+    cars: [0.17, 0.2], scanviewer: [0.17, 0.5], avatarlab: [0.17, 0.8],
     vibe: [0.83, 0.3], about: [0.83, 0.7]
   };
   const pos = {};
