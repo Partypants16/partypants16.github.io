@@ -307,7 +307,7 @@ const HINGLISH = {
 
     // ---------- Movies ----------
     "Media Recommendation Lists": "Media ki Recommendation Lists",
-    "Movies I think you should watch, with a separate list for each person I've picked them out for. Find your name below.": "Woh filmein jo mujhe lagta hai tumhe dekhni chahiye, har insaan ke liye alag list. Neeche apna naam dhoondo.",
+    "Movies and shows, with a list for each person: ones I've picked out for them, or ones they've picked for me. Find your name below.": "Filmein aur shows, har insaan ki apni list: kuch maine unke liye chuni hain, kuch unhone mere liye. Neeche apna naam dhoondo.",
     "Whole film series, one title at a time: who has watched what, and everyone's short take on each one.": "Poori film series, ek-ek title karke: kisne kya dekha, aur har ek pe sabki chhoti si raay.",
     "← All lists": "← Saari lists",
     "List not found": "List nahi mili",
