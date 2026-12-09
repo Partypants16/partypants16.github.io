@@ -2,6 +2,11 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
+   "date": "2026-12-09T15:24:00+11:00",
+   "source": "claude",
+   "message": "LED Matrix Painter: draw pictures and animations for an Arduino's 13 × 8 LED grid, then copy the code into your own sketch"
+  },
+  {
    "date": "2026-12-08T16:20:00+11:00",
    "source": "claude",
    "message": "Settings: five more themes have their own background music, off until you switch it on"
