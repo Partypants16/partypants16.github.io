@@ -309,6 +309,10 @@ const HINGLISH = {
 
     // ---------- Movies ----------
     "Media Recommendation Lists": "Media ki Recommendation Lists",
+    "Movie": "Film",
+    "TV Show": "TV Show",
+    "Manga/Comic": "Manga/Comic",
+    "Reading": "Padhne ke liye",
     "Movies and shows, with a list for each person: ones I've picked out for them, or ones they've picked for me. Find your name below.": "Filmein aur shows, har insaan ki apni list: kuch maine unke liye chuni hain, kuch unhone mere liye. Neeche apna naam dhoondo.",
     "Whole film series, one title at a time: who has watched what, and everyone's short take on each one.": "Poori film series, ek-ek title karke: kisne kya dekha, aur har ek pe sabki chhoti si raay.",
     "← All lists": "← Saari lists",

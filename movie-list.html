@@ -66,9 +66,12 @@
     <p>&copy; <span id="year"></span> Parth</p>
   </footer>
 
-  <script src="movie-lists.js?v=2026-12-09b"></script>
+  <script src="movie-lists.js?v=2026-12-09c"></script>
   <script>
     // Which list to show comes from the link, e.g. movie-list.html?for=test
+    // The tag text for each entry's type in movie-lists.js.
+    const MEDIA_TYPES = { movie: "Movie", tv: "TV Show", comic: "Manga/Comic", reading: "Reading" };
+
     const key = (new URLSearchParams(window.location.search).get("for") || "").toLowerCase();
     const list = Object.prototype.hasOwnProperty.call(MOVIE_LISTS, key) ? MOVIE_LISTS[key] : null;
 
@@ -95,11 +98,26 @@
         const head = document.createElement("div");
         head.className = "movie-head";
 
+        // Title with its type tag (Movie, TV Show, Manga/Comic, Reading) beside it.
+        const titleRow = document.createElement("div");
+        titleRow.className = "movie-title-row";
+
         const title = document.createElement("h2");
         title.className = "movie-title";
         title.setAttribute("translate", "no");
         title.textContent = movie.title;
-        head.appendChild(title);
+        titleRow.appendChild(title);
+
+        const typeLabel = MEDIA_TYPES[movie.type];
+        if (typeLabel) {
+          const type = document.createElement("span");
+          type.className = "movie-type";
+          type.dataset.type = movie.type;
+          type.textContent = typeLabel;
+          titleRow.appendChild(type);
+        }
+
+        head.appendChild(titleRow);
 
         if (movie.rating) {
           const rating = document.createElement("span");
