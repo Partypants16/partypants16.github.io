@@ -70,13 +70,15 @@ const MOVIE_LISTS = {
       { title: "Love Unseen Beneath the Clear Night Sky", type: "tv", comment: "Anime. Watched to episode 12." },
       { title: "My Stepmother and Stepsisters Aren't Wicked", type: "tv", comment: "Anime." },
       { title: "Rich Girl Caretaker", type: "tv", comment: "Anime." },
+      { title: "Clayface", type: "movie", comment: "Saw it at the cinema in November." },
       { title: "Maybe Meant to Be", type: "comic", comment: "Webtoon. Read all 132 chapters in about ten days." },
       { title: "The Spark in Your Eyes", type: "comic", comment: "Webtoon. Read to chapter 183 in four days." },
       { title: "My Slain Dragon Bride", type: "reading", comment: "Web novel. Started the comic, then switched to the novel: up to chapter 171 and still going." },
       { title: "Dealing with Mikadono Sisters Is a Breeze", type: "comic", comment: "Manga. Keeping up week by week, chapters 218 to 229." },
       { title: "I Want to End This Love Game", type: "comic", comment: "Manga. Up to chapter 11." },
       { title: "Everyone Else Became a Romance Fantasy Heroine, But I Became a Closet Monster", type: "comic", comment: "Webtoon. Read to chapter 23." },
-      { title: "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You", type: "comic", comment: "Manga. Read the first 8 chapters." }
+      { title: "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You", type: "comic", comment: "Manga. Read the first 8 chapters." },
+      { title: "All-Class Awakening: God Slayer", type: "comic", comment: "Webtoon. Read up to around chapter 26, then went looking for season II." }
     ]
   }
 };
