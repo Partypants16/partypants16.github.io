@@ -2,6 +2,8 @@
 // The key (e.g. "test") is what goes in the link: movie-list.html?for=test
 // Each entry needs a title; rating and comment are optional (leave rating out
 // rather than make one up). note is optional too and may contain HTML (e.g. a link).
+// After a change, bump ?v= where this file is loaded (media.html, movie-list.html,
+// movie-tracker.html), or browsers keep showing their old copy for up to 10 minutes.
 
 const MOVIE_LISTS = {
   test: {
