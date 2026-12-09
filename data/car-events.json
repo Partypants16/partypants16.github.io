@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-07T17:00:25.995Z",
+  "generatedAt": "2026-12-08T17:00:26.474Z",
   "sources": [
     {
       "id": "trading-garage",
       "name": "Trading Garage",
       "url": "https://www.tradinggarage.com/events?state=vic",
-      "lastOk": "2026-12-07T17:00:25.995Z",
+      "lastOk": "2026-12-08T17:00:26.474Z",
       "count": 10,
       "status": "ok"
     },
@@ -13,7 +13,7 @@
       "id": "drivesome",
       "name": "Drivesome",
       "url": "https://drivesome.com/events/in/victoria",
-      "lastOk": "2026-12-07T17:00:25.995Z",
+      "lastOk": "2026-12-08T17:00:26.474Z",
       "count": 25,
       "status": "ok",
       "note": "first 25 listed (what the page publishes for search engines)"
@@ -22,7 +22,7 @@
       "id": "shannons",
       "name": "Shannons Club",
       "url": "https://club.shannons.com.au/club/events/search/?mode=upcoming&postcodeorsuburb=3000&distance=100",
-      "lastOk": "2026-12-07T17:00:25.995Z",
+      "lastOk": "2026-12-08T17:00:26.474Z",
       "count": 8,
       "status": "ok"
     }

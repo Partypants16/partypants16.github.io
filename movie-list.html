@@ -66,10 +66,10 @@
     <p>&copy; <span id="year"></span> Parth</p>
   </footer>
 
-  <script src="movie-lists.js?v=2026-12-09d"></script>
+  <script src="movie-lists.js?v=2026-12-09e"></script>
   <script>
     // Which list to show comes from the link, e.g. movie-list.html?for=test
-    // The tag text for each entry's type in movie-lists.js.
+    // The first tag for each entry's type in movie-lists.js.
     const MEDIA_TYPES = { movie: "Movie", tv: "TV Show", comic: "Manga/Comic", reading: "Reading" };
 
     const key = (new URLSearchParams(window.location.search).get("for") || "").toLowerCase();
@@ -98,26 +98,11 @@
         const head = document.createElement("div");
         head.className = "movie-head";
 
-        // Title with its type tag (Movie, TV Show, Manga/Comic, Reading) beside it.
-        const titleRow = document.createElement("div");
-        titleRow.className = "movie-title-row";
-
         const title = document.createElement("h2");
         title.className = "movie-title";
         title.setAttribute("translate", "no");
         title.textContent = movie.title;
-        titleRow.appendChild(title);
-
-        const typeLabel = MEDIA_TYPES[movie.type];
-        if (typeLabel) {
-          const type = document.createElement("span");
-          type.className = "movie-type";
-          type.dataset.type = movie.type;
-          type.textContent = typeLabel;
-          titleRow.appendChild(type);
-        }
-
-        head.appendChild(titleRow);
+        head.appendChild(title);
 
         if (movie.rating) {
           const rating = document.createElement("span");
@@ -134,6 +119,24 @@
           comment.setAttribute("translate", "no");
           comment.textContent = movie.comment;
           item.appendChild(comment);
+        }
+
+        // Tags in a row under the entry, the same as on the Projects page's cards:
+        // the type first (left out when a tag already says it, e.g. Manga), then the rest.
+        const typeLabel = MEDIA_TYPES[movie.type];
+        const tags = (movie.tags || []).slice();
+        if (typeLabel && !typeLabel.split("/").some(part => tags.includes(part))) tags.unshift(typeLabel);
+        if (tags.length) {
+          const tagList = document.createElement("ul");
+          tagList.className = "tag-list";
+          tagList.setAttribute("aria-label", "Tags");
+          for (const text of tags) {
+            const tag = document.createElement("li");
+            tag.className = "tag";
+            tag.textContent = text;
+            tagList.appendChild(tag);
+          }
+          item.appendChild(tagList);
         }
 
         container.appendChild(item);
