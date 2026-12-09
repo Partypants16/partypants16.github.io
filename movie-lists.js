@@ -1,7 +1,7 @@
-// Movie recommendation lists, one per person.
+// Media recommendation lists, one per person (movies or shows).
 // The key (e.g. "test") is what goes in the link: movie-list.html?for=test
-// Each movie needs a title and rating; comment is optional.
-// note is optional too and may contain HTML (e.g. a link).
+// Each entry needs a title; rating and comment are optional (leave rating out
+// rather than make one up). note is optional too and may contain HTML (e.g. a link).
 
 const MOVIE_LISTS = {
   test: {
@@ -33,6 +33,27 @@ const MOVIE_LISTS = {
       { title: "Children of Men", rating: "9/10", comment: "Watch for the long one-take scenes." },
       { title: "Citizen Kane", rating: "7/10", comment: "More impressive than fun, but you'll get all the references after." },
       { title: "Harakiri", rating: "9/10" }
+    ]
+  },
+  catherine: {
+    name: "Catherine",
+    note: "Korean dramas Catherine recommended to me in December 2026, in the order she sent them. The comments are hers. She loves detective and medical dramas and mostly skips romance.",
+    movies: [
+      { title: "Twinkling Watermelon" },
+      { title: "Sweet Home", comment: "More of a horror one." },
+      { title: "Undercover High School" },
+      { title: "Teach You a Lesson" },
+      { title: "A Shop for Killers" },
+      { title: "Taxi Driver", comment: "Every season is so good: vigilante stories." },
+      { title: "Happiness", comment: "Like a zombie movie." },
+      { title: "All of Us Are Dead", comment: "Another zombie one." },
+      { title: "Weak Hero Class", comment: "School bullying." },
+      { title: "Study Group", comment: "Full-on OP main character, in a martial arts school setting." },
+      { title: "Bad and Crazy", comment: "Pretty fun: the guy fights his alter ego, who sometimes takes over his body." },
+      { title: "A Legend of Kitchen Soldier", comment: "Pretty funny if you're into the army and cooking." },
+      { title: "First Responders", comment: "Firefighting drama." },
+      { title: "Trauma Code: Heroes on Call", comment: "Highly recommended." },
+      { title: "Doctor X (Korean version)", comment: "There's a Japanese version too, but it's long. The villain is seriously twisted." }
     ]
   }
 };

@@ -306,12 +306,12 @@ const HINGLISH = {
     "← Media": "← Media",
 
     // ---------- Movies ----------
-    "Movie Recommendation Lists": "Filmon ki Recommendation Lists",
+    "Media Recommendation Lists": "Media ki Recommendation Lists",
     "Movies I think you should watch, with a separate list for each person I've picked them out for. Find your name below.": "Woh filmein jo mujhe lagta hai tumhe dekhni chahiye, har insaan ke liye alag list. Neeche apna naam dhoondo.",
     "Whole film series, one title at a time: who has watched what, and everyone's short take on each one.": "Poori film series, ek-ek title karke: kisne kya dekha, aur har ek pe sabki chhoti si raay.",
     "← All lists": "← Saari lists",
     "List not found": "List nahi mili",
-    "There's no movie list at this link. Go back to all lists and pick a name.": "Is link pe koi movie list nahi hai. Saari lists pe wapas jao aur ek naam chuno.",
+    "There's no media list at this link. Go back to all lists and pick a name.": "Is link pe koi media list nahi hai. Saari lists pe wapas jao aur ek naam chuno.",
     "← All movie lists": "← Saari movie lists",
     "Tracker not found": "Tracker nahi mila",
     "There's no franchise tracker at this link. Go back to the movie lists and pick one.": "Is link pe koi franchise tracker nahi hai. Movie lists pe wapas jao aur ek chuno.",
@@ -1443,8 +1443,8 @@ const HINGLISH = {
     [/^(.+) \| Coming Soon$/, "$1 | Jaldi aa raha hai"],
     [/^(.+) \[IN PROGRESS\]$/, "$1 [CHAL RAHA HAI]"],
     [/^(\d+) titles · (\d+) series · (\d+) people$/, "$1 titles · $2 series · $3 log"],
-    [/^Movie recommendation list · 1 movie$/, "Movie recommendation list · 1 film"],
-    [/^Movie recommendation list · (\d+) movies$/, "Movie recommendation list · $1 filmein"],
+    [/^Media recommendation list · 1 title$/, "Media recommendation list · 1 title"],
+    [/^Media recommendation list · (\d+) titles$/, "Media recommendation list · $1 titles"],
 
     // ---------- franchise tracker ----------
     [/^Franchise watch tracker · (\d+) titles across (\d+) series · (.+)$/, m => "Franchise watch tracker · " + m[2] + " series mein " + m[1] + " titles · " + m[3].replace(/ and ([^,]+)$/, " aur $1")],

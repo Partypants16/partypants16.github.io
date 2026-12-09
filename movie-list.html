@@ -9,13 +9,13 @@
   <script src="settings.js"></script>
   <script src="motion.js"></script>
   <script src="topbar.js" defer></script>
-  <title>Movie List | Parth</title>
-  <meta name="description" content="A movie recommendation list from Parth's site.">
+  <title>Media List | Parth</title>
+  <meta name="description" content="A media recommendation list from Parth's site.">
   <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Parth">
-  <meta property="og:title" content="Movie List | Parth">
-  <meta property="og:description" content="A movie recommendation list from Parth's site.">
+  <meta property="og:title" content="Media List | Parth">
+  <meta property="og:description" content="A media recommendation list from Parth's site.">
   <meta property="og:url" content="https://partypants16.github.io/movie-list.html">
   <meta property="og:image" content="https://partypants16.github.io/images/share.png">
   <meta property="og:image:width" content="1200">
@@ -53,7 +53,7 @@
     <a class="back-link" href="movies.html">&larr; All lists</a>
 
     <section class="lists-intro">
-      <h1 id="list-name">Movie List</h1>
+      <h1 id="list-name">Media List</h1>
       <p id="list-summary"></p>
     </section>
 
@@ -74,12 +74,12 @@
 
     if (!list) {
       document.getElementById("list-name").textContent = "List not found";
-      document.getElementById("list-summary").textContent = "There's no movie list at this link. Go back to all lists and pick a name.";
+      document.getElementById("list-summary").textContent = "There's no media list at this link. Go back to all lists and pick a name.";
     } else {
-      document.title = list.name + " | Movie List";
+      document.title = list.name + " | Media List";
       document.getElementById("list-name").textContent = list.name;
       document.getElementById("list-summary").textContent =
-        "Movie recommendation list · " + list.movies.length + (list.movies.length === 1 ? " movie" : " movies");
+        "Media recommendation list · " + list.movies.length + (list.movies.length === 1 ? " title" : " titles");
 
       if (list.note) {
         const note = document.getElementById("list-note");
