@@ -234,7 +234,8 @@
     const room = panel.classList.contains("is-open") ? Math.max(0.45, (width - panel.offsetWidth - 40) / width) : 1;
     hub.style.left = (50 * room) + "%"; hub.style.top = "50%";
     nodes.forEach(n => {
-      const [x, y] = pos[n.dataset.node] || SPOTS[n.dataset.node];
+      // A node with no spot (e.g. new HTML with a cached old script) waits bottom-centre instead of breaking the map.
+      const [x, y] = pos[n.dataset.node] || SPOTS[n.dataset.node] || [0.5, 0.85];
       n.style.left = (x * room * 100) + "%";
       n.style.top = (y * 100) + "%";
       n.dataset.side = x < 0.5 ? "left" : "right";
