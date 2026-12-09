@@ -46,6 +46,7 @@
     ["Car Shows", SITE + "car-events.html", "Pages", "cars meets track days events"],
     ["3D Scan Viewer", SITE + "stl-viewer.html", "Pages", "stl usdz glb ply model"],
     ["Avatar Lab", SITE + "avatar-lab.html", "Pages", "avatar vrm glb rig animation face webcam"],
+    ["LED Matrix Painter", SITE + "led-matrix.html", "Pages", "arduino uno q led matrix pixel art animation draw"],
     ["Vibe Testing Zone", SITE + "vibe-testing-zone/home.html", "Pages", "experiments"],
     ["Claude page", SITE + "claude.html", "Pages", "memory sessions timeline log", true],
     ["ChatGPT page", SITE + "chatgpt.html", "Pages", "codex memory sessions", true],
@@ -313,7 +314,7 @@
   const FOOTER_GROUPS = [
     ["Play", [["Games", "gaming.html"], ["Apex Dash", "play/apex-dash/"], ["Apex Dash 3D Masters", "play/apex-dash-3d-masters/"]]],
     ["Watch & Listen", [["Movies", "movies.html"], ["Music", "music-people.html"], ["Wallpaper", "wallpaper.html"]]],
-    ["Made by me", [["Projects", "projects.html"], ["LOVELESS book", "loveless-book.html"], ["3D Scan Viewer", "stl-viewer.html"], ["Avatar Lab", "avatar-lab.html"]]],
+    ["Made by me", [["Projects", "projects.html"], ["LOVELESS book", "loveless-book.html"], ["3D Scan Viewer", "stl-viewer.html"], ["Avatar Lab", "avatar-lab.html"], ["LED Matrix Painter", "led-matrix.html"]]],
     ["Around", [["News", "news.html"], ["Home Lab", "homelab.html"], ["Car Shows", "car-events.html"], ["Profile", "profile.html"]]]
   ];
   // From the site's root, so the links work on any page (the 404 page shows at any address).

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="hinglish.js"></script>
+  <script src="i18n.js"></script>
+  <script src="settings.js"></script>
+  <script src="motion.js"></script>
+  <script src="topbar.js" defer></script>
+  <title>LED Matrix Painter | Parth</title>
+  <meta name="description" content="Draw pictures and animations for the 13 × 8 LED matrix on an Arduino UNO Q, then copy the code into your own sketch. Your drawings stay in your browser.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="LED Matrix Painter | Parth">
+  <meta property="og:description" content="Draw pictures and animations for the 13 × 8 LED matrix on an Arduino UNO Q, then copy the code into your own sketch. Your drawings stay in your browser.">
+  <meta property="og:url" content="https://partypants16.github.io/led-matrix.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🟩</text></svg>">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="movies.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="stl-viewer.css">
+  <link rel="stylesheet" href="led-matrix.css">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="gaming.html">Games</a></li>
+        <li><a href="media.html">Media</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="projects sv lm">
+    <section class="lists-intro">
+      <h1>LED Matrix Painter</h1>
+      <p>Draw pictures and animations for the 13 × 8 LED matrix on an Arduino UNO Q, then copy the code into your own sketch.</p>
+      <p class="sv-private">Your drawings are saved in this browser only. Nothing is uploaded anywhere.</p>
+    </section>
+
+    <div class="sv-layout lm-layout">
+      <div class="lm-main">
+        <section class="lm-board" aria-label="The LED matrix">
+          <div class="lm-toolbar">
+            <button type="button" id="lm-undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+            <button type="button" id="lm-redo" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+            <button type="button" id="lm-clear" title="Turn every LED off">Clear</button>
+            <button type="button" id="lm-play" class="lm-play" aria-pressed="false">▶ Play</button>
+          </div>
+          <div class="lm-grid" id="lm-grid" role="grid" aria-label="LEDs: 13 across, 8 down. Click or drag to paint; arrow keys move, Space paints."></div>
+          <p class="lm-hint" id="lm-hint">Click or drag to paint · click a lit LED again to turn it off</p>
+        </section>
+
+        <section class="lm-frames" aria-labelledby="lm-frames-head">
+          <div class="lm-frames-head">
+            <h2 id="lm-frames-head">Frames</h2>
+            <span class="lm-count" id="lm-count"></span>
+            <div class="lm-frame-actions">
+              <button type="button" id="lm-add" title="Add an empty frame after this one">+ New</button>
+              <button type="button" id="lm-dup" title="Copy this frame">Duplicate</button>
+              <button type="button" id="lm-left" title="Move this frame left" aria-label="Move this frame left">◀</button>
+              <button type="button" id="lm-right" title="Move this frame right" aria-label="Move this frame right">▶</button>
+              <button type="button" id="lm-del" title="Delete this frame">Delete</button>
+            </div>
+          </div>
+          <ol class="lm-strip" id="lm-strip" aria-label="Frames"></ol>
+          <div class="lm-frame-fields">
+            <label>Name <input type="text" id="lm-name" maxlength="40" autocomplete="off" spellcheck="false"></label>
+            <label>Shows for <input type="number" id="lm-duration" min="20" max="10000" step="10"> ms</label>
+            <button type="button" id="lm-all-dur" title="Give every frame this duration">Use for all frames</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sv-panel lm-panel">
+        <fieldset class="sv-group">
+          <legend>Brightness</legend>
+          <div class="lm-brush" id="lm-brush" role="radiogroup" aria-label="Brightness"></div>
+          <p class="sv-note">0 turns LEDs off. Keys 0–7 pick a level.</p>
+        </fieldset>
+
+        <fieldset class="sv-group">
+          <legend>Change the frame</legend>
+          <div class="sv-seg lm-tools">
+            <button type="button" data-tool="flipH" title="Mirror left to right">Flip ↔</button>
+            <button type="button" data-tool="flipV" title="Mirror top to bottom">Flip ↕</button>
+            <button type="button" data-tool="rotate" title="Turn it upside down">Rotate 180°</button>
+            <button type="button" data-tool="invert" title="Lit LEDs go dark and dark ones light up">Invert</button>
+            <button type="button" data-tool="invertLit" title="Swap bright and dim, and leave dark LEDs dark">Invert lit</button>
+          </div>
+          <div class="sv-seg lm-tools lm-shift">
+            <button type="button" data-tool="left" title="Shift everything one LED left (it wraps around)" aria-label="Shift left">←</button>
+            <button type="button" data-tool="right" title="Shift everything one LED right (it wraps around)" aria-label="Shift right">→</button>
+            <button type="button" data-tool="up" title="Shift everything one LED up (it wraps around)" aria-label="Shift up">↑</button>
+            <button type="button" data-tool="down" title="Shift everything one LED down (it wraps around)" aria-label="Shift down">↓</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="sv-group">
+          <legend>LED colour</legend>
+          <div class="sv-seg" id="lm-colour" role="radiogroup" aria-label="LED colour">
+            <button type="button" data-led="blue" aria-pressed="true">Blue</button>
+            <button type="button" data-led="red" aria-pressed="false">Red</button>
+            <button type="button" data-led="green" aria-pressed="false">Green</button>
+            <button type="button" data-led="white" aria-pressed="false">White</button>
+          </div>
+          <p class="sv-note">Only changes how it looks here.</p>
+        </fieldset>
+
+        <fieldset class="sv-group">
+          <legend>Playback</legend>
+          <label class="sv-check"><input type="checkbox" id="lm-loop" checked> Loop the animation</label>
+        </fieldset>
+      </aside>
+    </div>
+
+    <section class="lm-code" aria-labelledby="lm-code-head">
+      <div class="lm-code-head">
+        <h2 id="lm-code-head">Code for your sketch</h2>
+        <div class="sv-seg" role="radiogroup" aria-label="Which code">
+          <button type="button" data-code="frame" aria-pressed="true">This frame</button>
+          <button type="button" data-code="animation" aria-pressed="false">Animation</button>
+        </div>
+        <div class="lm-code-actions">
+          <button type="button" id="lm-copy">Copy</button>
+          <button type="button" id="lm-download" title="Every frame plus the animation, as one header file">Download .h</button>
+        </div>
+      </div>
+      <p class="sv-note" id="lm-code-note"></p>
+      <pre class="lm-pre"><code id="lm-code" translate="no"></code></pre>
+      <p class="sv-note lm-credit">The code uses the Arduino_LED_Matrix library's own formats, so it works on the board as it is.</p>
+      <p class="sv-note">Made after Arduino's own LED Matrix Painter example for App Lab. <a href="https://github.com/arduino/app-bricks-examples" target="_blank" rel="noopener noreferrer">See Arduino's examples</a></p>
+    </section>
+    <p class="lm-status" id="lm-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer></footer>
+
+  <script src="led-matrix.js"></script>
+</body>
+
+</html>

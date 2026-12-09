@@ -180,6 +180,11 @@
         para(t("Your file never leaves your device.")),
         links([[t("Open Avatar Lab"), "avatar-lab.html"]])];
     },
+    ledmatrix() {
+      return [para(t("Draw pictures and animations for the 13 × 8 LED matrix on an Arduino UNO Q, then copy the code into your own sketch.")),
+        para(t("Your drawings stay in this browser.")),
+        links([[t("Open the painter"), "led-matrix.html"]])];
+    },
     vibe() {
       return [para(t("Pure vibe coding to test the capabilities and experiment with new technologies. No fleshed out products.")),
         links([[t("Step inside"), "vibe-testing-zone/home.html"]])];
@@ -225,7 +230,7 @@
   const SPOTS = {
     // No node level with the hub: with a panel open the map squeezes left and the hub would cover it.
     cars: [0.17, 0.22], scanviewer: [0.17, 0.72], avatarlab: [0.17, 0.9],
-    vibe: [0.83, 0.3], about: [0.83, 0.7]
+    vibe: [0.83, 0.22], ledmatrix: [0.83, 0.72], about: [0.83, 0.9]
   };
   const pos = {};
   function place() {

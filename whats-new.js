@@ -45,6 +45,7 @@
     [/^(projects?|store pages)/i, "projects.html"],
     [/^avatar lab/i, "avatar-lab.html"],
     [/^3d scan viewer/i, "stl-viewer.html"],
+    [/^led matrix/i, "led-matrix.html"],
     [/^car shows/i, "car-events.html"],
     [/^wallpaper/i, "wallpaper.html"],
     [/^claire/i, "project.html?p=claire"],
