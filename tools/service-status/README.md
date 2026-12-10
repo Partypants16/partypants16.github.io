@@ -16,6 +16,21 @@ checking and publishes the result somewhere the page can read:
    **Unknown** (the box is probably off). If the gist can't be loaded at all,
    nothing is shown.
 
+## Machines (since 2026-12-10)
+
+The Home Lab page also shows a status line for three machines, listed in
+`DEVICES` in `check_services.py` and published under `devices` in the gist
+(not `services`, so the top bar's Home Lab dot still counts only services):
+
+| id | Machine | Check |
+|---|---|---|
+| `surfacebook` | the box itself | `self:` (up whenever the script runs; its line has `data-stale-state="down"`, so it says **Offline** rather than Unknown once the gist goes stale) |
+| `mxparth` | the lid-display laptop | `tcp:192.168.212.158:22` (its SSH port answers) |
+| `unoq` | Arduino UNO Q | `usb:2341:0078` (plugged into the box by USB, read from `/sys/bus/usb/devices`) |
+
+A service can use the same check types: `self:`, `tcp:<host>:<port>`,
+`usb:<vendor>:<product>`, besides a URL or `docker:<container>`.
+
 ## On the box
 
 | What | Where |
@@ -33,8 +48,8 @@ Run it by hand with `python3 ~/service-status/check_services.py -v`. Add
 ## Changes
 
 - **Add or remove a service:** edit `SERVICES` in `check_services.py`, copy
-  it to the box, and set `data-service` on the card in `index.html` to the
-  same id.
+  it to the box, and set `data-service` on the card in `homelab.html` to the
+  same id. A machine goes in `DEVICES` and gets a `status-line` there.
 - **Token expired or replaced:** paste the new token over
   `~/.config/service-status/github-token`. The log shows `HTTP 401` while
   it's wrong or expired.

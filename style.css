@@ -361,6 +361,22 @@ section p {
   position: static;
 }
 
+/* Several status lines side by side (Home Lab: the Discord bot and the machines),
+   wrapping onto more rows on a phone */
+.status-lines {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.5rem;
+  margin: 0.4rem auto 0;
+  padding: 0 20px;
+}
+
+.status-lines .status-line {
+  margin: 0;
+  padding: 0;
+}
+
 /* Sits top-left on the card, across from the badge */
 .status-pill {
   position: absolute;

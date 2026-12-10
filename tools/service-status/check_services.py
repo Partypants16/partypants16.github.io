@@ -21,6 +21,7 @@ Files:
 import argparse
 import json
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -53,6 +54,18 @@ SERVICES = [
     # No web port: up while its Docker container is running (shown on the home
     # page as a small line, not a card).
     ("discordbot", "docker:personal-automation-bot"),
+]
+
+# Machines (since 2026-12-10), shown on the Home Lab page as status lines. Published under
+# "devices", not "services", so the top bar's Home Lab dot still counts only services.
+#   self:              this box (up whenever this script runs; the page says Offline when the
+#                      gist goes stale)
+#   tcp:<host>:<port>  something answers on that port
+#   usb:<vid>:<pid>    that USB device is plugged into this box
+DEVICES = [
+    ("surfacebook", "self:"),
+    ("mxparth", "tcp:192.168.212.158:22"),
+    ("unoq", "usb:2341:0078"),  # Arduino UNO Q, plugged into the box by USB
 ]
 
 TIMEOUT_SECONDS = 5
@@ -136,9 +149,39 @@ def container_running(name):
     return result.returncode == 0 and result.stdout.split() == ["true", "false"]
 
 
+def port_open(target):
+    """True if something accepts a TCP connection at host:port."""
+    host, _, port = target.rpartition(":")
+    try:
+        with socket.create_connection((host, int(port)), timeout=TIMEOUT_SECONDS):
+            return True
+    except (OSError, ValueError):
+        return False
+
+
+def usb_present(ids):
+    """True if a USB device with vendor:product ids is plugged in (read from sysfs,
+    so it doesn't need lsusb on cron's PATH)."""
+    vendor, _, product = ids.lower().partition(":")
+    for device in Path("/sys/bus/usb/devices").glob("*"):
+        try:
+            if ((device / "idVendor").read_text().strip() == vendor
+                    and (device / "idProduct").read_text().strip() == product):
+                return True
+        except OSError:
+            continue
+    return False
+
+
 def probe(url):
     """True if the service answers with any HTTP status below 500
-    (or, for docker:<name>, if that container is running)."""
+    (or, for docker:<name>, if that container is running; see DEVICES for the rest)."""
+    if url.startswith("self:"):
+        return True
+    if url.startswith("tcp:"):
+        return port_open(url[len("tcp:"):])
+    if url.startswith("usb:"):
+        return usb_present(url[len("usb:"):])
     if url.startswith("docker:"):
         return container_running(url[len("docker:"):])
     try:
@@ -276,31 +319,40 @@ def main():
     args = parser.parse_args()
 
     checked_at = now_iso()
-    with ThreadPoolExecutor(max_workers=len(SERVICES)) as pool:
-        results = dict(zip([s[0] for s in SERVICES], pool.map(check, [s[1] for s in SERVICES])))
+    everything = SERVICES + DEVICES
+    with ThreadPoolExecutor(max_workers=len(everything)) as pool:
+        results = dict(zip([s[0] for s in everything], pool.map(check, [s[1] for s in everything])))
 
     # "since" = when the current state was first seen. Unknown (null) until the
     # state has changed at least once while this script was watching.
-    previous = (read_json(STATUS_FILE) or {}).get("services", {})
-    services = {}
-    for service_id, up in results.items():
-        before = previous.get(service_id)
-        if before is None:
-            since = None
-        elif before.get("up") == up:
-            since = before.get("since")
-        else:
-            since = checked_at
-            log("%s is now %s" % (service_id, "up" if up else "DOWN"))
-        services[service_id] = {"up": up, "since": since}
+    last_status = read_json(STATUS_FILE) or {}
+
+    def with_since(group, entries):
+        previous = last_status.get(group, {})
+        out = {}
+        for item_id, _ in entries:
+            up = results[item_id]
+            before = previous.get(item_id)
+            if before is None:
+                since = None
+            elif before.get("up") == up:
+                since = before.get("since")
+            else:
+                since = checked_at
+                log("%s is now %s" % (item_id, "up" if up else "DOWN"))
+            out[item_id] = {"up": up, "since": since}
+        return out
+
+    services = with_since("services", SERVICES)
+    devices = with_since("devices", DEVICES)
 
     payload = {"checked_at": checked_at, "check_every_minutes": CHECK_EVERY_MINUTES,
-               "heartbeat_minutes": HEARTBEAT_MINUTES, "services": services}
+               "heartbeat_minutes": HEARTBEAT_MINUTES, "services": services, "devices": devices}
     write_json(STATUS_FILE, payload)
 
     if args.verbose:
-        for service_id, info in services.items():
-            print("  %-12s %s" % (service_id, "up" if info["up"] else "DOWN"))
+        for item_id, info in list(services.items()) + list(devices.items()):
+            print("  %-12s %s" % (item_id, "up" if info["up"] else "DOWN"))
 
     # Weather every WEATHER_EVERY_MINUTES (a free OpenWeatherMap key allows far more).
     weather = None
@@ -317,7 +369,10 @@ def main():
                 print("  weather      %s C, %s" % (weather["temp"], weather["description"]))
 
     published = read_json(PUBLISHED_FILE) or {}
-    changed = {k: v["up"] for k, v in published.get("services", {}).items()} != {k: v["up"] for k, v in services.items()}
+    def ups(status):
+        return {group + "/" + k: v["up"] for group in ("services", "devices")
+                for k, v in status.get(group, {}).items()}
+    changed = ups(published) != ups(payload)
     try:
         age_minutes = (parse_iso(checked_at) - parse_iso(published["checked_at"])).total_seconds() / 60
     except (KeyError, ValueError):

@@ -58,8 +58,15 @@
 
       <!-- Filled in by service-status.js once the home server's status loads -->
       <p class="status-summary" id="status-summary" hidden></p>
-      <!-- The Discord events bot has no page to open, so it gets a status line instead of a card -->
-      <p class="status-line" data-service="discordbot" hidden><span translate="no">Discord bot</span></p>
+      <!-- Things with no page to open (the Discord events bot and the machines) get a status line
+           instead of a card. Machine ids are DEVICES in tools/service-status/check_services.py;
+           the box says Offline, not Unknown, once it stops reporting. -->
+      <div class="status-lines">
+        <p class="status-line" data-service="discordbot" hidden><span translate="no">Discord bot</span></p>
+        <p class="status-line" data-service="surfacebook" data-stale-state="down" hidden><span translate="no">Surface Book</span></p>
+        <p class="status-line" data-service="mxparth" hidden><span translate="no">mxparth</span></p>
+        <p class="status-line" data-service="unoq" hidden><span translate="no">UNO Q</span></p>
+      </div>
 
       <h3 class="subgroup-head">Family</h3>
       <div class="card-container">

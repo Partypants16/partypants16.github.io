@@ -1,7 +1,8 @@
 // Online / Offline on the home page cards for the self-hosted services.
 // The remote box checks them every 5 minutes and publishes the result to a
 // GitHub Gist (see tools/service-status/README.md). A card opts in with
-// data-service="<id>", using the ids in tools/service-status/check_services.py.
+// data-service="<id>", using the ids in tools/service-status/check_services.py
+// (SERVICES, or DEVICES for the machines on the Home Lab page).
 // The gist id is also in ~/.config/service-status/gist-id on the box.
 // While STATUS_URL is empty, or the gist can't be loaded, nothing is shown.
 //
@@ -60,9 +61,12 @@ const STATUS_URL = "https://gist.githubusercontent.com/Partypants16/bed505978930
     const stale = isStale(status);
 
     root.querySelectorAll("[data-service]").forEach(card => {
-      const info = status.services && status.services[card.dataset.service];
+      const id = card.dataset.service;
+      // Machines (Home Lab's status lines) are published under "devices", so the top bar's dot skips them
+      const info = (status.services && status.services[id]) || (status.devices && status.devices[id]);
       if (!info) return;
-      const state = stale ? "unknown" : info.up ? "up" : "down";
+      // data-stale-state="down": the box itself, which is off when it stops reporting
+      const state = stale ? (card.dataset.staleState || "unknown") : info.up ? "up" : "down";
 
       const old = card.querySelector(":scope > .status-pill");
       if (old) old.remove();
