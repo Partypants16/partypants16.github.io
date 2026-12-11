@@ -184,6 +184,7 @@ const HINGLISH = {
     "I'm in my final year of a Commerce (Econometrics) and IT (Cybersecurity) double degree at Monash. I've just spent five months at Coles keeping store checkouts trading: first fixing them, then building the monitoring that spots faults before a store has to call in. I like the point where technical work meets a business decision.": "Main Monash mein Commerce (Econometrics) aur IT (Cybersecurity) double degree ke aakhri saal mein hoon. Abhi abhi maine Coles mein paanch mahine store checkouts ko chalu rakhne mein bitaye: pehle unhe theek karke, phir aisi monitoring banakar jo store ke call karne se pehle hi gadbad pakad le. Mujhe woh jagah pasand hai jahan technical kaam business ke faisle se milta hai.",
     "Email me": "Mujhe email karo",
     "My projects": "Mere projects",
+    "Resume (PDF)": "Resume (PDF)",
     "At a glance": "Ek nazar mein",
     "Studying": "Padhai",
     "Monash, final year in 2027": "Monash, 2027 mein aakhri saal",
