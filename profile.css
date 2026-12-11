@@ -28,8 +28,15 @@ body {
     color: var(--text);
     background-color: var(--bg);
     transition: background-color .3s ease, color .3s ease;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+}
 
 /* ------------------------------ */
 /* Header + Navigation            */
@@ -39,7 +46,6 @@ header {
     color: var(--chrome-text);
     padding: 1rem 2rem;
     border-bottom: 3px solid var(--accent-line);
-    /* Added a subtle bottom border */
 }
 
 nav {
@@ -76,301 +82,448 @@ nav a[aria-current="page"] {
 }
 
 /* ------------------------------ */
-/* Footer                         */
+/* Footer (filled by topbar.js)   */
 /* ------------------------------ */
 footer {
     text-align: center;
     padding: 1rem;
     background: var(--chrome-bg);
     color: var(--chrome-text);
-    margin-top: 2rem;
+    margin-top: var(--space-7);
     border-top: 3px solid var(--accent-line);
-    /* Added a subtle top border */
 }
 
-
-
-
-
-
-
-
-
-
-
-/* ------------------------------ */
-/* Unique to profile.html        */
-/* ------------------------------ */
-/* Profile Header */
-.profile-header {
-    text-align: center;
-    padding: 20px 10px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+/* ================================================================== */
+/* About me (redesigned 2026-12-11): hero, facts, two columns, made   */
+/* ================================================================== */
+.pf {
+    flex: 1;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
-/* LOVELESS theme (tokens.css): the banner is the book's leather cover */
-:root[data-skin="loveless"] .profile-header {
-    background: linear-gradient(135deg, #3a1218 0%, #7b1e2b 100%);
-    color: var(--chrome-text);
-}
-
-/* Cherry Blossom theme (tokens.css): a pink banner, dark ink on it */
-:root[data-skin="blossom"] .profile-header {
-    background: linear-gradient(135deg, #fde4ec 0%, #f6b3c6 100%);
-    color: var(--text);
-}
-
-/* Gryffindor theme (tokens.css): a scarlet banner with a gold edge */
-:root[data-skin="gryffindor"] .profile-header {
-    background: linear-gradient(135deg, #3a0d0c 0%, #a8201f 100%);
-    color: var(--chrome-text);
-    border-bottom: 1px solid var(--accent-line);
-}
-
-/* Sketchbook theme (tokens.css): the name written on the paper, underlined in ink */
-:root[data-skin="sketch"] .profile-header {
-    background: transparent;
-    color: var(--text);
-    border-bottom: 2px solid var(--text);
-}
-
-/* Hufflepuff theme (tokens.css): black with a yellow edge */
-:root[data-skin="hufflepuff"] .profile-header {
-    background: linear-gradient(135deg, #1c1810 0%, #3a2e10 100%);
-    color: var(--chrome-text);
-    border-bottom: 3px solid var(--accent-line);
-}
-
-/* Ravenclaw theme (tokens.css): night blue with a bronze edge */
-:root[data-skin="ravenclaw"] .profile-header {
-    background: linear-gradient(135deg, #060b16 0%, #1f4fa0 100%);
-    color: var(--chrome-text);
-    border-bottom: 1px solid var(--accent-line);
-}
-
-/* Empire theme (tokens.css): black with the red line */
-:root[data-skin="empire"] .profile-header {
-    background: linear-gradient(135deg, #000000 0%, #161b24 100%);
-    color: var(--chrome-text);
-    border-bottom: 1px solid var(--accent-line);
-}
-
-/* Slytherin theme (tokens.css): a green banner with a silver edge */
-:root[data-skin="slytherin"] .profile-header {
-    background: linear-gradient(135deg, #06100b 0%, #1a5a36 100%);
-    color: var(--chrome-text);
-    border-bottom: 1px solid var(--accent-line);
-}
-
-/* ---- About me (since 2026-12-08) ------------------------------------ */
-.about-me {
-    max-width: 700px;
-    margin: 3rem auto;
-    padding: 1.5rem 1.75rem;
+.card {
     background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-md);
-    transition: background-color .3s ease;
 }
 
-.about-me h2 {
+/* ---- Hero ----------------------------------------------------------- */
+.pf-hero {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    border-top: 4px solid var(--accent);
+}
+
+.pf-mono {
+    flex: none;
+    width: 128px;
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--chrome-bg);
+    color: var(--chrome-text);
     font-size: var(--fs-3xl);
-    margin-bottom: 1rem;
-    color: var(--text);
-    text-align: center;
+    letter-spacing: .04em;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
 }
 
-.about-me p {
-    font-size: var(--fs-base);
+.pf-hero h1 {
+    font-size: var(--fs-4xl);
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+
+.pf-tagline {
+    margin-top: 6px;
     color: var(--muted-text);
-    line-height: 1.6;
-    margin: 0 0 1rem;
+    font-weight: 600;
+    font-size: var(--fs-ui);
 }
 
-.about-me p:last-child {
+.pf-intro {
+    margin-top: 14px;
+    max-width: 640px;
+    font-size: var(--fs-lg);
+    line-height: 1.55;
+}
+
+.pf-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pf-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    color: var(--text);
+    background: var(--control-bg);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.pf-btn:hover,
+.pf-btn:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.pf-btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+/* ---- Quick facts ---------------------------------------------------- */
+.pf-facts {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.pf-facts li {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pf-fact-k {
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted-text);
+}
+
+.pf-fact-v {
+    font-weight: 600;
+    font-size: var(--fs-ui);
+}
+
+/* ---- Two columns ---------------------------------------------------- */
+.pf-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.pf-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.pf-card {
+    padding: 24px 26px;
+}
+
+.pf-card h2,
+.pf-made h2 {
+    font-size: var(--fs-xl);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--divider);
+}
+
+.pf-card h3 {
+    font-size: var(--fs-base);
+    font-weight: 700;
+}
+
+.pf-card h4 {
+    font-size: var(--fs-ui);
+    font-weight: 700;
+}
+
+.pf-card p {
+    color: var(--muted-text);
+    font-size: var(--fs-ui);
+}
+
+.pf-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.pf-when {
+    flex: none;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--muted-text);
+    white-space: nowrap;
+}
+
+.pf-org {
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* Jobs: a thin accent line down the side, like a timeline */
+.pf-job {
+    position: relative;
+    padding-left: 18px;
+    border-left: 2px solid var(--divider);
+}
+
+.pf-job + .pf-job {
+    margin-top: 20px;
+}
+
+.pf-job::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    border: 3px solid var(--card-bg);
+}
+
+:root[data-theme="dark"] .pf-job::before {
+    background: var(--accent-bright);
+}
+
+.pf-job > p:not(.pf-org) {
+    margin-top: 6px;
+}
+
+.pf-roles {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pf-role {
+    background: var(--chip-bg);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+}
+
+.pf-role p {
+    margin-top: 4px;
+}
+
+.pf-edu + .pf-edu {
+    margin-top: 14px;
+}
+
+.pf-list {
+    padding-left: 1.1rem;
+    color: var(--muted-text);
+    font-size: var(--fs-ui);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pf-list span {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* ---- Skills --------------------------------------------------------- */
+.pf-skill-group + .pf-skill-group {
+    margin-top: 14px;
+}
+
+.pf-skill-group h3 {
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted-text);
+    margin-bottom: 8px;
+}
+
+.pf-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pf-chips li {
+    background: var(--chip-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-pill);
+    padding: 3px 12px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+}
+
+/* ---- Certifications ------------------------------------------------- */
+.pf-certs {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: var(--fs-ui);
+}
+
+.pf-certs a {
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color .2s ease, color .2s ease;
+}
+
+.pf-certs a:hover,
+.pf-certs a:focus-visible {
+    text-decoration-color: var(--link);
+    color: var(--link-hover);
+}
+
+.pf-cert-wip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted-text);
+}
+
+.pf-badge {
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--status-warn);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-pill);
+    padding: 0 8px;
+}
+
+/* ---- Hobbies -------------------------------------------------------- */
+.pf-hobbies {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pf-hobby {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.pf-hobby-icon {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-xl);
+    background: var(--chip-bg);
+    border-radius: var(--radius-sm);
+}
+
+.pf-hobby p {
+    margin-top: 2px;
+}
+
+/* ---- Things I've made ----------------------------------------------- */
+.pf-made-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1px solid var(--divider);
+    margin-bottom: 16px;
+}
+
+.pf-made h2 {
+    border-bottom: 0;
+    padding-bottom: 10px;
     margin-bottom: 0;
 }
 
-@media (max-width: 768px) {
-    .about-me {
-        margin: 2rem 1rem;
-    }
-}
-
-/* ---- Section wrapper ------------------------------------------------ */
-.tech-stack {
-    max-width: 40vw;
-    /* Make room for the scrolling bar */
-    margin: 2rem auto;
-    text-align: center;
-    overflow: hidden;
-    /* Hide anything that goes outside */
-}
-
-/* ---- Heading style --------------------------------------------------- */
-.tech-stack h2 {
-    font-size: var(--fs-3xl);
-    color: var(--text);
-    margin-bottom: .5rem;
-}
-
-.stack-list {
-    display: flex;
-    gap: 1.5rem;
-    padding: 0;
-    margin: 0;
-    list-style: none;
-
-    width: max-content;
-    animation: slide-left 12s linear infinite;
-}
-
-.stack-list li {
-    background: var(--chip-bg);
-    color: var(--text);
+.pf-more {
+    color: var(--link);
     font-weight: 600;
-    padding: .4rem 1rem;
-    border-radius: var(--radius-pill);
-    white-space: nowrap;
-    transition: background-color .3s ease, color .3s ease;
+    text-decoration: none;
+    font-size: var(--fs-sm);
 }
 
-/* Remove this — duplicates must be visible */
-/* .stack-list .dup { visibility: hidden; } */
-
-@keyframes slide-left {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(-50%);
-    }
+.pf-more:hover {
+    text-decoration: underline;
 }
 
-
-
-
-
-/* ----- Wrapper ------------------------------------------------------- */
-.contact-info {
-    max-width: 600px;
-    margin: 3rem auto;
-    padding: 1.5rem;
-    background: var(--card-bg);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
-    transition: background-color .3s ease;
+.pf-made-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
 }
 
-/* ----- Heading ------------------------------------------------------- */
-.contact-info h2 {
-    font-size: var(--fs-3xl);
-    margin-bottom: 1rem;
-    color: var(--text);
-    text-align: center;
-}
-
-/* ----- List layout ----------------------------------------------- */
-.contact-info ul {
-    list-style: none;
-    /* Remove bullets */
-    padding: 0;
-    margin: 0;
+.pf-made-card {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-}
-
-/* ----- Individual item styling ----------------------------------- */
-.contact-info li {
-    font-size: var(--fs-base);
-    color: var(--muted-text);
-    line-height: 1.4;
-}
-
-/* Link style – subtle underline + transition */
-.contact-info a {
-    color: var(--link);
-    text-decoration: underline 1px transparent;
-    text-underline-offset: 3px;
-    transition: text-decoration-color .2s ease, color .2s ease;
-}
-
-.contact-info a:hover,
-.contact-info a:focus {
-    text-decoration-color: var(--link);
-    color: var(--link-hover);
-}
-
-
-
-
-/* ---------- Wrapper --------------------------------------------------- */
-.certifications {
-    max-width: 650px;
-    margin: 3rem auto;
-    padding: 1.5rem;
-    background: var(--card-bg);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
-    transition: background-color .3s ease;
-}
-
-/* ---------- Heading --------------------------------------------------- */
-.certifications h2 {
-    font-size: var(--fs-3xl);
-    margin-bottom: 1rem;
-    text-align: center;
+    gap: 6px;
+    padding: 18px 20px;
     color: var(--text);
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 
-/* ---------- List layout ---------------------------------------------- */
-.certifications ul {
-    list-style: none;
-    /* No bullets */
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+.pf-made-card:hover,
+.pf-made-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent);
 }
 
-/* ---------- Individual items ---------------------------------------- */
-.certifications li {
-    font-size: var(--fs-base);
+.pf-made-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-lg);
+}
+
+.pf-made-sub {
     color: var(--muted-text);
-}
-
-/* ---------- Link styling --------------------------------------------- */
-.certifications a {
-    color: var(--link);
-    text-decoration: underline 1px transparent;
-    text-underline-offset: 3px;
-    transition: text-decoration-color .2s ease, color .2s ease;
-}
-
-.certifications a:hover,
-.certifications a:focus {
-    text-decoration-color: var(--link);
-    color: var(--link-hover);
-}
-
-/* ---------- Optional status indicator -------------------------------- */
-li span.status {
-    font-weight: normal;
-    font-style: italic;
-    margin-left: .5rem;
-    opacity: .7;
+    font-size: var(--fs-sm);
 }
 
 /* ------------------------------ */
 /* Responsive                     */
 /* ------------------------------ */
-@media (max-width: 768px) {
-    .tech-stack {
-        max-width: 90vw;
+@media (max-width: 900px) {
+    .pf-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pf-facts {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -390,7 +543,37 @@ li span.status {
         gap: 0.5rem 0.75rem;
     }
 
-    .profile-header h1 {
+    .pf {
+        padding: 1.5rem 1rem 0;
+    }
+
+    .pf-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 22px;
+    }
+
+    .pf-mono {
+        width: 76px;
+        height: 76px;
+        font-size: var(--fs-xl);
+    }
+
+    .pf-hero h1 {
         font-size: var(--fs-3xl);
+    }
+
+    .pf-intro {
+        font-size: var(--fs-base);
+    }
+
+    .pf-card {
+        padding: 20px;
+    }
+
+    .pf-row {
+        flex-direction: column;
+        gap: 2px;
     }
 }

@@ -9,13 +9,13 @@
     <script src="settings.js"></script>
     <script src="motion.js"></script>
     <script src="topbar.js" defer></script>
-    <title>Parth | Profile</title>
-    <meta name="description" content="About Parth Shrivastava: studies, work, tech stack, contact information, and certifications.">
+    <title>Parth | About me</title>
+    <meta name="description" content="About Parth Shrivastava: a Commerce and IT student at Monash, his work at Coles, skills, certifications, hobbies and how to reach him.">
     <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Parth">
-    <meta property="og:title" content="Parth | Profile">
-    <meta property="og:description" content="About Parth Shrivastava: studies, work, tech stack, contact information, and certifications.">
+    <meta property="og:title" content="Parth | About me">
+    <meta property="og:description" content="About Parth Shrivastava: a Commerce and IT student at Monash, his work at Coles, skills, certifications, hobbies and how to reach him.">
     <meta property="og:url" content="https://partypants16.github.io/profile.html">
     <meta property="og:image" content="https://partypants16.github.io/images/share.png">
     <meta property="og:image:width" content="1200">
@@ -49,83 +49,190 @@
         </nav>
     </header>
 
+    <main class="pf">
 
-    <div class="profile-header">
-        <h1>Parth Shrivastava</h1>
-    </div>
+        <!-- Hero: monogram, name, who I am, ways to reach me -->
+        <section class="pf-hero card" aria-labelledby="pf-name">
+            <div class="pf-mono" aria-hidden="true" translate="no">P | S</div>
+            <div class="pf-hero-text">
+                <h1 id="pf-name" translate="no">Parth Shrivastava</h1>
+                <p class="pf-tagline">Commerce &amp; IT student at Monash · IT support, cloud automation and analysis</p>
+                <p class="pf-intro">I'm in my final year of a Commerce (Econometrics) and IT (Cybersecurity) double degree at Monash. I've just spent five months at Coles keeping store checkouts trading: first fixing them, then building the monitoring that spots faults before a store has to call in. I like the point where technical work meets a business decision.</p>
+                <div class="pf-actions">
+                    <a class="pf-btn pf-btn--primary" href="mailto:parthshiv08@gmail.com">Email me</a>
+                    <a class="pf-btn" href="https://www.linkedin.com/in/parth-shrivastava-a19b922b5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a class="pf-btn" href="https://github.com/Partypants16" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a class="pf-btn" href="projects.html">My projects</a>
+                </div>
+            </div>
+        </section>
 
-    <div class="about-me">
-        <h2>About me</h2>
-        <p>I'm an IT and Commerce student at Monash University, currently in my third year of four.</p>
-        <p>I have work experience as a tutor: organising, preparing and running private one-on-one classes. I've also taught in classroom-like settings, where I followed a set schedule and content and adjusted to each student's learning style and ability.</p>
-        <p>Right now I'm part of Monash's IBL (Industry Based Learning) program, placed at Coles in the Store Customer Experience Operations team. I work as a support worker, dealing directly with production systems in stores and on the checkout lanes to troubleshoot and resolve incidents. That means working with enterprise systems such as NCR POS lanes running Windows 10 and 11, using PowerShell and in-house applications after remoting onto the lanes.</p>
-        <p>The role also involves Loss Prevention, which has given me broader exposure to smart and AI devices such as cameras. At the moment I'm looking at automated alerts and self-heal solutions through Azure, to cut the time spent on support and keep disruptions in store to a minimum.</p>
-    </div>
-
-    <div class="tech-stack">
-        <h2>Tech Stack</h2>
-
-        <!-- The scrolling bar – two copies of the same list -->
-        <ul class="stack-list">
-            <li>Python</li>
-            <li>HTML/CSS</li>
-            <li>Figma</li>
-            <li>Docker</li>
-            <li>Linux</li>
-            <li>Kotlin</li>
-            <li>Unity</li>
-
-            <!-- Duplicate copy – required for the seamless infinite scroll loop -->
-            <li class="dup">Python</li>
-            <li class="dup">HTML/CSS</li>
-            <li class="dup">Figma</li>
-            <li class="dup">Docker</li>
-            <li class="dup">Linux</li>
-            <li class="dup">Kotlin</li>
-            <li class="dup">Unity</li>
+        <!-- Quick facts -->
+        <ul class="pf-facts" aria-label="At a glance">
+            <li><span class="pf-fact-k">Studying</span><span class="pf-fact-v">Monash, final year in 2027</span></li>
+            <li><span class="pf-fact-k">Latest role</span><span class="pf-fact-v">IBL placement at Coles</span></li>
+            <li><span class="pf-fact-k">Based in</span><span class="pf-fact-v">Melbourne</span></li>
+            <li><span class="pf-fact-k">Into</span><span class="pf-fact-v">Tennis, reading, home servers</span></li>
         </ul>
-    </div>
 
+        <div class="pf-grid">
 
+            <!-- Left column: the story -->
+            <div class="pf-col">
 
-    <div class="contact-info">
-        <h2>Contact Information</h2>
+                <section class="pf-card card" aria-labelledby="pf-exp">
+                    <h2 id="pf-exp">Experience</h2>
 
-        <ul>
-            <li>Email: <a href="mailto:parthshiv08@gmail.com">parthshiv08@gmail.com</a></li>
-            <li>LinkedIn: <a
-                    href="https://www.linkedin.com/in/parth-shrivastava-a19b922b5/" target="_blank" rel="noopener noreferrer">linkedin.com/in/parth‑shrivastava</a>
-            </li>
-            <li>GitHub: <a href="https://github.com/Partypants16" target="_blank" rel="noopener noreferrer">github.com/Partypants16</a></li>
-        </ul>
-    </div>
+                    <article class="pf-job">
+                        <div class="pf-row">
+                            <h3>IBL placement, Customer Experience Operations</h3>
+                            <span class="pf-when">Jul – Nov 2026</span>
+                        </div>
+                        <p class="pf-org" translate="no">Coles Group, Tooronga</p>
 
-    <div class="certifications">
-        <h2>Certifications</h2>
+                        <div class="pf-roles">
+                            <div class="pf-role">
+                                <div class="pf-row"><h4>Support Analyst</h4><span class="pf-when">Jul – Sep</span></div>
+                                <p>Fixed problems escalated from stores across checkouts, self-checkouts, store servers and loss-prevention cameras, working from logs, SQL and remote tools, all within their service levels.</p>
+                            </div>
+                            <div class="pf-role">
+                                <div class="pf-row"><h4>Technical Analyst, Proactive Squad</h4><span class="pf-when">Sep – Nov</span></div>
+                                <p>Analysed a year of incident data in R to find what was worth automating, built proactive monitoring in Azure Logic Apps and KQL shipped as Terraform, and made a ChatGPT plugin the team now uses to turn Logic App designs into Terraform.</p>
+                            </div>
+                        </div>
+                    </article>
 
-        <ul>
-            <li><a href="cert-files/parthshrivastava-1156 _ Microsoft Learn.pdf" target="_blank" rel="noopener noreferrer">Microsoft
-                    Certified: Azure Fundamentals AZ‑900</a></li>
-            <li><a href="cert-files/UnityEssentialsPathway_Badge20250528-7-jbxkq9.pdf" target="_blank" rel="noopener noreferrer">Unity Essentials
-                    Pathway</a>
-            </li>
-            <li><a href="cert-files/UnityJuniorProgrammer_Badge20250723-29-bwe0w.pdf" target="_blank" rel="noopener noreferrer">Unity Junior
-                    Programmer Pathway</a></li>
-            <li><a href="cert-files/IOE_1_statement.pdf" target="_blank" rel="noopener noreferrer">OpenLearn: Internet of Everything</a></li>
-            <li><a href="https://www.freecodecamp.org/certification/partypants16/responsive-web-design-v9" target="_blank" rel="noopener noreferrer">Responsive Web Design (freeCodeCamp)</a></li>
-            <li>JavaScript (freeCodeCamp) [IN PROGRESS]</li>
-            <li>Microsoft Security, Compliance and Identity SC‑900 [IN PROGRESS]</li>
-            <li>Unity Creative Core Pathway [IN PROGRESS]</li>
-        </ul>
-    </div>
+                    <article class="pf-job">
+                        <div class="pf-row"><h3>Tutor, Maths, Science &amp; Reasoning</h3></div>
+                        <p class="pf-org" translate="no">Edu-Kingdom College</p>
+                        <p>Taught students across several year levels, changing how I explained each topic to suit each student.</p>
+                    </article>
 
-    <footer>
-        <p>&copy; <span id="year"></span> Parth</p>
-    </footer>
+                    <article class="pf-job">
+                        <div class="pf-row"><h3>Private tutor, VCE Methods &amp; Year 10 Maths</h3></div>
+                        <p>One-on-one lessons with study schedules, homework worksheets and lesson plans I wrote myself.</p>
+                    </article>
+                </section>
 
-    <script>
-        document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+                <section class="pf-card card" aria-labelledby="pf-edu">
+                    <h2 id="pf-edu">Education</h2>
+                    <div class="pf-edu">
+                        <div class="pf-row"><h3>Bachelor of Commerce (Econometrics) &amp; Bachelor of IT (Cybersecurity)</h3><span class="pf-when">2024 – 2027</span></div>
+                        <p class="pf-org" translate="no">Monash University</p>
+                    </div>
+                    <div class="pf-edu">
+                        <div class="pf-row"><h3>Victorian Certificate of Education (VCE)</h3><span class="pf-when">2017 – 2023</span></div>
+                        <p class="pf-org" translate="no">Ringwood Secondary College</p>
+                    </div>
+                </section>
+
+                <section class="pf-card card" aria-labelledby="pf-vol">
+                    <h2 id="pf-vol">Volunteering</h2>
+                    <ul class="pf-list">
+                        <li><span translate="no">Sunil Grover Live</span> (May 2026): equipment and ticketing</li>
+                        <li><span translate="no">Transit Soup Kitchen</span>: food support</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Right column: skills, certifications, hobbies -->
+            <div class="pf-col">
+
+                <section class="pf-card card" aria-labelledby="pf-skills">
+                    <h2 id="pf-skills">Skills</h2>
+                    <div class="pf-skill-group">
+                        <h3>Support</h3>
+                        <ul class="pf-chips" translate="no">
+                            <li>ServiceNow</li><li>Incident &amp; problem management</li><li>SCCM</li><li>RabbitMQ</li>
+                        </ul>
+                    </div>
+                    <div class="pf-skill-group">
+                        <h3>Cloud &amp; automation</h3>
+                        <ul class="pf-chips" translate="no">
+                            <li>Azure Logic Apps</li><li>Azure Automation</li><li>Azure Monitor</li><li>KQL</li><li>Terraform</li><li>Azure DevOps</li><li>PowerShell</li>
+                        </ul>
+                    </div>
+                    <div class="pf-skill-group">
+                        <h3>Data &amp; code</h3>
+                        <ul class="pf-chips" translate="no">
+                            <li>Python</li><li>R</li><li>SQL</li><li>HTML/CSS/JavaScript</li><li>Kotlin</li><li>Git</li>
+                        </ul>
+                    </div>
+                    <div class="pf-skill-group">
+                        <h3>Linux</h3>
+                        <ul class="pf-chips" translate="no">
+                            <li>Ubuntu</li><li>Docker</li><li>systemd</li><li>Self-hosting</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="pf-card card" aria-labelledby="pf-certs">
+                    <h2 id="pf-certs">Certifications</h2>
+                    <ul class="pf-certs">
+                        <li><a href="cert-files/parthshrivastava-1156 _ Microsoft Learn.pdf" target="_blank" rel="noopener noreferrer">Microsoft Certified: Azure Fundamentals (AZ-900)</a></li>
+                        <li><a href="cert-files/UnityEssentialsPathway_Badge20250528-7-jbxkq9.pdf" target="_blank" rel="noopener noreferrer">Unity Essentials Pathway</a></li>
+                        <li><a href="cert-files/UnityJuniorProgrammer_Badge20250723-29-bwe0w.pdf" target="_blank" rel="noopener noreferrer">Unity Junior Programmer Pathway</a></li>
+                        <li><a href="cert-files/IOE_1_statement.pdf" target="_blank" rel="noopener noreferrer">OpenLearn: Internet of Everything</a></li>
+                        <li><a href="https://www.freecodecamp.org/certification/partypants16/responsive-web-design-v9" target="_blank" rel="noopener noreferrer">Responsive Web Design (freeCodeCamp)</a></li>
+                        <li class="pf-cert-wip"><span>Microsoft Security, Compliance and Identity (SC-900)</span><span class="pf-badge">Working on it</span></li>
+                        <li class="pf-cert-wip"><span>JavaScript (freeCodeCamp)</span><span class="pf-badge">Working on it</span></li>
+                        <li class="pf-cert-wip"><span>Unity Creative Core Pathway</span><span class="pf-badge">Working on it</span></li>
+                    </ul>
+                </section>
+
+                <section class="pf-card card" aria-labelledby="pf-hobbies">
+                    <h2 id="pf-hobbies">Outside work</h2>
+                    <div class="pf-hobbies">
+                        <div class="pf-hobby">
+                            <span class="pf-hobby-icon" aria-hidden="true">🎾</span>
+                            <div><h3>Tennis &amp; cycling</h3><p>I play tennis and follow it, F1 and football.</p></div>
+                        </div>
+                        <div class="pf-hobby">
+                            <span class="pf-hobby-icon" aria-hidden="true">🎮</span>
+                            <div><h3>Gaming</h3><p>Story-driven and racing games. I stream on Twitch, which is how Checkpoint Journal started.</p></div>
+                        </div>
+                        <div class="pf-hobby">
+                            <span class="pf-hobby-icon" aria-hidden="true">📚</span>
+                            <div><h3>Books</h3><p>Fiction with psychological or philosophical ideas. The Three-Body Problem got me back into it.</p></div>
+                        </div>
+                        <div class="pf-hobby">
+                            <span class="pf-hobby-icon" aria-hidden="true">✂️</span>
+                            <div><h3>Making things</h3><p>I hand-bound a replica of LOVELESS from Crisis Core, and turned an old laptop into a Sonic-themed show piece.</p></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Things I've made: links into the project stories -->
+        <section class="pf-made" aria-labelledby="pf-made">
+            <div class="pf-made-head">
+                <h2 id="pf-made">A few things I've made</h2>
+                <a class="pf-more" href="projects.html">All projects →</a>
+            </div>
+            <div class="pf-made-grid">
+                <a class="pf-made-card card" href="project.html?p=staysafe">
+                    <span class="pf-made-title" translate="no">StaySafe</span>
+                    <span class="pf-made-sub">A hackathon safety map of Victoria that I made work fully offline.</span>
+                </a>
+                <a class="pf-made-card card" href="project.html?p=checkpoint-journal">
+                    <span class="pf-made-title" translate="no">Checkpoint Journal</span>
+                    <span class="pf-made-sub">Turns my Twitch streams into a written gaming journal, on my home server.</span>
+                </a>
+                <a class="pf-made-card card" href="project.html?p=loveless">
+                    <span class="pf-made-title" translate="no">LOVELESS book</span>
+                    <span class="pf-made-sub">A 64-page hand-bound replica with artwork drawn in code.</span>
+                </a>
+                <a class="pf-made-card card" href="project.html?p=sonic-laptop">
+                    <span class="pf-made-title" translate="no">Sonic laptop</span>
+                    <span class="pf-made-sub">An old Dell laptop themed from the boot screen to the wallpaper.</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer></footer>
 </body>
 
 </html>
