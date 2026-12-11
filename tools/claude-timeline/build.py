@@ -78,7 +78,7 @@ PAGE_URL = {"claude": "./", "chatgpt": "chatgpt.html", "mridul": "mridul.html"}
 # The filter lists show these in this order.
 PROJECTS = ["Website", "Apex Dash", "Apex Dash 3D Masters", "Scan Runner", "Claire", "Iris", "PAT-AI", "PrintPlace", "SkyWardrobe",
             "StaySafe", "CrossPaste", "Sonic", "Gaming Archive", "Checkpoint Journal", "NovaDiagnostics", "PocketDIY", "Automation Bot", "Family Notes", "LinkedIn", "Portfolio Manager", "n8n", "Coles", "Remote box",
-            "Music", "Physical projects", "Traffic", "Garden", "Photos", "OpenRecall", "Workspace"]
+            "Music", "Physical projects", "Traffic", "Garden", "Personal", "Photos", "OpenRecall", "Workspace"]
 # Mridul's page has its own (his projects aren't in parth_project).
 MRIDUL_PROJECTS = ["Family Tree", "Katha Event", "Photo Library", "Food Tech", "Kanban", "Work", "Home admin",
                    "Workspace"]
