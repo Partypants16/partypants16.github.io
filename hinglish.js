@@ -192,6 +192,7 @@ const HINGLISH = {
     "Based in": "Rehta hoon",
     "Into": "Pasand hai",
     "Tennis, reading, home servers": "Tennis, kitaabein, home servers",
+    "Tech Stack": "Mera Tech Stack",
     "Experience": "Kaam ka experience",
     "IBL placement, Customer Experience Operations": "IBL placement, Customer Experience Operations",
     "Fixed problems escalated from stores across checkouts, self-checkouts, store servers and loss-prevention cameras, working from logs, SQL and remote tools, all within their service levels.": "Stores se aayi problems theek ki: checkouts, self-checkouts, store servers aur loss-prevention cameras, logs, SQL aur remote tools se, aur sab apne service levels ke andar.",

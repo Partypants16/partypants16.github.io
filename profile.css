@@ -226,6 +226,90 @@ footer {
     font-size: var(--fs-ui);
 }
 
+/* ---- Tech stack: Parth's scrolling bar (from the first profile page) - */
+/* ---- Section wrapper ------------------------------------------------ */
+.tech-stack {
+    width: 100%;
+    /* Make room for the scrolling bar */
+    margin: 0 auto;
+    text-align: center;
+    overflow: hidden;
+    /* Hide anything that goes outside */
+    /* Soft fade at both ends so the pills slide in and out */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ---- Heading style --------------------------------------------------- */
+.tech-stack h2 {
+    font-size: var(--fs-xl);
+    color: var(--text);
+    margin-bottom: .75rem;
+}
+
+.stack-list {
+    display: flex;
+    gap: 1.5rem;
+    /* the same gap after the last pill, so -50% lands exactly on the copy */
+    padding: 0 1.5rem 0 0;
+    margin: 0;
+    list-style: none;
+
+    width: max-content;
+    /* more pills than before, so a longer loop keeps the old speed */
+    animation: slide-left 45s linear infinite;
+}
+
+.stack-list li {
+    background: var(--chip-bg);
+    color: var(--text);
+    font-weight: 600;
+    padding: .4rem 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    transition: background-color .3s ease, color .3s ease;
+}
+
+/* Remove this — duplicates must be visible */
+/* .stack-list .dup { visibility: hidden; } */
+
+/* Hover to stop it and read */
+.tech-stack:hover .stack-list {
+    animation-play-state: paused;
+}
+
+@keyframes slide-left {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Visitors who ask for less motion get the list standing still, wrapped */
+@media (prefers-reduced-motion: reduce) {
+    .tech-stack {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .stack-list {
+        animation: none;
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .5rem;
+        padding: 0;
+    }
+
+    .stack-list .dup {
+        display: none;
+    }
+}
+
 /* ---- Two columns ---------------------------------------------------- */
 .pf-grid {
     display: grid;
