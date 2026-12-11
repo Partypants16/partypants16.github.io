@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-08T17:00:26.474Z",
+  "generatedAt": "2026-12-10T17:00:26.518Z",
   "sources": [
     {
       "id": "trading-garage",
       "name": "Trading Garage",
       "url": "https://www.tradinggarage.com/events?state=vic",
-      "lastOk": "2026-12-08T17:00:26.474Z",
+      "lastOk": "2026-12-10T17:00:26.518Z",
       "count": 10,
       "status": "ok"
     },
@@ -13,7 +13,7 @@
       "id": "drivesome",
       "name": "Drivesome",
       "url": "https://drivesome.com/events/in/victoria",
-      "lastOk": "2026-12-08T17:00:26.474Z",
+      "lastOk": "2026-12-10T17:00:26.518Z",
       "count": 25,
       "status": "ok",
       "note": "first 25 listed (what the page publishes for search engines)"
@@ -24,24 +24,42 @@
       "url": "https://club.shannons.com.au/club/events/search/?mode=upcoming&postcodeorsuburb=3000&distance=100",
       "lastOk": "2026-12-08T17:00:26.474Z",
       "count": 8,
-      "status": "ok"
+      "status": "failed",
+      "error": "found no events (the page may have changed)"
     }
   ],
   "events": [
     {
-      "id": "glenny-kebabs-melbourne-street-meets-2026-12-09",
-      "name": "Glenny Kebabs & Melbourne Street Meets",
-      "start": "2026-12-09",
+      "id": "sprintcar-jsr-shootout-super-sedans-avalon-raceway-2026-12-11",
+      "name": "Sprintcar JSR Shootout and Super Sedans, Avalon Raceway",
+      "start": "2026-12-11",
       "end": null,
-      "time": "8:00 pm",
-      "venue": "Glenny Kebabs",
-      "suburb": "Forest Hill",
-      "category": "Other",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/drivesome/posts/8044b259-b8f7-4da3-aed0-deb85f68e947.jpg",
+      "time": "10:00 am",
+      "venue": "Avalon Raceway",
+      "suburb": "Lara",
+      "category": "Motorsport",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/generated/sprintcar-jsr-shootout-and-super-sedans-avalon-raceway-mxhijfts.png",
       "links": [
         {
           "source": "drivesome",
-          "url": "https://drivesome.com/events/glenny-kebabs-melbournes-street-meets"
+          "url": "https://drivesome.com/events/sprintcar-jsr-shootout-and-super-sedans-avalon-raceway"
+        }
+      ]
+    },
+    {
+      "id": "merry-morwell-festival-2026-12-11",
+      "name": "Merry Morwell Festival Car Show",
+      "start": "2026-12-11",
+      "end": null,
+      "time": "5:30 pm",
+      "venue": "Morwell Wooden Park (Morwell Town Common",
+      "suburb": null,
+      "category": "Car Show",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/generated/merry-morwell-festival-car-show-mxfwf9t6.png",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/merry-morwell-festival-car-show"
         }
       ]
     },
@@ -59,6 +77,23 @@
         {
           "source": "drivesome",
           "url": "https://drivesome.com/events/hot-wheels-friday-night-drifts-calder-park"
+        }
+      ]
+    },
+    {
+      "id": "glenny-kebabs-melbourne-street-meets-2026-12-11",
+      "name": "Glenny Kebabs & Melbourne Street Meets",
+      "start": "2026-12-11",
+      "end": null,
+      "time": "10:00 pm",
+      "venue": "Glenny Kebabs",
+      "suburb": "Forest Hill",
+      "category": "Other",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/drivesome/posts/8044b259-b8f7-4da3-aed0-deb85f68e947.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/glenny-kebabs-melbournes-street-meets"
         }
       ]
     },
@@ -199,6 +234,23 @@
       ]
     },
     {
+      "id": "rosebud-xmas-cruise-night-2026-12-12",
+      "name": "Rosebud Xmas Cruise Night",
+      "start": "2026-12-12",
+      "end": null,
+      "time": "5:00 pm",
+      "venue": "Rosebud Village Green",
+      "suburb": null,
+      "category": "Drive/Cruise",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmxfwc8ae001fa3th35b89qsf.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/rosebud-xmas-cruise-night"
+        }
+      ]
+    },
+    {
       "id": "tuffstreetvictoria-x-hooligoon-melbourne-s-best-cars-superbi-2026-12-12",
       "name": "TuffStreetVictoria x Hooligoon - Melbourne's Best Cars N SuperBikes Meet",
       "start": "2026-12-12",
@@ -207,7 +259,7 @@
       "venue": "Harvey Norman Thomastown",
       "suburb": "Thomastown",
       "category": "Car Meet",
-      "image": null,
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/generated/tuffstreetvictoria-hooligoon-melbourne-dec-mxfofdcl.png",
       "links": [
         {
           "source": "drivesome",
@@ -233,19 +285,19 @@
       ]
     },
     {
-      "id": "coffee-cars-gembrook-2026-12-13",
-      "name": "Coffee and Cars Gembrook",
+      "id": "porsches-by-bay-2026-12-13",
+      "name": "Porsches by the Bay",
       "start": "2026-12-13",
       "end": null,
-      "time": "9:00 am",
-      "venue": "Main Street",
-      "suburb": "Gembrook",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08ele0065rmwpxdiozah1.jpg",
+      "time": "8:00 am",
+      "venue": "Elwood Bathers",
+      "suburb": null,
+      "category": "Other",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmxfwcarm002pa3thbeqpmja4.jpg",
       "links": [
         {
           "source": "drivesome",
-          "url": "https://drivesome.com/events/coffee-and-cars-gembrook"
+          "url": "https://drivesome.com/events/porsches-by-the-bay"
         }
       ]
     },
@@ -267,6 +319,74 @@
       ]
     },
     {
+      "id": "coffee-cars-gembrook-2026-12-13",
+      "name": "Coffee and Cars Gembrook",
+      "start": "2026-12-13",
+      "end": null,
+      "time": "9:00 am",
+      "venue": "Main Street",
+      "suburb": "Gembrook",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08ele0065rmwpxdiozah1.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/coffee-and-cars-gembrook"
+        }
+      ]
+    },
+    {
+      "id": "hcc-port-melbourne-cruise-2026-12-13",
+      "name": "HCC Port Melbourne Cruise",
+      "start": "2026-12-13",
+      "end": null,
+      "time": "9:00 am",
+      "venue": "McDonald's Keilor Park",
+      "suburb": "Keilor Park",
+      "category": "Drive/Cruise",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmxfwc8nq001na3thv3tm7suc.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/hcc-port-melbourne-cruise"
+        }
+      ]
+    },
+    {
+      "id": "mansfield-cars-coffee-2026-12-13",
+      "name": "Mansfield Cars & Coffee",
+      "start": "2026-12-13",
+      "end": null,
+      "time": "10:00 am",
+      "venue": "Mansfield Shopping Centre Car Park",
+      "suburb": "Mansfield",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/generated/mansfield-cars-and-coffee-mxhijfaz.png",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/mansfield-cars-and-coffee"
+        }
+      ]
+    },
+    {
+      "id": "cars-e-caffe-italian-auto-meet-coburg-north-2026-12-13",
+      "name": "Cars e Caffe: Italian Auto Meet, Coburg North",
+      "start": "2026-12-13",
+      "end": null,
+      "time": "10:00 am",
+      "venue": null,
+      "suburb": "Coburg North",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmuc68rjr00d5kv3ziz763p98.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/cars-e-caffe-coburg-north"
+        }
+      ]
+    },
+    {
       "id": "heathcote-cars-coffee-bikes-2026-12-13",
       "name": "Heathcote Cars, Coffee and Bikes",
       "start": "2026-12-13",
@@ -284,36 +404,53 @@
       ]
     },
     {
-      "id": "showcars-melbourne-christmas-cars-coffee-2026-12-13",
-      "name": "Showcars Melbourne Christmas Cars and Coffee",
+      "id": "pre-meet-cruise-to-cars-coffee-gippsland-2026-12-13",
+      "name": "Pre Meet and Cruise to Cars and Coffee Gippsland #9",
       "start": "2026-12-13",
       "end": null,
-      "time": "11:00 am",
-      "venue": "Overnewton Gatehouse Hall",
-      "suburb": "Keilor",
+      "time": "10:30 am",
+      "venue": "Ampol Traralgon East",
+      "suburb": "Traralgon East",
       "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08etn0069rmwpl8t11q3e.jpg",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmxfwc94n001va3th3hk84uvv.jpg",
       "links": [
         {
           "source": "drivesome",
-          "url": "https://drivesome.com/events/showcars-melbourne-christmas-cars-and-coffee"
+          "url": "https://drivesome.com/events/pre-meet-and-cruise-to-cars-and-coffee-gippsland-9"
         }
       ]
     },
     {
-      "id": "mr-excited-s-cars-coffee-2026-12-13",
-      "name": "Mr Excited's Cars & Coffee",
+      "id": "halls-gap-2026-12-13",
+      "name": "Halls Gap Show & Shine",
       "start": "2026-12-13",
       "end": null,
-      "time": "5:00 pm",
-      "venue": "York on Lilydale",
-      "suburb": "Mount Evelyn",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozj9001nn9qg9ufdz0jze.jpg",
+      "time": "10:30 am",
+      "venue": "Halls Gap Recreation Reserve",
+      "suburb": "Halls Gap",
+      "category": "Car Show",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmu6rilk9005f3oleyf6nz3ye.jpg",
       "links": [
         {
           "source": "drivesome",
-          "url": "https://drivesome.com/events/mr-excited-s-cars-coffee"
+          "url": "https://drivesome.com/events/halls-gap-show-shine"
+        }
+      ]
+    },
+    {
+      "id": "autobarn-delacombe-meet-audio-competition-2026-12-13",
+      "name": "Autobarn Delacombe Car Meet, Show and Shine and Car Audio Competition",
+      "start": "2026-12-13",
+      "end": null,
+      "time": "11:00 am",
+      "venue": "Autobarn Delacombe",
+      "suburb": null,
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmxfwcayu002ta3thjdegdesm.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/autobarn-delacombe-car-meet-show-and-shine-and-car-audio-competition"
         }
       ]
     },
@@ -335,23 +472,6 @@
       ]
     },
     {
-      "id": "fat-associates-chills-dinner-meet-2026-12-18",
-      "name": "Fat Associates Chills & Dinner Car Meet",
-      "start": "2026-12-18",
-      "end": null,
-      "time": "8:00 pm",
-      "venue": "Brownstone Micro Brewery",
-      "suburb": null,
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmuc69pbp00kzkv3zrxughvg1.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/fat-associates-halloween-chills-dinner-car-meet"
-        }
-      ]
-    },
-    {
       "id": "tuffstreetvictoria-x-hooligoon-cars-superbikes-meet-2026-12-19",
       "name": "TuffStreetVictoria x Hooligoon Cars & Superbikes Meet",
       "start": "2026-12-19",
@@ -365,125 +485,6 @@
         {
           "source": "trading-garage",
           "url": "https://tradinggarage.com/events/tuffstreetvictoria-x-hooligoon-cars-and-superbikes-meet"
-        }
-      ]
-    },
-    {
-      "id": "coffee-cars-mount-evelyn-2026-12-19",
-      "name": "Coffee 'N' Cars Mount Evelyn",
-      "start": "2026-12-19",
-      "end": null,
-      "time": "8:30 am",
-      "venue": "The Greenery Mt Evelyn",
-      "suburb": "Mount Evelyn",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmx4i24f2001d1axqm3l05iyc.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/coffee-n-cars-mount-evelyn"
-        }
-      ]
-    },
-    {
-      "id": "12volt-customs-christmas-party-2026-12-19",
-      "name": "12Volt Customs Christmas Party and Car Show",
-      "start": "2026-12-19",
-      "end": null,
-      "time": "7:30 pm",
-      "venue": "12Volt Customs",
-      "suburb": "Campbellfield",
-      "category": "Car Show",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08i63007prmwpenzrh2ad.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/12volt-customs-christmas-party-and-car-show"
-        }
-      ]
-    },
-    {
-      "id": "benalla-cars-coffee-2026-12-20",
-      "name": "Benalla Cars & Coffee",
-      "start": "2026-12-20",
-      "end": null,
-      "time": "9:00 am",
-      "venue": "Mitre 10 car park",
-      "suburb": null,
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozifj01ml9qg9yjp7wkrc.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/benalla-cars-coffee"
-        }
-      ]
-    },
-    {
-      "id": "prostreet-cars-coffee-autotrade-agents-2026-12-20",
-      "name": "Prostreet Cars & Coffee at Autotrade Agents",
-      "start": "2026-12-20",
-      "end": null,
-      "time": "9:00 am",
-      "venue": "Autotrade Agents",
-      "suburb": "Keilor East",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmx4i24lw001l1axq1h5ebkgh.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/prostreet-cars-and-coffee-at-autotrade-agents"
-        }
-      ]
-    },
-    {
-      "id": "cowes-cars-coffee-2026-12-20",
-      "name": "Cowes Cars and Coffee",
-      "start": "2026-12-20",
-      "end": null,
-      "time": "9:30 am",
-      "venue": "The Esplanade",
-      "suburb": "Cowes",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08ipr007xrmwpjrpv74qu.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/cowes-cars-and-coffee"
-        }
-      ]
-    },
-    {
-      "id": "caffeine-gasoline-2026-12-20",
-      "name": "Caffeine & Gasoline",
-      "start": "2026-12-20",
-      "end": null,
-      "time": "10:00 am",
-      "venue": "Federal Mills",
-      "suburb": null,
-      "category": "Other",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozk2901o79qg9qbisokkx.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/caffeine-gasoline"
-        }
-      ]
-    },
-    {
-      "id": "kustom-kollectors-christmas-open-day-2026-12-20",
-      "name": "Kustom Kollectors Christmas Open Day Car Show",
-      "start": "2026-12-20",
-      "end": null,
-      "time": "10:00 am",
-      "venue": "Kustom Kollector",
-      "suburb": "North Geelong",
-      "category": "Car Show",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08jfj008drmwpwjvoojhq.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/kustom-kollectors-christmas-open-day-car-show"
         }
       ]
     },
