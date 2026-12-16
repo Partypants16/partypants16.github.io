@@ -2,6 +2,11 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
+   "date": "2026-12-16T21:40:00+11:00",
+   "source": "claude",
+   "message": "Projects: nine project stories brought up to date, from Claire's desktop app to PAT-AI's photo review"
+  },
+  {
    "date": "2026-12-15T13:10:00+11:00",
    "source": "claude",
    "message": "Checkpoint Journal: spots when Twitch has the wrong game and splits a stream by game"
@@ -195,11 +200,6 @@
    "date": "2026-11-11T11:25:00+11:00",
    "source": "claude",
    "message": "Movie Tracker: tick off franchise films and see what's next"
-  },
-  {
-   "date": "2026-11-10T07:52:00+11:00",
-   "source": "claude",
-   "message": "Music: the charts get a new dashboard look"
   }
  ]
 }

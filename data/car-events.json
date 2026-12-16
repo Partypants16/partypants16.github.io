@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T17:00:26.337Z",
+  "generatedAt": "2026-12-15T17:00:26.330Z",
   "sources": [
     {
       "id": "trading-garage",
       "name": "Trading Garage",
       "url": "https://www.tradinggarage.com/events?state=vic",
-      "lastOk": "2026-12-14T17:00:26.337Z",
+      "lastOk": "2026-12-15T17:00:26.330Z",
       "count": 10,
       "status": "ok"
     },
@@ -13,7 +13,7 @@
       "id": "drivesome",
       "name": "Drivesome",
       "url": "https://drivesome.com/events/in/victoria",
-      "lastOk": "2026-12-14T17:00:26.337Z",
+      "lastOk": "2026-12-15T17:00:26.330Z",
       "count": 25,
       "status": "ok",
       "note": "first 25 listed (what the page publishes for search engines)"
