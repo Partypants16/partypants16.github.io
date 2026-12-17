@@ -2,14 +2,19 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
-   "date": "2026-12-17T15:00:00+11:00",
+   "date": "2026-12-17T15:13:00+11:00",
    "source": "claude",
    "message": "Study: my self-study of university economics, one lesson at a time, with tick-offs that stay in your browser"
   },
   {
-   "date": "2026-12-17T15:00:00+11:00",
+   "date": "2026-12-17T15:13:00+11:00",
    "source": "claude",
    "message": "Play & Watch: games and media now share one page in the top bar"
+  },
+  {
+   "date": "2026-12-17T15:13:00+11:00",
+   "source": "claude",
+   "message": "Study: Lesson 2 is up: budget lines, the best affordable bundle and the Lagrangian, with a starter sheet"
   },
   {
    "date": "2026-12-16T21:40:00+11:00",
@@ -195,11 +200,6 @@
    "date": "2026-11-14T15:40:00+11:00",
    "source": "claude",
    "message": "Automation: a Discord bot that turns a quick message into a calendar event"
-  },
-  {
-   "date": "2026-11-11T11:36:00+11:00",
-   "source": "claude",
-   "message": "Car Shows: a new page of Melbourne car shows, updated every day"
   }
  ]
 }
