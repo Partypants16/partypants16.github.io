@@ -14,7 +14,7 @@
   grid-template-columns: 1fr;
 }
 
-.media-card h2 {
+.media-card :is(h2, h3) {
   font-size: var(--fs-3xl);
   line-height: 1.1;
   letter-spacing: -.01em;
@@ -48,7 +48,21 @@
     padding: 1.5rem;
   }
 
-  .media-card h2 {
+  .media-card :is(h2, h3) {
     font-size: var(--fs-2xl);
   }
+}
+
+/* Play & Watch (play-watch.html, since 2026-12-17): the Games and Media halves of the top bar's
+   one link, each a heading over the same cards. */
+.hub-section {
+  max-width: 1000px;
+  margin: 0 auto 3rem;
+  scroll-margin-top: 5rem;
+}
+
+.hub-section > h2 {
+  margin: 0 0 1rem;
+  font-size: var(--fs-2xl);
+  color: var(--text);
 }

@@ -33,6 +33,8 @@
     /\bClaude\b/, /\bEunomia\b/i, /\bimporter\b/i, /\bSSH\b/, /\bDocker\b/i, /\bgist\b/i, /\bkey\b/i, /\bstatus check/i];
   const LINKS = [
     [/^home lab/i, "homelab.html"],
+    [/^play (&|and) watch/i, "play-watch.html"],
+    [/^study/i, "study.html"],
     [/^home( page)?$/i, null],
     [/^(games?( page| rebuilt)?|apex dash|pixel-art)/i, "gaming.html"],
     [/^loveless theme/i, "settings"],

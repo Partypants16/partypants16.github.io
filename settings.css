@@ -1078,6 +1078,14 @@ html[data-backdrop][data-skin="clay"] {
   }
 }
 
+/* Six links since 2026-12-17 (Play & Watch + Study replaced Games + Media). In Hinglish
+   (Ghar, Khabrein, Padhai) the row was a few pixels too wide at 360px and Home Lab wrapped. */
+@media (max-width: 380px) {
+  header nav ul {
+    gap: .35rem .25rem;
+  }
+}
+
 /* ---------- Skip link (topbar.js, since 2026-12-06) ----------
    The first thing Tab reaches on every page. Off-screen until it has keyboard focus. */
 .skip-link {

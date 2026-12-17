@@ -17,8 +17,8 @@
   const LINKS = [
     { group: "This site", items: [
       { name: "Home", icon: "🏰", href: "index.html" },
-      { name: "Games", icon: "🎮", href: "gaming.html" },
-      { name: "Media", icon: "🎞️", href: "media.html" },
+      { name: "Play & Watch", icon: "🎮", href: "play-watch.html" },
+      { name: "Study", icon: "📘", href: "study.html" },
       { name: "Profile", icon: "🙂", href: "profile.html" },
       { name: "Vibe Testing Zone", icon: "🧪", href: "vibe-testing-zone/home.html" }
     ] },

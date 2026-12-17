@@ -31,8 +31,11 @@
   const ENTRIES = [
     ["Home", SITE + "index.html", "Pages", "start welcome"],
     ["News", SITE + "news.html", "Pages", "world australia business tech headlines current events", true],
+    ["Play & Watch", SITE + "play-watch.html", "Pages", "games media watch listen movies music wallpaper"],
     ["Games", SITE + "gaming.html", "Pages", "platforms playstation xbox steam epic itch twitch"],
-    ["Media", SITE + "media.html", "Pages", "watch listen"],
+    ["Media", SITE + "play-watch.html#watch-listen", "Pages", "watch listen"],
+    ["Study", SITE + "study.html", "Pages", "learning self-study courses university economics notes"],
+    ["ECC2000 Intermediate Microeconomics", SITE + "study/ecc2000/", "Study", "microeconomics economics utility mrs consumer choice lessons"],
     ["Movies", SITE + "movies.html", "Pages", "films lists franchises"],
     ["Movie Tracker", SITE + "movie-tracker.html", "Pages", "films ticks watched"],
     ["Music", SITE + "music-people.html", "Pages", "spotify listening charts people aaron henry"],
@@ -315,9 +318,9 @@
   // the top. The groups are FOOTER_GROUPS below: add a new page there too. Built here so every
   // page (and the box's pages) gets the same one; redrawn when the language changes.
   const FOOTER_GROUPS = [
-    ["Play", [["Games", "gaming.html"], ["Apex Dash", "play/apex-dash/"], ["Apex Dash 3D Masters", "play/apex-dash-3d-masters/"]]],
+    ["Play", [["Play & Watch", "play-watch.html"], ["Games", "gaming.html"], ["Apex Dash", "play/apex-dash/"], ["Apex Dash 3D Masters", "play/apex-dash-3d-masters/"]]],
     ["Watch & Listen", [["Movies", "movies.html"], ["Music", "music-people.html"], ["Wallpaper", "wallpaper.html"]]],
-    ["Made by me", [["Projects", "projects.html"], ["LOVELESS book", "loveless-book.html"], ["3D Scan Viewer", "stl-viewer.html"], ["Avatar Lab", "avatar-lab.html"], ["LED Matrix Painter", "led-matrix.html"]]],
+    ["Made by me", [["Projects", "projects.html"], ["Study", "study.html"], ["LOVELESS book", "loveless-book.html"], ["3D Scan Viewer", "stl-viewer.html"], ["Avatar Lab", "avatar-lab.html"], ["LED Matrix Painter", "led-matrix.html"]]],
     ["Around", [["News", "news.html"], ["Home Lab", "homelab.html"], ["Car Shows", "car-events.html"], ["Profile", "profile.html"]]]
   ];
   // From the site's root, so the links work on any page (the 404 page shows at any address).
