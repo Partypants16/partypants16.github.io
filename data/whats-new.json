@@ -2,9 +2,14 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
-   "date": "2026-12-17T17:45:00+11:00",
+   "date": "2026-12-17T18:35:00+11:00",
    "source": "claude",
    "message": "Study: all 24 lessons of my microeconomics self-study are up now, each with its lecture, a formula card and, for most, a starter sheet"
+  },
+  {
+   "date": "2026-12-17T18:35:00+11:00",
+   "source": "claude",
+   "message": "Games: seven new learning games for microeconomics, from running a honey stall to buying used cars you can't look inside, each linked from its lesson"
   },
   {
    "date": "2026-12-17T15:29:00+11:00",
@@ -195,11 +200,6 @@
    "date": "2026-11-21T15:07:00+11:00",
    "source": "claude",
    "message": "CrossPaste: history, search, pins, QR codes and copying text out of pictures"
-  },
-  {
-   "date": "2026-11-21T12:45:00+11:00",
-   "source": "claude",
-   "message": "3D Scan Viewer: open an STL, GLB or PLY file right in your browser, nothing uploaded"
   }
  ]
 }
