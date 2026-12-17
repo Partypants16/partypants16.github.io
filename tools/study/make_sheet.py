@@ -118,7 +118,74 @@ def ecc2000_l1(wb: Workbook, task: list[str]) -> None:
             ws.add_chart(ch, "J4")
 
 
-LESSONS = {("ECC2000", 1): ecc2000_l1}
+def ecc2000_l2(wb: Workbook, task: list[str]) -> None:
+    """U = x^0.3 * y^0.7, px = 2, py = 1, m = 100: grid over x, best x by MAX + INDEX/MATCH, vs 0.3m/px."""
+    xs = list(range(0, 51))
+    first = 10
+    last = first + len(xs) - 1
+    inputs = [("p_x", 2), ("p_y", 1), ("m", 100), ("a (power on x)", 0.3)]
+
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        ws["A1"] = "ECC2000 Lesson 2: the best affordable bundle for U = x^0.3 · y^0.7"
+        ws["A1"].font = TITLE
+        ws["A2"] = "Task (from the plan): " + "  ·  ".join(task)
+        ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("A2:F2")
+        ws.row_dimensions[2].height = 60
+        for i, (name, val) in enumerate(inputs):
+            ws.cell(row=3 + i, column=1, value=name).alignment = Alignment(horizontal="right")
+            ws.cell(row=3 + i, column=2, value=val).font = Font(bold=True)
+        header(ws, first - 1, ["x", "y = (m − p_x·x) / p_y", "U = x^a · y^(1−a)"])
+        for i, x in enumerate(xs):
+            r = first + i
+            ws.cell(row=r, column=1, value=x)
+            if tab == "Check":
+                ws.cell(row=r, column=2, value=f"=($B$5-$B$3*A{r})/$B$4")
+                ws.cell(row=r, column=3, value=f"=A{r}^$B$6*B{r}^(1-$B$6)")
+                ws.cell(row=r, column=3).number_format = "0.000"
+            else:
+                ws.cell(row=r, column=2).fill = TODO_FILL
+                ws.cell(row=r, column=3).fill = TODO_FILL
+
+        rows = [("Best U (MAX)", f"=MAX(C{first}:C{last})"),
+                ("Best x (INDEX/MATCH)", f"=INDEX(A{first}:A{last},MATCH(E4,C{first}:C{last},0))"),
+                ("Formula: x* = a·m / p_x", "=B6*B5/B3"),
+                ("Do they agree?", '=IF(ROUND(E5-E6,6)=0,"Yes","No")')]
+        for i, (label, formula) in enumerate(rows):
+            ws.cell(row=4 + i, column=4, value=label).alignment = Alignment(horizontal="right")
+            cell = ws.cell(row=4 + i, column=5)
+            if tab == "Check":
+                cell.value = formula
+                cell.font = Font(bold=True)
+            else:
+                cell.fill = TODO_FILL
+        ws["E4"].number_format = "0.000"
+        for col, width in (("A", 16), ("B", 22), ("C", 20), ("D", 24), ("E", 12)):
+            ws.column_dimensions[col].width = width
+        ws.freeze_panes = f"A{first}"
+
+        if tab == "Build":
+            ws["D9"] = ("Fill the yellow cells: y from the budget line, U for each row, "
+                        "then the best U, the x it happens at, and the formula's x*.")
+        else:
+            ch = ScatterChart()
+            ch.title = "Utility along the budget line"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "x", "U"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 50
+            ch.x_axis.delete = ch.y_axis.delete = False
+            s = Series(Reference(ws, min_col=3, min_row=first, max_row=last),
+                       Reference(ws, min_col=1, min_row=first, max_row=last), title="U")
+            s.marker.symbol = "none"
+            s.smooth = True
+            ch.series.append(s)
+            ch.legend = None
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "G4")
+
+
+LESSONS = {("ECC2000", 1): ecc2000_l1, ("ECC2000", 2): ecc2000_l2}
 
 
 def main(argv: list[str]) -> int:

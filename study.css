@@ -454,6 +454,17 @@ main.study {
   gap: var(--space-5);
 }
 
+/* Grid items default to min-width: auto, so a wide table stretched the whole column past a
+   phone's screen (found 2026-12-17). Let the cards shrink and the tables scroll instead. */
+.unit-layout > *,
+.lesson-layout > * {
+  min-width: 0;
+}
+
+.study .table-wrap {
+  overflow-x: auto;
+}
+
 .week h3 {
   margin: var(--space-4) 0 var(--space-2);
   font-size: var(--fs-sm);
@@ -466,7 +477,7 @@ main.study {
   margin-top: 0;
 }
 
-.lesson-rows {
+.study .card .lesson-rows {
   display: grid;
   gap: var(--space-2);
   margin: 0;
