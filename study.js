@@ -75,6 +75,17 @@
     }
   }
 
+  // "Up to Lesson X" (the unit page's chip and the Study page's cards, since 2026-12-17): worked out from
+  // this browser's "I've finished this lesson" ticks, so it shows where whoever is reading is up to.
+  // X is the lesson after the highest one finished (Lesson 1 when none is), or "All N lessons done".
+  document.querySelectorAll(".up-to[data-unit]").forEach(el => {
+    const unit = el.dataset.unit, total = +el.dataset.total;
+    let highest = 0;
+    for (let n = 1; n <= total; n++) if (state[unit + ":L" + n + ":done"]) highest = n;
+    el.textContent = highest >= total ? "All " + total + " lessons done"
+      : "Up to Lesson " + (highest + 1) + (el.dataset.short ? "" : " of " + total);
+  });
+
   // The lecture: a picture until it's clicked, so nothing loads from YouTube before that.
   document.querySelectorAll(".video[data-yt]").forEach(button => {
     button.addEventListener("click", () => {

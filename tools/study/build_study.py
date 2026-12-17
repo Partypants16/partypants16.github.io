@@ -439,12 +439,11 @@ def build_lesson(tr: Track, les: Lesson, extras: dict, built: list[int], pace: s
 
 def build_unit(tr: Track, built: list[int], tools_md: str) -> str:
     nums = sorted(tr.lessons)
-    up_to = max(built)
     head = f"""    <div class="study-head">
       <p class="study-crumbs"><a href="../../study.html">Study</a> › <span translate="no">{tr.code}</span></p>
       <h1><span class="study-num" translate="no">{tr.code}</span><span translate="no">{html.escape(tr.name)}</span></h1>
-      <p class="study-lead">My lesson-by-lesson plan for this unit, using only free material. I add each lesson's page when I get to it.</p>
-      <ul class="study-chips"><li>{len(nums)} lessons</li><li>Up to Lesson {up_to}</li></ul>
+      <p class="study-lead">My lesson-by-lesson plan for this unit, using only free material. Tick each lesson as finished at its end, and this page keeps track of where you're up to.</p>
+      <ul class="study-chips"><li>{len(nums)} lessons</li><li class="up-to" data-unit="{tr.code}" data-total="{len(nums)}" data-short="1">Up to Lesson 1</li></ul>
       <div class="study-progress">
         <progress id="unit-progress" max="{len(nums)}" value="0" aria-labelledby="unit-progress-label"></progress>
         <p id="unit-progress-label" aria-live="polite">0 of {len(nums)} lessons done</p>
@@ -485,7 +484,7 @@ def build_index(units: list[tuple[Track, list[int]]]) -> str:
             f'<a class="card unit-card" href="study/{tr.code.lower()}/"><span class="unit-code" translate="no">{tr.code}</span>'
             f'<h2 translate="no">{html.escape(tr.name)}</h2>'
             + (f'<p>Main free course: <span translate="no">{inline(tr.course)}</span></p>' if tr.course else "")
-            + f'<p class="unit-up-to">Up to Lesson {max(built)} of {len(tr.lessons)}</p></a>')
+            + f'<p class="unit-up-to up-to" data-unit="{tr.code}" data-total="{len(tr.lessons)}">Up to Lesson 1 of {len(tr.lessons)}</p></a>')
     body = """    <div class="study-head">
       <h1>Study</h1>
       <p class="study-lead">My own self-study of university units, built only from free material and taken one lesson at a time. Tick things off as you go: your ticks stay in your browser.</p>

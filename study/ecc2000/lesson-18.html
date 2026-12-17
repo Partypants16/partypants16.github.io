@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ECC2000 Lesson 18: Game-theory tools for oligopoly | Parth</title>
+  <meta name="description" content="Lesson 18 of Parth&#x27;s free self-study of ECC2000 Intermediate Microeconomics: Game-theory tools for oligopoly.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ECC2000 Lesson 18: Game-theory tools for oligopoly | Parth">
+  <meta property="og:description" content="Lesson 18 of Parth's free self-study of ECC2000 Intermediate Microeconomics: Game-theory tools for oligopoly.">
+  <meta property="og:url" content="https://partypants16.github.io/study/ecc2000/lesson-18.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="05ed946af3b3b955b53767489c5216923ceb7d321937902bb8dbe1a32d0e918f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1ec83468">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ECC2000</a> › <span translate="no">Week 9</span></p>
+      <h1><span class="study-num" translate="no">Lesson 18</span><span translate="no">Game-theory tools for oligopoly</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="3" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 3 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="ECC2000:L18:goal:0"><span>Normal-form games, dominant strategies and Nash equilibrium.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ECC2000:L18:goal:1"><span>Best responses.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ECC2000:L18:goal:2"><span>Repeated prisoner's dilemma and collusion.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ECC2000:L18:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="7oASpaBdDMs" data-title="6. Nash equilibrium: dating and Cournot (YaleCourses)"><img src="https://i.ytimg.com/vi/7oASpaBdDMs/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><ul><li><a href="https://oyc.yale.edu/economics/econ-159/lecture-6" target="_blank" rel="noopener">Yale ECON 159 Lecture 6: Nash Equilibrium: Dating and Cournot</a></li><li>Optional: <a href="https://oyc.yale.edu/economics/econ-159/lecture-21" target="_blank" rel="noopener">Lecture 21</a></li></ul><p class="study-note">This is the video embedded on the Yale page linked above; the page also has a transcript. Polak first finishes coordination games (the battle of the sexes), then sets up Cournot duopoly as a game, which Lesson 19 picks up.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ECC2000:L18:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Emerson <a href="https://open.oregonstate.education/intermediatemicroeconomics/chapter/module-17/" target="_blank" rel="noopener">Ch 17 Game Theory</a></li><li>McAfee <a href="https://saylordotorg.github.io/text_introduction-to-economic-analysis/s17-01-matrix-games.html" target="_blank" rel="noopener">16.1 Matrix Games</a>, <a href="https://saylordotorg.github.io/text_introduction-to-economic-analysis/s17-02-nash-equilibrium.html" target="_blank" rel="noopener">16.2 Nash Equilibrium</a> and <a href="https://saylordotorg.github.io/text_introduction-to-economic-analysis/s17-06-supergames.html" target="_blank" rel="noopener">16.6 Supergames</a></li></ul></div></li><li class="step card" id="step-sheets"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Sheets</h2><label class="step-done"><input type="checkbox" data-key="ECC2000:L18:step:sheets"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>a payoff matrix that uses <code>IF</code> formulas to flag best responses and Nash cells. <em>If you're running ECC2610 alongside, this lesson is a light recap.</em></p><p class="step-actions"><a class="btn btn--primary" href="lesson-18-sheets.xlsx" download>⬇ Download the starter sheet</a></p><p class="study-note">Starter: three games of my own (a 2 × 2 and two 3 × 3) and a grim-trigger table; you fill in the IF flags for best responses and Nash cells. The Check tab has the answers. Opens in Excel, or upload it to Google Sheets.</p></div></li></ol><section class="card"><h2>Practice (no key; check against Emerson 17.2 and 17.4)</h2><div translate="no"><ul><li>Find the pure Nash equilibria of a prisoner's dilemma, a coordination game and matching pennies.</li><li>Find the minimum discount factor that sustains cooperation under grim trigger.</li></ul></div></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ECC2000:L18:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>A normal-form game</h3><p>Three parts: <strong>players</strong>, <strong>strategies</strong>, <strong>payoffs</strong>. A payoff matrix lists every combination; by convention the first number in a cell is the row player's. Simultaneous, one-shot games are the ones a matrix describes.</p><p class="src">Emerson 17.1–17.2; McAfee 16.1</p></div><div class="formula"><h3>Dominant and dominated strategies</h3><p><strong>Dominant:</strong> best whatever the other player does, so a rational player always plays it. <strong>Dominated:</strong> never played. If both have one, that's a dominant strategy equilibrium, and it can be worse for both than another cell (that's what makes a prisoner's dilemma). McAfee also removes dominated strategies one round at a time (iterated elimination).</p><p class="src">Emerson 17.2; McAfee 16.1</p></div><div class="formula"><h3>Best responses and Nash equilibrium</h3><p>A Nash equilibrium is a cell where each player is already playing a best response to the other, so nobody wants to move alone. <strong>Underline method:</strong> in each column underline the row player's highest payoff; in each row underline the column player's highest; a cell with both underlined is a Nash equilibrium. That's what the sheet's IF formulas do. A game can have none, one or several in pure strategies; a game with none can still have one in mixed strategies.</p><p class="src">Emerson 17.2; McAfee 16.2</p></div><div class="formula"><h3>Repeated a known number of times: it unravels</h3><p>In the last round it's a one-shot game, so both defect. Then the round before has nothing to protect, so they defect there too, and so on back to round one (backward induction).</p><p class="src">Emerson 17.4</p></div><div class="formula"><h3>Repeated forever: grim trigger</h3><div class="eq">cooperate:  R + Rd + Rd<sup>2</sup> + … = <span class="frac"><span>R</span><span>1 − d</span></span></div><div class="eq">deviate:  T + <span class="frac"><span>dP</span><span>1 − d</span></span></div><div class="eq">cooperation pays when  d ≥ <span class="frac"><span>T − R</span><span>T − P</span></span></div><p>Grim trigger: cooperate until the other defects once, then defect forever. T is the payoff from cheating on a cooperator, R both cooperating, P both defecting, d the discount factor. Emerson 17.4 and McAfee 16.6 each work one example: check your cut-off against them.</p><p class="src">Emerson 17.4; McAfee 16.6. The general cut-off on the last line is written out here from both books' worked examples, not printed in either</p></div><div class="formula"><h3>Checking the Practice (no published key)</h3><p>The answers aren't published, so check your method instead. For each game: flag every best response with the underline method, then list the cells flagged for both players (there may be none). For the discount factor: write the cooperate and deviate payoff streams, sum them, and solve for d, then compare with the cut-off formula above. Emerson 17.2 and 17.4 do the same steps on their own examples.</p><p class="src">the plan's Practice; Emerson 17.2 and 17.4</p></div><div class="formula"><h3>Worked: the Sheets task, on my own games</h3><div class="eq">Game A (price war):  Nash only at (Cut price, Hold)</div><div class="eq">Game B (3 × 3):  Nash at (Up, Left) and (Down, Right)</div><div class="eq">Game C (rock, paper, scissors):  no Nash cell</div><div class="eq">grim trigger with T = 8, R = 6, P = 2:  d* = <span class="frac"><span>8 − 6</span><span>8 − 2</span></span> = <span class="frac"><span>1</span><span>3</span></span></div><p>In Game A, Cut price is dominant for Row, so Column only has to answer it. In the sheet's discount table cooperation pays from 0.35 up. The games are mine so they don't give away the Practice's answers: copy a block and type in the Practice's payoffs to use the same flags.</p><p class="src">my own numbers, using the method of Emerson 17.2 and 17.4; matches the plan's Sheets task</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-17.html">‹ Lesson 17</a><a href="lesson-19.html">Lesson 19 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Lecture: Ben Polak, ECON 159 Game Theory (Yale University, Open Yale Courses), <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>. Readings and the formula card: Patrick M. Emerson, <em>Intermediate Microeconomics</em> (Oregon State University), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the formula card is adapted from its chapter 17 and shared under the same licence. Reading: R. Preston McAfee and Tracy R. Lewis, <em>Introduction to Economic Analysis</em> (Saylor edition), <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>. The general grim-trigger cut-off, the worked example and the starter sheet are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

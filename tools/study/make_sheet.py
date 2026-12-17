@@ -18,7 +18,7 @@ from pathlib import Path
 
 try:
     from openpyxl import Workbook
-    from openpyxl.chart import BarChart, Reference, ScatterChart, Series
+    from openpyxl.chart import BarChart, LineChart, Reference, ScatterChart, Series
     from openpyxl.styles import Alignment, Font, PatternFill
 except ImportError:
     sys.exit("make_sheet.py needs openpyxl: python -m pip install --user openpyxl")
@@ -272,7 +272,1415 @@ def ecc2000_l3(wb: Workbook, task: list[str]) -> None:
             ws.add_chart(ch, "H4")
 
 
-LESSONS = {("ECC2000", 1): ecc2000_l1, ("ECC2000", 2): ecc2000_l2, ("ECC2000", 3): ecc2000_l3}
+# ----- Lessons 5-6 (17 Dec 2026)
+
+def ecc2000_l5(wb: Workbook, task: list[str]) -> None:
+    """Labour supply for U = c^a * l^(1-a), c = w(T - l) + Y; T = 16, a = 0.5, Y = 100 (Y = 200 to compare)."""
+    inputs = [("T (hours you can split)", 16), ("a (power on c)", 0.5), ("Y (non-labour income)", 100),
+              ("Y to compare", 200)]
+    ws_ = list(range(5, 51))                        # w = 5 .. 50
+    first = 9
+    last = first + len(ws_) - 1
+    cols = ["w", "leisure l = (1−a)(wT + Y)/w", "hours h = T − l (the plan's formula)",
+            "hours, never below 0: MAX(0, h)", "c = w·h + Y", "U = c^a · (T − h)^(1−a)"]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        ws["A1"] = "ECC2000 Lesson 5: labour supply for U = c^a · l^(1−a), with c = w(T − l) + Y"
+        ws["A1"].font = TITLE
+        ws["A2"] = ("Task (from the plan): " + "  ·  ".join(task)
+                    + "  (The plan doesn't give T, a or Y: this uses T = 16 hours a day, a = 0.5, Y = $100.)")
+        ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("A2:H2")
+        ws.row_dimensions[2].height = 75
+        for i, (name, val) in enumerate(inputs):
+            ws.cell(row=3 + i, column=1, value=name).alignment = Alignment(horizontal="right")
+            ws.cell(row=3 + i, column=2, value=val).font = Font(bold=True)
+        head = cols + (["MRS = ((1−a)/a)·c/(T − h)", "hours at the 'compare' Y"] if tab == "Check" else [])
+        header(ws, first - 1, head)
+        for i, w in enumerate(ws_):
+            r = first + i
+            ws.cell(row=r, column=1, value=w)
+            formulas = [f"=(1-$B$4)*(A{r}*$B$3+$B$5)/A{r}",
+                        f"=$B$3-B{r}",
+                        f"=MAX(0,C{r})",
+                        f"=A{r}*D{r}+$B$5",
+                        f"=E{r}^$B$4*($B$3-D{r})^(1-$B$4)"]
+            for c, f in enumerate(formulas, start=2):
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f
+                    cell.number_format = "0.00"
+                else:
+                    cell.fill = TODO_FILL
+            if tab == "Check":
+                ws.cell(row=r, column=7, value=f"=((1-$B$4)/$B$4)*E{r}/($B$3-D{r})").number_format = "0.00"
+                ws.cell(row=r, column=8, value=f"=MAX(0,$B$3-(1-$B$4)*(A{r}*$B$3+$B$6)/A{r})").number_format = "0.00"
+        for col, width in (("A", 24), ("B", 16), ("C", 18), ("D", 16), ("E", 12), ("F", 16), ("G", 16), ("H", 14)):
+            ws.column_dimensions[col].width = width
+        ws.row_dimensions[first - 1].height = 45
+        ws.freeze_panes = f"B{first}"
+
+        note = last + 2
+        if tab == "Build":
+            ws.cell(row=note, column=1, value=(
+                "Fill the yellow cells. Leisure from the plan's formula, hours = T − leisure, then MAX(0, …) "
+                "because you can't work negative hours. Chart hours against w, then change Y (B5) and watch "
+                "the curve move."))
+        else:
+            rows = [("Wage below which you don't work: (1−a)·Y/(a·T)", "=(1-B4)*B5/(B4*B3)"),
+                    ("Hours at w = 20", f"=INDEX(D{first}:D{last},MATCH(20,A{first}:A{last},0))"),
+                    ("Same from the formula: a·T − (1−a)·Y/w at w = 20", "=B4*B3-(1-B4)*B5/20"),
+                    ("Do they agree?", f'=IF(ROUND(E{note + 1}-E{note + 2},6)=0,"Yes","No")'),
+                    ("Where hours > 0, is MRS = w? (w = 20 row)",
+                     f'=IF(ROUND(INDEX(G{first}:G{last},MATCH(20,A{first}:A{last},0))-20,6)=0,"Yes","No")')]
+            for i, (label, formula) in enumerate(rows):
+                ws.cell(row=note + i, column=1, value=label)
+                cell = ws.cell(row=note + i, column=5, value=formula)
+                cell.font = Font(bold=True)
+                cell.number_format = "0.00"
+
+            ch = ScatterChart()
+            ch.title = "Labour supply: hours against the wage"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "wage w", "hours h"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 50
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 8
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, title in ((4, "Y (B5)"), (8, "compare Y (B6)")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=title)
+                s.marker.symbol = "none"
+                s.smooth = True
+                ch.series.append(s)
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "J4")
+
+
+def ecc2000_l6(wb: Workbook, task: list[str]) -> None:
+    """PV calculator, NPV (Emerson 24.3's example) and McAfee 13.3's u = v(x1) + δv(x2) with v = √x, as r changes."""
+    rs = [i / 100 for i in range(0, 21)]            # r = 0% .. 20%
+    first = 23
+    last = first + len(rs) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        ws["A1"] = "ECC2000 Lesson 6: present value, NPV and a two-period consumption choice"
+        ws["A1"].font = TITLE
+        ws["A2"] = ("Task (from the plan): " + "  ·  ".join(task)
+                    + "  (The plan doesn't give numbers: the NPV example is Emerson 24.3's; the two-period part uses "
+                      "McAfee 13.3's u = v(x1) + δ·v(x2) with v = √x, δ = 0.9, M1 = 100, M2 = 0, all my picks.)")
+        ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("A2:F2")
+        ws.row_dimensions[2].height = 90
+
+        def put(ref: str, formula: str, fmt: str = "0.00") -> None:
+            cell = ws[ref]
+            if tab == "Check":
+                cell.value = formula
+                cell.font = Font(bold=True)
+            else:
+                cell.fill = TODO_FILL
+            cell.number_format = fmt
+
+        def label(ref: str, text: str, bold: bool = False) -> None:
+            ws[ref] = text
+            ws[ref].alignment = Alignment(horizontal="right")
+            if bold:
+                ws[ref].font = Font(bold=True)
+
+        # 1. Present-value calculator
+        header(ws, 3, ["Present value", "", "", ""])
+        for i, (name, val, fmt) in enumerate([("FV (money later)", 1000, "0.00"), ("r (interest rate)", 0.05, "0%"),
+                                              ("t (years from now)", 10, "0")]):
+            label(f"A{4 + i}", name)
+            ws[f"B{4 + i}"] = val
+            ws[f"B{4 + i}"].font = Font(bold=True)
+            ws[f"B{4 + i}"].number_format = fmt
+        label("A7", "PV = FV/(1+r)^t")
+        put("B7", "=B4/(1+B5)^B6")
+        label("A8", "Same with the PV function")
+        put("B8", "=PV(B5,B6,0,-B4)")
+
+        # 2. NPV (Emerson 24.3's investment, $ million)
+        header(ws, 10, ["NPV (Emerson 24.3, $m)", "net cash flow Π_t", "Π_t/(1+r)^t", ""])
+        label("A11", "r")
+        ws["B11"] = 0.03
+        ws["B11"].font = Font(bold=True)
+        ws["B11"].number_format = "0%"
+        for i, flow in enumerate([-50, -10, 80]):
+            r = 12 + i
+            ws[f"A{r}"] = f"year {i}"
+            ws[f"A{r}"].alignment = Alignment(horizontal="right")
+            ws[f"B{r}"] = flow
+            put(f"C{r}", f"=B{r}/(1+$B$11)^{i}")
+        label("A15", "NPV by hand (add the column)")
+        put("C15", "=SUM(C12:C14)")
+        label("A16", "NPV with the NPV function")
+        put("C16", "=B12+NPV(B11,B13:B14)")
+
+        # 3. Two periods
+        header(ws, 18, ["Two periods", "", "", ""])
+        for i, (name, val) in enumerate([("M1 (income now)", 100), ("M2 (income later)", 0), ("δ (patience)", 0.9)]):
+            label(f"A{19 + i}", name)
+            ws[f"B{19 + i}"] = val
+            ws[f"B{19 + i}"].font = Font(bold=True)
+        header(ws, first - 1, ["r", "PV of income W = M1 + M2/(1+r)", "x1 = W/(1+δ²(1+r))", "x2 = δ²(1+r)²·x1",
+                               "saving s = M1 − x1"])
+        for i, rate in enumerate(rs):
+            r = first + i
+            ws.cell(row=r, column=1, value=rate).number_format = "0%"
+            for c, f in enumerate([f"=$B$19+$B$20/(1+A{r})", f"=B{r}/(1+$B$21^2*(1+A{r}))",
+                                   f"=$B$21^2*(1+A{r})^2*C{r}", f"=$B$19-C{r}"], start=2):
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f
+                    cell.number_format = "0.00"
+                else:
+                    cell.fill = TODO_FILL
+        for col, width in (("A", 40), ("B", 18), ("C", 14), ("D", 14), ("E", 14), ("F", 14)):
+            ws.column_dimensions[col].width = width
+
+        note = last + 2
+        if tab == "Build":
+            ws.cell(row=note, column=1, value=(
+                "Fill the yellow cells. PV with =FV/(1+r)^t; the NPV function counts its first value as a year "
+                "away, so add year 0 outside it. For the two periods, u = √x1 + δ√x2: the tangency "
+                "1/(2√x1) = (1+r)·δ/(2√x2) gives x2 = δ²(1+r)²·x1; put that into the budget "
+                "x1 + x2/(1+r) = W. Chart x1 and x2 against r, then try M2 = 50."))
+        else:
+            ws["A17"] = "Careful: =NPV(B11,B12:B14) discounts year 0 too"
+            ws["A17"].alignment = Alignment(horizontal="right")
+            ws["C17"] = "=NPV(B11,B12:B14)"
+            ws["C17"].number_format = "0.00"
+            ws["D7"] = '=IF(ROUND(B7-B8,6)=0,"Same","Different")'
+            ws["D16"] = '=IF(ROUND(C15-C16,6)=0,"Same","Different")'
+
+            # Goal 3: an interest-rate change split into substitution and income effects (Hicks)
+            h0 = note + 1
+            header(ws, h0, ["r from 5% to 10%, split (Hicks)", "r", "x1", "x2", "u = √x1 + δ√x2"])
+            blocks = [("Before", "0.05"), ("Compensated: new r, same U as before", f"=B{h0 + 3}"), ("After", "0.1")]
+            for i, (name, rate) in enumerate(blocks):
+                r = h0 + 1 + i
+                ws[f"A{r}"] = name
+                ws[f"B{r}"] = float(rate) if not rate.startswith("=") else rate
+                ws[f"B{r}"].number_format = "0%"
+                if i == 1:
+                    ws[f"C{r}"] = f"=(E{h0 + 1}/(1+$B$21^2*(1+B{r})))^2"
+                else:
+                    ws[f"C{r}"] = f"=($B$19+$B$20/(1+B{r}))/(1+$B$21^2*(1+B{r}))"
+                ws[f"D{r}"] = f"=$B$21^2*(1+B{r})^2*C{r}"
+                ws[f"E{r}"] = f"=SQRT(C{r})+$B$21*SQRT(D{r})"
+                for c in "CDE":
+                    ws[f"{c}{r}"].number_format = "0.000"
+            e0 = h0 + 5
+            header(ws, e0, ["Effect", "", "on x1", "on x2", ""])
+            for i, (name, a, b) in enumerate([("Substitution (compensated − before)", 2, 1),
+                                              ("Income (after − compensated)", 3, 2),
+                                              ("Total (after − before)", 3, 1)]):
+                r = e0 + 1 + i
+                ws[f"A{r}"] = name
+                for c in "CD":
+                    ws[f"{c}{r}"] = f"={c}{h0 + a}-{c}{h0 + b}"
+                    ws[f"{c}{r}"].number_format = "0.000"
+                    ws[f"{c}{r}"].font = Font(bold=True)
+
+            ch = ScatterChart()
+            ch.title = "Consumption now (x1) and later (x2) as r changes"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "interest rate r", "consumption"
+            ch.x_axis.number_format = "0%"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 0.2
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, title in ((3, "x1 (now)"), (4, "x2 (later)")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=title)
+                s.marker.symbol = "none"
+                ch.series.append(s)
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "H18")
+
+
+# ----- Lessons 7, 8, 10 (17 Dec 2026)
+
+def _b_top(ws, title: str, task: list[str], extra: str = "", merge: str = "A2:H2", height: int = 60) -> None:
+    ws["A1"] = title
+    ws["A1"].font = TITLE
+    ws["A2"] = "Task (from the plan): " + "  ·  ".join(task) + (f"  ({extra})" if extra else "")
+    ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(merge)
+    ws.row_dimensions[2].height = height
+
+
+def ecc2000_l7(wb: Workbook, task: list[str]) -> None:
+    """Isoquants for q = L^a * K^b (a = b = 0.5) at q = 10, 20, 30, plus a returns-to-scale check (double K and L)."""
+    qs = [10, 20, 30]
+    ls = [5 + 2.5 * i for i in range(23)]            # 5.0 .. 60.0
+    first, last = 7, 7 + len(ls) - 1                 # rows 7..29
+    pairs = [(4, 9), (16, 25), (10, 10), (9, 36)]    # (K, L)
+    r0 = last + 4                                    # returns-to-scale header row (33)
+
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _b_top(ws, "ECC2000 Lesson 7: isoquants and returns to scale for q = K^0.5 · L^0.5", task)
+        ws["A3"] = "α (power on L)"
+        ws["C3"] = "β (power on K)"
+        for c in ("A3", "C3"):
+            ws[c].alignment = Alignment(horizontal="right")
+        ws["B3"], ws["D3"] = 0.5, 0.5
+        ws["B3"].font = ws["D3"].font = Font(bold=True)
+        ws["A5"] = "q ="
+        ws["A5"].alignment = Alignment(horizontal="right")
+        for j, q in enumerate(qs):
+            ws.cell(row=5, column=2 + j, value=q).font = Font(bold=True)
+            ws.cell(row=5, column=5 + j, value=q).font = Font(bold=True)
+        header(ws, 6, ["L"] + [f"K at q = {q}" for q in qs] + [f"MRTS (size) at q = {q}" for q in qs])
+        for i, L in enumerate(ls):
+            r = first + i
+            ws.cell(row=r, column=1, value=L)
+            for j in range(3):
+                kcol, mcol = 2 + j, 5 + j
+                kl = ws.cell(row=6, column=kcol).column_letter
+                if tab == "Check":
+                    ws.cell(row=r, column=kcol, value=f"=({kl}$5/$A{r}^$B$3)^(1/$D$3)")
+                    ws.cell(row=r, column=mcol, value=f"=$B$3/$D$3*{kl}{r}/$A{r}")
+                    ws.cell(row=r, column=kcol).number_format = "0.00"
+                    ws.cell(row=r, column=mcol).number_format = "0.000"
+                else:
+                    ws.cell(row=r, column=kcol).fill = TODO_FILL
+                    ws.cell(row=r, column=mcol).fill = TODO_FILL
+
+        ws.cell(row=r0 - 1, column=1, value="Returns-to-scale check: double K and L and compare q").font = Font(bold=True)
+        header(ws, r0, ["K", "L", "q = L^α · K^β", "2K", "2L", "q at (2K, 2L)", "new q ÷ old q", "Returns to scale"])
+        for i, (k, L) in enumerate(pairs):
+            r = r0 + 1 + i
+            ws.cell(row=r, column=1, value=k)
+            ws.cell(row=r, column=2, value=L)
+            formulas = [f"=B{r}^$B$3*A{r}^$D$3", f"=2*A{r}", f"=2*B{r}", f"=E{r}^$B$3*D{r}^$D$3", f"=F{r}/C{r}",
+                        f'=IF(ROUND(G{r},6)=2,"Constant",IF(G{r}>2,"Increasing","Decreasing"))']
+            for c, f in enumerate(formulas, start=3):
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f
+                    if c == 7:
+                        cell.number_format = "0.000"
+                else:
+                    cell.fill = TODO_FILL
+        rr = r0 + 1 + len(pairs)
+        ws.cell(row=rr, column=6, value="Emerson 6.5: 2^(α+β) =").alignment = Alignment(horizontal="right")
+        if tab == "Check":
+            ws.cell(row=rr, column=7, value="=2^($B$3+$D$3)").font = Font(bold=True)
+        else:
+            ws.cell(row=rr, column=7).fill = TODO_FILL
+
+        for col, width in (("A", 16), ("B", 13), ("C", 15), ("D", 13), ("E", 15), ("F", 15), ("G", 15), ("H", 17)):
+            ws.column_dimensions[col].width = width
+        ws.freeze_panes = "B7"
+
+        note = rr + 2
+        if tab == "Build":
+            ws.cell(row=note, column=1, value=(
+                "Fill the yellow cells. Isoquant: solve q = L^α · K^β for K, so K = (q / L^α)^(1/β); with α = β = 0.5 "
+                "that is K = q²/L. MRTS = MP_L / MP_K = (α/β)·K/L (Emerson writes it with a minus sign). "
+                "Then chart the three K columns against L. Try α = β = 0.6 or 0.4 to see the verdicts change."))
+        else:
+            ws.cell(row=note, column=1, value="Does every doubled row give exactly 2 × q?")
+            ws.cell(row=note, column=7, value=(
+                f'=IF(SUMPRODUCT(--(ROUND(G{r0 + 1}:G{r0 + len(pairs)},6)=2))={len(pairs)},"Yes","No")'))
+            ws.cell(row=note, column=7).font = Font(bold=True)
+
+            ch = ScatterChart()
+            ch.title = "Isoquants, q = K^0.5 · L^0.5"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "L", "K"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 60
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 120
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for j, q in enumerate(qs):
+                s = Series(Reference(ws, min_col=2 + j, min_row=first, max_row=last), xref, title=f"q = {q}")
+                s.marker.symbol = "none"
+                s.smooth = True
+                ch.series.append(s)
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "J4")
+
+
+def ecc2000_l8(wb: Workbook, task: list[str]) -> None:
+    """Cost table for q = 1..20 with FC = 50, VC = 2q + 0.5q^2: TC, AFC, AVC, ATC, MC; MC meets ATC at its minimum."""
+    qrows = list(range(1, 21))
+    first = 8
+    last = first + len(qrows) - 1                    # rows 8..27
+    inputs = [("FC", 50), ("b (VC = b·q + c·q²)", 2), ("c", 0.5)]
+    cols = ["q", "FC", "VC", "TC = FC + VC", "AFC = FC/q", "AVC = VC/q", "ATC = TC/q", "MC = dTC/dq = b + 2c·q"]
+
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _b_top(ws, "ECC2000 Lesson 8: short-run cost curves for FC = 50, VC = 2q + 0.5q²", task, merge="A2:H2")
+        for i, (name, val) in enumerate(inputs):
+            ws.cell(row=3 + i, column=1, value=name).alignment = Alignment(horizontal="right")
+            ws.cell(row=3 + i, column=2, value=val).font = Font(bold=True)
+        header(ws, first - 1, cols + (["for comparison: TC(q) − TC(q−1)"] if tab == "Check" else []))
+        for i, q in enumerate(qrows):
+            r = first + i
+            ws.cell(row=r, column=1, value=q)
+            formulas = ["=$B$3", f"=$B$4*A{r}+$B$5*A{r}^2", f"=B{r}+C{r}", f"=B{r}/A{r}", f"=C{r}/A{r}",
+                        f"=D{r}/A{r}", f"=$B$4+2*$B$5*A{r}"]
+            for c, f in enumerate(formulas, start=2):
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f
+                    cell.number_format = "0.00"
+                else:
+                    cell.fill = TODO_FILL
+            if tab == "Check":
+                prev = "$B$3" if i == 0 else f"D{r - 1}"   # TC(0) = FC
+                ws.cell(row=r, column=9, value=f"=D{r}-{prev}").number_format = "0.00"
+
+        rows = [("Lowest ATC (MIN)", f"=MIN(G{first}:G{last})"),
+                ("…at q (INDEX/MATCH)", f"=INDEX(A{first}:A{last},MATCH(K3,G{first}:G{last},0))"),
+                ("MC at that q", f"=INDEX(H{first}:H{last},MATCH(K3,G{first}:G{last},0))"),
+                ("Does MC = ATC there?", '=IF(ROUND(K5-K3,6)=0,"Yes","No")'),
+                ("Formula: ATC is lowest at q = √(FC/c)", "=SQRT(B3/B5)"),
+                ("Does AVC rise all the way?",
+                 f'=IF(SUMPRODUCT(--(F{first + 1}:F{last}<=F{first}:F{last - 1}))=0,"Yes","No")'),
+                ("So AVC is lowest at q → 0, where AVC = MC =", "=B4")]
+        for i, (label, formula) in enumerate(rows):
+            ws.cell(row=3 + i, column=10, value=label).alignment = Alignment(horizontal="right")
+            cell = ws.cell(row=3 + i, column=11)
+            if tab == "Check":
+                cell.value = formula
+                cell.font = Font(bold=True)
+            else:
+                cell.fill = TODO_FILL
+        for col, width in (("A", 20), ("B", 8), ("C", 9), ("D", 13), ("E", 12), ("F", 12), ("G", 12), ("H", 22),
+                           ("I", 16), ("J", 42), ("K", 10)):
+            ws.column_dimensions[col].width = width
+        ws.freeze_panes = f"B{first}"
+
+        note = last + 2
+        if tab == "Build":
+            ws.cell(row=note, column=1, value=(
+                "Fill the yellow cells: VC from b and c, then TC, the three averages and MC (the derivative of TC). "
+                "Then the lookups on the right, and chart AFC, AVC, ATC and MC against q. "
+                "Watch AVC: with this VC it never turns down, so where does MC meet it?"))
+        else:
+            ch = ScatterChart()
+            ch.title = "Cost curves, FC = 50, VC = 2q + 0.5q²"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "q", "cost per unit"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 20
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 40
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, name in ((5, "AFC"), (6, "AVC"), (7, "ATC"), (8, "MC")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                s.marker.symbol = "none"
+                s.smooth = True
+                ch.series.append(s)
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "J12")
+
+
+def ecc2000_l10(wb: Workbook, task: list[str]) -> None:
+    """Long-run equilibrium with Lesson 8's costs: P = min ATC, n = Q_d(P)/q*; demand Q_d = 1000 − 50P (my pick)."""
+    qrows = list(range(1, 21))
+    first = 9
+    last = first + len(qrows) - 1                    # rows 9..28
+    inputs = [("FC", 50), ("b (VC = b·q + c·q²)", 2), ("c", 0.5)]
+
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _b_top(ws, "ECC2000 Lesson 10: long-run equilibrium and the number of firms (Lesson 8's costs)", task,
+             extra="The plan doesn't give a demand curve, so this uses Q_d = 1000 − 50P; "
+                   "column G shifts it out to 1500 − 50P for the comparative statics.",
+             merge="A2:H2", height=75)
+        for i, (name, val) in enumerate(inputs):
+            ws.cell(row=3 + i, column=1, value=name).alignment = Alignment(horizontal="right")
+            ws.cell(row=3 + i, column=2, value=val).font = Font(bold=True)
+        header(ws, first - 1, ["q", "ATC = FC/q + b + c·q", "MC = b + 2c·q"]
+               + (["long-run P (for the chart)"] if tab == "Check" else []))
+        for i, q in enumerate(qrows):
+            r = first + i
+            ws.cell(row=r, column=1, value=q)
+            for c, f in ((2, f"=$B$3/A{r}+$B$4+$B$5*A{r}"), (3, f"=$B$4+2*$B$5*A{r}")):
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f
+                    cell.number_format = "0.00"
+                else:
+                    cell.fill = TODO_FILL
+            if tab == "Check":
+                ws.cell(row=r, column=4, value="=$F$8")
+
+        for c, h in ((5, "Long run"), (6, "Demand as given"), (7, "Demand shifted out")):
+            cell = ws.cell(row=3, column=c, value=h)
+            cell.font, cell.fill = HEAD, HEAD_FILL
+            cell.alignment = Alignment(horizontal="center", wrap_text=True)
+        labels = ["Demand intercept A (Q_d = A − B·P)", "Demand slope B", "Lowest ATC (MIN)",
+                  "q* (INDEX/MATCH)", "Long-run P = lowest ATC", "Q_d at that P", "Number of firms n = Q_d / q*",
+                  "Is n a whole number?", "Each firm's profit P·q* − TC(q*)", "Formula check: q* = √(FC/c)"]
+        given = {4: 1000, 5: 50}
+        shifted = {4: 1500, 5: 50}
+        rng_q, rng_atc = f"$A${first}:$A${last}", f"$B${first}:$B${last}"
+        for i, label in enumerate(labels):
+            r = 4 + i
+            ws.cell(row=r, column=5, value=label).alignment = Alignment(horizontal="right")
+            for col, dem in ((6, given), (7, shifted)):
+                L = ws.cell(row=3, column=col).column_letter
+                cell = ws.cell(row=r, column=col)
+                if r in dem:
+                    cell.value = dem[r]
+                    cell.font = Font(bold=True)
+                    continue
+                f = {6: f"=MIN({rng_atc})",
+                     7: f"=INDEX({rng_q},MATCH({L}6,{rng_atc},0))",
+                     8: f"={L}6",
+                     9: f"={L}4-{L}5*{L}8",
+                     10: f"={L}9/{L}7",
+                     11: f'=IF(ROUND({L}10,6)=INT(ROUND({L}10,6)),"Yes","No")',
+                     12: f"={L}8*{L}7-($B$3+$B$4*{L}7+$B$5*{L}7^2)",
+                     13: "=SQRT($B$3/$B$5)"}[r]
+                if tab == "Check":
+                    cell.value = f
+                    cell.font = Font(bold=True)
+                else:
+                    cell.fill = TODO_FILL
+        for col, width in (("A", 20), ("B", 20), ("C", 15), ("D", 12), ("E", 36), ("F", 16), ("G", 18)):
+            ws.column_dimensions[col].width = width
+
+        note = last + 2
+        if tab == "Build":
+            ws.cell(row=note, column=1, value=(
+                "Fill the yellow cells: ATC and MC for each q, then the long-run block. Free entry pushes P down "
+                "to the lowest ATC; each firm makes q* there, so n = Q_d(P) / q*. Column G repeats it with more "
+                "demand: what happens to P, and to n?"))
+        else:
+            ws.cell(row=note, column=1, value="Does MC = ATC at q*? (Lesson 8)")
+            ws.cell(row=note, column=3, value=f'=IF(ROUND(INDEX(C{first}:C{last},MATCH(F7,A{first}:A{last},0))-F6,6)=0,"Yes","No")')
+            ws.cell(row=note, column=3).font = Font(bold=True)
+
+            ch = ScatterChart()
+            ch.title = "One firm in the long run: P = lowest ATC"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "q", "cost per unit"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 20
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 40
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, name in ((2, "ATC"), (3, "MC"), (4, "long-run P")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                s.marker.symbol = "none"
+                s.smooth = col != 4
+                ch.series.append(s)
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "I4")
+
+
+# ----- Lessons 11, 13, 14 (17 Dec 2026)
+
+"""ECC2000 starter sheets for Lessons 11, 13 and 14 (same style as make_sheet.py's ecc2000_l1..l3)."""
+
+
+
+def _c_top(ws, title: str, task: list[str], extra: str, merge: str, height: int) -> None:
+    ws["A1"] = title
+    ws["A1"].font = TITLE
+    ws["A2"] = "Task (from the plan): " + "  ·  ".join(task) + (f"  ({extra})" if extra else "")
+    ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(merge)
+    ws.row_dimensions[2].height = height
+
+
+def _c_inputs(ws, inputs, row: int = 3) -> None:
+    for i, (name, val) in enumerate(inputs):
+        ws.cell(row=row + i, column=1, value=name).alignment = Alignment(horizontal="right")
+        ws.cell(row=row + i, column=2, value=val).font = Font(bold=True)
+
+
+def ecc2000_l11(wb: Workbook, task: list[str]) -> None:
+    """Tax incidence with Emerson 10.2's headphone market: Q_D = 1800 − 20P, Q_S = −1000 + 50P, tax t = 7."""
+    inputs = [("a (demand: Q = a − b·P)", 1800), ("b", 20),
+              ("c (supply: Q = c + d·P)", -1000), ("d", 50), ("t (tax per unit)", 7)]
+    # label, Check formula (B3 a, B4 b, B5 c, B6 d, B7 t)
+    rows = [
+        ("Price with no tax, P*", "=($B$3-$B$5)/($B$4+$B$6)"),
+        ("Quantity with no tax, Q*", "=$B$3-$B$4*B10"),
+        ("Buyers' price, P_b", "=($B$3-$B$5+$B$6*$B$7)/($B$4+$B$6)"),
+        ("Sellers' price, P_s = P_b − t", "=B12-$B$7"),
+        ("Quantity with the tax, Q", "=$B$3-$B$4*B12"),
+        ("Consumer surplus, CS", "=0.5*B14*($B$3/$B$4-B12)"),
+        ("Producer surplus, PS", "=0.5*B14*(B13+$B$5/$B$6)"),
+        ("Tax revenue, t·Q", "=$B$7*B14"),
+        ("Deadweight loss, DWL", "=0.5*$B$7*(B11-B14)"),
+        ("Total surplus with the tax (CS + PS + revenue)", "=B15+B16+B17"),
+        ("Buyers' share of the tax, (P_b − P*) / t", "=(B12-B10)/$B$7"),
+    ]
+    ts = [5 * i for i in range(15)]  # 0 .. 70
+    tfirst = 26
+    tlast = tfirst + len(ts) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _c_top(ws, "ECC2000 Lesson 11: who pays a tax, and what it costs", task,
+             "The plan doesn't give the curves, so this uses Emerson 10.2's headphone market.", "A2:F2", 60)
+        _c_inputs(ws, inputs)
+        header(ws, 9, ["Result", "Value"])
+        for i, (label, formula) in enumerate(rows):
+            r = 10 + i
+            ws.cell(row=r, column=1, value=label)
+            cell = ws.cell(row=r, column=2)
+            if tab == "Check":
+                cell.value = formula
+                cell.font = Font(bold=True)
+                cell.number_format = "0.00" if r in (10, 12, 13, 20) else "#,##0.00"
+            else:
+                cell.fill = TODO_FILL
+        ws.column_dimensions["A"].width = 46
+        ws.column_dimensions["B"].width = 14
+        for col in "CDEFG":
+            ws.column_dimensions[col].width = 13
+
+        if tab == "Build":
+            ws["A22"] = ("Fill the yellow cells. With the tax, quantity demanded at the buyers' price must equal "
+                         "quantity supplied at the sellers' price, P_b − t. CS and PS are triangles, ½ · base · height "
+                         "(Emerson 10.4); demand hits zero at P = a/b, supply at P = −c/d.")
+            ws["A22"].alignment = Alignment(wrap_text=True, vertical="top")
+            ws.merge_cells("A22:F22")
+            ws.row_dimensions[22].height = 48
+        else:
+            ws["A22"] = "Does total surplus + DWL equal the no-tax total, ½·Q*·(a/b + c/d)?"
+            ws["B22"] = '=IF(ROUND(B19+B18-0.5*B11*($B$3/$B$4+$B$5/$B$6),6)=0,"Yes","No")'
+            ws["B22"].font = Font(bold=True)
+            ws["A24"] = "Going further: the same market at other taxes (the inputs above, with t from the table)"
+            ws["A24"].font = Font(bold=True)
+            header(ws, 25, ["t", "P_b", "P_s", "Q", "Tax revenue", "DWL"])
+            for i, t in enumerate(ts):
+                r = tfirst + i
+                ws.cell(row=r, column=1, value=t)
+                ws.cell(row=r, column=2, value=f"=($B$3-$B$5+$B$6*A{r})/($B$4+$B$6)")
+                ws.cell(row=r, column=3, value=f"=B{r}-A{r}")
+                ws.cell(row=r, column=4, value=f"=$B$3-$B$4*B{r}")
+                ws.cell(row=r, column=5, value=f"=A{r}*D{r}")
+                ws.cell(row=r, column=6, value=f"=0.5*A{r}*($B$11-D{r})")
+                for c in range(2, 7):
+                    ws.cell(row=r, column=c).number_format = "#,##0.00"
+            ch = ScatterChart()
+            ch.title = "Tax revenue and deadweight loss as the tax rises"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "tax per unit, t", "$"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 70
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=tfirst, max_row=tlast)
+            for col, name in ((5, "Tax revenue"), (6, "Deadweight loss")):
+                s = Series(Reference(ws, min_col=col, min_row=tfirst, max_row=tlast), xref, title=name)
+                s.marker.symbol = "none"
+                s.smooth = True
+                ch.series.append(s)
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "H4")
+
+
+def ecc2000_l13(wb: Workbook, task: list[str]) -> None:
+    """Monopsony: labour supply w = 10 + L, MRP = 100 − L. MLC = 10 + 2L."""
+    inputs = [("c (supply: w = c + d·L)", 10), ("d", 1), ("a (MRP = a − b·L)", 100), ("b", 1)]
+    ls = list(range(0, 61))
+    first = 9
+    last = first + len(ls) - 1
+    # label, Check formula (B3 c, B4 d, B5 a, B6 b); results sit in H/I
+    res = [
+        ("Monopsony L (MRP = MLC)", "=($B$5-$B$3)/($B$6+2*$B$4)"),
+        ("Monopsony wage (on the supply curve)", "=$B$3+$B$4*I4"),
+        ("MRP at that L", "=$B$5-$B$6*I4"),
+        ("Competitive L (MRP = supply)", "=($B$5-$B$3)/($B$6+$B$4)"),
+        ("Competitive wage", "=$B$3+$B$4*I7"),
+        ("Deadweight loss of monopsony", "=0.5*(I7-I4)*(I6-I5)"),
+    ]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _c_top(ws, "ECC2000 Lesson 13: a monopsony employer", task, "", "A2:I2", 45)
+        _c_inputs(ws, inputs)
+        header(ws, first - 1, ["L", "w = c + d·L (supply)", "wage bill w·L", "MLC (marginal labour cost)",
+                               "MRP = a − b·L"])
+        for i, L in enumerate(ls):
+            r = first + i
+            ws.cell(row=r, column=1, value=L)
+            formulas = [f"=$B$3+$B$4*A{r}", f"=B{r}*A{r}", f"=$B$3+2*$B$4*A{r}", f"=$B$5-$B$6*A{r}"]
+            for c, f in enumerate(formulas, start=2):
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f
+                else:
+                    cell.fill = TODO_FILL
+        for c, h in ((8, "Result"), (9, "Value")):
+            cell = ws.cell(row=3, column=c, value=h)
+            cell.font, cell.fill = HEAD, HEAD_FILL
+            cell.alignment = Alignment(horizontal="center")
+        for i, (label, formula) in enumerate(res):
+            r = 4 + i
+            ws.cell(row=r, column=8, value=label).alignment = Alignment(horizontal="right")
+            cell = ws.cell(row=r, column=9)
+            if tab == "Check":
+                cell.value = formula
+                cell.font = Font(bold=True)
+                cell.number_format = "0.00"
+            else:
+                cell.fill = TODO_FILL
+        for col, width in (("A", 22), ("B", 14), ("C", 13), ("D", 15), ("E", 13), ("H", 36), ("I", 11)):
+            ws.column_dimensions[col].width = width
+        ws.freeze_panes = f"A{first}"
+
+        if tab == "Build":
+            ws["H11"] = ("Fill the yellow cells. The wage bill is w·L; MLC is what one more hour adds to it "
+                         "(check it against the change in the wage bill from one row to the next). "
+                         "Then find where MRP = MLC, read the wage off the supply curve, and compare with "
+                         "where MRP meets supply.")
+            ws["H11"].alignment = Alignment(wrap_text=True, vertical="top")
+            ws.merge_cells("H11:I11")
+            ws.row_dimensions[11].height = 105
+        else:
+            ws["H11"] = "In the table, is MRP = MLC at the monopsony L?"
+            ws["I11"] = (f'=IF(ROUND(VLOOKUP(I4,A{first}:E{last},5,FALSE)'
+                         f'-VLOOKUP(I4,A{first}:E{last},4,FALSE),6)=0,"Yes","No")')
+            ws["H12"] = "Does the wage bill grow by about MLC per hour there?"
+            ws["I12"] = (f'=IF(ABS((VLOOKUP(I4+1,A{first}:C{last},3,FALSE)-VLOOKUP(I4-1,A{first}:C{last},3,FALSE))/2'
+                         f'-VLOOKUP(I4,A{first}:D{last},4,FALSE))<0.000001,"Yes","No")')
+            for c in ("I11", "I12"):
+                ws[c].font = Font(bold=True)
+            ch = ScatterChart()
+            ch.title = "Monopsony: MRP, labour supply and marginal labour cost"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "hours of labour, L", "$ per hour"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 60
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 130
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, name in ((2, "Labour supply (wage)"), (4, "Marginal labour cost"), (5, "MRP")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                s.marker.symbol = "none"
+                ch.series.append(s)
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "K3")
+
+
+def ecc2000_l14(wb: Workbook, task: list[str]) -> None:
+    """Contract curve, U_A = x^0.3 y^0.7 (Lesson 2), U_B = x^0.5 y^0.5 (Lesson 1), 10 of each good in total."""
+    inputs = [("a (A's power on x)", 0.3), ("b (B's power on x)", 0.5),
+              ("total x in the economy", 10), ("total y in the economy", 10)]
+    xs = [0.5 * i for i in range(21)]  # 0 .. 10
+    first = 9
+    last = first + len(xs) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _c_top(ws, "ECC2000 Lesson 14: the contract curve in a 10 × 10 Edgeworth box", task,
+             "Read here as 10 of each good in total, the box's size; "
+             "the plan doesn't give the utility weights, so A has Lesson 2's U = x^0.3 · y^0.7 and B "
+             "Lesson 1's U = x^0.5 · y^0.5.", "A2:G2", 75)
+        _c_inputs(ws, inputs)
+        header(ws, first - 1, ["x_A", "y_A on the contract curve", "x_B", "y_B", "MRS_A", "MRS_B",
+                               "Equal?"])
+        for i, x in enumerate(xs):
+            r = first + i
+            ws.cell(row=r, column=1, value=x)
+            formulas = [
+                f"=$B$6*A{r}/(A{r}+($B$3*(1-$B$4))/((1-$B$3)*$B$4)*($B$5-A{r}))",
+                f"=$B$5-A{r}",
+                f"=$B$6-B{r}",
+                f'=IFERROR($B$3/(1-$B$3)*B{r}/A{r},"")',
+                f'=IFERROR($B$4/(1-$B$4)*D{r}/C{r},"")',
+                f'=IF(AND(ISNUMBER(E{r}),ISNUMBER(F{r})),IF(ROUND(E{r}-F{r},9)=0,"Yes","No"),"corner")',
+            ]
+            for c, f in enumerate(formulas, start=2):
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f
+                    if c != 7:
+                        cell.number_format = "0.000"
+                elif c != 7:
+                    cell.fill = TODO_FILL
+        for col, width in (("A", 26), ("B", 16), ("C", 9), ("D", 9), ("E", 10), ("F", 10), ("G", 9)):
+            ws.column_dimensions[col].width = width
+        ws.freeze_panes = f"A{first}"
+
+        note = last + 2
+        if tab == "Build":
+            ws.cell(row=note, column=1, value=(
+                "Fill the yellow cells. For Cobb-Douglas, MRS_A = (a/(1−a)) · y_A/x_A and MRS_B = (b/(1−b)) · y_B/x_B, "
+                "with x_B = total x − x_A and y_B = total y − y_A. Set MRS_A = MRS_B and solve for y_A, then plot "
+                "y_A against x_A (A's corner is the origin). At the two corners one MRS can't be worked out."))
+            ws.cell(row=note, column=1).alignment = Alignment(wrap_text=True, vertical="top")
+            ws.merge_cells(start_row=note, start_column=1, end_row=note, end_column=7)
+            ws.row_dimensions[note].height = 60
+        else:
+            g = note
+            ws.cell(row=g, column=1, value=("Going further: the competitive equilibrium from an endowment "
+                                            "of my own choosing (A starts with most of the x)")).font = Font(bold=True)
+            items = [
+                ("A's endowment of x", 8, None),
+                ("A's endowment of y", 2, None),
+                ("B's endowment of x", "=$B$5-B{0}", None),
+                ("B's endowment of y", "=$B$6-B{1}", None),
+                ("p_y (set to 1)", 1, None),
+                ("p_x that clears both markets", "=($B$3*B{1}+$B$4*B{3})/((1-$B$3)*B{0}+(1-$B$4)*B{2})", None),
+                ("A's wealth, p_x·x + p_y·y of the endowment", "=B{5}*B{0}+B{4}*B{1}", None),
+                ("B's wealth", "=B{5}*B{2}+B{4}*B{3}", None),
+                ("A buys x_A", "=$B$3*B{6}/B{5}", None),
+                ("A buys y_A", "=(1-$B$3)*B{6}/B{4}", None),
+                ("B buys x_B", "=$B$4*B{7}/B{5}", None),
+                ("B buys y_B", "=(1-$B$4)*B{7}/B{4}", None),
+                ("Does x add up to the total?", '=IF(ROUND(B{8}+B{10}-$B$5,9)=0,"Yes","No")', None),
+                ("Does y add up to the total?", '=IF(ROUND(B{9}+B{11}-$B$6,9)=0,"Yes","No")', None),
+                ("Is (x_A, y_A) on the contract curve?",
+                 '=IF(ROUND(B{9}-$B$6*B{8}/(B{8}+($B$3*(1-$B$4))/((1-$B$3)*$B$4)*($B$5-B{8})),9)=0,"Yes","No")',
+                 None),
+            ]
+            rows_at = [g + 1 + i for i in range(len(items))]
+            for i, (label, val, _) in enumerate(items):
+                r = rows_at[i]
+                ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+                if isinstance(val, str):
+                    val = val.format(*rows_at)
+                cell = ws.cell(row=r, column=2, value=val)
+                cell.font = Font(bold=True)
+                if i >= 5 and i <= 11:
+                    cell.number_format = "0.0000"
+
+            ch = ScatterChart()
+            ch.title = "The contract curve (A's corner at the origin)"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "x_A", "y_A"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 10
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 10
+            ch.x_axis.delete = ch.y_axis.delete = False
+            s = Series(Reference(ws, min_col=2, min_row=first, max_row=last),
+                       Reference(ws, min_col=1, min_row=first, max_row=last), title="Contract curve")
+            s.marker.symbol = "none"
+            s.smooth = True
+            ch.series.append(s)
+            for title, xr, yr in (("Endowment", rows_at[0], rows_at[1]),
+                                  ("Competitive equilibrium", rows_at[8], rows_at[9])):
+                p = Series(Reference(ws, min_col=2, min_row=yr, max_row=yr),
+                           Reference(ws, min_col=2, min_row=xr, max_row=xr), title=title)
+                p.marker.symbol = "circle"
+                p.marker.size = 8
+                p.graphicalProperties.line.noFill = True
+                ch.series.append(p)
+            ch.height, ch.width = 10, 12
+            ws.add_chart(ch, "I4")
+
+
+# ----- Lessons 16-19 (17 Dec 2026)
+
+def _d_top(ws, title: str, task: list[str], extra: str = "", merge: str = "A2:H2", height: int = 48) -> None:
+    """Title in A1 and the plan's task text in A2 (same layout as ecc2000_l1..l3)."""
+    ws["A1"] = title
+    ws["A1"].font = TITLE
+    ws["A2"] = "Task (from the plan): " + "  ·  ".join(t.replace("*", "") for t in task) + extra
+    ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(merge)
+    ws.row_dimensions[2].height = height
+
+
+def _d_inputs(ws, rows: list[tuple[str, float]], start: int = 3, col: int = 1) -> None:
+    for i, (name, val) in enumerate(rows):
+        ws.cell(row=start + i, column=col, value=name).alignment = Alignment(horizontal="right")
+        ws.cell(row=start + i, column=col + 1, value=val).font = Font(bold=True)
+
+
+def _d_fill(cell, tab: str, formula: str, bold: bool = False, fmt: str | None = None) -> None:
+    """Check tab: the formula. Build tab: an empty yellow cell to fill."""
+    if tab == "Check":
+        cell.value = formula
+        if bold:
+            cell.font = Font(bold=True)
+    else:
+        cell.fill = TODO_FILL
+    if fmt:
+        cell.number_format = fmt
+
+
+# --------------------------------------------------------------------------- Lesson 16
+
+def ecc2000_l16(wb: Workbook, task: list[str]) -> None:
+    """Monopoly with P = 100 - Q, MC = 20: TR, MR, profit, CS by Q; best Q; DWL vs competition (Q = 80)."""
+    qs = list(range(0, 101))
+    first = 10
+    last = first + len(qs) - 1
+    # B3 = a (intercept), B4 = b (slope), B5 = MC, B6 = competitive Q
+    inputs = [("a (P = a − b·Q)", 100), ("b", 1), ("MC", 20), ("Competitive Q (P = MC)", 80)]
+
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2000 Lesson 16: monopoly with P = 100 − Q and MC = 20", task, merge="A2:G2")
+        _d_inputs(ws, inputs)
+        header(ws, first - 1, ["Q", "P = a − b·Q", "TR = P·Q", "MR = a − 2b·Q", "Profit = TR − MC·Q",
+                               "CS = ½·Q·(a − P)", "Total surplus = CS + profit"])
+        for i, q in enumerate(qs):
+            r = first + i
+            ws.cell(row=r, column=1, value=q)
+            formulas = [f"=$B$3-$B$4*A{r}", f"=B{r}*A{r}", f"=$B$3-2*$B$4*A{r}",
+                        f"=C{r}-$B$5*A{r}", f"=0.5*A{r}*($B$3-B{r})", f"=F{r}+E{r}"]
+            for c, f in enumerate(formulas, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f)
+
+        rows = [
+            ("Best profit (MAX)", f"=MAX(E{first}:E{last})"),
+            ("Profit-maximising Q (INDEX/MATCH)", f"=INDEX(A{first}:A{last},MATCH(J3,E{first}:E{last},0))"),
+            ("Monopoly price P_m", "=$B$3-$B$4*J4"),
+            ("MR at that Q (should equal MC)", "=$B$3-2*$B$4*J4"),
+            ("Total surplus at Q_m", f"=INDEX(G{first}:G{last},MATCH(J4,A{first}:A{last},0))"),
+            ("Total surplus at competition (Q = 80)", f"=INDEX(G{first}:G{last},MATCH(B6,A{first}:A{last},0))"),
+            ("DWL = TS(competition) − TS(monopoly)", "=J8-J7"),
+            ("DWL as a triangle: ½·(Q_c − Q_m)·(P_m − MC)", "=0.5*(B6-J4)*(J5-B5)"),
+            ("Lerner index (P_m − MC)/P_m", "=(J5-B5)/J5"),
+            ("Elasticity at Q_m: (dQ/dP)·(P/Q) = −(1/b)·P/Q", "=-(1/$B$4)*J5/J4"),
+            ("−1/ε (should equal the Lerner index)", "=-1/J12"),
+            ("Do the DWLs agree, and Lerner = −1/ε?", '=IF(AND(ROUND(J9-J10,6)=0,ROUND(J11-J13,6)=0),"Yes","No")'),
+        ]
+        for i, (label, formula) in enumerate(rows):
+            ws.cell(row=3 + i, column=9, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=3 + i, column=10), tab, formula, bold=True)
+        for r in (11, 12, 13):
+            ws.cell(row=r, column=10).number_format = "0.000"
+        for col, width in (("A", 24), ("B", 13), ("C", 11), ("D", 14), ("E", 17), ("F", 16), ("G", 18),
+                           ("H", 3), ("I", 46), ("J", 11)):
+            ws.column_dimensions[col].width = width
+        ws.freeze_panes = f"A{first}"
+
+        if tab == "Build":
+            ws["A8"] = ("Fill the yellow cells: the table from the formulas in its headers, "
+                        "then the summary on the right (use MAX and INDEX/MATCH).")
+        else:
+            ch = ScatterChart()
+            ch.title = "Demand, MR and MC"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "Q", "price / revenue per unit"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 100
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 100
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, name in ((2, "Demand P"), (4, "MR")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                s.marker.symbol = "none"
+                ch.series.append(s)
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "L3")
+
+            ch2 = ScatterChart()
+            ch2.title = "Profit by Q"
+            ch2.style = 13
+            ch2.x_axis.title, ch2.y_axis.title = "Q", "profit"
+            ch2.x_axis.scaling.min, ch2.x_axis.scaling.max = 0, 100
+            ch2.x_axis.delete = ch2.y_axis.delete = False
+            s = Series(Reference(ws, min_col=5, min_row=first, max_row=last), xref, title="Profit")
+            s.marker.symbol = "none"
+            ch2.series.append(s)
+            ch2.legend = None
+            ch2.height, ch2.width = 9, 16
+            ws.add_chart(ch2, "L22")
+
+
+# --------------------------------------------------------------------------- Lesson 17
+
+def ecc2000_l17(wb: Workbook, task: list[str]) -> None:
+    """Third-degree price discrimination with Emerson 16.3's book demands (UK Q = 75 - p, US Q = 110 - 2p, MC = 5)."""
+    # B3 a_UK, B4 b_UK, B5 a_US, B6 b_US, B7 MC   (demand Q = a - b·p)
+    inputs = [("UK demand: a (Q = a − b·p)", 75), ("UK demand: b", 1),
+              ("US demand: a", 110), ("US demand: b", 2), ("MC (both markets)", 5)]
+    grid = [5 + i / 3 for i in range(0, 211)]          # uniform prices 5 .. 75 in steps of 1/3
+    gfirst = 31
+    glast = gfirst + len(grid) - 1
+
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2000 Lesson 17: third-degree price discrimination vs a single price", task,
+             extra=("  (The plan doesn't give the two demands, so this uses Emerson 16.3's book example: "
+                    "UK Q = 75 − p, US Q = 110 − 2p, MC = 5, quantities in thousands.)"),
+             merge="A2:H2", height=75)
+        _d_inputs(ws, inputs)
+
+        # Discrimination: each market on its own, MR = MC
+        header(ws, 9, ["Discrimination (MR₁ = MR₂ = MC)", "Q = (a − b·MC)/2", "p = (a − Q)/b",
+                       "MR = (a − 2Q)/b", "Profit = (p − MC)·Q", "CS = Q²/(2b)"])
+        for r, a, b, name in ((10, "$B$3", "$B$4", "UK"), (11, "$B$5", "$B$6", "US")):
+            ws.cell(row=r, column=1, value=name)
+            fs = [f"=({a}-{b}*$B$7)/2", f"=({a}-B{r})/{b}", f"=({a}-2*B{r})/{b}",
+                  f"=(C{r}-$B$7)*B{r}", f"=B{r}^2/(2*{b})"]
+            for c, f in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f)
+        ws.cell(row=12, column=1, value="Total")
+        for c, f in ((2, "=B10+B11"), (5, "=E10+E11"), (6, "=F10+F11")):
+            _d_fill(ws.cell(row=12, column=c), tab, f, bold=True)
+
+        # One uniform price: add the demands (both markets buy while p < 55)
+        uni = [
+            ("Summed demand: Q = A − B·p, A =", "=$B$3+$B$5"),
+            ("B =", "=$B$4+$B$6"),
+            ("Q = (A − B·MC)/2  (MR = MC on summed demand)", "=(B15-B16*$B$7)/2"),
+            ("p = (A − Q)/B", "=(B15-B17)/B16"),
+            ("Both markets buy? (p below each a/b)", '=IF(AND(B18<$B$3/$B$4,B18<$B$5/$B$6),"Yes","No")'),
+            ("UK quantity at p", "=$B$3-$B$4*B18"),
+            ("US quantity at p", "=$B$5-$B$6*B18"),
+            ("Profit = (p − MC)·Q", "=(B18-$B$7)*B17"),
+            ("CS = UK Q²/(2b) + US Q²/(2b)", "=B20^2/(2*$B$4)+B21^2/(2*$B$6)"),
+        ]
+        for i, (label, f) in enumerate(uni):
+            ws.cell(row=15 + i, column=1, value=label)
+            _d_fill(ws.cell(row=15 + i, column=2), tab, f, bold=True)
+
+        # Comparison
+        header(ws, 14, ["Single uniform price", "value", "", "Compare", "Discrimination", "Uniform price"])
+        comp = [("Total Q", "=B12", "=B17"), ("Profit", "=E12", "=B22"), ("Consumer surplus", "=F12", "=B23"),
+                ("Total surplus", "=E16+E17", "=F16+F17")]
+        for i, (label, fd, fu) in enumerate(comp):
+            r = 15 + i
+            ws.cell(row=r, column=4, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=r, column=5), tab, fd, bold=True)
+            _d_fill(ws.cell(row=r, column=6), tab, fu, bold=True)
+        ws.cell(row=19, column=4, value="Gain to the firm from discriminating").alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=19, column=5), tab, "=E16-F16", bold=True)
+        ws.cell(row=20, column=4, value="Change in total surplus").alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=20, column=5), tab, "=E18-F18", bold=True)
+
+        # Grid check of the uniform price (handles the kink at p = 55)
+        header(ws, gfirst - 1, ["Uniform price p", "UK Q = MAX(0, a − b·p)", "US Q", "Profit"])
+        ws.cell(row=gfirst - 3, column=1,
+                value="Check the uniform price on a grid (steps of 1/3), so the kink where the US stops buying is covered:")
+        ws.cell(row=gfirst - 2, column=4, value="Best p on the grid:").alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=gfirst - 2, column=5), tab,
+              f"=INDEX(A{gfirst}:A{glast},MATCH(MAX(D{gfirst}:D{glast}),D{gfirst}:D{glast},0))", bold=True)
+        ws.cell(row=gfirst - 2, column=6, value="Same as above?")
+        if tab == "Check":
+            ws.cell(row=gfirst - 2, column=7, value=f'=IF(ROUND(E{gfirst - 2}-B18,6)=0,"Yes","No")').font = Font(bold=True)
+        else:
+            ws.cell(row=gfirst - 2, column=7).fill = TODO_FILL
+        for i, p in enumerate(grid):
+            r = gfirst + i
+            ws.cell(row=r, column=1, value=p).number_format = "0.00"
+            fs = [f"=MAX(0,$B$3-$B$4*A{r})", f"=MAX(0,$B$5-$B$6*A{r})", f"=(A{r}-$B$7)*(B{r}+C{r})"]
+            for c, f in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt="0.00")
+
+        for row in ws.iter_rows(min_row=10, max_row=29, min_col=2, max_col=6):
+            for cell in row:
+                cell.number_format = "0.00"
+        for col, width in (("A", 46), ("B", 18), ("C", 14), ("D", 36), ("E", 18), ("F", 16), ("G", 8)):
+            ws.column_dimensions[col].width = width
+
+        if tab == "Build":
+            ws["A8"] = ("Fill the yellow cells. Inverse demand p = (a − Q)/b, so MR = (a − 2Q)/b; "
+                        "set it equal to MC in each market, then for the summed demand.")
+        else:
+            ch = ScatterChart()
+            ch.title = "Profit from one uniform price"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "uniform price p", "profit"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 5, 75
+            ch.x_axis.delete = ch.y_axis.delete = False
+            s = Series(Reference(ws, min_col=4, min_row=gfirst, max_row=glast),
+                       Reference(ws, min_col=1, min_row=gfirst, max_row=glast), title="Profit")
+            s.marker.symbol = "none"
+            ch.series.append(s)
+            ch.legend = None
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "I4")
+
+
+# --------------------------------------------------------------------------- Lesson 18
+
+# My own games (not the Practice's prisoner's dilemma / coordination / matching pennies):
+# name, row strategies, column strategies, row payoffs, column payoffs
+_d_GAMES = [
+    ("Game A (2 × 2): price war. Row has a dominant strategy", ("Cut price", "Keep price"), ("Expand", "Hold"),
+     ((3, 5), (2, 4)), ((1, 2), (4, 3))),
+    ("Game B (3 × 3): two Nash cells", ("Up", "Middle", "Down"), ("Left", "Centre", "Right"),
+     ((5, 1, 0), (2, 3, 2), (1, 2, 4)), ((4, 2, 1), (1, 0, 2), (0, 1, 3))),
+    ("Game C (3 × 3): rock, paper, scissors (win 1, lose −1, tie 0)", ("Rock", "Paper", "Scissors"),
+     ("Rock", "Paper", "Scissors"),
+     ((0, -1, 1), (1, 0, -1), (-1, 1, 0)), ((0, 1, -1), (-1, 0, 1), (1, -1, 0))),
+]
+_d_GRIM = (8, 6, 2)   # my own T, R, P
+
+
+def ecc2000_l18(wb: Workbook, task: list[str]) -> None:
+    """Three payoff matrices (my own numbers) with IF flags for best responses and Nash cells, plus grim trigger."""
+    from openpyxl.utils import get_column_letter as L
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2000 Lesson 18: best responses and Nash equilibria in a payoff matrix", task,
+             extra=("  (The games and numbers here are my own, not the Practice's games, so the sheet teaches the "
+                    "method without giving those answers.)"),
+             merge="A2:P2", height=48)
+        r0 = 4
+        for name, rows, cols, rp, cp in _d_GAMES:
+            n, m = len(rows), len(cols)
+            ws.cell(row=r0, column=1, value=name).font = Font(bold=True)
+            # column blocks: row payoffs, column payoffs, Row BR?, Column BR?, Nash?
+            blocks = [2 + k * m for k in range(5)]
+            titles = ["Row's payoff", "Column's payoff", "Row BR?", "Column BR?", "Nash?"]
+            heads = ["Row ↓ / Column →"] + [f"{t}: {c}" for t in titles for c in cols]
+            for c, h in enumerate(heads, start=1):
+                cell = ws.cell(row=r0 + 1, column=c, value=h)
+                cell.font, cell.fill = HEAD, HEAD_FILL
+                cell.alignment = Alignment(horizontal="center", wrap_text=True)
+            top, bot = r0 + 2, r0 + 1 + n
+            for i in range(n):
+                r = top + i
+                ws.cell(row=r, column=1, value=rows[i]).font = Font(bold=True)
+                for j in range(m):
+                    ws.cell(row=r, column=blocks[0] + j, value=rp[i][j])
+                    ws.cell(row=r, column=blocks[1] + j, value=cp[i][j])
+                for j in range(m):
+                    own = L(blocks[0] + j)
+                    colp = L(blocks[1] + j)
+                    c1, c2 = L(blocks[1]), L(blocks[1] + m - 1)
+                    rbr, cbr = L(blocks[2] + j), L(blocks[3] + j)
+                    # Row's best response: the highest of Row's payoffs in this column
+                    _d_fill(ws.cell(row=r, column=blocks[2] + j), tab,
+                          f'=IF({own}{r}=MAX({own}${top}:{own}${bot}),"BR","")')
+                    # Column's best response: the highest of Column's payoffs in this row
+                    _d_fill(ws.cell(row=r, column=blocks[3] + j), tab,
+                          f'=IF({colp}{r}=MAX(${c1}{r}:${c2}{r}),"BR","")')
+                    _d_fill(ws.cell(row=r, column=blocks[4] + j), tab,
+                          f'=IF(AND({rbr}{r}="BR",{cbr}{r}="BR"),"NASH","")', bold=True)
+            n1, n2 = L(blocks[4]), L(blocks[4] + m - 1)
+            ws.cell(row=bot + 1, column=blocks[4] - 1, value="Pure Nash cells:").alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=bot + 1, column=blocks[4]), tab, f'=COUNTIF({n1}{top}:{n2}{bot},"NASH")', bold=True)
+            r0 = bot + 3
+
+        # Grim trigger in a repeated prisoner's-dilemma-type game (my own numbers)
+        g = r0
+        T, R, P = _d_GRIM
+        ws.cell(row=g, column=1, value="Repeated game with grim trigger (my own numbers)").font = Font(bold=True)
+        _d_inputs(ws, [("T: payoff from defecting on a cooperator", T), ("R: both cooperate", R),
+                     ("P: both defect (the punishment)", P)], start=g + 1)
+        ws.cell(row=g + 4, column=1, value="Minimum discount factor δ* = (T − R)/(T − P)").alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=g + 4, column=2), tab, f"=(B{g + 1}-B{g + 2})/(B{g + 1}-B{g + 3})", bold=True, fmt="0.000")
+        for c, h in enumerate(["δ", "Cooperate forever: R/(1 − δ)", "Deviate: T + δ·P/(1 − δ)", "Cooperation pays?"], start=1):
+            cell = ws.cell(row=g + 6, column=c, value=h)
+            cell.font, cell.fill = HEAD, HEAD_FILL
+            cell.alignment = Alignment(horizontal="center", wrap_text=True)
+        ds = [round(0.05 * i, 2) for i in range(0, 20)]   # 0 .. 0.95
+        for i, d in enumerate(ds):
+            r = g + 7 + i
+            ws.cell(row=r, column=1, value=d)
+            _d_fill(ws.cell(row=r, column=2), tab, f"=$B${g + 2}/(1-A{r})", fmt="0.00")
+            _d_fill(ws.cell(row=r, column=3), tab, f"=$B${g + 1}+A{r}*$B${g + 3}/(1-A{r})", fmt="0.00")
+            _d_fill(ws.cell(row=r, column=4), tab, f'=IF(B{r}>=C{r},"Yes","No")')
+
+        ws.column_dimensions["A"].width = 44
+        for c in range(2, 17):
+            ws.column_dimensions[L(c)].width = 12
+        if tab == "Build":
+            ws.cell(row=3, column=1, value=(
+                "Fill the yellow cells with IF formulas: a cell is Row's best response if Row's payoff there is the MAX "
+                "of Row's payoffs in that column; Column's if it's the MAX of Column's payoffs in that row; "
+                "Nash if both. Then use the same flags on the Practice's games."))
+        else:
+            ws.cell(row=3, column=1, value="Expected: Game A one Nash cell, Game B two, Game C none.")
+
+
+# --------------------------------------------------------------------------- Lesson 19
+
+def ecc2000_l19(wb: Workbook, task: list[str]) -> None:
+    """Cournot with P = 2 - Q, MC = 1: best-response iteration to 1/3 each; N-firm Cournot prices for N = 1..20."""
+    # B3 a, B4 b, B5 c, B6 start q1, B7 start q2
+    inputs = [("a (P = a − b·Q)", 2), ("b", 1), ("MC", 1), ("Start: q₁ (the monopoly output)", 0.5),
+              ("Start: q₂", 0)]
+    first, rounds = 11, 20
+    last = first + rounds
+    nfirst = 11
+    nlast = nfirst + 19
+
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2000 Lesson 19: Cournot best responses with P = 2 − Q and MC = 1", task, merge="A2:H2")
+        _d_inputs(ws, inputs)
+        header(ws, first - 1, ["Round", "q₁ = (a − MC − b·q₂)/(2b)", "q₂ = (a − MC − b·q₁)/(2b)",
+                               "Q = q₁ + q₂", "P = a − b·Q", "Profit 1", "Profit 2"])
+        for t in range(rounds + 1):
+            r = first + t
+            ws.cell(row=r, column=1, value=t)
+            if t == 0:
+                ws.cell(row=r, column=2, value="=B6")
+                ws.cell(row=r, column=3, value="=B7")
+            else:
+                # each firm best-responds to the other's output from the round before
+                _d_fill(ws.cell(row=r, column=2), tab, f"=($B$3-$B$5-$B$4*C{r - 1})/(2*$B$4)")
+                _d_fill(ws.cell(row=r, column=3), tab, f"=($B$3-$B$5-$B$4*B{r - 1})/(2*$B$4)")
+            for c, f in ((4, f"=B{r}+C{r}"), (5, f"=$B$3-$B$4*D{r}"), (6, f"=(E{r}-$B$5)*B{r}"),
+                         (7, f"=(E{r}-$B$5)*C{r}")):
+                _d_fill(ws.cell(row=r, column=c), tab, f)
+            for c in range(2, 8):
+                ws.cell(row=r, column=c).number_format = "0.0000"
+
+        res = last + 2
+        checks = [
+            ("Formula: q* = (a − MC)/(3b)", "=($B$3-$B$5)/(3*$B$4)"),
+            ("Round 20's q₁ and q₂ both equal it (4 d.p.)?",
+             f'=IF(AND(ROUND(B{last}-B{res},4)=0,ROUND(C{last}-B{res},4)=0),"Yes","No")'),
+        ]
+        for i, (label, f) in enumerate(checks):
+            ws.cell(row=res + i, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=res + i, column=2), tab, f, bold=True, fmt="0.0000")
+
+        # N-firm Cournot (to the right of the iteration, columns I..M)
+        for i in range(20):
+            r = nfirst + i
+            ws.cell(row=r, column=9, value=i + 1)
+            fs = [f"=($B$3-$B$5)/((I{r}+1)*$B$4)", f"=I{r}*J{r}", f"=$B$3-$B$4*K{r}", f"=(L{r}-$B$5)/L{r}"]
+            for c, f in enumerate(fs, start=10):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt="0.0000")
+        # header() always starts at column A, so this header is written by hand
+        for c, h in enumerate(["N firms", "q each = (a − MC)/((N+1)b)", "Q = N·q", "P = a − b·Q",
+                               "Markup (P − MC)/P"], start=9):
+            cell = ws.cell(row=nfirst - 1, column=c, value=h)
+            cell.font, cell.fill = HEAD, HEAD_FILL
+            cell.alignment = Alignment(horizontal="center", wrap_text=True)
+        ws.cell(row=nfirst - 2, column=9, value="N-firm Cournot (symmetric):").font = Font(bold=True)
+        ws.cell(row=nlast + 1, column=11, value="McAfee 17.2's check: P = (a + N·MC)/(N + 1)").alignment = \
+            Alignment(horizontal="right")
+        if tab == "Check":
+            ws.cell(row=nlast + 2, column=11, value="All 20 prices match it?").alignment = Alignment(horizontal="right")
+            ws.cell(row=nlast + 2, column=12,
+                    value=f'=IF(SUMPRODUCT(--(ROUND(L{nfirst}:L{nlast}-($B$3+I{nfirst}:I{nlast}*$B$5)/(I{nfirst}:I{nlast}+1),6)<>0))=0,"Yes","No")'
+                    ).font = Font(bold=True)
+
+        for col, width in (("A", 40), ("B", 16), ("C", 16), ("D", 10), ("E", 10), ("F", 10), ("G", 10),
+                           ("H", 3), ("I", 9), ("J", 16), ("K", 10), ("L", 10), ("M", 12)):
+            ws.column_dimensions[col].width = width
+
+        if tab == "Build":
+            ws["A9"] = ("Fill the yellow cells: each round, each firm best-responds to the other's q from the round "
+                        "before (the best response is from MR = MC). Then the N-firm table.")
+        else:
+            ch = ScatterChart()
+            ch.title = "Best-response iteration"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "round", "quantity"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, name in ((2, "q₁"), (3, "q₂")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                ch.series.append(s)
+            ch.height, ch.width = 8, 14
+            ws.add_chart(ch, "O3")
+
+            ch2 = ScatterChart()
+            ch2.title = "Cournot price falls towards MC as N grows"
+            ch2.style = 13
+            ch2.x_axis.title, ch2.y_axis.title = "N firms", "P"
+            ch2.y_axis.scaling.min, ch2.y_axis.scaling.max = 1, 1.5
+            ch2.x_axis.delete = ch2.y_axis.delete = False
+            s = Series(Reference(ws, min_col=12, min_row=nfirst, max_row=nlast),
+                       Reference(ws, min_col=9, min_row=nfirst, max_row=nlast), title="P")
+            ch2.series.append(s)
+            ch2.legend = None
+            ch2.height, ch2.width = 8, 14
+            ws.add_chart(ch2, "O20")
+
+
+# ----- Lessons 21-22 (17 Dec 2026)
+
+def ecc2000_l21(wb: Workbook, task: list[str]) -> None:
+    """Lottery (my own pick): W = 400, lose L = 300 with probability 0.25. sqrt W and ln W:
+    E[W], E[U], CE, risk premium, fair premium, the most she'd pay, E[U] fully insured."""
+    inputs = [("Wealth if nothing goes wrong, W", 400), ("Loss if it goes wrong, L", 300),
+              ("Probability of the loss, π", 0.25)]
+    states = [("No loss", "=1-$B$5", "=$B$3", "=$C9-$B$17"),
+              ("Loss", "=$B$5", "=$B$3-$B$4", "=$C10+$B$4-$B$17")]
+    results = [  # label, formula for the sqrt column (B), formula for the ln column (C)
+        ("Expected wealth E[W]", "=SUMPRODUCT($B$9:$B$10,$C$9:$C$10)", "=SUMPRODUCT($B$9:$B$10,$C$9:$C$10)"),
+        ("Expected utility E[U], no insurance", "=SUMPRODUCT($B$9:$B$10,D9:D10)", "=SUMPRODUCT($B$9:$B$10,E9:E10)"),
+        ("Certainty equivalent CE: U(CE) = E[U]", "=B14^2", "=EXP(C14)"),
+        ("Risk premium = E[W] − CE", "=B13-B15", "=C13-C15"),
+        ("Fair premium = π·L (the expected loss)", "=$B$5*$B$4", "=$B$5*$B$4"),
+        ("Most they'd pay for full cover = W − CE", "=$B$3-B15", "=$B$3-C15"),
+        ("Is that the fair premium + the risk premium?", '=IF(ROUND(B18-(B17+B16),6)=0,"Yes","No")',
+         '=IF(ROUND(C18-(C17+C16),6)=0,"Yes","No")'),
+        ("E[U] if fully insured at the fair premium", "=SUMPRODUCT($B$9:$B$10,G9:G10)",
+         "=SUMPRODUCT($B$9:$B$10,H9:H10)"),
+        ("Buy the fair insurance?", '=IF(B20>B14,"Yes","No")', '=IF(C20>C14,"Yes","No")'),
+    ]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        ws["A1"] = "ECC2000 Lesson 21: a lottery evaluator with insurance, for U = √W and U = ln W"
+        ws["A1"].font = TITLE
+        ws["A2"] = ("Task (from the plan): " + "  ·  ".join(task)
+                    + "  (The plan doesn't name a lottery, so this is my own pick: $400, or $100 after a loss "
+                      "of $300 that happens with probability 0.25.)")
+        ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("A2:H2")
+        ws.row_dimensions[2].height = 75
+        for i, (name, val) in enumerate(inputs):
+            ws.cell(row=3 + i, column=1, value=name).alignment = Alignment(horizontal="right")
+            ws.cell(row=3 + i, column=2, value=val).font = Font(bold=True)
+
+        header(ws, 8, ["State", "Probability", "Wealth, no insurance", "√W", "ln W",
+                       "Wealth, fully insured at the fair premium", "√W insured", "ln W insured"])
+        for i, (label, prob, wealth, insured) in enumerate(states):
+            r = 9 + i
+            ws.cell(row=r, column=1, value=label)
+            ws.cell(row=r, column=2, value=prob)
+            ws.cell(row=r, column=3, value=wealth)
+            formulas = {4: f"=SQRT(C{r})", 5: f"=LN(C{r})", 6: insured, 7: f"=SQRT(F{r})", 8: f"=LN(F{r})"}
+            for c, f in formulas.items():
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f
+                else:
+                    cell.fill = TODO_FILL
+        header(ws, 12, ["", "U = √W", "U = ln W"])
+        for i, (label, fb, fc) in enumerate(results):
+            r = 13 + i
+            ws.cell(row=r, column=1, value=label)
+            for c, f in ((2, fb), (3, fc)):
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f
+                    cell.font = Font(bold=True)
+                else:
+                    cell.fill = TODO_FILL
+        for row in list(ws.iter_rows(min_row=9, max_row=10, min_col=4, max_col=8)) + \
+                list(ws.iter_rows(min_row=13, max_row=20, min_col=2, max_col=3)):
+            for cell in row:
+                cell.number_format = "0.00"
+        for r in (14, 20):
+            for c in (2, 3):
+                ws.cell(row=r, column=c).number_format = "0.0000"
+        for col, width in (("A", 44), ("B", 13), ("C", 13), ("D", 10), ("E", 10), ("F", 16), ("G", 11), ("H", 11)):
+            ws.column_dimensions[col].width = width
+
+        if tab == "Build":
+            ws["A23"] = ("Fill the yellow cells. CE undoes the utility: for √W it's E[U]², for ln W it's EXP(E[U]). "
+                         "Fully insured at the fair premium you pay π·L in both states and the loss is paid back, "
+                         "so the insured wealth is the same in both rows (F9 and F10 use the fair premium in B17).")
+            ws["A23"].alignment = Alignment(wrap_text=True, vertical="top")
+            ws.merge_cells("A23:H23")
+            ws.row_dimensions[23].height = 45
+        else:
+            ws["J8"], ws["K8"] = "W", "√W (for the chart)"
+            for c in (10, 11):
+                ws.cell(row=8, column=c).font = Font(bold=True)
+            for i, w in enumerate(range(0, 420, 20)):
+                ws.cell(row=9 + i, column=10, value=w)
+                ws.cell(row=9 + i, column=11, value=f"=SQRT(J{9 + i})").number_format = "0.00"
+            last = 9 + len(range(0, 420, 20)) - 1
+            ch = ScatterChart()
+            ch.title = "U = √W is concave: the gamble's line lies below the curve"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "wealth W", "utility"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 400
+            ch.x_axis.delete = ch.y_axis.delete = False
+            curve = Series(Reference(ws, min_col=11, min_row=9, max_row=last),
+                           Reference(ws, min_col=10, min_row=9, max_row=last), title="U = √W")
+            curve.marker.symbol = "none"
+            curve.smooth = True
+            chord = Series(Reference(ws, min_col=4, min_row=9, max_row=10),
+                           Reference(ws, min_col=3, min_row=9, max_row=10), title="the gamble (a straight line)")
+            chord.marker.symbol = "circle"
+            ch.series.extend([curve, chord])
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "M4")
+
+
+def ecc2000_l22(wb: Workbook, task: list[str]) -> None:
+    """Negative externality: MB = 100 − Q, PMC = 20 + Q, constant MD = 20, tax t = 20.
+    Market Q 40, optimum Q* 30, DWL 100; a tax of 20 gives Q = 30."""
+    inputs = [("Demand (MB): P = a − b·Q,  a", 100), ("b", 1), ("Private MC: PMC = c + d·Q,  c", 20),
+              ("d", 1), ("Marginal damage MD (constant)", 20), ("Tax per unit t (set = MD)", 20)]
+    qs = list(range(0, 62, 2))
+    first, last = 11, 11 + len(qs) - 1
+    results = [
+        ("Market Q (MB = PMC)", "=(B3-B5)/(B4+B6)"),
+        ("Market price", "=B3-B4*H3"),
+        ("Social optimum Q* (MB = SMC)", "=(B3-B5-B7)/(B4+B6)"),
+        ("Price at Q*", "=B3-B4*H5"),
+        ("Deadweight loss = ½·(Q − Q*)·MD", "=0.5*(H3-H5)*B7"),
+        ("Q with the tax (MB = PMC + t)", "=(B3-B5-B8)/(B4+B6)"),
+        ("Buyers pay", "=B3-B4*H8"),
+        ("Sellers keep (price − t)", "=H9-B8"),
+        ("Tax revenue = t·Q", "=B8*H8"),
+        ("Deadweight loss left with the tax", "=0.5*ABS(H8-H5)*B7"),
+        ("Does the tax restore Q*?", '=IF(ROUND(H8-H5,6)=0,"Yes","No")'),
+    ]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        ws["A1"] = "ECC2000 Lesson 22: a negative externality, the deadweight loss and a Pigouvian tax"
+        ws["A1"].font = TITLE
+        ws["A2"] = ("Task (from the plan): " + "  ·  ".join(task)
+                    + "  (The plan doesn't give the curves, so these are simple picks: MB = 100 − Q, "
+                      "PMC = 20 + Q and a constant marginal damage of 20, like the steel example in Lecture 24.)")
+        ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("A2:H2")
+        ws.row_dimensions[2].height = 75
+        for i, (name, val) in enumerate(inputs):
+            ws.cell(row=3 + i, column=1, value=name).alignment = Alignment(horizontal="right")
+            ws.cell(row=3 + i, column=2, value=val).font = Font(bold=True)
+        header(ws, 10, ["Q", "MB = a − b·Q", "PMC = c + d·Q", "SMC = PMC + MD", "PMC + t"])
+        for i, q in enumerate(qs):
+            r = first + i
+            ws.cell(row=r, column=1, value=q)
+            formulas = [f"=$B$3-$B$4*A{r}", f"=$B$5+$B$6*A{r}", f"=C{r}+$B$7", f"=C{r}+$B$8"]
+            for c, f in enumerate(formulas, start=2):
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f
+                else:
+                    cell.fill = TODO_FILL
+        for i, (label, f) in enumerate(results):
+            r = 3 + i
+            ws.cell(row=r, column=7, value=label).alignment = Alignment(horizontal="right")
+            cell = ws.cell(row=r, column=8)
+            if tab == "Check":
+                cell.value = f
+                cell.font = Font(bold=True)
+            else:
+                cell.fill = TODO_FILL
+            cell.number_format = "0.00"
+        for col, width in (("A", 32), ("B", 14), ("C", 14), ("D", 16), ("E", 12), ("F", 3), ("G", 34), ("H", 10)):
+            ws.column_dimensions[col].width = width
+        ws.freeze_panes = f"A{first}"
+
+        if tab == "Build":
+            ws["G15"] = ("Fill the yellow cells: the four curves for each Q, then the market and optimal "
+                         "quantities (set the curves equal and solve), the deadweight loss triangle, "
+                         "and what the tax does.")
+            ws["G15"].alignment = Alignment(wrap_text=True, vertical="top")
+            ws.merge_cells("G15:H19")
+        else:
+            ch = ScatterChart()
+            ch.title = "Market Q (MB = PMC) vs social optimum (MB = SMC)"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "Q", "$ per unit"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 60
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 110
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, title in ((2, "MB (demand)"), (3, "PMC (supply)"), (4, "SMC = PMC + MD")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=title)
+                s.marker.symbol = "none"
+                ch.series.append(s)
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "J3")
+
+
+LESSONS = {
+    ("ECC2000", 1): ecc2000_l1,
+    ("ECC2000", 2): ecc2000_l2,
+    ("ECC2000", 3): ecc2000_l3,
+    ("ECC2000", 5): ecc2000_l5,
+    ("ECC2000", 6): ecc2000_l6,
+    ("ECC2000", 7): ecc2000_l7,
+    ("ECC2000", 8): ecc2000_l8,
+    ("ECC2000", 10): ecc2000_l10,
+    ("ECC2000", 11): ecc2000_l11,
+    ("ECC2000", 13): ecc2000_l13,
+    ("ECC2000", 14): ecc2000_l14,
+    ("ECC2000", 16): ecc2000_l16,
+    ("ECC2000", 17): ecc2000_l17,
+    ("ECC2000", 18): ecc2000_l18,
+    ("ECC2000", 19): ecc2000_l19,
+    ("ECC2000", 21): ecc2000_l21,
+    ("ECC2000", 22): ecc2000_l22,
+}
 
 
 def main(argv: list[str]) -> int:
