@@ -8,7 +8,7 @@
   <script src="i18n.js"></script>
   <script src="settings.js"></script>
   <script src="motion.js"></script>
-  <script src="topbar.js" defer></script>
+  <script src="topbar.js?v=20261217a" defer></script>
   <title>Parth | Home</title>
   <meta name="description" content="Parth's personal home page - projects, gaming, self-hosted services and more.">
   <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="settings.css">
   <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="home-diagram.css">
+  <link rel="stylesheet" href="home-diagram.css?v=20261217a">
 </head>
 
 <body>
@@ -51,51 +51,57 @@
   </header>
 
   <main class="hd">
-    <!-- The page's heading, for screen readers and search engines: the map shows it as the centre node. -->
-    <h1 class="topbar-sr-only" translate="no">Parth's Palace</h1>
+    <section class="hd-intro" aria-labelledby="hd-title">
+      <h1 id="hd-title" translate="no">Parth's Palace</h1>
+      <p>Projects, games and experiments by Parth Shrivastava.</p>
+      <div class="hd-shortcuts">
+        <a href="projects.html">View projects</a>
+        <a href="profile.html">About &amp; résumé</a>
+      </div>
+    </section>
     <!-- The Palace map: a centre node with Melbourne's clock and weather, wired to the rest of the site.
          Built by home-diagram.js (data: the service-status gist's weather.json and status.json, data/car-events.json). -->
     <div class="hd-stage" role="region" aria-label="The Palace map">
       <svg class="hd-wires" aria-hidden="true"></svg>
 
-      <button type="button" class="hd-node hd-node--hub" data-node="melbourne" aria-haspopup="dialog" aria-controls="hd-panel">
+      <button type="button" class="hd-node hd-node--hub" data-node="melbourne" aria-expanded="false" aria-controls="hd-panel">
         <span class="hd-icon" aria-hidden="true">PS</span>
         <span class="hd-title" translate="no">Parth's Palace</span>
         <span class="hd-clock" data-clock="seconds"></span>
         <span class="hd-weather-line"><span translate="no">Melbourne</span> · <span data-weather>…</span></span>
       </button>
 
-      <button type="button" class="hd-node" data-node="cars" style="--hd-colour:#f76b15" aria-haspopup="dialog" aria-controls="hd-panel">
+      <button type="button" class="hd-node" data-node="cars" style="--hd-colour:#f76b15" aria-expanded="false" aria-controls="hd-panel">
         <span class="hd-icon" aria-hidden="true">🏎️</span>
         <span class="hd-title">Car Shows</span>
         <span class="hd-sub">See what's coming up</span>
       </button>
 
-      <button type="button" class="hd-node" data-node="scanviewer" style="--hd-colour:#0090ff" aria-haspopup="dialog" aria-controls="hd-panel">
+      <button type="button" class="hd-node" data-node="scanviewer" style="--hd-colour:#0090ff" aria-expanded="false" aria-controls="hd-panel">
         <span class="hd-icon" aria-hidden="true">🧊</span>
         <span class="hd-title">3D Scan Viewer</span>
         <span class="hd-sub">Open an STL or 3D scan</span>
       </button>
 
-      <button type="button" class="hd-node" data-node="avatarlab" style="--hd-colour:#8e4ec6" aria-haspopup="dialog" aria-controls="hd-panel">
+      <button type="button" class="hd-node" data-node="avatarlab" style="--hd-colour:#8e4ec6" aria-expanded="false" aria-controls="hd-panel">
         <span class="hd-icon" aria-hidden="true">🕺</span>
         <span class="hd-title">Avatar Lab</span>
         <span class="hd-sub">Make a rigged avatar move</span>
       </button>
 
-      <button type="button" class="hd-node" data-node="ledmatrix" style="--hd-colour:#30a46c" aria-haspopup="dialog" aria-controls="hd-panel">
+      <button type="button" class="hd-node" data-node="ledmatrix" style="--hd-colour:#30a46c" aria-expanded="false" aria-controls="hd-panel">
         <span class="hd-icon" aria-hidden="true">🟩</span>
         <span class="hd-title">LED Matrix Painter</span>
         <span class="hd-sub">Draw on an Arduino's LED grid</span>
       </button>
 
-      <button type="button" class="hd-node" data-node="vibe" style="--hd-colour:#d6409f" aria-haspopup="dialog" aria-controls="hd-panel">
+      <button type="button" class="hd-node" data-node="vibe" style="--hd-colour:#d6409f" aria-expanded="false" aria-controls="hd-panel">
         <span class="hd-icon" aria-hidden="true">🧪</span>
         <span class="hd-title">Vibe Testing Zone</span>
         <span class="hd-sub">Quick experiments</span>
       </button>
 
-      <button type="button" class="hd-node" data-node="about" style="--hd-colour:#ffb224" aria-haspopup="dialog" aria-controls="hd-panel">
+      <button type="button" class="hd-node" data-node="about" style="--hd-colour:#ffb224" aria-expanded="false" aria-controls="hd-panel">
         <span class="hd-icon" aria-hidden="true">👋</span>
         <span class="hd-title">About me</span>
         <span class="hd-sub">Who I am and how to reach me</span>
@@ -103,14 +109,14 @@
 
       <p class="hd-hint">Click a node to open it. On a computer you can drag them around.</p>
 
-      <aside class="hd-panel" id="hd-panel" role="dialog" aria-label="Details" aria-hidden="true">
+      <section class="hd-panel" id="hd-panel" aria-labelledby="hd-panel-title" hidden>
         <div class="hd-panel-head">
           <span class="hd-icon hd-panel-icon" aria-hidden="true"></span>
-          <h2></h2>
+          <h2 id="hd-panel-title"></h2>
           <button type="button" class="hd-close" aria-label="Close">×</button>
         </div>
         <div class="hd-panel-body"></div>
-      </aside>
+      </section>
     </div>
 
     <!-- What's new: this site's visitor-facing commits (read from GitHub) plus every project's visitors lines
@@ -132,7 +138,7 @@
   <footer></footer>
 
   <!-- Bump ?v= when home-diagram.js changes: a cached old copy with new nodes here breaks the map. -->
-  <script src="home-diagram.js?v=20261209c"></script>
+  <script src="home-diagram.js?v=20261217a"></script>
 </body>
 
 </html>

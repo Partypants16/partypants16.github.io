@@ -55,6 +55,28 @@
 :root[data-skin="ravenclaw"] .hd { --hd-dot: rgba(232, 195, 158, 0.08); --hd-wire: #34496f; }
 :root[data-skin="empire"] .hd { --hd-dot: rgba(156, 200, 255, 0.08); --hd-wire: #2f3846; }
 
+.hd-intro {
+  grid-column: 1 / -1;
+  padding: 22px clamp(16px, 4vw, 48px);
+  color: var(--hd-text);
+}
+
+/* The intro and the detail panel are <section>s inside <main>: undo style.css's old
+   "main section" card (padding, margin, 95% width, shadow) and its "section p" padding. */
+.hd-intro { max-width: none; margin: 0; box-shadow: none; }
+.hd-intro h1 { margin: 0 0 6px; }
+.hd-intro p { margin: 0 0 12px; padding: 0; }
+.hd-shortcuts { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.hd-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .hd-stage {
   position: relative;
   width: 100%;
@@ -243,13 +265,18 @@
   border: 1px solid var(--hd-node-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
-  transform: translateX(calc(100% + 24px));
-  visibility: hidden;  /* closed: out of view and out of the Tab order */
-  transition: transform .28s ease, visibility 0s .28s;
   z-index: 5;
+  padding: 0;       /* a <section>: undo style.css's "main section" card */
+  margin: 0;
+  max-width: none;
 }
 
-.hd-panel.is-open { transform: none; visibility: visible; transition: transform .28s ease; }
+.hd-panel[hidden] { display: none; }
+.hd-close, .hd-node, .hd-panel a, .hd-shortcuts a { scroll-margin-block-start: 96px; }
+.hd-close:focus-visible, .hd-panel a:focus-visible, .hd-shortcuts a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
 
 .hd-panel-head {
   display: flex;
@@ -281,7 +308,7 @@
   overflow-y: auto;
 }
 
-.hd-panel-body p { margin: 0 0 12px; color: var(--hd-muted); line-height: 1.5; }
+.hd-panel-body p { margin: 0 0 12px; padding: 0; font-size: inherit; color: var(--hd-muted); line-height: 1.5; }
 
 .hd-big-clock {
   font-variant-numeric: tabular-nums;
@@ -357,7 +384,7 @@
   .hd-wire--flow { animation: none; }
 }
 
-/* ---------- Phones: a vertical flow, wire down the left, panel as a bottom sheet ---------- */
+/* ---------- Phones: a vertical flow with details below the map ---------- */
 @media (max-width: 760px) {
   .hd-stage {
     height: auto;
@@ -399,15 +426,12 @@
   .hd-hint { position: static; transform: none; text-align: center; white-space: normal; margin-top: 4px; }
 
   .hd-panel {
-    position: fixed;
-    top: auto;
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
-    width: auto;
-    max-height: 78svh;
-    transform: translateY(calc(100% + 16px));
-    z-index: 900;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -518,7 +542,7 @@ a.hd-news-text:hover .hd-news-label { border-color: var(--hd-wire-live); }
     grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 400px);
   }
 
-  /* the closed detail panel waits just past the map's right edge: keep it off the column */
+  /* Keep the draggable map inside its column. */
   .hd-stage { overflow: hidden; }
 
   .hd-news {

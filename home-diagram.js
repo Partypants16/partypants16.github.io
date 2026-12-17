@@ -18,6 +18,7 @@
   const panelTitle = panel.querySelector("h2");
   const panelIcon = panel.querySelector(".hd-panel-icon");
   const panelBody = panel.querySelector(".hd-panel-body");
+  const panelClose = panel.querySelector(".hd-close");
   const hub = root.querySelector(".hd-node--hub");
   const nodes = [...root.querySelectorAll(".hd-node:not(.hd-node--hub)")];
   const motionOff = () => document.documentElement.dataset.motion === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -203,27 +204,38 @@
     panelTitle.textContent = node.querySelector(".hd-title").textContent;
     panelIcon.textContent = node.querySelector(".hd-icon").textContent;
     panelBody.replaceChildren(...PANELS[key]());
+    panel.hidden = false;
     panel.classList.add("is-open");
-    panel.setAttribute("aria-hidden", "false");
     relayout();
     highlight(node, true);
-    panel.querySelector(".hd-close").focus({ preventScroll: true });
+    panelClose.focus({ preventScroll: true });
+    panelClose.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
   }
-  function closePanel() {
+  function closePanel(restoreFocus = true) {
     if (!panel.classList.contains("is-open")) return;
     panel.classList.remove("is-open");
-    panel.setAttribute("aria-hidden", "true");
+    panel.hidden = true;
     relayout();
     if (openNode) {
       openNode.setAttribute("aria-expanded", "false");
       highlight(openNode, false);
-      openNode.focus({ preventScroll: true });
+      if (restoreFocus) {
+        openNode.focus({ preventScroll: true });
+        openNode.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+      }
       openNode = null;
     }
   }
-  panel.querySelector(".hd-close").addEventListener("click", closePanel);
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
-  stage.addEventListener("click", e => { if (e.target === stage || e.target === svg) closePanel(); });
+  panelClose.addEventListener("click", () => closePanel());
+  document.addEventListener("keydown", e => {
+    if (!e.defaultPrevented && e.key === "Escape" && openNode &&
+        (panel.contains(document.activeElement) || document.activeElement === openNode)) {
+      closePanel();
+    }
+  });
+  stage.addEventListener("click", e => {
+    if (e.target === stage || e.target === svg) closePanel(panel.contains(document.activeElement));
+  });
 
   // ---------- Layout and wires ----------
   // Where each node sits, as a fraction of the stage (centre = hub). Dragging changes these.
@@ -357,7 +369,17 @@
     .finally(() => { showWeather(); refreshPanel(); });
   getJSON("data/car-events.json").then(d => { state.events = (d && d.events) || []; }, () => { state.events = null; })
     .finally(() => { showSubtitles(); refreshPanel(); });
-  function refreshPanel() { if (openNode && panel.classList.contains("is-open")) panelBody.replaceChildren(...PANELS[openNode.dataset.node]()); }
+  function refreshPanel() {
+    if (!openNode || panel.hidden) return;
+    const focused = document.activeElement;
+    const hadFocus = panelBody.contains(focused);
+    const focusedHref = hadFocus ? focused.getAttribute("href") : null;
+    panelBody.replaceChildren(...PANELS[openNode.dataset.node]());
+    if (hadFocus) {
+      const link = focusedHref && [...panelBody.querySelectorAll("a[href]")].find(a => a.getAttribute("href") === focusedHref);
+      (link || panelClose).focus({ preventScroll: true });
+    }
+  }
 
   // Text this script writes (weather line, node subtitles, an open panel) is redrawn in the new language.
   document.addEventListener("languagechange", () => { showWeather(); showSubtitles(); refreshPanel(); });

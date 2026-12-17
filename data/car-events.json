@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-15T17:00:26.330Z",
+  "generatedAt": "2026-12-16T17:00:26.624Z",
   "sources": [
     {
       "id": "trading-garage",
       "name": "Trading Garage",
       "url": "https://www.tradinggarage.com/events?state=vic",
-      "lastOk": "2026-12-15T17:00:26.330Z",
+      "lastOk": "2026-12-16T17:00:26.624Z",
       "count": 10,
       "status": "ok"
     },
@@ -13,7 +13,7 @@
       "id": "drivesome",
       "name": "Drivesome",
       "url": "https://drivesome.com/events/in/victoria",
-      "lastOk": "2026-12-15T17:00:26.330Z",
+      "lastOk": "2026-12-16T17:00:26.624Z",
       "count": 25,
       "status": "ok",
       "note": "first 25 listed (what the page publishes for search engines)"
@@ -29,44 +29,6 @@
     }
   ],
   "events": [
-    {
-      "id": "wandin-custom-bike-2026-12-16",
-      "name": "Wandin Custom Car & Bike Show",
-      "start": "2026-12-16",
-      "end": null,
-      "time": "10:00 am",
-      "venue": "Wandin East Recreation Reserve",
-      "suburb": "Wandin East",
-      "category": "Car Show",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/generated/wandin-custom-car-and-bike-show-mxhijg3l.png",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/wandin-custom-car-and-bike-show"
-        },
-        {
-          "source": "shannons",
-          "url": "https://club.shannons.com.au/club/events/wandin-custom-car-bike-show-1/"
-        }
-      ]
-    },
-    {
-      "id": "glenny-kebabs-melbourne-street-meets-2026-12-16",
-      "name": "Glenny Kebabs & Melbourne Street Meets",
-      "start": "2026-12-16",
-      "end": null,
-      "time": "8:00 pm",
-      "venue": "Glenny Kebabs",
-      "suburb": "Forest Hill",
-      "category": "Other",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/drivesome/posts/8044b259-b8f7-4da3-aed0-deb85f68e947.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/glenny-kebabs-melbournes-street-meets"
-        }
-      ]
-    },
     {
       "id": "fat-associates-chills-dinner-meet-2026-12-18",
       "name": "Fat Associates Chills & Dinner Car Meet",
@@ -149,6 +111,40 @@
         {
           "source": "drivesome",
           "url": "https://drivesome.com/events/abbis-21st-birthday-memorial-cruise"
+        }
+      ]
+    },
+    {
+      "id": "koka-dept-christmas-meet-giveback-2026-12-19",
+      "name": "KOKA Dept Christmas Car Meet Giveback",
+      "start": "2026-12-19",
+      "end": null,
+      "time": "1:00 pm",
+      "venue": "KOKA Department",
+      "suburb": "Braybrook",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmxpv51zr000hj5stse7qoz52.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/koka-dept-christmas-car-meet-giveback"
+        }
+      ]
+    },
+    {
+      "id": "korean-cars-melbourne-december-meet-2026-12-19",
+      "name": "Korean Cars Melbourne December Meet",
+      "start": "2026-12-19",
+      "end": null,
+      "time": "7:30 pm",
+      "venue": "Millers Junction",
+      "suburb": "Altona North",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmxpv5726001hj5st9dbyiyli.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/korean-cars-melbourne-december-meet"
         }
       ]
     },
@@ -238,6 +234,23 @@
       ]
     },
     {
+      "id": "kustom-kollectors-christmas-open-day-2026-12-20",
+      "name": "Kustom Kollectors Christmas Open Day Car Show",
+      "start": "2026-12-20",
+      "end": null,
+      "time": "10:00 am",
+      "venue": "Kustom Kollector",
+      "suburb": "North Geelong",
+      "category": "Car Show",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08jfj008drmwpwjvoojhq.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/kustom-kollectors-christmas-open-day-car-show"
+        }
+      ]
+    },
+    {
       "id": "coffee-yinnar-2026-12-20",
       "name": "Car & Coffee Yinnar",
       "start": "2026-12-20",
@@ -272,19 +285,19 @@
       ]
     },
     {
-      "id": "kustom-kollectors-christmas-open-day-2026-12-20",
-      "name": "Kustom Kollectors Christmas Open Day Car Show",
+      "id": "broadford-cars-coffee-2026-12-20",
+      "name": "Broadford Cars & Coffee",
       "start": "2026-12-20",
       "end": null,
       "time": "10:00 am",
-      "venue": "Kustom Kollector",
-      "suburb": "North Geelong",
-      "category": "Car Show",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmwz08jfj008drmwpwjvoojhq.jpg",
+      "venue": null,
+      "suburb": "Broadford",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozi9701md9qg9mt0l2gt1.webp",
       "links": [
         {
           "source": "drivesome",
-          "url": "https://drivesome.com/events/kustom-kollectors-christmas-open-day-car-show"
+          "url": "https://drivesome.com/events/broadford-cars-coffee"
         }
       ]
     },
@@ -302,23 +315,6 @@
         {
           "source": "drivesome",
           "url": "https://drivesome.com/events/caffeine-gasoline"
-        }
-      ]
-    },
-    {
-      "id": "broadford-cars-coffee-2026-12-20",
-      "name": "Broadford Cars & Coffee",
-      "start": "2026-12-20",
-      "end": null,
-      "time": "10:00 am",
-      "venue": null,
-      "suburb": "Broadford",
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmreozi9701md9qg9mt0l2gt1.webp",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/broadford-cars-coffee"
         }
       ]
     },

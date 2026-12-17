@@ -43,6 +43,7 @@
     ["LOVELESS book", SITE + "loveless-book.html", "Pages", "read crisis core genesis poem engravings"],
     ["Home Lab", SITE + "homelab.html", "Pages", "lan services home server"],
     ["Profile", SITE + "profile.html", "Pages", "about me psn"],
+    ["Résumé (PDF)", SITE + "Parth-Shrivastava-Resume.pdf", "Pages", "resume résumé cv curriculum vitae"],
     ["Car Shows", SITE + "car-events.html", "Pages", "cars meets track days events"],
     ["3D Scan Viewer", SITE + "stl-viewer.html", "Pages", "stl usdz glb ply model"],
     ["Avatar Lab", SITE + "avatar-lab.html", "Pages", "avatar vrm glb rig animation face webcam"],
@@ -125,18 +126,20 @@
   // ---------- 2. Quick launcher ----------
   let dialog, input, list, results = [], active = 0;
 
+  const foldSearch = value => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
   function score(entry, q) {
-    const name = entry.name.toLowerCase();
+    const name = foldSearch(entry.name);
     if (name.startsWith(q)) return 0;
     if (name.split(/[\s.?]+/).some(w => w.startsWith(q))) return 1;
     if (name.includes(q)) return 2;
-    if (entry.words.split(" ").some(w => w.startsWith(q))) return 3;
-    if ((entry.group + " " + entry.words).toLowerCase().includes(q)) return 4;
+    if (foldSearch(entry.words).split(" ").some(w => w.startsWith(q))) return 3;
+    if (foldSearch(entry.group + " " + entry.words).includes(q)) return 4;
     return -1;
   }
 
   function render() {
-    const q = input.value.trim().toLowerCase();
+    const q = foldSearch(input.value.trim());
     results = q
       ? ENTRIES.map(e => [e, score(e, q)]).filter(([, s]) => s >= 0).sort((a, b) => a[1] - b[1]).map(([e]) => e)
       : ENTRIES.slice();
@@ -179,7 +182,7 @@
       if (entry.lan) {
         const lan = document.createElement("span");
         lan.className = "launcher-tag launcher-tag--lan";
-        lan.textContent = "LAN";
+        lan.textContent = t("Home Wi-Fi only");
         lan.title = t("Only opens on the home Wi-Fi");
         li.appendChild(lan);
       }
