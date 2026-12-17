@@ -18,7 +18,7 @@ from pathlib import Path
 
 try:
     from openpyxl import Workbook
-    from openpyxl.chart import Reference, ScatterChart, Series
+    from openpyxl.chart import BarChart, Reference, ScatterChart, Series
     from openpyxl.styles import Alignment, Font, PatternFill
 except ImportError:
     sys.exit("make_sheet.py needs openpyxl: python -m pip install --user openpyxl")
@@ -185,7 +185,94 @@ def ecc2000_l2(wb: Workbook, task: list[str]) -> None:
             ws.add_chart(ch, "G4")
 
 
-LESSONS = {("ECC2000", 1): ecc2000_l1, ("ECC2000", 2): ecc2000_l2}
+def ecc2000_l3(wb: Workbook, task: list[str]) -> None:
+    """Slutsky table for U = x^0.3 * y^0.7 (Lesson 2's function), py = 1, m = 100, px 2 -> 4."""
+    inputs = [("a (power on x)", 0.3), ("p_y", 1), ("m", 100), ("p_x before", 2), ("p_x after", 4)]
+    rows = [  # label, price cell, income formula
+        ("Original bundle", "$B$6", "=$B$5"),
+        ("Compensated (Slutsky): m′ = m + Δp_x·x₀", "$B$7", "=$B$5+($B$7-$B$6)*D10"),
+        ("New bundle", "$B$7", "=$B$5"),
+    ]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        ws["A1"] = "ECC2000 Lesson 3: substitution and income effects (Slutsky) for U = x^0.3 · y^0.7"
+        ws["A1"].font = TITLE
+        ws["A2"] = ("Task (from the plan): " + "  ·  ".join(task)
+                    + "  (The plan doesn't name the utility function, so this uses Lesson 2's.)")
+        ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("A2:F2")
+        ws.row_dimensions[2].height = 75
+        for i, (name, val) in enumerate(inputs):
+            ws.cell(row=3 + i, column=1, value=name).alignment = Alignment(horizontal="right")
+            ws.cell(row=3 + i, column=2, value=val).font = Font(bold=True)
+        header(ws, 9, ["", "p_x", "income", "x", "y", "U"])
+        for i, (label, price, income) in enumerate(rows):
+            r = 10 + i
+            ws.cell(row=r, column=1, value=label)
+            ws.cell(row=r, column=2, value=f"={price}")
+            formulas = [income, f"=$B$3*C{r}/B{r}", f"=(1-$B$3)*C{r}/$B$4", f"=D{r}^$B$3*E{r}^(1-$B$3)"]
+            for c, f in enumerate(formulas, start=3):
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f
+                else:
+                    cell.fill = TODO_FILL
+        header(ws, 14, ["Effect", "", "", "on x", "on y", ""])
+        effects = [("Substitution effect (compensated − original)", 11, 10),
+                   ("Income effect (new − compensated)", 12, 11),
+                   ("Total (new − original)", 12, 10)]
+        for i, (label, a, b) in enumerate(effects):
+            r = 15 + i
+            ws.cell(row=r, column=1, value=label)
+            for c in (4, 5):
+                col = ws.cell(row=9, column=c).column_letter
+                cell = ws.cell(row=r, column=c)
+                if tab == "Check":
+                    cell.value = f"={col}{a}-{col}{b}"
+                    cell.font = Font(bold=True)
+                else:
+                    cell.fill = TODO_FILL
+        for row in ws.iter_rows(min_row=10, max_row=17, min_col=3, max_col=6):
+            for cell in row:
+                cell.number_format = "0.00"
+        for col, width in (("A", 44), ("B", 10), ("C", 12), ("D", 10), ("E", 10), ("F", 10)):
+            ws.column_dimensions[col].width = width
+
+        if tab == "Build":
+            ws["A19"] = ("Fill the yellow cells. Cobb-Douglas demand from Lesson 2: x = a·income/p_x, "
+                         "y = (1−a)·income/p_y. The compensated row's income uses the original x (D10).")
+        else:
+            ws["A19"] = "Do the two effects add up to the total? (x)"
+            ws["D19"] = '=IF(ROUND(D15+D16-D17,6)=0,"Yes","No")'
+            header(ws, 21, ["For comparison: Hicks (same utility as before)", "", "income", "x", "y", "U"])
+            ws["A22"] = "Hicks-compensated bundle"
+            ws["B22"] = "=$B$7"
+            ws["C22"] = "=F10/(($B$3/$B$7)^$B$3*((1-$B$3)/$B$4)^(1-$B$3))"
+            ws["D22"] = "=$B$3*C22/B22"
+            ws["E22"] = "=(1-$B$3)*C22/$B$4"
+            ws["F22"] = "=D22^$B$3*E22^(1-$B$3)"
+            ws["A23"] = "Hicks substitution effect on x"
+            ws["D23"] = "=D22-D10"
+            ws["A24"] = "Hicks income effect on x"
+            ws["D24"] = "=D12-D22"
+            for row in ws.iter_rows(min_row=22, max_row=24, min_col=3, max_col=6):
+                for cell in row:
+                    cell.number_format = "0.00"
+
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Effects of p_x going 2 → 4, on x"
+            ch.style = 10
+            ch.y_axis.title = "change in x"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.add_data(Reference(ws, min_col=4, min_row=15, max_row=17), titles_from_data=False)
+            ch.set_categories(Reference(ws, min_col=1, min_row=15, max_row=17))
+            ch.legend = None
+            ch.height, ch.width = 8, 16
+            ws.add_chart(ch, "H4")
+
+
+LESSONS = {("ECC2000", 1): ecc2000_l1, ("ECC2000", 2): ecc2000_l2, ("ECC2000", 3): ecc2000_l3}
 
 
 def main(argv: list[str]) -> int:
