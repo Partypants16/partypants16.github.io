@@ -409,6 +409,15 @@ main.study {
   padding: 0 3px;
 }
 
+/* A revision game for the lesson (extras "games"): a card under the steps, not a step itself. */
+.play-card h2 {
+  margin-top: 0;
+}
+
+.play-card .play-name {
+  font-weight: 700;
+}
+
 .lesson-done-card {
   display: flex;
   flex-wrap: wrap;

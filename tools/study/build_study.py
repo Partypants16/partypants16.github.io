@@ -7,7 +7,8 @@ The plan is the source of truth and lives OUTSIDE this repo, in the workspace:
     personal/monash-study/monash_10_unit_self_study_plan.md
 next to one folder per unit started ("ECC2000 Intermediate Microeconomics/") holding
     lessons.txt              the lessons Parth is up to: only these get a page
-    extras/lesson-NN.json    helpers that aren't in the plan (video id, formula card, sheet, credits)
+    extras/lesson-NN.json    helpers that aren't in the plan (video id, formula card, sheet, credits,
+                             and "games": revision games in play/ linked from the lesson)
 
 This script only READS the plan: it hashes it before and after every run and stops if it changed.
 Every link in a lesson's plan text must appear on its page, and each page records the hash of the
@@ -400,6 +401,15 @@ def build_lesson(tr: Track, les: Lesson, extras: dict, built: list[int], pace: s
     if les.notes:
         main.append('<section class="card"><h2>Also in the plan</h2><div translate="no">'
                     + "".join(f"<p>{inline(n)}</p>" for n in les.notes) + "</div></section>")
+    # A revision game for this lesson's topic (extras "games": [{title, path, note}], path from the
+    # site root, e.g. "play/cournot-duel/"). A card, not a step: it doesn't change the step count.
+    for gm in extras.get("games") or []:
+        href = html.escape("../../" + gm["path"], quote=True)
+        main.append('<section class="card play-card"><h2>Play</h2>'
+                    f'<div translate="no"><p class="play-name">{html.escape(gm["title"])}</p>'
+                    + (f"<p>{inline(gm['note'])}</p>" if gm.get("note") else "") + "</div>"
+                    f'<p class="step-actions"><a class="btn btn--primary" href="{href}" target="_blank" rel="noopener">▶ Play the game</a></p>'
+                    '<p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section>')
     main.append(f'<section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="{key}done">'
                 f'<span>I\'ve finished this lesson</span></label><a href="./">See every lesson</a></section>')
     main.append("</div>")

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="title"></title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- The car lot fills the screen: the value board, a price sign over each group of cars, and the cars
+     themselves. The price stepper floats over the lot at the bottom; reports are short lines. -->
+<div id="world" data-ga-world data-ga-art-stage>
+  <canvas id="stage"></canvas>
+</div>
+<header id="hud" class="ga-hud band top">
+  <strong id="level"></strong>
+  <span id="status"></span>
+  <button class="ga-button" id="pause" type="button" data-i18n="pause"></button>
+</header>
+<section id="goal" class="ga-panel" aria-live="polite">
+  <p id="goal-text"></p>
+  <p id="need" class="small"></p>
+  <p id="note" class="note"></p>
+</section>
+<footer id="controls" data-ga-hud="critical">
+  <p id="last" class="chip small" aria-live="polite"></p>
+  <p id="ask" class="chip"></p>
+  <div id="dial" role="group" aria-labelledby="ask">
+    <button type="button" class="ga-button step" id="lower" data-ga-action="lower" data-i18n-label="action.lower">−</button>
+    <output id="price" class="chip" aria-live="polite"></output>
+    <button type="button" class="ga-button step" id="raise" data-ga-action="raise" data-i18n-label="action.raise">+</button>
+    <button type="button" class="ga-button" data-primary id="offer" data-ga-action="offer" data-i18n="action.offer"></button>
+    <button type="button" class="ga-button" id="skip" data-ga-action="skip" data-i18n="action.skip"></button>
+  </div>
+</footer>
+<section id="debrief" class="ga-menu" hidden aria-labelledby="debrief-title">
+  <h2 id="debrief-title"></h2>
+  <p id="debrief-score"></p>
+  <p id="debrief-body"></p>
+  <p id="debrief-rule" class="rule"></p>
+  <button type="button" class="ga-button" data-primary id="debrief-go"></button>
+</section>
+<div class="ga-toast" id="ceremony" aria-live="polite"></div>
+<script src="ga-kernel.js"></script>
+<script src="rules.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

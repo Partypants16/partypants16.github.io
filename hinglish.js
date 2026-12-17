@@ -237,6 +237,13 @@ const HINGLISH = {
     "My Educational Games": "Mere Educational Games",
     "Pilot": "Trial",
     "A trial: not tested by me yet": "Ek trial: maine abhi tak test nahi kiya",
+    "Run a honey stall in a town where every stall sells the same honey. Find your best amount to sell, know when to shut, and watch newcomers push the price down to the lowest average cost.": "Ek aise town mein honey ka stall chalao jahan har stall same honey bechta hai. Kitna bechna best hai woh dhoondo, kab band karna hai samjho, aur dekho kaise naye stalls price ko sabse kam average cost tak le aate hain.",
+    "Run a town's tax office for a day. Raise money with the least waste, find out who really pays a tax, and see what price caps and price floors do to a market.": "Ek din ke liye town ka tax office chalao. Kam se kam barbaadi mein paisa jutao, pata karo ki tax asal mein kaun bharta hai, aur dekho price cap aur price floor market ke saath kya karte hain.",
+    "Broker swaps between an apple grower and a baker until no trade can help them both, then call out the price that gets them there on its own.": "Ek seb ugaane wale aur ek baker ke beech saude karwao jab tak koi bhi trade dono ki madad na kar sake, phir woh price bolo jo unhe khud wahan tak le aaye.",
+    "Run the only cinema in town. Find the best ticket price, see why one more sale lowers the price for everyone, then charge students and adults differently.": "Town ka akela cinema chalao. Ticket ka best price dhoondo, dekho ek aur ticket bechne se sabke liye price kyun girta hai, phir students aur adults se alag-alag price lo.",
+    "Run a shop next to a rival and decide each day whether to keep a price deal or cheat on it. Find the Nash equilibria, and how much future it takes for the deal to hold.": "Rival ke bagal mein dukaan chalao aur har din tay karo ki price deal nibhaani hai ya todni hai. Nash equilibria dhoondo, aur dekho deal tikne ke liye kitna future chahiye.",
+    "Choose between sure things and gambles, decide when cover is worth its price, then run an insurer and watch the careful drivers walk away.": "Pakki cheez aur jua mein se chuno, tay karo kab insurance apne daam ke laayak hai, phir ek insurance company chalao aur dekho careful drivers kaise chale jaate hain.",
+    "Buy used cars you can't look inside. Watch the good ones drive away when your offers are low, find when the mix saves the market, and learn why a warranty can be trusted.": "Purani gaadiyan khareedo jinke andar dekh nahi sakte. Dekho kam offer pe achhi gaadiyan kaise chali jaati hain, pata karo kab gaadiyon ka mix market bachata hai, aur samjho warranty pe bharosa kyun kiya ja sakta hai.",
     "Run a dumpling stall at a night market and decide how many trays to bring. Four short markets teach the Cournot equilibrium, why cartels fall apart, what more rivals do to the price, and the first mover's edge. Plays right here in your browser.": "Night market mein dumpling ka stall chalao aur decide karo kitni trays laani hain. Chaar chhote markets sikhate hain Cournot equilibrium, cartels kyun toot jaate hain, zyada rivals aane se price ka kya hota hai, aur pehle chalne waale ka fayda. Yahin aapke browser mein chalta hai.",
 
     // ---------- 404 page ----------
@@ -1552,6 +1559,8 @@ const HINGLISH = {
     "Key formulas": "Zaroori formulas",
     "A helper, not part of the plan: only what this lesson's readings teach, each with its source.": "Ek helper, plan ka hissa nahi: sirf wahi jo is lesson ki readings sikhati hain, har ek apne source ke saath.",
     "⬇ Download the starter sheet": "⬇ Starter sheet download karo",
+    "▶ Play the game": "▶ Game khelo",
+    "A revision game I made for this topic, not part of the plan. It opens in a new tab.": "Is topic ke liye maine ek revision game banaya, plan ka hissa nahi. Yeh naye tab mein khulta hai.",
     "✓ Done": "✓ Ho gaya",
     "Questions": "Sawaal",
     "Solutions": "Jawaab",

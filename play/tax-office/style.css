@@ -1,0 +1,50 @@
+body { margin: 0; height: 100dvh; overflow: hidden; }
+#world, #stage { position: fixed; inset: 0; }
+.small { font-size: var(--ga-type-small); }
+@media (min-width: 701px) { .small { font-size: var(--ga-type-readable); } }
+p { margin: 0; }
+
+.band { position: fixed; inset-inline: 0; display: flex; align-items: center; gap: var(--ga-space-md);
+  padding: var(--ga-space-sm) var(--ga-space-lg); }
+.band.top { top: 0; justify-content: space-between; border-radius: 0; border-width: 0 0 var(--ga-border); }
+.band.top #status { flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
+/* The bottom band is the office desk, drawn on the canvas: the band itself stays see-through so the
+   choices sit on the desk in the scene. */
+.band.bottom { bottom: 0; flex-direction: column; gap: var(--ga-space-xs); padding-block: var(--ga-space-sm) var(--ga-space-md);
+  background: transparent; }
+#ask { font-size: var(--ga-type-label); }
+#choices { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ga-space-sm); max-width: 100%; }
+#choices .ga-button { min-inline-size: 64px; padding-inline: var(--ga-space-md); font-variant-numeric: tabular-nums; }
+#last { min-block-size: 1.25em; max-width: 46rem; text-align: center; }
+#last:empty { display: none; }
+#last .good { color: #24564a; }
+#last .bad { color: #9a3420; }
+#rule { text-align: center; }
+#ask:empty, #rule:empty { display: none; }
+
+#goal { position: fixed; top: 64px; left: var(--ga-space-lg); max-width: min(26rem, calc(100vw - 2 * var(--ga-space-lg)));
+  display: grid; gap: var(--ga-space-xs); }
+
+/* The debrief is a note on the wall beside the chart (wide screens) or on the desk below it (tall
+   screens), so the level's summary chart stays in view while you read it. */
+#debrief { position: fixed; max-height: 86dvh; overflow: auto; display: grid; gap: var(--ga-space-sm); z-index: 5; }
+[data-layout="wide"] #debrief { left: var(--ga-space-lg); top: 64px; width: min(32rem, 38vw); }
+[data-layout="tall"] #debrief { left: 50%; bottom: var(--ga-space-sm); transform: translateX(-50%);
+  width: min(36rem, calc(100vw - 2 * var(--ga-space-sm))); max-height: 58dvh; }
+#debrief h2 { margin: 0; font-size: var(--ga-type-fluid-title); }
+#debrief .ga-button { justify-self: start; inline-size: auto; }
+#debrief-hint:empty { display: none; }
+
+@media (max-width: 700px) {
+  .band.top { flex-wrap: wrap; gap: 0 var(--ga-space-md); padding-block: var(--ga-space-xs); }
+  .band.top #status { order: 3; flex-basis: 100%; text-align: start; font-size: 13px; }
+  #goal { font-size: 14px; padding: var(--ga-space-sm); left: var(--ga-space-sm); max-width: calc(100vw - 2 * var(--ga-space-sm)); }
+  #goal .small { font-size: 13px; }
+  #ask { font-size: var(--ga-type-body); }
+  #last { font-size: 14px; }
+  #choices .ga-button { min-inline-size: 60px; padding-inline: var(--ga-space-sm); }
+  #rule { display: none; }
+  #debrief { padding: var(--ga-space-sm) var(--ga-space-md); font-size: 14px; gap: var(--ga-space-xs); }
+  #debrief h2 { font-size: 20px; }
+  #debrief .small { font-size: 13px; }
+}
