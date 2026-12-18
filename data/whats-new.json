@@ -2,6 +2,16 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
+   "date": "2026-12-18T21:25:00+11:00",
+   "source": "claude",
+   "message": "Study: a second unit, game theory, with all 24 lessons, each with its lecture and a formula card"
+  },
+  {
+   "date": "2026-12-18T21:25:00+11:00",
+   "source": "claude",
+   "message": "Games: seven new game-theory games, from a beach ice-cream war to an auction house"
+  },
+  {
    "date": "2026-12-17T18:35:00+11:00",
    "source": "claude",
    "message": "Study: all 24 lessons of my microeconomics self-study are up now, each with its lecture, a formula card and, for most, a starter sheet"
@@ -190,16 +200,6 @@
    "date": "2026-11-21T20:42:00+11:00",
    "source": "claude",
    "message": "Home page: a new map-style home with Melbourne's live clock and weather"
-  },
-  {
-   "date": "2026-11-21T20:42:00+11:00",
-   "source": "claude",
-   "message": "Games: Apex Dash and Apex Dash 3D Masters are on itch.io too"
-  },
-  {
-   "date": "2026-11-21T15:07:00+11:00",
-   "source": "claude",
-   "message": "CrossPaste: history, search, pins, QR codes and copying text out of pictures"
   }
  ]
 }
