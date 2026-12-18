@@ -1,6 +1,7 @@
 """Write a lesson's starter spreadsheet (.xlsx) for the site's Study pages (since 2026-12-17).
 
     python tools/study/make_sheet.py ECC2000 1     -> study/ecc2000/lesson-01-sheets.xlsx
+    python tools/study/make_sheet.py ECC2610 9     -> study/ecc2610/lesson-09-sheets.xlsx
 
 Each sheet has two tabs:
     Build   the set-up (inputs, headers) with the formula cells left empty: doing them is the task.
@@ -1662,6 +1663,229 @@ def ecc2000_l22(wb: Workbook, task: list[str]) -> None:
             ws.add_chart(ch, "J3")
 
 
+# --------------------------------------------------------------------------- ECC2610 (18 Dec 2026)
+# Game theory. Same two-tab layout and helpers as ECC2000's Lessons 16-22. The games and numbers
+# are my own, not the Practice's, so the sheets teach the method without giving those answers.
+
+# Which of the four cells are pure Nash equilibria (each player's payoff there is its best in that line)
+_g_PURE = ('IF(AND(B5>=B6,E5>=F5),"(Up,Left) ","")&IF(AND(C5>=C6,F5>=E5),"(Up,Right) ","")'
+           '&IF(AND(B6>=B5,E6>=F6),"(Down,Left) ","")&IF(AND(C6>=C5,F6>=E6),"(Down,Right)","")')
+
+_g_MIXED = {  # my own 2x2 game with no pure equilibrium: (Row's payoff, Column's payoff)
+    ("Up", "Left"): (3, 1), ("Up", "Right"): (0, 2),
+    ("Down", "Left"): (1, 3), ("Down", "Right"): (2, 0),
+}   # Row plays Up with p = 3/4, Column plays Left with q = 1/2; both expect 1.5
+
+
+def ecc2610_l9(wb: Workbook, task: list[str]) -> None:
+    """A 2x2 game's mixed equilibrium from the indifference conditions, with the check that both pure
+    strategies earn the same against the other's mix, and each player's payoff lines as the other mixes."""
+    first = 22                      # the table of expected payoffs as the other player's mix moves
+    steps = [round(0.05 * i, 2) for i in range(21)]
+    last = first + len(steps) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2610 Lesson 9: a mixed-strategy Nash equilibrium from the indifference conditions", task,
+               extra="  (The game is my own, not the Practice's.)", merge="A2:I2", height=48)
+        # the payoff inputs: B5:C6 Row's payoffs, E5:F6 Column's payoffs
+        ws["A4"], ws["B4"], ws["C4"] = "Row's payoffs", "Left", "Right"
+        ws["D4"], ws["E4"], ws["F4"] = "Column's payoffs", "Left", "Right"
+        for c in ("A4", "B4", "C4", "D4", "E4", "F4"):
+            ws[c].font, ws[c].fill = HEAD, HEAD_FILL
+            ws[c].alignment = Alignment(horizontal="center", wrap_text=True)
+        for i, r in enumerate(("Up", "Down")):
+            ws.cell(row=5 + i, column=1, value=r).font = Font(bold=True)
+            ws.cell(row=5 + i, column=4, value=r).font = Font(bold=True)
+            for j, c in enumerate(("Left", "Right")):
+                rp, cp = _g_MIXED[(r, c)]
+                ws.cell(row=5 + i, column=2 + j, value=rp).font = Font(bold=True)
+                ws.cell(row=5 + i, column=5 + j, value=cp).font = Font(bold=True)
+
+        rows = [
+            ("p = Pr(Row plays Up), from Column's indifference: (b22 − b21)/(b11 − b12 − b21 + b22)",
+             "=(F6-E6)/(E5-F5-E6+F6)", "0.000"),
+            ("q = Pr(Column plays Left), from Row's indifference: (a22 − a12)/(a11 − a12 − a21 + a22)",
+             "=(C6-C5)/(B5-C5-B6+C6)", "0.000"),
+            ("Both between 0 and 1 (a fully mixed equilibrium)?", '=IF(AND(B8>=0,B8<=1,B9>=0,B9<=1),"Yes","No")', None),
+            ("Row's expected payoff from Up against q: q·a11 + (1 − q)·a12", "=B9*B5+(1-B9)*C5", "0.000"),
+            ("Row's expected payoff from Down against q: q·a21 + (1 − q)·a22", "=B9*B6+(1-B9)*C6", "0.000"),
+            ("Column's expected payoff from Left against p: p·b11 + (1 − p)·b21", "=B8*E5+(1-B8)*E6", "0.000"),
+            ("Column's expected payoff from Right against p: p·b12 + (1 − p)·b22", "=B8*F5+(1-B8)*F6", "0.000"),
+            ("Up and Down equal, and Left and Right equal (the check)?",
+             '=IF(AND(ROUND(B11-B12,9)=0,ROUND(B13-B14,9)=0),"Yes","No")', None),
+            ("Any pure Nash cells? (Up,Left) (Up,Right) (Down,Left) (Down,Right)",
+             "=IF(" + _g_PURE + '="","none",' + _g_PURE + ")", None),
+        ]
+        for i, (label, f, fmt) in enumerate(rows):
+            r = 8 + i
+            if label.startswith("Any pure"):
+                r = 17
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+            _d_fill(ws.cell(row=r, column=2), tab, f, bold=True, fmt=fmt)
+
+        header(ws, first - 1, ["The other's mix (q for Row's lines, p for Column's)", "Row: Up", "Row: Down",
+                               "Column: Left", "Column: Right"])
+        for k, s in enumerate(steps):
+            r = first + k
+            ws.cell(row=r, column=1, value=s)
+            for c, f in ((2, f"=A{r}*$B$5+(1-A{r})*$C$5"), (3, f"=A{r}*$B$6+(1-A{r})*$C$6"),
+                         (4, f"=A{r}*$E$5+(1-A{r})*$E$6"), (5, f"=A{r}*$F$5+(1-A{r})*$F$6")):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt="0.00")
+
+        for col, width in (("A", 64), ("B", 12), ("C", 12), ("D", 16), ("E", 12), ("F", 12)):
+            ws.column_dimensions[col].width = width
+        if tab == "Build":
+            ws["A19"] = ("Fill the yellow cells: p and q from the indifference conditions, the four expected payoffs, "
+                         "then the table below (each line is one pure strategy's expected payoff as the other "
+                         "player's mix moves). Change the payoffs to try other games.")
+            ws["A19"].alignment = Alignment(wrap_text=True)
+        else:
+            ws["A19"] = "Expected with these payoffs: p = 0.75, q = 0.5, both players expect 1.5, no pure Nash cell."
+            ch = ScatterChart()
+            ch.title = "Row's payoff from Up and Down as Column's q moves"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "q = Pr(Left)", "Row's expected payoff"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 1
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, name in ((2, "Up"), (3, "Down")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                s.marker.symbol = "none"
+                ch.series.append(s)
+            ch.height, ch.width = 8, 14
+            ws.add_chart(ch, "H4")
+            ch2 = ScatterChart()
+            ch2.title = "Column's payoff from Left and Right as Row's p moves"
+            ch2.style = 13
+            ch2.x_axis.title, ch2.y_axis.title = "p = Pr(Up)", "Column's expected payoff"
+            ch2.x_axis.scaling.min, ch2.x_axis.scaling.max = 0, 1
+            ch2.x_axis.delete = ch2.y_axis.delete = False
+            for col, name in ((4, "Left"), (5, "Right")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                s.marker.symbol = "none"
+                ch2.series.append(s)
+            ch2.height, ch2.width = 8, 14
+            ws.add_chart(ch2, "H21")
+
+
+def ecc2610_l17(wb: Workbook, task: list[str]) -> None:
+    """Rubinstein's alternating offers: proposer's share x* = (1 − δ2)/(1 − δ1·δ2) as δ2 goes 0.50 .. 0.99,
+    with δ1 = 0.9 (my pick), and the checks that the responder gets exactly δ2 times its own proposer share."""
+    first = 12
+    d2s = [round(0.5 + 0.01 * i, 2) for i in range(50)]          # 0.50 .. 0.99
+    last = first + len(d2s) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2610 Lesson 17: the Rubinstein bargaining split", task,
+               extra="  (δ₁ = 0.9 is my pick: change it and the whole table moves.)", merge="A2:H2", height=48)
+        _d_inputs(ws, [("δ₁: the first proposer's discount factor", 0.9),
+                       ("δ₂: the responder's discount factor (single case)", 0.8)])
+        rows = [
+            ("x* = (1 − δ₂)/(1 − δ₁·δ₂): player 1's share when proposing", "=(1-B4)/(1-B3*B4)"),
+            ("Player 2's share: 1 − x*", "=1-B6"),
+            ("y* = (1 − δ₁)/(1 − δ₁·δ₂): player 2's share when it proposes", "=(1-B3)/(1-B3*B4)"),
+            ("δ₂·y*: what player 2 gets by rejecting and proposing next round", "=B4*B8"),
+            ("Offer = exactly what rejecting is worth (1 − x* = δ₂·y*)?", '=IF(ROUND(B7-B9,9)=0,"Yes","No")'),
+        ]
+        for i, (label, f) in enumerate(rows):
+            ws.cell(row=6 + i, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=6 + i, column=2), tab, f, bold=True, fmt="0.0000" if i < 4 else None)
+        header(ws, first - 1, ["δ₂", "x*: proposer's share", "1 − x*: responder's share",
+                               "Equal patience (δ₂ = δ₁): 1/(1 + δ)"])
+        for k, d in enumerate(d2s):
+            r = first + k
+            ws.cell(row=r, column=1, value=d)
+            _d_fill(ws.cell(row=r, column=2), tab, f"=(1-A{r})/(1-$B$3*A{r})", fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=3), tab, f"=1-B{r}", fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=4), tab, f"=1/(1+A{r})", fmt="0.0000")
+        ws.cell(row=last + 2, column=1, value="Where δ₂ = δ₁, x* equals 1/(1 + δ)?").alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=last + 2, column=2), tab,
+                f'=IF(ROUND(INDEX(B{first}:B{last},MATCH($B$3,A{first}:A{last},0))-1/(1+$B$3),9)=0,"Yes","No")', bold=True)
+        for col, width in (("A", 62), ("B", 16), ("C", 18), ("D", 22)):
+            ws.column_dimensions[col].width = width
+        if tab == "Build":
+            ws["D4"] = ("Fill the yellow cells: the single case, then x* for each δ₂ "
+                        "(the more patient the responder, the more it gets).")
+            ws["D4"].alignment = Alignment(wrap_text=True)
+        else:
+            ws["D4"] = "Expected (δ₁ = 0.9, δ₂ = 0.8): x* = 0.2/0.28 = 0.7143, player 2 gets 0.2857."
+            ch = ScatterChart()
+            ch.title = "The split as the responder gets more patient (δ₁ = 0.9)"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "δ₂", "share of the pie"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0.5, 1
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 1
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, name in ((2, "Proposer x*"), (3, "Responder 1 − x*")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                s.marker.symbol = "none"
+                ch.series.append(s)
+            ch.height, ch.width = 9, 15
+            ws.add_chart(ch, "F11")
+
+
+_g_PD = (10, 7, 2, 0)   # my own T, R, P, S: δ* = (10 − 7)/(10 − 2) = 3/8
+
+
+def ecc2610_l22(wb: Workbook, task: list[str]) -> None:
+    """Grim trigger in a repeated prisoner's dilemma: δ* = (T − R)/(T − P), and cooperate-forever vs
+    deviate-once values for δ = 0 .. 0.99, with the first δ where cooperating pays found by MATCH."""
+    T, R, P, S = _g_PD
+    first = 13
+    ds = [round(0.05 * i, 2) for i in range(20)] + [0.99]          # 0 .. 0.95, then 0.99 (δ = 1 divides by 0)
+    last = first + len(ds) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2610 Lesson 22: grim trigger and the patience condition", task,
+               extra="  (The payoffs are my own, not the Practice's.)", merge="A2:G2", height=48)
+        _d_inputs(ws, [("T: defect while the other cooperates", T), ("R: both cooperate", R),
+                       ("P: both defect (the punishment)", P), ("S: cooperate while the other defects", S)])
+        rows = [
+            ("A prisoner's dilemma (T > R > P > S)?", '=IF(AND(B3>B4,B4>B5,B5>B6),"Yes","No")', None),
+            ("δ* = (T − R)/(T − P)", "=(B3-B4)/(B3-B5)", "0.000"),
+            ("First δ in the table where cooperating pays (MATCH)",
+             f'=INDEX(A{first}:A{last},MATCH("Yes",D{first}:D{last},0))', "0.00"),
+        ]
+        for i, (label, f, fmt) in enumerate(rows):
+            ws.cell(row=8 + i, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=8 + i, column=2), tab, f, bold=True, fmt=fmt)
+        header(ws, first - 1, ["δ", "Cooperate forever: R/(1 − δ)", "Deviate once, then punished: T + δ·P/(1 − δ)",
+                               "Cooperation pays?", "Gap: cooperate − deviate"])
+        for k, d in enumerate(ds):
+            r = first + k
+            ws.cell(row=r, column=1, value=d)
+            _d_fill(ws.cell(row=r, column=2), tab, f"=$B$4/(1-A{r})", fmt="0.00")
+            _d_fill(ws.cell(row=r, column=3), tab, f"=$B$3+A{r}*$B$5/(1-A{r})", fmt="0.00")
+            _d_fill(ws.cell(row=r, column=4), tab, f'=IF(B{r}>=C{r},"Yes","No")')
+            _d_fill(ws.cell(row=r, column=5), tab, f"=B{r}-C{r}", fmt="0.00")
+        for col, width in (("A", 50), ("B", 16), ("C", 22), ("D", 14), ("E", 16)):
+            ws.column_dimensions[col].width = width
+        if tab == "Build":
+            ws["D3"] = ("Fill the yellow cells: δ*, then the table (cooperate forever vs deviate once and be "
+                        "punished with P for ever). The first Yes should come just above δ*.")
+            ws["D3"].alignment = Alignment(wrap_text=True, vertical="top")
+            ws.merge_cells("D3:G6")
+        else:
+            ws["D3"] = "Expected: δ* = 3/8 = 0.375, so the first Yes in steps of 0.05 is at δ = 0.40."
+            ws["D3"].alignment = Alignment(wrap_text=True, vertical="top")
+            ws.merge_cells("D3:G6")
+            ch = ScatterChart()
+            ch.title = "Cooperate forever vs deviate once"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "δ", "value of the whole game"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 1
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 40
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last - 1)   # leave out 0.99 so the chart stays readable
+            for col, name in ((2, "Cooperate"), (3, "Deviate")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last - 1), xref, title=name)
+                s.marker.symbol = "none"
+                ch.series.append(s)
+            ch.height, ch.width = 9, 15
+            ws.add_chart(ch, "G12")
+
+
 LESSONS = {
     ("ECC2000", 1): ecc2000_l1,
     ("ECC2000", 2): ecc2000_l2,
@@ -1680,6 +1904,9 @@ LESSONS = {
     ("ECC2000", 19): ecc2000_l19,
     ("ECC2000", 21): ecc2000_l21,
     ("ECC2000", 22): ecc2000_l22,
+    ("ECC2610", 9): ecc2610_l9,
+    ("ECC2610", 17): ecc2610_l17,
+    ("ECC2610", 22): ecc2610_l22,
 }
 
 

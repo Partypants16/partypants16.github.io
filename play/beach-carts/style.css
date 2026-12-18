@@ -1,0 +1,76 @@
+body { margin: 0; height: 100dvh; overflow: hidden; }
+#world, #stage { position: fixed; inset: 0; }
+.small { font-size: var(--ga-type-small); }
+@media (min-width: 701px) { .small { font-size: var(--ga-type-readable); } }
+p { margin: 0; text-wrap: pretty; }
+h2 { text-wrap: balance; }
+
+.band { position: fixed; inset-inline: 0; display: flex; align-items: center; gap: var(--ga-space-md);
+  padding: var(--ga-space-sm) var(--ga-space-lg); }
+.band.top { top: 0; justify-content: space-between; border-radius: 0; border-width: 0 0 var(--ga-border);
+  padding-top: max(var(--ga-space-sm), env(safe-area-inset-top, 0px)); }
+.band.top #status { flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* The moves stand on the sand: no panel behind them, only the buttons and one result chip. */
+#controls { position: fixed; inset-inline: 0; bottom: 0; display: flex; flex-direction: column; align-items: center;
+  gap: var(--ga-space-sm); padding: var(--ga-space-sm) var(--ga-space-lg);
+  padding-bottom: max(var(--ga-space-md), env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+#controls > * { pointer-events: auto; }
+.chip { background: var(--ga-surface); color: var(--ga-ink); border: var(--ga-border) solid var(--ga-ink);
+  border-radius: var(--ga-radius-edge); padding: var(--ga-space-xs) var(--ga-space-md); max-width: min(46rem, 100%);
+  text-align: center; box-shadow: var(--ga-shadow); font-variant-numeric: tabular-nums; }
+.chip:empty { display: none; }
+#choices { display: flex; flex-wrap: nowrap; justify-content: center; gap: var(--ga-space-sm); max-width: 100%; }
+#choices .ga-button { min-inline-size: 8.5rem; font-size: var(--ga-type-label); padding-inline: var(--ga-space-lg);
+  font-variant-numeric: tabular-nums; }
+#choices .ga-button.go { border-width: 2px; }
+
+#goal { position: fixed; top: 64px; left: var(--ga-space-lg); max-width: min(24rem, calc(100vw - 2 * var(--ga-space-lg)));
+  display: grid; gap: var(--ga-space-xs); }
+#goal .note:empty { display: none; }
+#goal .note { color: var(--ga-ink); border-inline-start: 4px solid var(--ga-mid); padding-inline-start: var(--ga-space-sm); }
+
+/* The debrief never sits on the middle of the beach. Wide screens: top left, beside the chart board, with
+   the beach dropped to the bottom of the screen. Tall screens: across the top for the location levels (the
+   beach drops below it, so the tags on the sand show) and across the bottom for the price levels (the
+   board and the carts' prices stay in view). main.js sets data-place and --head / --debrief-max. */
+#debrief { position: fixed; overflow: auto; display: grid; gap: var(--ga-space-sm); z-index: 5; }
+#debrief[data-place="side"] { left: var(--ga-space-lg); top: calc(var(--head, 56px) + 8px);
+  width: min(40rem, var(--debrief-max, 36rem)); max-height: calc(100dvh - var(--head, 56px) - 24px); }
+#debrief:is([data-place="top"], [data-place="bottom"]) { left: 50%; transform: translateX(-50%);
+  width: min(36rem, calc(100vw - 2 * var(--ga-space-sm))); max-height: 62dvh; }
+#debrief[data-place="top"] { top: calc(var(--head, 56px) + 4px); }
+#debrief[data-place="bottom"] { bottom: var(--ga-space-sm); }
+#debrief h2 { margin: 0; font-size: var(--ga-type-fluid-title); }
+#debrief .ga-button { justify-self: start; }
+#debrief-hint:empty { display: none; }
+
+/* When a game ends the kernel shows its own "Back to start" button: keep it in the top band, where Pause
+   was, so it never covers the chart board. */
+html[data-ga-state="ended"] .band.top { min-height: calc(44px + 2 * var(--ga-space-sm) + var(--ga-border));
+  padding-inline-end: calc(var(--ga-space-lg) + 10rem); }
+html [data-ga-flow-controls] > button[data-ga-ui="reset"] { top: max(var(--ga-space-sm), env(safe-area-inset-top, 0px));
+  inset-inline-end: var(--ga-space-lg); }
+
+#ceremony { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%) scale(0); max-width: 80vw;
+  text-align: center; pointer-events: none; z-index: 6; }
+#ceremony.go { animation: stamp 1700ms var(--ga-ease) both; }
+@keyframes stamp { 0% { transform: translate(-50%,-50%) scale(1.3); opacity: 0; } 12% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+  85% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { transform: translate(-50%,-50%) scale(1); opacity: 0; } }
+
+@media (max-width: 700px) {
+  .band.top { flex-wrap: wrap; gap: 0 var(--ga-space-md); padding-block: var(--ga-space-xs); padding-inline: var(--ga-space-md); }
+  .band.top #status { order: 3; flex-basis: 100%; text-align: start; font-size: 14px; }
+  #goal { top: 60px; left: var(--ga-space-sm); max-width: calc(100vw - 2 * var(--ga-space-sm)); font-size: 15px;
+    padding: var(--ga-space-sm) var(--ga-space-md); }
+  #goal .small { font-size: 14px; }
+  #goal.brief #goal-text { display: none; }   /* once a level has started, phones keep only the pass mark and note */
+  #controls { padding-inline: var(--ga-space-sm); }
+  #choices { width: 100%; }
+  #last { font-size: 14px; }
+  #choices .ga-button { min-inline-size: 0; flex: 1 1 0; font-size: 18px; padding-inline: var(--ga-space-xs); white-space: nowrap; }
+  #debrief { font-size: 15px; }
+  html[data-ga-state="ended"] .band.top { padding-inline-end: calc(var(--ga-space-md) + 9.5rem); }
+  html [data-ga-flow-controls] > button[data-ga-ui="reset"] { inset-inline-end: var(--ga-space-md); }
+}
+@media (prefers-reduced-motion: reduce) { #ceremony.go { animation: none; transform: translate(-50%,-50%); } }

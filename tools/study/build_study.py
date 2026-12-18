@@ -476,14 +476,17 @@ def build_unit(tr: Track, built: list[int], tools_md: str) -> str:
     rows.append("</ul></div></section>")
     about = (f'<section class="card" aria-labelledby="about-title"><h2 id="about-title">About this unit</h2>'
              f'<div translate="no">{block_md(tr.intro)}</div></section>')
+    # The plan's Tools table only shows when the unit's intro points to it (ECC2000's warm-ups); then its
+    # links must be on the page too. ECC2610's intro doesn't, so the card (and its link check) is left out.
+    show_tools = "(#tools-all-free)" in tr.intro and bool(tools_md)
     tools = (f'<section class="card" id="tools-all-free" aria-labelledby="tools-title"><h2 id="tools-title">Warm-ups and tools</h2>'
-             f'<div translate="no">{block_md(tools_md)}</div></section>') if "(#tools-all-free)" in tr.intro and tools_md else ""
+             f'<div translate="no">{block_md(tools_md)}</div></section>') if show_tools else ""
     body = (head + '\n    <div class="unit-layout">' + "".join(rows) + about + tools + "</div>\n    " + credits_html([]))
     out = page(f"study/{tr.code.lower()}/index.html", f"{tr.code} {tr.name} | Parth",
                f"Parth's free self-study of {tr.code} {tr.name}: the lesson plan and a page for each lesson he's done.",
                body, {"study-plan-block": sha(tr.intro)})
     out = out.replace(f'content="{SITE_URL}study/{tr.code.lower()}/index.html"', f'content="{SITE_URL}study/{tr.code.lower()}/"')
-    assert_links(tr.intro + "\n" + tools_md, out, "Unit page")
+    assert_links(tr.intro + ("\n" + tools_md if show_tools else ""), out, "Unit page")
     return out
 
 

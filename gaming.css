@@ -338,3 +338,16 @@ h1 {
 :root[data-theme="dark"] .platform-card img[src*="epicgameslogo"] {
   filter: invert(1);
 }
+
+/* Sub-groups inside My Educational Games (Microeconomics, Game theory; since 2026-12-18).
+   The same small label as Home Lab's sub-groups (style.css isn't loaded here), centred like the cards. */
+.subgroup-head {
+    margin: 1.5rem 0 0.25rem;
+    padding: 0 20px;
+    text-align: center;
+    color: var(--muted-text);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}

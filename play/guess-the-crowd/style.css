@@ -1,0 +1,80 @@
+body { margin: 0; height: 100dvh; overflow: hidden; }
+#world, #stage { position: fixed; inset: 0; }
+.small { font-size: var(--ga-type-small); }
+@media (min-width: 701px) { .small { font-size: var(--ga-type-readable); } }
+p { margin: 0; text-wrap: pretty; }
+h2 { text-wrap: balance; }
+
+.band { position: fixed; inset-inline: 0; display: flex; align-items: center; gap: var(--ga-space-md);
+  padding: var(--ga-space-sm) var(--ga-space-lg); }
+.band.top { top: 0; justify-content: space-between; border-radius: 0; border-width: 0 0 var(--ga-border);
+  padding-top: max(var(--ga-space-sm), env(safe-area-inset-top, 0px)); z-index: 3; }
+.band.top #status { flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* The number line is drawn on the canvas; this range input lies exactly over it, invisible, so dragging
+   along the line moves your number. Its thumb is as wide as main.js assumes (44px). */
+#slider { position: fixed; margin: 0; padding: 0; appearance: none; -webkit-appearance: none; background: transparent;
+  cursor: ew-resize; z-index: 2; touch-action: none; }
+#slider::-webkit-slider-runnable-track { height: 100%; background: transparent; border: 0; }
+#slider::-moz-range-track { height: 100%; background: transparent; border: 0; }
+#slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 44px; height: var(--thumb-h, 44px);
+  background: transparent; border: 0; }
+#slider::-moz-range-thumb { width: 44px; height: var(--thumb-h, 44px); background: transparent; border: 0; border-radius: 0; }
+#slider:focus { outline: none; }
+#slider:focus-visible { outline: 3px dashed var(--ga-ink); outline-offset: 2px; border-radius: var(--ga-radius-edge); }
+
+/* The entry stands on the fairground: no panel behind it, only the buttons, the number box and one chip. */
+#controls { position: fixed; inset-inline: 0; bottom: 0; display: flex; flex-direction: column; align-items: center;
+  gap: var(--ga-space-sm); padding: var(--ga-space-sm) var(--ga-space-lg);
+  padding-bottom: max(var(--ga-space-md), env(safe-area-inset-bottom, 0px)); pointer-events: none; z-index: 3;
+  min-height: 128px; justify-content: flex-end; }
+#controls > * { pointer-events: auto; }
+.chip { background: var(--ga-surface); color: var(--ga-ink); border: var(--ga-border) solid var(--ga-ink);
+  border-radius: var(--ga-radius-edge); padding: var(--ga-space-xs) var(--ga-space-md); max-width: min(46rem, 100%);
+  text-align: center; box-shadow: var(--ga-shadow); }
+.chip:empty { display: none; }
+#entry { display: flex; align-items: center; justify-content: center; gap: var(--ga-space-sm); }
+#entry .step { min-inline-size: 52px; font-size: 28px; line-height: 1; padding-inline: var(--ga-space-sm); }
+#num { inline-size: 4.2ch; min-block-size: 48px; font: inherit; font-size: 26px; text-align: center;
+  font-variant-numeric: tabular-nums; color: var(--ga-ink); background: var(--ga-surface);
+  border: 2px solid var(--ga-ink); border-radius: var(--ga-radius-edge); box-shadow: var(--ga-shadow); }
+#num:focus-visible { outline: 3px solid var(--ga-ink); outline-offset: 2px; }
+#go { min-inline-size: 9rem; font-size: var(--ga-type-label); padding-inline: var(--ga-space-lg); font-variant-numeric: tabular-nums; }
+#nextround { min-inline-size: 10rem; font-size: var(--ga-type-label); }
+
+#goal { position: fixed; top: 64px; left: var(--ga-space-lg); max-width: min(25rem, calc(100vw - 2 * var(--ga-space-lg)));
+  display: grid; gap: var(--ga-space-xs); z-index: 3; }
+#goal .note:empty { display: none; }
+#goal .note { color: var(--ga-ink); border-inline-start: 4px solid var(--ga-mid); padding-inline-start: var(--ga-space-sm); }
+
+#debrief { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(38rem, 92vw);
+  max-height: 80dvh; overflow: auto; display: grid; gap: var(--ga-space-sm); z-index: 5; }
+#debrief h2 { margin: 0; font-size: var(--ga-type-fluid-title); }
+#debrief .ga-button { justify-self: start; }
+#debrief-hint:empty { display: none; }
+
+#ceremony { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%) scale(0); max-width: 80vw;
+  text-align: center; pointer-events: none; z-index: 6; font-size: var(--ga-type-label); }
+#ceremony.go { animation: stamp 1700ms var(--ga-ease) both; }
+@keyframes stamp { 0% { transform: translate(-50%,-50%) scale(1.3); opacity: 0; } 12% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+  85% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { transform: translate(-50%,-50%) scale(1); opacity: 0; } }
+
+@media (max-width: 700px) {
+  .band.top { flex-wrap: wrap; gap: 0 var(--ga-space-md); padding-block: var(--ga-space-xs); padding-inline: var(--ga-space-md); }
+  .band.top #status { order: 3; flex-basis: 100%; text-align: start; font-size: 14px; }
+  #goal { top: 60px; left: var(--ga-space-sm); max-width: calc(100vw - 2 * var(--ga-space-sm)); font-size: 15px;
+    padding: var(--ga-space-sm) var(--ga-space-md); }
+  #goal .small { font-size: 14px; }
+  #goal.brief #goal-text { display: none; }   /* once a level has started, phones keep the crowd and the pass mark */
+  #controls { padding-inline: var(--ga-space-sm); }
+  #last { font-size: 14px; }
+  #entry { gap: 6px; }
+  #entry .step { min-inline-size: 46px; }
+  #num { font-size: 22px; min-block-size: 44px; }
+  #go { min-inline-size: 0; flex: 1 1 7rem; font-size: 19px; padding-inline: var(--ga-space-sm); }
+  #nextround { font-size: 19px; }
+  #debrief { top: auto; bottom: var(--ga-space-sm); transform: translateX(-50%); max-height: 64dvh; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { #ceremony.go { animation: none; transform: translate(-50%,-50%); } }
+/* The debrief's own Play again restarts the game; the kernel's extra end button would sit over the stands. */
+html [data-ga-flow-controls] > button[data-ga-ui="reset"] { display: none !important; }

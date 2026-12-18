@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ECC2610 Lesson 11: Evolutionary stability I | Parth</title>
+  <meta name="description" content="Lesson 11 of Parth&#x27;s free self-study of ECC2610 Game Theory and Strategic Thinking: Evolutionary stability I.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ECC2610 Lesson 11: Evolutionary stability I | Parth">
+  <meta property="og:description" content="Lesson 11 of Parth's free self-study of ECC2610 Game Theory and Strategic Thinking: Evolutionary stability I.">
+  <meta property="og:url" content="https://partypants16.github.io/study/ecc2610/lesson-11.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="e39589744cfffc5572091965e54ec565721625e8008f81660cb2181b2d60c7bb">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=f6e530cc">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ECC2610</a> › <span translate="no">Week 6</span></p>
+      <h1><span class="study-num" translate="no">Lesson 11</span><span translate="no">Evolutionary stability I</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="3" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 3 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="ECC2610:L11:goal:0"><span>Define an ESS.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ECC2610:L11:goal:1"><span>How an ESS relates to Nash equilibrium.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ECC2610:L11:goal:2"><span>Why cooperation can't survive in a population playing the prisoners' dilemma.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ECC2610:L11:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="er9KvYn4ldk" data-title="11. Evolutionary stability: cooperation, mutation, and equilibrium (YaleCourses)"><img src="https://i.ytimg.com/vi/er9KvYn4ldk/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://oyc.yale.edu/economics/econ-159/lecture-11" target="_blank" rel="noopener">Yale Lecture 11: Evolutionary Stability: Cooperation, Mutation, and Equilibrium</a> (<a href="https://www.youtube.com/watch?v=er9KvYn4ldk" target="_blank" rel="noopener">YouTube</a>)</p><p class="study-note">This is the video embedded on the Yale page linked above; the page also has a transcript. Polak plays the prisoners' dilemma as a population of ants, defines evolutionary stability and shows how it relates to Nash equilibrium. Yale's page flags one slip near the end: he writes U(ŝ, s′) where U(s′, ŝ) was meant.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ECC2610:L11:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://oyc.yale.edu/sites/default/files/ess_handout_0_0.pdf" target="_blank" rel="noopener">Yale handout on ESS in pure strategies</a></li><li>14.12 Ch 6 §6.4 Evolution of Hawks and Doves</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="ECC2610:L11:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><strong><a href="https://oyc.yale.edu/sites/default/files/problemset5_1_0.pdf" target="_blank" rel="noopener">Yale PS5</a>:</strong> Q1 ESS and weak domination; Q2 Pareto-ranked equilibria; Q3 Clever mutants. No key.</p></div></li></ol><section class="card play-card"><h2>Play</h2><div translate="no"><p class="play-name">Hawks and Doves</p><p>Level 1, Can kindness last?: a flock of sharers meets grabbers, and you see which kind takes over. Level 2, Conventions: which customs hold, including the ties settled by the second test.</p></div><p class="step-actions"><a class="btn btn--primary" href="../../play/hawks-and-doves/" target="_blank" rel="noopener">▶ Play the game</a></p><p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ECC2610:L11:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>The evolutionary set-up</h3><p>Strategies aren't chosen, they're <strong>hard-wired</strong> (by genes, or by a firm's rule of thumb). A large population is matched at random in pairs to play a symmetric two-player game; strategies with higher average payoffs grow and the rest shrink (reproduction is asexual, so genes don't mix). A strategy is <strong>evolutionarily stable (ES)</strong> if, when everyone plays it, any small group of mutants playing something else dies out.</p><p class="src">Yale lecture 11 and the ESS handout</p></div><div class="formula"><h3>Definition 1: small mutations die out</h3><div class="eq">(1 − ε)·u(ŝ, ŝ) + ε·u(ŝ, s′)  &gt;  (1 − ε)·u(s′, ŝ) + ε·u(s′, s′)</div><div class="eq">for every mutant s′ and every small enough ε</div><p>Left: an incumbent's average payoff when a share ε of the population are mutants playing s′. Right: a mutant's average payoff against the same mix. u(a, b) is the payoff from playing a against b.</p><p class="src">the Yale ESS handout (Formal Definition 1)</p></div><div class="formula"><h3>Definition 2: the check you actually use</h3><div class="eq">(a)  u(ŝ, ŝ) ≥ u(s′, ŝ)  for every s′,  so (ŝ, ŝ) is a Nash equilibrium</div><div class="eq">(b)  if u(ŝ, ŝ) = u(s′, ŝ),  then  u(ŝ, s′) &gt; u(s′, s′)</div><p>If (ŝ, ŝ) is a <strong>strict</strong> Nash equilibrium, (b) never comes up and ŝ is ES. Only when a mutant ties against the incumbents do you compare how each does against the mutant. The two definitions say the same thing (the handout sketches why).</p><p class="src">the Yale ESS handout (Formal Definition 2); Yale lecture 11</p></div><div class="formula"><h3>What follows</h3><p><strong>Strictly dominated strategies are never ES</strong> (a mutant playing the dominating strategy does better). <strong>ES implies Nash</strong>, but <strong>Nash doesn't imply ES</strong>; strict Nash does. <strong>Evolution can suck:</strong> in the prisoners' dilemma defection is ES and cooperation isn't, though everyone would be better off cooperating. Polak's reason cooperation still shows up in nature: what survives is the gene, not the animal, so with sexual reproduction relatives' payoffs count.</p><p class="src">the Yale ESS handout; Yale lecture 11</p></div><div class="formula"><h3>The reading: hawks and doves over time</h3><div class="eq">hawk against hawk:  <span class="frac"><span>V − c</span><span>2</span></span> each;  hawk against dove:  V and 0;  dove against dove:  <span class="frac"><span>V</span><span>2</span></span> each</div><div class="eq">steady state with both types:  h = <span class="frac"><span>V</span><span>c</span></span>   (when V &lt; c)</div><p>14.12 lets each bird's number of offspring follow these payoffs, season by season. From any start with both types, the hawk share h moves towards V/c: down when it's above, up when it's below. That steady state is the game's symmetric mixed Nash equilibrium, which Lesson 12 picks up.</p><p class="src">14.12 Ch 6 §6.4</p></div><div class="formula"><h3>Worked: a tie, settled by the mutants (my numbers)</h3><div class="eq">u(X, X) = 2,  u(X, Y) = 3,  u(Y, X) = 2,  u(Y, Y) = 1</div><div class="eq">X:  Nash, but Y ties against X (2 = 2), so check (b):  u(X, Y) = 3 &gt; u(Y, Y) = 1</div><div class="eq">ε = 0.1 of Y mutants:  X earns 0.9·2 + 0.1·3 = 2.1,  Y earns 0.9·2 + 0.1·1 = 1.9</div><div class="eq">Y:  not Nash, since u(X, Y) = 3 &gt; u(Y, Y) = 1,  so X mutants invade</div><p>So X is ES and Y isn't. The ε line shows why the tie case comes down to the mutant-against-mutant term: against incumbents both earn the same, and the rare meetings between mutants decide it.</p><p class="src">my own numbers, using both definitions in the Yale ESS handout</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-10.html">‹ Lesson 10</a><a href="lesson-12.html">Lesson 12 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Lecture and the ESS handout: Ben Polak, ECON 159 Game Theory (Yale University, Open Yale Courses), <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>. Notes and the formula card: MIT OpenCourseWare, 14.12 Economic Applications of Game Theory, Fall 2025 (Ian Ball; lecture notes by Muhamet Yildiz), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the formula card is adapted from its chapter 6 and from the Yale lecture and handout, and shared under the same licence. The worked example is my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

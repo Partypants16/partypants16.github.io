@@ -245,6 +245,16 @@ const HINGLISH = {
     "Choose between sure things and gambles, decide when cover is worth its price, then run an insurer and watch the careful drivers walk away.": "Pakki cheez aur jua mein se chuno, tay karo kab insurance apne daam ke laayak hai, phir ek insurance company chalao aur dekho careful drivers kaise chale jaate hain.",
     "Buy used cars you can't look inside. Watch the good ones drive away when your offers are low, find when the mix saves the market, and learn why a warranty can be trusted.": "Purani gaadiyan khareedo jinke andar dekh nahi sakte. Dekho kam offer pe achhi gaadiyan kaise chali jaati hain, pata karo kab gaadiyon ka mix market bachata hai, aur samjho warranty pe bharosa kyun kiya ja sakta hai.",
     "Run a dumpling stall at a night market and decide how many trays to bring. Four short markets teach the Cournot equilibrium, why cartels fall apart, what more rivals do to the price, and the first mover's edge. Plays right here in your browser.": "Night market mein dumpling ka stall chalao aur decide karo kitni trays laani hain. Chaar chhote markets sikhate hain Cournot equilibrium, cartels kyun toot jaate hain, zyada rivals aane se price ka kya hota hai, aur pehle chalne waale ka fayda. Yahin aapke browser mein chalta hai.",
+    // My Educational Games, two groups (2026-12-18) and the game-theory games
+    "Microeconomics": "Microeconomics",
+    "Game theory": "Game theory",
+    "Guess two thirds of the crowd's average at a fair. Find the guesses that can never win, think one step further each round, then beat a real crowd that doesn't think it all the way through.": "Mele mein crowd ke average ka do-tihai guess karo. Woh guesses dhoondo jo kabhi jeet nahi sakte, har round ek step aage socho, phir ek asli crowd ko harao jo poora tak nahi sochti.",
+    "Park an ice-cream cart on a beach against a rival. Find the spot that holds half the swimmers, see why it's the median, not the middle, then fight over prices side by side and far apart.": "Beach pe ek rival ke saamne ice-cream cart lagao. Woh jagah dhoondo jo aadhe swimmers rakhti hai, dekho woh median kyun hai, beech nahi, phir paas-paas aur door-door rehkar price pe ladho.",
+    "Take penalties against a keeper that reads your habits, then go in goal yourself. Learn why the best mix leaves the other side no better guess, and what a bigger fine does to ticket checks.": "Ek keeper ke against penalty maaro jo tumhari aadatein padh leta hai, phir khud goal mein jao. Samjho best mix doosri side ke paas koi better guess kyun nahi chhodta, aur bada fine ticket checks ke saath kya karta hai.",
+    "Watch flocks of birds share, grab and fight over food. See which newcomers take over and which die out, which customs hold, how many hawks a meadow settles on, and why some flocks never settle.": "Pakshiyon ke jhund ko khaana baant-te, chheente aur uspe ladte dekho. Dekho kaun se naye aane waale chha jaate hain aur kaun khatam ho jaate hain, kaun se rivaaz tikte hain, ek meadow kitne hawks pe tikta hai, aur kuch jhund kabhi kyun nahi tikte.",
+    "Open a café on a street with an old one that threatens a price war. Solve games from the end, call the bluffs, read a reputation, then pay up front to make your own threat believable.": "Ek street pe café kholo jahan purana café price war ki dhamki deta hai. Games ko end se solve karo, bluff pakdo, reputation padho, phir pehle paisa lagao taaki tumhari apni dhamki pe yakeen ho.",
+    "Share a pie that shrinks with every round of haggling. Make a take-it-or-leave-it offer, work back from the last round, and see why the more patient side keeps more.": "Ek pie baanto jo mol-bhaav ke har round ke saath chhoti hoti jaati hai. Le-lo-ya-chhodo offer do, aakhri round se peeche ki taraf socho, aur dekho zyada patient side zyada kyun rakhti hai.",
+    "Bid at a saleroom. Bid exactly your worth when the winner pays the second-highest bid, shade it when you pay your own, and beat the winner's curse on a jar of coins.": "Ek saleroom mein boli lagao. Jab jeetne waala doosri sabse oonchi boli deta hai tab bilkul apni value bolo, jab apni boli deni ho tab thoda kam bolo, aur sikkon ke jar pe winner's curse ko harao.",
 
     // ---------- 404 page ----------
     "Page not found | Parth": "Page nahi mila | Parth",
@@ -1552,6 +1562,10 @@ const HINGLISH = {
     "Read": "Padho",
     "Practice": "Practice",
     "Sheets": "Sheets",
+    "Midterm": "Midterm exam",
+    "Extra paper": "Ek aur paper",
+    "Revise": "Revision",
+    "Final": "Final exam",
     "Mark as done": "Ho gaya mark karo",
     "▶ Play the lecture": "▶ Lecture chalao",
     "I've finished this lesson": "Maine ye lesson khatam kar liya",

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title data-i18n="title"></title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- A high street fills the screen: the new café's spot and the old café, with a big chalkboard
+     between them where each game tree is drawn and solved. The moves sit on the street at the
+     bottom; the board shows which move is next, what each café would choose and where the path ends. -->
+<div id="world" data-ga-world data-ga-art-stage>
+  <canvas id="stage"></canvas>
+</div>
+<header id="hud" class="ga-hud band top">
+  <strong id="level"></strong>
+  <span id="status"></span>
+  <button class="ga-button" id="pause" type="button" data-i18n="pause"></button>
+</header>
+<section id="goal" class="ga-panel" aria-live="polite">
+  <p id="goal-text"></p>
+  <p id="need" class="small"></p>
+</section>
+<footer id="controls" class="bottom" data-ga-hud="critical">
+  <p id="last" class="chip small" aria-live="polite"></p>
+  <p id="ask" class="chip ask"></p>
+  <div id="choices" role="group" aria-labelledby="ask"></div>
+</footer>
+<section id="debrief" class="ga-menu" hidden aria-labelledby="debrief-title">
+  <h2 id="debrief-title"></h2>
+  <p id="debrief-score"></p>
+  <p id="debrief-body"></p>
+  <p id="debrief-hint" class="small"></p>
+  <button type="button" class="ga-button" data-primary id="debrief-go"></button>
+</section>
+<div class="ga-toast" id="ceremony" aria-live="polite"></div>
+<script src="ga-kernel.js"></script>
+<script src="rules.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

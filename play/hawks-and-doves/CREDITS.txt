@@ -1,0 +1,15 @@
+Hawks and Doves
+A learning game on evolutionary stability: the two conditions for an evolutionarily stable strategy,
+why sharing can't last in a prisoner's dilemma population, conventions, a stable mix of hawks and
+doves, and a rock-paper-scissors cycle that never settles.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Game theory sources: Open Yale Courses, ECON 159 Game
+Theory (Ben Polak, 2007), lectures 11-12 and the handout on evolutionary stability in pure strategies
+(CC BY-NC-SA 3.0); MIT OpenCourseWare 14.12 Economic Applications of Game Theory, Fall 2025,
+chapter 6, section 6.4 Evolution of Hawks and Doves (CC BY-NC-SA 4.0).
