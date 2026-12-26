@@ -1,0 +1,591 @@
+/* The Family Field Book (nature-book.html). Layout and buttons come from
+   projects.css; this file is the open book and the species index.
+   Like the LOVELESS reader, the book itself keeps its own two colours in
+   every theme, on purpose: photo pages are a near-black gallery mat (photos
+   read best on dark) and text pages are warm off-white paper with dark ink,
+   like a printed field guide. Everything around the book uses the tokens.
+   Sizes inside a page are in cqw (a share of the page's width), so a page
+   looks the same at any size, on a phone, a monitor or the A4 PDF. */
+
+.nb-page {
+  --nb-mat: #141412;
+  --nb-mat-text: #b9b5aa;
+  --nb-paper: #f6f3ec;
+  --nb-ink: #22211d;
+  --nb-ink-soft: #5a574e;
+  --nb-rule: #d9d3c4;
+  --nb-green: #3d5a3a;
+  --nb-ratio: .75;
+  /* one page's width: half the room across, or what fits the screen's height */
+  --nb-leaf: min(calc((100vw - 3rem) / 2), 31rem, calc((100vh - 15rem) * var(--nb-ratio)));
+}
+
+.nb-head { text-align: center; }
+
+.nb-eyebrow,
+.nb-index-lead {
+  margin: 0;
+  color: var(--muted-text);
+}
+
+.nb-eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.nb-head h1 {
+  margin: .3rem 0 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.nb-lead {
+  max-width: 60ch;
+  margin: .4rem auto 0;
+  color: var(--muted-text);
+}
+
+.nb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  margin: 1rem 0 0;
+}
+
+.nb-btn {
+  padding: .45rem .95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nb-btn:hover { border-color: var(--accent); }
+
+.nb-btn:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* ---------- The book ---------- */
+
+.nb-reader {
+  margin: 1.5rem auto 0;
+  padding: 1.6rem 1rem 1.2rem;
+  border-radius: var(--radius-lg);
+  background: var(--chip-bg);
+  border: 1px solid var(--card-border);
+  scroll-margin-top: 1rem;
+}
+
+.nb-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.nb-spread {
+  display: grid;
+  grid-template-columns: var(--nb-leaf) var(--nb-leaf);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nb-leaf {
+  position: relative;
+  aspect-ratio: var(--nb-ratio);
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--nb-paper);
+  color: var(--nb-ink);
+  box-shadow: var(--shadow-md);
+}
+
+.nb-leaf.is-left { grid-column: 1; }
+.nb-leaf.is-right { grid-column: 2; }
+
+/* the gutter: a soft shadow where the pages meet the spine */
+.nb-leaf::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7%;
+  pointer-events: none;
+}
+
+.nb-leaf.is-left::after {
+  right: 0;
+  background: linear-gradient(to left, rgb(0 0 0 / .16), transparent);
+}
+
+.nb-leaf.is-right::after {
+  left: 0;
+  background: linear-gradient(to right, rgb(0 0 0 / .16), transparent);
+}
+
+.nb-leaf-inner {
+  position: absolute;
+  inset: 0;
+  padding: 9cqw 9cqw 8cqw;
+  overflow: hidden;
+  font-family: var(--font-serif);
+  font-size: 3.4cqw;
+  line-height: 1.5;
+}
+
+/* Every link and word inside a page is the book's ink, whatever the theme. */
+.nb-leaf a { color: inherit; text-decoration: none; }
+
+.nb-kicker {
+  margin: 0 0 3cqw;
+  color: var(--nb-green);
+  font-family: var(--font-sans);
+  font-size: 2.5cqw;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.nb-centre { text-align: center; }
+
+.nb-h {
+  margin: 0 0 4cqw;
+  font-size: 7cqw;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.nb-body {
+  margin: 0 0 3cqw;
+  hyphens: auto;
+}
+
+.nb-small { font-size: 3cqw; }
+
+/* ---------- Photo pages: the gallery mat ---------- */
+
+.nb-leaf--photo,
+.nb-leaf--cover { background: var(--nb-mat); }
+
+.nb-leaf--photo .nb-leaf-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 7cqw 7cqw 4cqw;
+}
+
+.nb-frame {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.nb-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 1.5cqw 4cqw rgb(0 0 0 / .45);
+  color: transparent;
+}
+
+.nb-plate {
+  margin: 3cqw 0 0;
+  color: var(--nb-mat-text);
+  font-family: var(--font-sans);
+  font-size: 2.3cqw;
+  letter-spacing: .2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---------- The cover ---------- */
+
+.nb-leaf--cover .nb-leaf-inner { padding: 0; }
+
+.nb-leaf--cover .nb-photo {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  box-shadow: none;
+}
+
+.nb-cover-band {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 16cqw 8cqw 8cqw;
+  background: linear-gradient(to top, rgb(10 10 8 / .9) 40%, transparent);
+  color: #f6f3ec;
+}
+
+.nb-cover-band .nb-kicker { color: #cfe3c6; }
+
+.nb-cover-title {
+  margin: 0;
+  font-size: 9.5cqw;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.nb-cover-sub {
+  margin: 2.5cqw 0 0;
+  font-size: 3.6cqw;
+  opacity: .85;
+}
+
+/* ---------- Contents and section pages ---------- */
+
+.nb-contents {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nb-contents li { margin: 0 0 1.6cqw; }
+
+.nb-contents-link {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5cqw;
+}
+
+.nb-contents-link:hover .nb-contents-name { text-decoration: underline; }
+
+.nb-contents-name em { color: var(--nb-ink-soft); }
+
+.nb-contents-dots {
+  flex: 1;
+  border-bottom: .3cqw dotted var(--nb-rule);
+  translate: 0 -1cqw;
+}
+
+.nb-contents-num {
+  font-family: var(--font-sans);
+  font-size: 2.8cqw;
+  font-variant-numeric: tabular-nums;
+}
+
+.nb-leaf--list .nb-contents { font-size: 3.1cqw; }
+/* a section with many species (up to about 26) still fits on its one list page */
+.nb-leaf--list .nb-contents.is-long { font-size: 2.45cqw; line-height: 1.35; }
+.nb-leaf--list .nb-contents.is-long li { margin-bottom: .85cqw; }
+.nb-leaf--list .nb-contents.is-long .nb-contents-num { font-size: 2.2cqw; }
+
+.nb-leaf--opener .nb-leaf-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: 12cqw;
+}
+
+.nb-opener-title {
+  margin: 0 0 5cqw;
+  padding-bottom: 4cqw;
+  border-bottom: .4cqw solid var(--nb-green);
+  font-size: 11cqw;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+/* ---------- Species notes ---------- */
+
+.nb-name {
+  margin: 0;
+  font-size: 7.5cqw;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.nb-sci {
+  margin: 1cqw 0 0;
+  color: var(--nb-ink-soft);
+  font-size: 4.2cqw;
+  font-style: italic;
+}
+
+.nb-family {
+  margin: .8cqw 0 0;
+  color: var(--nb-ink-soft);
+  font-family: var(--font-sans);
+  font-size: 2.6cqw;
+}
+
+.nb-badge,
+.nb-setting {
+  display: inline-block;
+  margin: 2.5cqw 1.5cqw 0 0;
+  padding: .6cqw 2cqw;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 2.3cqw;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+
+.nb-badge {
+  border: .3cqw solid #8a6a1e;
+  color: #6b5013;
+}
+
+.nb-setting {
+  border: .3cqw solid var(--nb-rule);
+  color: var(--nb-ink-soft);
+}
+
+.nb-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .8cqw 3cqw;
+  margin: 4cqw 0 4cqw;
+  padding: 3cqw 0;
+  border-block: .25cqw solid var(--nb-rule);
+  font-family: var(--font-sans);
+  font-size: 2.7cqw;
+}
+
+.nb-meta dt {
+  color: var(--nb-green);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.nb-meta dd { margin: 0; }
+
+.nb-sub {
+  margin: 0 0 1cqw;
+  color: var(--nb-green);
+  font-family: var(--font-sans);
+  font-size: 2.5cqw;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.nb-notes .nb-body { font-size: 3.25cqw; }
+
+.nb-back-mark {
+  margin: 45cqw 0 3cqw;
+  font-size: 10cqw;
+  text-align: center;
+}
+
+.nb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nb-spread.turn-next { animation: nb-in-next .28s ease-out; }
+  .nb-spread.turn-prev { animation: nb-in-prev .28s ease-out; }
+}
+
+@keyframes nb-in-next { from { opacity: .35; translate: 14px 0; } }
+@keyframes nb-in-prev { from { opacity: .35; translate: -14px 0; } }
+
+/* ---------- Controls (as the LOVELESS reader) ---------- */
+
+.nb-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.nb-turn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--control-border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity .2s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: scale .15s ease, opacity .2s ease;
+  }
+}
+
+.nb-turn:hover:not(:disabled) { scale: 1.08; }
+.nb-turn:disabled { opacity: .35; cursor: default; }
+
+.nb-turn:focus-visible,
+.nb-slider:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.nb-count {
+  min-width: 10rem;
+  margin: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.nb-slider {
+  display: block;
+  width: min(28rem, 100%);
+  margin: .8rem auto 0;
+  accent-color: var(--accent);
+}
+
+/* ---------- The species index ---------- */
+
+.nb-index {
+  margin-top: 2.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.nb-index h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.nb-filters { margin-top: .8rem; }
+
+.nb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nb-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .2s ease;
+}
+
+.nb-card-link:hover { border-color: var(--accent); }
+
+.nb-card-link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.nb-card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--nb-mat);
+}
+
+.nb-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  padding: .55rem .7rem .7rem;
+}
+
+.nb-card-name {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.nb-card-sci {
+  color: var(--muted-text);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- Phones: one page at a time ---------- */
+
+@media screen and (max-width: 760px) {
+  .nb-page {
+    --nb-leaf: min(calc(100vw - 3rem), 27rem, calc((100vh - 13rem) * var(--nb-ratio)));
+  }
+
+  .nb-reader { padding: 1rem .5rem; }
+  .nb-spread { grid-template-columns: var(--nb-leaf); }
+  .nb-leaf.is-left,
+  .nb-leaf.is-right { grid-column: 1; }
+  .nb-leaf::after { display: none; }
+}
+
+/* ---------- Print (?print, for the PDF): one spread per A4 landscape sheet ---------- */
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+body.nb-printing header,
+body.nb-printing footer,
+body.nb-printing .back-link,
+body.nb-printing .nb-head,
+body.nb-printing .nb-index,
+body.nb-printing .skip-link,
+body.nb-printing .settings-panel { display: none !important; }
+
+body.nb-printing main.projects {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.nb-printing .nb-page {
+  /* half the sheet's width; the page is then 198 mm tall, centred on the 210 mm sheet */
+  --nb-leaf: 148.5mm;
+}
+
+body.nb-printing .nb-spread { grid-template-columns: var(--nb-leaf) var(--nb-leaf); gap: 0; }
+body.nb-printing .nb-leaf.is-left { grid-column: 1; }
+body.nb-printing .nb-leaf.is-right { grid-column: 2; }
+
+body.nb-printing .nb-reader {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+body.nb-printing .nb-sheet {
+  justify-content: center;
+  align-content: center;
+  width: 297mm;
+  height: 210mm;
+  break-after: page;
+  cursor: auto;
+}
+
+body.nb-printing .nb-leaf { box-shadow: none; }
+body.nb-printing .nb-sheet.is-single .nb-leaf { grid-column: 2; }
+
+@media print {
+  .nb-leaf,
+  .nb-leaf * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

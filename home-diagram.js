@@ -186,6 +186,11 @@
         para(t("Your drawings stay in this browser.")),
         links([[t("Open the painter"), "led-matrix.html"]])];
     },
+    naturebook() {
+      return [para(t("A photo book of the plants and animals in our family photos: one species per page, with its name, where and when it was taken, and a note on the photo.")),
+        para(t("Photos by Mridul, Parth and Shilpi.")),
+        links([[t("Open the book"), "nature-book.html"]])];
+    },
     vibe() {
       return [para(t("Pure vibe coding to test the capabilities and experiment with new technologies. No fleshed out products.")),
         links([[t("Step inside"), "vibe-testing-zone/home.html"]])];
@@ -242,7 +247,7 @@
   const SPOTS = {
     // No node level with the hub: with a panel open the map squeezes left and the hub would cover it.
     cars: [0.17, 0.22], scanviewer: [0.17, 0.72], avatarlab: [0.17, 0.9],
-    vibe: [0.83, 0.22], ledmatrix: [0.83, 0.72], about: [0.83, 0.9]
+    naturebook: [0.83, 0.1], vibe: [0.83, 0.32], ledmatrix: [0.83, 0.72], about: [0.83, 0.9]
   };
   const pos = {};
   function place() {
