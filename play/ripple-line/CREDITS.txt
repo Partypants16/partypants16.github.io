@@ -1,0 +1,18 @@
+Ripple Line
+A learning game on the bullwhip effect and risk pooling: how order-up-to rules make orders swing more
+than sales, how the swings multiply up a supply chain, which cure calms them most (shared sales data,
+a shorter delay, or a forecast over more weeks), and how much spare stock one shared depot saves.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Operations management sources: Abbas & Goosheh, Operations
+Management (Fanshawe College, 2025), §7.1-7.5 and §7.8 (CC BY-NC-SA 4.0); MIT OpenCourseWare 15.772J
+D-Lab: Supply Chains (Fall 2014), lecture 3 (Supply Chain Dynamics), 15.760A Operations Management
+(Spring 2002), lectures 16 and 18, and 15.760B Introduction to Operations Management (Spring 2004),
+lecture notes on risk pooling (CC BY-NC-SA). The one-stage swing 1 + 2L/p + 2L²/p² is the standard
+order-up-to, moving-average result (Chen, Drezner, Ryan and Simchi-Levi, Management Science, 2000).
+The juice chain and every number in the game are the game's own.

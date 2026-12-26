@@ -1,0 +1,14 @@
+Coffee Queue
+A learning game on waiting lines: Little's Law, utilisation and how many servers to call in, why the wait
+explodes as a server gets close to fully busy, and cutting variability versus adding capacity.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Operations management sources: MIT OpenCourseWare 15.760B
+Introduction to Operations Management (Spring 2004), Lecture 3: Capacity (CC BY-NC-SA); MIT
+OpenCourseWare 15.760A Operations Management (Spring 2002), Lecture 10: Queueing Systems (CC BY-NC-SA);
+Abbas & Goosheh, Operations Management (Fanshawe College, 2025), §8.3 (CC BY-NC-SA 4.0).

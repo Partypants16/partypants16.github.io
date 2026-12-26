@@ -1,0 +1,14 @@
+Paper Stall
+A learning game on the newsvendor (single-period) model: overage and underage costs, the critical
+ratio, how the best order moves, and bell-shaped demand.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game; the model's numbers are its own. Operations management
+sources: MIT OpenCourseWare 15.772J D-Lab: Supply Chains, Newsvendor handout and Lecture 14 (CC BY-NC-SA);
+MIT OpenCourseWare ESD.260J Logistics Systems, Lecture 14 (CC BY-NC-SA); NPTEL Production and Operation
+Management (IIT Roorkee), Lectures 21-22.

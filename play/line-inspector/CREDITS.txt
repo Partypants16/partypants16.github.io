@@ -1,0 +1,16 @@
+Line Inspector
+A learning game on statistical process control and process capability: x-bar control charts and their
+limits, run rules for patterns inside the limits, Cp and Cpk, and whether re-aiming or cutting the spread
+leaves fewer bad parts per million.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Operations management sources: Abbas & Goosheh, Operations
+Management (Fanshawe College, 2025), §6.4-6.5 (CC BY-NC-SA 4.0); MIT OpenCourseWare 15.760B Introduction
+to Operations Management (Spring 2004), Lecture 12, and 15.760A Operations Management (Spring 2002), TQM:
+process capability (CC BY-NC-SA); NPTEL Production and Operations Management (IIT Roorkee), lectures
+39-42, 45 and 46; NIST/SEMATECH e-Handbook of Statistical Methods, 6.1.6 and 6.3.1-6.3.2.
