@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 9: MongoDB: documents, collections and CRUD | Parth</title>
+  <meta name="description" content="Lesson 9 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: MongoDB: documents, collections and CRUD.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 9: MongoDB: documents, collections and CRUD | Parth">
+  <meta property="og:description" content="Lesson 9 of Parth's free self-study of FIT2095 Full Stack Development: MongoDB: documents, collections and CRUD.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-09.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="35ae333958beb7c3a58b2f109c6dada6157904d8025f06c8eef4d80dc0109b68">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 5</span></p>
+      <h1><span class="study-num" translate="no">Lesson 9</span><span translate="no">MongoDB: documents, collections and CRUD</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L9:goal:0"><span>Documents, collections, <code>_id</code>; why a document database.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L9:goal:1"><span>Install MongoDB Community Server, <code>mongosh</code> and Compass (all free, no login).</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L9:goal:2"><span><code>insertOne</code>/<code>insertMany</code>, <code>find</code> with query operators (<code>$gt</code>, <code>$in</code>), projection, <code>sort</code>, <code>limit</code>, <code>updateOne</code> with <code>$set</code>, <code>deleteOne</code>.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L9:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="bxsemcrY4gQ" data-title="Node.js Crash Course Tutorial #9 - MongoDB (Net Ninja)"><img src="https://i.ytimg.com/vi/bxsemcrY4gQ/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=bxsemcrY4gQ" target="_blank" rel="noopener">NN #9 MongoDB</a> up to 6:51 (intro; it sets up Atlas, but you'll use your local server)</p><p class="study-note">Watch from the start to 6:51 only: the introduction to MongoDB. The video then sets up Atlas, but this plan uses a local MongoDB.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L9:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>MongoDB <a href="https://www.mongodb.com/docs/manual/administration/install-community/" target="_blank" rel="noopener">Install MongoDB Community Edition</a> (or <a href="https://www.mongodb.com/docs/manual/administration/install-community-docker/" target="_blank" rel="noopener">on Docker</a>)</li><li><a href="https://www.mongodb.com/docs/manual/" target="_blank" rel="noopener">What is MongoDB?</a>, <a href="https://www.mongodb.com/docs/manual/core/databases-and-collections/" target="_blank" rel="noopener">Databases and Collections</a>, <a href="https://www.mongodb.com/docs/manual/core/document/" target="_blank" rel="noopener">Documents</a></li><li><a href="https://www.mongodb.com/docs/manual/crud/" target="_blank" rel="noopener">MongoDB CRUD Operations</a>: <a href="https://www.mongodb.com/docs/manual/tutorial/insert-documents/" target="_blank" rel="noopener">Create</a>, <a href="https://www.mongodb.com/docs/manual/tutorial/query-documents/" target="_blank" rel="noopener">Read</a>, <a href="https://www.mongodb.com/docs/manual/tutorial/update-documents/" target="_blank" rel="noopener">Update</a>, <a href="https://www.mongodb.com/docs/manual/tutorial/delete-documents/" target="_blank" rel="noopener">Delete</a> Documents (use the <strong>MongoDB Shell</strong> tab)</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L9:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>type every <code>inventory</code> example from the four CRUD pages into <code>mongosh</code>. Answer check: the results shown on each page.</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L9:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>in <code>mongosh</code>, create a <code>gigboard</code> database, insert 5 venues and 15 gigs, then write queries for: gigs under $40, gigs at one venue, the next 3 gigs by date, and a price rise for one gig. Save them as <code>db/queries.mongodb.js</code>.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-09-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: a seed script and four queries to finish in mongosh, with a check that runs in mongosh. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L9:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Documents, collections and _id</h3><pre class="code"><code>use nursery
+db.plants.insertOne({ name: "Fern", price: 12 })</code></pre><p>A document is a set of field and value pairs, like a JSON object; documents live in collections inside a database. A collection is created the first time you insert into it, and every document gets a unique <code>_id</code> (an ObjectId unless you give one).</p><p class="src">MongoDB manual, Documents; Databases and Collections; Create Documents (“Insert Behavior”)</p></div><div class="formula"><h3>insertMany and find with filters</h3><pre class="code"><code>db.plants.insertMany([
+  { name: "Fern", price: 12, pot: "small" },
+  { name: "Olive", price: 45, pot: "large" },
+  { name: "Mint", price: 6, pot: "small" }
+])
+db.plants.find({ pot: "small" })
+db.plants.find({ price: { $lt: 10 } })
+db.plants.find({ name: { $in: ["Fern", "Olive"] } })</code></pre><p><code>find({})</code> returns everything; <code>{ field: value }</code> matches equal values; operators such as <code>$lt</code> and <code>$in</code> go inside the field. With the three plants above, the first query returns Fern and Mint, the second Mint, the third Fern and Olive.</p><p class="src">MongoDB manual, Create Documents; Query Documents</p></div><div class="formula"><h3>AND and OR</h3><pre class="code"><code>db.plants.find({ pot: "small", price: { $lt: 10 } })
+db.plants.find({ $or: [
+  { pot: "large" },
+  { price: { $lt: 10 } }
+] })</code></pre><p>Listing several fields in one filter means all must match (AND); <code>$or</code> takes a list of filters, any of which may match. On the same three plants: the first returns Mint, the second Olive and Mint.</p><p class="src">MongoDB manual, Query Documents (“Specify AND Conditions”, “Specify OR Conditions”)</p></div><div class="formula"><h3>Update and delete</h3><pre class="code"><code>db.plants.updateOne({ name: "Mint" },
+  { $set: { price: 7 } })
+db.plants.updateMany({ pot: "small" },
+  { $set: { sale: true } })
+db.plants.deleteOne({ name: "Olive" })</code></pre><p>The first argument picks documents, the second says what to change: <code>$set</code> changes only the fields named. <code>updateOne</code> and <code>deleteOne</code> act on the first match; the <code>Many</code> forms act on every match.</p><p class="src">MongoDB manual, Update Documents; Delete Documents</p></div><div class="formula"><h3>Sort, limit and projection</h3><pre class="code"><code>db.plants.find({}, { name: 1, price: 1, _id: 0 })
+  .sort({ price: -1 })
+  .limit(2)</code></pre><p>The second argument to <code>find</code> picks fields (1 to include; <code>_id</code> comes unless you set it to 0). <code>sort</code> takes 1 for ascending and −1 for descending, and <code>limit</code> caps the count. On the three plants this gives Olive 45, then Fern 12.</p><p class="src">my own card: the Build needs it, but the assigned pages don't teach it (Mongoose's Queries page in Lesson 10 shows sort and limit)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-08.html">‹ Lesson 8</a><a href="lesson-10.html">Lesson 10 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Docs: MongoDB Database Manual, © MongoDB, Inc.: cited, not copied; the cards are in my own words. Video: The Net Ninja, <em>Node.js Crash Course</em>, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

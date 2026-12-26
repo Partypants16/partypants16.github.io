@@ -180,21 +180,28 @@ def inline(md: str, buttons: bool = False) -> str:
         keep.append(s)
         return f"\x00{len(keep) - 1}\x00"
 
+    def fmt(s: str) -> str:  # escape + bold/italic/maths; stashed pieces stay as placeholders
+        s = html.escape(s, quote=False)
+        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+        s = re.sub(r"(?<![\w*])\*(?!\s)([^*]+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
+        s = re.sub(r"(?<=[A-Z])\*([a-z])\*(?![\w*])", r"<em>\1</em>", s)  # an italic index letter: L*n*, P*n*
+        return maths(s)
+
     def link(m: re.Match) -> str:
+        # the link text shares this call's stash: code in it ([`http`](url)) was stashed above
         text, url = m.group(1), m.group(2)
         cls = ' class="btn"' if buttons and text.strip().lower() in BUTTON_WORDS else ""
-        return stash(f'<a{cls} href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{inline(text)}</a>')
+        return stash(f'<a{cls} href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{fmt(text)}</a>')
 
     s = re.sub(r"`([^`]+)`", lambda m: stash(f"<code>{html.escape(m.group(1))}</code>"), md)
     s = LINK_RE.sub(link, s)
-    s = re.sub(r"\[([^\]]+)\]\(#([\w-]+)\)", lambda m: stash(f'<a href="#{m.group(2)}">{inline(m.group(1))}</a>'), s)
+    s = re.sub(r"\[([^\]]+)\]\(#([\w-]+)\)", lambda m: stash(f'<a href="#{m.group(2)}">{fmt(m.group(1))}</a>'), s)
     s = AUTOLINK_RE.sub(lambda m: stash(
         f'<a href="{html.escape(m.group(1), quote=True)}" target="_blank" rel="noopener">{html.escape(m.group(1))}</a>'), s)
-    s = html.escape(s, quote=False)
-    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
-    s = re.sub(r"(?<![\w*])\*(?!\s)([^*]+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
-    s = maths(s)
-    return re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m.group(1))], s)
+    s = fmt(s)
+    while "\x00" in s:  # a stashed link can hold a stashed code span, so restore until none are left
+        s = re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m.group(1))], s)
+    return s
 
 
 def items_html(items, tick_key: str | None = None, buttons: bool = False) -> str:
@@ -388,6 +395,21 @@ def build_lesson(tr: Track, les: Lesson, extras: dict, built: list[int], pace: s
         main.append(f'<section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2>'
                     f'<div translate="no">{items_html(goals[2], tick_key=key + "goal:")}</div></section>')
     main.append('<ol class="steps">')
+    # the download button goes on one step only: a Sheets step if the lesson has one, else its first Build/Code/Lab/ERP
+    # step (FIT3138 Lessons 15, 16 and 19 have both "Practice (Sheets)" and "ERP")
+    sheety = [n for n, _, _ in steps if n in ("Sheets", "Practice (Sheets)") or n.startswith("Sheets (")]
+    other = [n for n, _, _ in steps if n in ("Build", "ERP", "Code", "Lab")]
+    sheet_step = (sheety or other or [None])[0]
+    # a mock-exam lesson has no step cards (ETC3250 L12: Section A-C, Marking): its marking file goes on Marking
+    sheet_other = None if sheet_step else next((n for n, _, _ in others if n.startswith("Marking")), None)
+    if sheet and not (sheet_step or sheet_other):
+        print(f"WARNING {tr.code} Lesson {les.number}: {sheet['file']} has no step to sit on", file=sys.stderr)
+    def download(s: dict) -> str:  # outside translate="no", so the Hinglish switch translates the button
+        out = (f'<p class="step-actions"><a class="btn btn--primary" href="{html.escape(s["file"], quote=True)}" download>'
+               f'⬇ {starter_label(s["file"])}</a></p>')
+        if s.get("note"):
+            out += f'<div translate="no"><p class="study-note">{inline(s["note"])}</p></div>'
+        return out
     for i, (name, text, items) in enumerate(steps, start=1):
         body = (f"<p>{inline(text, True)}</p>" if text else "") + items_html(items, buttons=True)
         extra = ""
@@ -398,12 +420,7 @@ def build_lesson(tr: Track, les: Lesson, extras: dict, built: list[int], pace: s
                      f'<span class="video-play">▶ Play the lecture</span></button>')
             if video.get("note"):
                 body += f'<p class="study-note">{inline(video["note"])}</p>'
-        after = ""  # the download button sits outside translate="no", so the Hinglish switch translates it
-        if (name in ("Sheets", "Build", "ERP", "Code", "Lab", "Practice (Sheets)") or name.startswith("Sheets (")) and sheet:
-            after = (f'<p class="step-actions"><a class="btn btn--primary" href="{html.escape(sheet["file"], quote=True)}" download>'
-                     f'⬇ {starter_label(sheet["file"])}</a></p>')
-            if sheet.get("note"):
-                after += f'<div translate="no"><p class="study-note">{inline(sheet["note"])}</p></div>'
+        after = download(sheet) if name == sheet_step and sheet else ""
         main.append(
             f'<li class="step card" id="step-{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}"><div class="step-head">'
             f'<span class="step-num" aria-hidden="true"><span>{i}</span></span><h2>{html.escape(name)}</h2>'
@@ -413,7 +430,8 @@ def build_lesson(tr: Track, les: Lesson, extras: dict, built: list[int], pace: s
     main.append("</ol>")
     for name, text, items in others:
         main.append(f'<section class="card"><h2>{html.escape(name)}</h2><div translate="no">'
-                    + (f"<p>{inline(text, True)}</p>" if text else "") + items_html(items, buttons=True) + "</div></section>")
+                    + (f"<p>{inline(text, True)}</p>" if text else "") + items_html(items, buttons=True) + "</div>"
+                    + (download(sheet) if name == sheet_other and sheet else "") + "</section>")
     if les.notes:
         main.append('<section class="card"><h2>Also in the plan</h2><div translate="no">'
                     + "".join(f"<p>{inline(n)}</p>" for n in les.notes) + "</div></section>")

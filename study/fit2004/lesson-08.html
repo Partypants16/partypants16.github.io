@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 8: DAGs, topological sort and strong components | Parth</title>
+  <meta name="description" content="Lesson 8 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: DAGs, topological sort and strong components.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 8: DAGs, topological sort and strong components | Parth">
+  <meta property="og:description" content="Lesson 8 of Parth's free self-study of FIT2004 Algorithms and Data Structures: DAGs, topological sort and strong components.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-08.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="8f8fe8b640c78a36dcc38b0cb0b0a074675c99f26b2e3b1134ca33ab8527a39a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 4</span></p>
+      <h1><span class="study-num" translate="no">Lesson 8</span><span translate="no">DAGs, topological sort and strong components</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L8:goal:0"><span>Topological order: Kahn's algorithm (in-degrees) and DFS finishing order.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L8:goal:1"><span>Proving a DFS-based topological sort is correct.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L8:goal:2"><span>Strongly connected components (Kosaraju-Sharir) at a high level.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L8:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="ozso3xxkVGU" data-title="10   6   Topological Sort 22 min (Stanford Algorithms)"><img src="https://i.ytimg.com/vi/ozso3xxkVGU/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=ozso3xxkVGU" target="_blank" rel="noopener">AI: Topological Sort</a>; review the "Topological Sort" part of 6.006 L10.</p><p class="study-note">Tim Roughgarden's Algorithms Illuminated video that the plan calls "Topological Sort". The topological-sort part of 6.006 Lecture 10 is the plan's second Watch item.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L8:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 L10 notes: "Topological Sort", "Cycle Detection"; <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r10/" target="_blank" rel="noopener">Recitation 10</a></li><li>Erickson <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/book/06-dfs.pdf" target="_blank" rel="noopener">ch 6 Depth-First Search</a>: "Preorder and Postorder", "Detecting Cycles", "Topological Sort", "Strong Connectivity", "Kosaraju and Sharir's Algorithm"</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L8:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>PSess 6 Problem 6-1 "Topological Training" (<a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob6/" target="_blank" rel="noopener">questions</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob6sol/" target="_blank" rel="noopener">solutions</a>).</li><li>AI PP 8.10 (strong components): test cases 1–5 have answers on the site; skip the 875,714-vertex challenge unless your DFS is iterative.</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L8:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>topo.py</code>: <code>topo_kahn</code>, <code>topo_dfs</code>, <code>scc</code>. Gig use: a <code>data/setup_tasks.csv</code> DAG for gig night (load-in → soundcheck → doors → support → headline → load-out, with a few parallel tasks). Tests: for every edge u → v, u comes before v; a cyclic input raises an error; compare SCCs with NetworkX.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-08-topo.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: topological sort two ways (Kahn's and DFS) and strongly connected components to write, with built-in checks. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L8:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Topological order</h3><div class="eq">for every edge u → v:  position(u) &lt; position(v)</div><p>An order of the vertices in which every edge u → v has u before v. One exists exactly when the directed graph has no cycle (a DAG). Usually there are many.</p><p class="src">6.006 Lecture 10 notes, "Topological Sort"; Erickson ch 6, "Topological Sort"</p></div><div class="formula"><h3>Topological sort by DFS</h3><div class="eq">order = reverse(postorder)</div><p>Run Full-DFS and list the vertices in reverse order of finishing. Why it works: in a DAG, for every edge u → v, v finishes before u (whether v was reached from u, or was already finished). So reversing the finishing order puts u first. O(V + E).</p><p class="src">6.006 Lecture 10 notes, "Topological Sort"; Recitation 10; Erickson ch 6</p></div><div class="formula"><h3>Kahn's algorithm (written by me)</h3><pre class="code"><code>from graphlib import TopologicalSorter
+needs = {"cook": {"chop", "boil"},
+         "serve": {"cook"}, "chop": {"wash"}}
+order = list(TopologicalSorter(needs).static_order())
+print(order[0], order[-1], len(order))</code></pre><p>Count each vertex's in-degree. Put every vertex with in-degree 0 in a queue; repeatedly take one out, list it, and lower its out-neighbours' in-degrees, queueing any that reach 0. If the queue empties before every vertex is listed, the rest all wait on each other, so no topological order exists. O(V + E). Python's <code>graphlib</code> does the same job, a good second opinion for your tests.</p><p class="src">written by me (none of this lesson's texts teaches the in-degree method); Python's graphlib documentation</p></div><div class="formula"><h3>Strongly connected components</h3><div class="eq">components form a DAG of their own (contract each component to one vertex)</div><p>u and v are in the same strong component if each can reach the other. Kosaraju and Sharir: run DFS on the reversed graph and note the finishing order; then, taking vertices in decreasing finishing time, run DFS on the original graph from each unvisited one: each run collects one strong component. Two passes: O(V + E).</p><p class="src">Erickson ch 6, "Strong Connectivity" and "Kosaraju and Sharir's Algorithm"</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-07.html">‹ Lesson 7</a><a href="lesson-09.html">Lesson 9 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes, recitations and lecture videos: MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020 (Erik Demaine, Jason Ku, Justin Solomon), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Book: Jeff Erickson, <em>Algorithms</em> (1st ed., 2019), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; the cards adapt its chapters as named and are shared under the same licence. Videos: Tim Roughgarden, <em>Algorithms Illuminated</em> (the Stanford Algorithms channel on YouTube), linked only. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

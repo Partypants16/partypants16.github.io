@@ -1,0 +1,129 @@
+---
+title: "Lesson 21 starter: clustering the tourist risk survey (Tutorial 12)"
+format: html
+---
+
+**Task:** do every part of Tutorial 12 (https://iml.numbat.space/week12/tutorial.html), the
+risk-taking survey of tourists, in this file. The data step is fixed for you; the parts are
+headings with empty chunks to fill.
+
+**You need:** R 4.6 or later with tidyverse, fpc, tourr, ggdendro, ggbeeswarm and colorspace
+(all in Tutorial 1's install line), RStudio or Quarto, and an internet connection for the data.
+
+**Run the check:** press Render. The Check at the end tests the objects you make in parts c and
+d (sizes, methods, one property of the cluster statistics), not your answers, and prints "All
+checks passed". It reveals nothing from the solution page, so you can run it any time.
+
+**Why this starter exists:** the tutorial's own `read_csv()` link returns "not found", and the
+course's copy of the data (`risk_MSA.rds`) loads as a matrix, which breaks the tutorial's next
+`risk |> mutate(...)` step. The chunk below loads the course's copy and turns it into a tibble.
+The tutorial also has two parts labelled "d": they're "d" and "d2" here.
+
+**Tours:** keep `animate_xy()` calls in chunks marked `#| eval: false` (as the tutorial does),
+and run them by hand, so Render doesn't wait on an animation.
+
+*Credits: starter and check written for this study plan; nothing is copied from the tutorial
+(cited: the course's Tutorial 12, https://iml.numbat.space/week12/tutorial.html). The data is the
+course's copy of the risk survey from Dolnicar, Grün & Leisch, Market Segmentation Analysis
+(https://homepage.boku.ac.at/leisch/MSA/), read from https://github.com/numbats/iml (data/).*
+
+## The data (fixed)
+
+```{r}
+#| message: false
+library(tidyverse)
+risk_url <- "https://raw.githubusercontent.com/numbats/iml/master/data/risk_MSA.rds"
+risk <- readRDS(url(risk_url)) |> as_tibble()
+stopifnot("risk should have 563 rows and 6 columns" = nrow(risk) == 563 && ncol(risk) == 6)
+stopifnot("risk's columns should be the six risk types" =
+            identical(names(risk), c("Recreational", "Health", "Career", "Financial", "Safety", "Social")))
+risk
+```
+
+## a. The shape of the data in 6D
+
+```{r}
+#| eval: false
+# TODO (part a): look at the data in a tour. Are there separated clusters? Linear or
+#   non-linear dependence? What does the 1-to-5 answer scale do to the picture?
+```
+
+Your notes:
+
+## b. Which method will partition it best?
+
+Your notes on k-means, Ward's linkage, single linkage and model-based clustering:
+
+## c. k-means with k = 7
+
+```{r}
+# TODO (part c): fit k-means with 7 centres (set a seed first; nstart > 1 helps).
+risk_km7 <- NULL
+```
+
+```{r}
+# TODO (part c, continued): the cluster means in a tour (#| eval: false), then the simpler
+#   plot of each variable by cluster, and describe every cluster.
+```
+
+## d. Hierarchical clustering (Euclidean distance, Ward's linkage)
+
+```{r}
+# TODO (part d): fit it, draw the dendrogram, and add cutree() solutions for 2 to 7 clusters.
+risk_hc <- NULL
+```
+
+```{r}
+# TODO (part d, continued): fpc::cluster.stats() for 2 to 7 clusters, one row per k, in a data
+#   frame with (at least) the columns k and within.cluster.ss; then the plot and the summary
+#   plots of the cluster means.
+hc_stats <- NULL
+```
+
+## d2. k-means over a range of k
+
+```{r}
+# TODO (part d2): k-means for k = 2 to 7 and the same statistics, in the same layout.
+km_stats <- NULL
+```
+
+## e. Which result is best?
+
+Your argument (for what purpose, and why):
+
+## Check
+
+```{r}
+#| error: true
+local({
+  stopifnot("risk must still be the 563 x 6 tibble from the data chunk" =
+              inherits(risk, "tbl_df") && nrow(risk) == 563 && ncol(risk) == 6)
+
+  stopifnot("risk_km7 is still NULL: fit part c" = !is.null(risk_km7))
+  stopifnot("risk_km7 must be a kmeans() fit on all 563 tourists" =
+              inherits(risk_km7, "kmeans") && length(risk_km7$cluster) == 563)
+  stopifnot("risk_km7 must have 7 clusters, each a mean of the six variables" =
+              nrow(risk_km7$centers) == 7 && ncol(risk_km7$centers) == 6)
+
+  stopifnot("risk_hc is still NULL: fit part d" = !is.null(risk_hc))
+  stopifnot("risk_hc must be an hclust() fit on all 563 tourists" =
+              inherits(risk_hc, "hclust") && length(risk_hc$order) == 563)
+  stopifnot("Part d asks for Ward's linkage on Euclidean distances" =
+              grepl("ward", risk_hc$method) && identical(risk_hc$dist.method, "euclidean"))
+
+  for (nm in c("hc_stats", "km_stats")) {
+    s <- get(nm)
+    if (!is.data.frame(s) || !all(c("k", "within.cluster.ss") %in% names(s))) {
+      stop(nm, " must be a data frame with the columns k and within.cluster.ss (parts d and d2)",
+           call. = FALSE)
+    }
+    if (!isTRUE(all(s$k == 2:7))) stop(nm, " must have one row for each k from 2 to 7, in order", call. = FALSE)
+    if (!all(is.finite(s$within.cluster.ss) & s$within.cluster.ss > 0)) {
+      stop(nm, "'s within.cluster.ss must be positive numbers", call. = FALSE)
+    }
+  }
+  stopifnot("Cutting one tree into more clusters can only split groups, so hc_stats' within.cluster.ss can't go up as k grows" =
+              all(diff(hc_stats$within.cluster.ss) <= 1e-8))
+  cat("All checks passed\n")
+})
+```

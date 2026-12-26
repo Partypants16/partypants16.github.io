@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ETC3250 Lesson 13: Explainable AI (1): global explanations | Parth</title>
+  <meta name="description" content="Lesson 13 of Parth&#x27;s free self-study of ETC3250 Introduction to Machine Learning: Explainable AI (1): global explanations.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ETC3250 Lesson 13: Explainable AI (1): global explanations | Parth">
+  <meta property="og:description" content="Lesson 13 of Parth's free self-study of ETC3250 Introduction to Machine Learning: Explainable AI (1): global explanations.">
+  <meta property="og:url" content="https://partypants16.github.io/study/etc3250/lesson-13.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="1c4fd7f0201c0cb7a2bef480343da8a8600ae9a21e1a8abd647aaeba84687c0c">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ETC3250</a> › <span translate="no">Week 7</span></p>
+      <h1><span class="study-num" translate="no">Lesson 13</span><span translate="no">Explainable AI (1): global explanations</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="ETC3250:L13:goal:0"><span>Global vs local explainability.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L13:goal:1"><span>Model-specific importance (forest Gini/accuracy) vs permutation importance.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L13:goal:2"><span>Partial dependence profiles and ICE curves; what they hide when features are correlated.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L13:step:watch"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>no video; reading-based.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L13:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://iml.numbat.space/week7/slides.html" target="_blank" rel="noopener">W7 slides</a>: "Overview", "Why should I know about local explainers?", "Linear vs non-linear separation", "Global explainability ", "Variable importance", "Permutation variable importance", "Partial dependence profiles"</li><li>Molnar <a href="https://christophm.github.io/interpretable-ml-book/feature-importance.html" target="_blank" rel="noopener">ch 23 Permutation Feature Importance</a>, <a href="https://christophm.github.io/interpretable-ml-book/pdp.html" target="_blank" rel="noopener">ch 19 Partial Dependence Plot (PDP)</a>, <a href="https://christophm.github.io/interpretable-ml-book/ice.html" target="_blank" rel="noopener">ch 13 ICE</a></li><li><em>Optional:</em> TMWR <a href="https://www.tmwr.org/explain" target="_blank" rel="noopener">ch 18 Explaining Models and Predictions</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L13:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>write your own permutation-importance loop for the Lesson 10 penguins forest (shuffle one variable, record the drop in test accuracy, repeat 20 times). Check: your ranking should broadly agree with <code>randomForest::importance(type = 1)</code> (fit the forest with <code>importance = TRUE</code>).</p></div></li><li class="step card" id="step-lab"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Lab</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L13:step:lab"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><a href="https://iml.numbat.space/week8/tutorial.html" target="_blank" rel="noopener">Tut 8</a> "Challenge question" (find penguins where models might disagree) and Exercise 1 (random forest on Adelie vs Chinstrap; global importance). Key: <a href="https://iml.numbat.space/week8/tutorialsol.html" target="_blank" rel="noopener">Tut 8 solutions</a>.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-13-permutation-importance.R" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: an R script with permutation importance to write, for one variable and then all of them, checked on a small model of my own. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ETC3250:L13:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Global or local?</h3><p>A <strong>global</strong> explanation describes the model as a whole: which variables matter on average, and how the prediction moves as each one changes (this lesson: importance, partial dependence, ICE). A <strong>local</strong> explanation says why the model gave one case its prediction (Lesson 14: LIME, counterfactuals, anchors, Shapley values). When the classes are split by a curved boundary, a variable can matter a lot in one region and not at all in another, so a single global ranking can't tell the whole story. And if a model's decisions affect people, you may have to justify any one decision, even in court.</p><p class="src">W7 "Overview", "Linear vs non-linear separation", "Why should I know about local explainers?"; TMWR ch 18.2–18.3</p></div><div class="formula"><h3>Model-specific importance</h3><pre class="code"><code>library(randomForest)
+fit &lt;- randomForest(cl ~ ., data = train,
+                    importance = TRUE)
+importance(fit, type = 1)  # mean decrease accuracy
+importance(fit, type = 2)  # mean decrease Gini
+importance(fit, type = 1, scale = FALSE)  # unscaled</code></pre><p>Each model family has its own measure. <strong>Linear models and LDA:</strong> the sizes of the coefficients, but only on standardised variables, and only when the predictors aren't strongly correlated: correlated predictors share or swap the weight, so magnitude misleads. <strong>Random forests:</strong> permutation importance is built in, using each tree's out-of-bag cases (shuffle a variable, count how many fewer votes go to the true class, average over the trees). Gini importance adds up the drop in impurity at every split on the variable: quick, but computed on the training splits. By default <code>type = 1</code> is divided by its standard error, so compare its ranking, not its size, with a hand-made loop.</p><p class="src">W7 "Variable importance (1/3)–(3/3)"; W5 "Variable importance (1/2)"; the randomForest help page for importance()</p></div><div class="formula"><h3>Permutation feature importance</h3><div class="eq">e<sub>orig</sub> = L(y, f̂(X))   on data the model wasn't trained on</div><div class="eq">for each feature j:  shuffle column j → X<sub>perm,j</sub>,   e<sub>perm,j</sub> = L(y, f̂(X<sub>perm,j</sub>))</div><div class="eq">FI<sub>j</sub> = e<sub>perm,j</sub> − e<sub>orig</sub>    or    FI<sub>j</sub> = <span class="frac"><span>e<sub>perm,j</sub></span><span>e<sub>orig</sub></span></span></div><div class="eq">with accuracy (bigger is better):  FI<sub>j</sub> = acc<sub>orig</sub> − acc<sub>perm,j</sub></div><pre class="code"><code>library(DALEX)
+# for a two-class randomForest DALEX predicts
+# P(second level), so code y to match
+expl &lt;- explain(fit, data = test_x,
+                y = as.numeric(test_y == "B"),
+                verbose = FALSE)
+vip &lt;- model_parts(expl, B = 20)  # loss: 1 - AUC
+plot(vip)</code></pre><p>Shuffling breaks the link between feature j and y. A feature the model relies on makes the error jump; one it ignores leaves the error unchanged (difference 0, ratio 1). One shuffle is noisy, so repeat it and average. Use test data: on the training data an overfitted model can make a useless feature look important. The importances don't add up to the total loss, because an interaction between two features is counted in both. <code>model_parts()</code> reports each variable's loss after shuffling (its <code>type</code> argument gives the ratio or the difference).</p><p class="src">W7 "Permutation variable importance (1/2)–(2/2)"; Molnar ch 23 (Theory, Strengths, Limitations); TMWR ch 18.3; DALEX's help for model_parts()</p></div><div class="formula"><h3>Worked: one shuffle, my toy model</h3><div class="eq">f̂(x<sub>1</sub>, x<sub>2</sub>) = 2x<sub>1</sub>  (it ignores x<sub>2</sub>);   test data  x<sub>1</sub> = 1, 2, 3;  x<sub>2</sub> = 5, 1, 4;  y = 2.5, 3.5, 6.5</div><div class="eq">e<sub>orig</sub> = MSE = <span class="frac"><span>0.25 + 0.25 + 0.25</span><span>3</span></span> = 0.25</div><div class="eq">shuffle x<sub>1</sub> to 2, 3, 1:  f̂ = 4, 6, 2;   MSE = <span class="frac"><span>2.25 + 6.25 + 20.25</span><span>3</span></span> ≈ 9.58</div><div class="eq">FI<sub>1</sub> ≈ 9.58 − 0.25 = 9.33   (a ratio of about 38)</div><div class="eq">shuffle x<sub>2</sub> in the same way:  predictions unchanged,  FI<sub>2</sub> = 0  (ratio 1)</div><p>A real check repeats the shuffle many times and averages; this single shuffle only shows the arithmetic. The Practice measures the drop in accuracy rather than the rise in error, so its subtraction goes the other way round.</p><p class="src">my own numbers, using the steps in W7 and Molnar ch 23; checked in R</p></div><div class="formula"><h3>Partial dependence and ICE</h3><div class="eq">PDP:  f̂<sub>S</sub>(x<sub>S</sub>) = <span class="frac"><span>1</span><span>n</span></span> Σ<sub>i</sub> f̂(x<sub>S</sub>, x<sub>C,i</sub>)</div><div class="eq">ICE for case i:  f̂(x<sub>S</sub>, x<sub>C,i</sub>) along a grid of x<sub>S</sub> values,  one line per case</div><div class="eq">centred ICE:  f̂(x<sub>S</sub>, x<sub>C,i</sub>) − f̂(a, x<sub>C,i</sub>),   a = a low anchor value</div><div class="eq">PDP = the average of the ICE lines</div><pre class="code"><code>pdp &lt;- model_profile(expl, variables = "x1",
+                     N = 100)
+plot(pdp)                     # the PDP
+plot(pdp, geom = "profiles")  # ICE lines + PDP</code></pre><p>S is the feature you study, C all the others, and x with subscript C,i is case i's own values of them. Set the S feature to one value for every case, keep each case's own other features, predict and average: that's one point of the PDP, "what the model sees". For a classifier, plot each class's predicted probability. Over a linear model the PDP is always a straight line. ICE keeps the lines apart, so it shows when the effect differs from case to case; centring them at the same anchor makes the slopes easy to compare. Add a rug of the data so you don't read meaning into regions with no data.</p><p class="src">Molnar ch 19 (Definition and estimation) and ch 13 (ICE, centred ICE); W7 "Partial dependence profiles (1/2)–(2/2)"; TMWR ch 18.4</p></div><div class="formula"><h3>Worked: a flat PDP that hides a strong effect</h3><div class="eq">f̂(x<sub>1</sub>, x<sub>2</sub>) = 2 + 3x<sub>1</sub> + x<sub>1</sub> x<sub>2</sub>;   three cases with x<sub>2</sub> = −7, −3, 1</div><div class="eq">ICE lines:  2 + (3 + x<sub>2</sub>) x<sub>1</sub>   →   slopes −4, 0, 4</div><div class="eq">x<sub>1</sub> = 1:  ICE −2, 2, 6;   PDP = 2</div><div class="eq">x<sub>1</sub> = 2:  ICE −6, 2, 10;   PDP = 2   (flat)</div><p>The PDP says x1 does nothing, yet the ICE lines show it matters a lot, in opposite directions, depending on x2 (an interaction). Partial dependence shows only the average effect, so plot the ICE lines with it.</p><p class="src">my own numbers, using Molnar ch 19 (Limitations: heterogeneous effects) and ch 13; checked in R</p></div><div class="formula"><h3>The trap: correlated features</h3><p>Shuffling one column, or setting it to a grid value for every case, ignores how it moves with the others, so permutation importance, PDPs and ICE all feed the model impossible cases: shuffle floor area while keeping the number of bedrooms and you get 40 m² flats with six bedrooms. The model's answers there mean nothing. A correlated copy also <strong>splits</strong> the importance: add a near-duplicate of your best variable and each copy can slide down the ranking, because the model can use either one. W7 adds correlated copies of two variables to show the same thing: correlated variables can mask each other's importance. Check the correlations first, and read the results with care when they're strong.</p><p class="src">Molnar ch 23 (Conditional feature importance, Limitations), ch 19 and ch 13 (Limitations); W7 "Variable importance (3/3)", "Permutation variable importance (2/2)"</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-12.html">‹ Lesson 12</a><a href="lesson-14.html">Lesson 14 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Slides: Monash University ETC3250/5250 <em>Introduction to Machine Learning</em> (Prof. Di Cook), <a href="https://iml.numbat.space/" target="_blank" rel="noopener">iml.numbat.space</a>, 2025 materials: no licence found, so cited, not copied; the cards are in my own words. Reading and the method cards: Christoph Molnar, <em>Interpretable Machine Learning</em>, 3rd ed., <a href="https://christophm.github.io/interpretable-ml-book/" target="_blank" rel="noopener">christophm.github.io/interpretable-ml-book</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards are adapted from ch 13, 19 and 23 and shared under the same licence. Optional reading: Max Kuhn &amp; Julia Silge, <em>Tidy Modeling with R</em>, <a href="https://www.tmwr.org" target="_blank" rel="noopener">tmwr.org</a>, ch 18: no licence found on the saved pages, so cited, not copied. Software docs: the R help pages of randomForest and DALEX, cited. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

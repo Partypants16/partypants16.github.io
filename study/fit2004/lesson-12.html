@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 12: Review + mock midterm (2.5 h, closed book, no AI tools) | Parth</title>
+  <meta name="description" content="Lesson 12 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Review + mock midterm (2.5 h, closed book, no AI tools).">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 12: Review + mock midterm (2.5 h, closed book, no AI tools) | Parth">
+  <meta property="og:description" content="Lesson 12 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Review + mock midterm (2.5 h, closed book, no AI tools).">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-12.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="f94e604d8fc4d70a2ff09578ba447a5233d7f7ffbfd49b97fa058ea3f35e4fe0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 6</span></p>
+      <h1><span class="study-num" translate="no">Lesson 12</span><span translate="no">Review + <strong>mock midterm</strong> (2.5 h, closed book, no AI tools)</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="0" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 0 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><ol class="steps"></ol><section class="card"><h2>Section A (30 min, written)</h2><div translate="no"></div></section><section class="card"><h2>Section B (75 min)</h2><div translate="no"><p>6.006 Quiz 1 Problems 3 "Haphazard Heap" and 5 "Sorting Sock" (links in Lesson 6), and 6.006 Quiz 2 Review Problem 1 "Counting Blobs" (<a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_review2/" target="_blank" rel="noopener">review</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_review2_sol/" target="_blank" rel="noopener">solutions</a>).</p></div></section><section class="card"><h2>Section C (45 min, coding, docs allowed)</h2><div translate="no"><p>from an empty file, implement Prim's algorithm on an adjacency list with <code>heapq</code>, plus 3 pytest tests (one against brute force over all spanning trees of a 5-vertex graph).</p></div></section><section class="card"><h2>Marking</h2><div translate="no"><p>Section A against the readings for Lessons 1–11; Section B against MIT's solutions; Section C by your tests and NetworkX. Log every error and every lookup.</p></div></section><section class="card"><h2>Also in the plan</h2><div translate="no"><p>Monash's 2026 hurdle is "in-class tests". This mock covers Lessons 1–11.</p><p>1. State and prove a loop invariant for insertion sort.</p><p>2. Solve T(n) = 2T(n/2) + n and T(n) = T(n/2) + 1, and name an algorithm for each.</p><p>3. Which sorts are stable? Which are in place? Which suit 10⁶ integers in [0, 10⁶)?</p><p>4. Why is quickselect O(n²) in the worst case, and how does median of medians fix it?</p><p>5. Chaining vs linear probing: what happens as the load factor approaches 1?</p><p>6. Give a graph where Dijkstra fails with one negative edge.</p><p>7. Prove the cut property in a few lines.</p><p>8. Kahn's algorithm vs DFS for topological sort: when does each detect a cycle?</p></div></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L12:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>What the mock covers, by lesson</h3><p><strong>Section A:</strong> 1, a loop invariant for insertion sort (Lessons 1 and 3); 2, two recurrences (Lesson 2); 3, stable, in-place and integer sorts (Lessons 2–4); 4, quickselect and median of medians (Lesson 5); 5, chaining and linear probing near a full table (Lesson 6); 6, Dijkstra and a negative edge (Lesson 9); 7, the cut property (Lesson 10); 8, Kahn's algorithm and DFS for topological sort (Lessons 7 and 8). <strong>Section B:</strong> Quiz 1 Problem 3, "Haphazard Heap" (Lesson 3); Quiz 1 Problem 5, "Sorting Sock" (sorting: Lessons 2–4); Quiz 2 Review Problem 1, "Counting Blobs" (graphs: Lessons 7 and 8). <strong>Section C:</strong> Prim's algorithm with <code>heapq</code> and three pytest tests (Lesson 10, and the testing habits from every Code task).</p><p class="src">the plan's Lesson 12 questions; MIT 6.006 Spring 2020 Quiz 1 and Quiz 2 Review (titles and statements only)</p></div><div class="formula"><h3>How to sit it</h3><p>2.5 hours, closed book, no AI tools: Section A 30 minutes written, Section B 75 minutes, Section C 45 minutes of coding with the docs allowed. MIT's quizzes ask you to argue that your algorithm is correct and analyse its running time, and say a clear description in English is enough. Mark Section A against the readings for Lessons 1–11, Section B against MIT's solutions, Section C by your tests and NetworkX, and log every error and every lookup.</p><p class="src">the plan's Lesson 12 rules; the instructions on MIT 6.006 Quiz 1's cover page</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-11.html">‹ Lesson 11</a><a href="lesson-13.html">Lesson 13 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Questions named: MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; only their titles and topics are described here. The topic map is my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

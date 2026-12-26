@@ -7,6 +7,7 @@
 
 Reads   ../personal/monash-study/<unit>/starters/lesson-NN/        a folder  -> lesson-NN-starter.zip
         ../personal/monash-study/<unit>/starters/lesson-NN.<ext>   one file  -> lesson-NN-starter.<ext>
+        ../personal/monash-study/<unit>/starters/lesson-NN-name.<ext>  one file -> the same name
 Writes  study/<code>/lesson-NN-starter.zip (or .<ext>), byte-for-byte the same on every run
         (fixed timestamps, sorted names), so rebuilding never makes a git change by itself.
 The lesson's extras JSON points at it with "sheet": {"file": "lesson-NN-starter.zip", "note": ...};
@@ -41,8 +42,10 @@ def sources(unit: Path) -> dict[int, Path]:
 
 
 def build_bytes(src: Path) -> tuple[str, bytes]:
-    if src.is_file():
-        return f"lesson-{src.stem.split('-')[1]}-starter{src.suffix}", src.read_bytes()
+    if src.is_file():  # lesson-NN.py -> lesson-NN-starter.py; a named file (lesson-NN-sorting.py) keeps its name,
+        nn = src.stem.split('-')[1]  # because its own text says how to run it by that name
+        name = f"lesson-{nn}-starter{src.suffix}" if src.stem == f"lesson-{nn}" else src.name
+        return name, src.read_bytes()
     import io
     buf = io.BytesIO()
     top = f"{src.name}-starter"

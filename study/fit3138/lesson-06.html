@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT3138 Lesson 6: Real-time integration: goods movements post to the ledger | Parth</title>
+  <meta name="description" content="Lesson 6 of Parth&#x27;s free self-study of FIT3138 Real Time Enterprise Systems: Real-time integration: goods movements post to the ledger.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT3138 Lesson 6: Real-time integration: goods movements post to the ledger | Parth">
+  <meta property="og:description" content="Lesson 6 of Parth's free self-study of FIT3138 Real Time Enterprise Systems: Real-time integration: goods movements post to the ledger.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit3138/lesson-06.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="c8723613a0759e8fa35d6ba9a22ca8a88c8460632e32a76c6c946a59f0be245d">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT3138</a> › <span translate="no">Week 3</span></p>
+      <h1><span class="study-num" translate="no">Lesson 6</span><span translate="no">Real-time integration: goods movements post to the ledger</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT3138:L6:goal:0"><span>A stock movement creates a stock valuation layer <strong>and</strong> a journal entry at the same moment.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT3138:L6:goal:1"><span>Inventory value in the warehouse report = balance of the stock account in the ledger. This reconciliation is your proof the system is integrated.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT3138:L6:goal:2"><span>The SAP picture: a goods receipt posts to the stock account and the GR/IR clearing account.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT3138:L6:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="_iWuppq7klY" data-title="Inventory valuation | Odoo Accounting (Odoo)"><img src="https://i.ytimg.com/vi/_iWuppq7klY/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p>OE-Acct: "Inventory valuation", "Inventory valuation (Anglo-Saxon)". OE-Inv: "Inventory Adjustments &amp; Cycle Counts".</p><p class="study-note">Watch how stock movements reach accounting. Then use the movement reference to connect the quantity change, valuation layer and balanced journal entry.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT3138:L6:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Docs: <a href="https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/product_management/inventory_valuation/using_inventory_valuation.html" target="_blank" rel="noopener">Using inventory valuation</a>, <a href="https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products.html" target="_blank" rel="noopener">Inventory adjustments</a>, <a href="https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/warehouses_storage/reporting/aging.html" target="_blank" rel="noopener">Stock valuation dashboard</a></li><li>SAP-PROC U2 "Posting a Goods Receipt for Stock Material"</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT3138:L6:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>predict the journal entry for an opening count of 20 Wheels at $40 and 10 Frames at $120, before you post it.</p></div></li><li class="step card" id="step-erp"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>ERP</h2><label class="step-done"><input type="checkbox" data-key="FIT3138:L6:step:erp"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Post that opening count as an inventory adjustment into SBK/Stock/Components.</li><li>Open the new entries in the stock journal (STJ) and compare them with your prediction.</li><li>Inventory ▸ Reporting ▸ Valuation should total $2,000.</li><li>Invoicing ▸ Accounting ▸ Journal Items, grouped by account: the stock account (Trading Stock on Hand in the Australian chart) should also be $2,000.</li><li><strong>Check:</strong> the two totals match. If not, a category is still on Manual.</li></ul></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT3138:L6:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>One movement, linked records</h3><div class="eq">validated stock move → stock valuation layer → journal entry</div><p>A valuation-changing move creates a stock valuation layer (SVL). Under automatic valuation, Odoo also creates a balanced accounting record for the same change. Use the receipt, delivery or adjustment reference to move between the operational record, valuation report and journal entry.</p><p class="src">Odoo 18.0 documentation, "Using inventory valuation", §§ Inventory valuation report and Inventory valuation journal entries; "Stock valuation dashboard", § Stock valuation layers</p></div><div class="formula"><h3>Incoming and outgoing value</h3><div class="eq">incoming: Dr stock valuation; Cr source-side account</div><div class="eq">outgoing: Dr destination-side account; Cr stock valuation</div><p>The stock valuation account rises when value enters an internal location and falls when value leaves. For an ordinary external receipt the source side normally resolves to the category's stock input account; for an ordinary delivery the destination side normally resolves to stock output. Returns reverse the direction.</p><p class="src">Odoo 18 source, stock_account/models/stock_move.py, _get_accounting_data_for_valuation and _prepare_account_move_vals</p></div><div class="formula"><h3>Location accounts can override the category</h3><p>Odoo first checks whether the relevant virtual source or destination location has a valuation account. If it does, that location account replaces the generic category-side account for the move. This matters for inventory adjustments, production and other virtual locations. Inspect the posted entry instead of assuming its counterpart.</p><p class="src">Odoo 18 source, stock_account/models/stock_move.py, _get_src_account and _get_dest_account; stock_account/models/stock_location.py</p></div><div class="formula"><h3>Inventory adjustment method</h3><div class="eq">difference = counted quantity − on-hand quantity</div><div class="eq">e.g. counted 37, on hand 32: difference = +5</div><p>Record the real count, review the automatically calculated difference, then apply it. Applying the adjustment records a stock move for the difference. If stock moves between the physical count and applying it, recheck the on-hand figure before confirming.</p><p class="src">Odoo 18.0 documentation, "Inventory adjustments", §§ Create an inventory adjustment and Apply adjusted count</p></div><div class="formula"><h3>Read a valuation layer</h3><div class="eq">total value = quantity · unit value</div><div class="eq">7 units at $13: total value = $91</div><div class="eq">after 2 leave: remaining quantity = 5, remaining value = $65</div><p>Total Value records the value created by that movement. Remaining Quantity and Remaining Value show what is still left from an incoming layer, which is especially useful under FIFO or AVCO. Do not treat a historical layer's Total Value as today's stock balance.</p><p class="src">Odoo 18.0 documentation, "Stock valuation dashboard", §§ List view: stock valuation and Stock valuation layers; my own numbers</p></div><div class="formula"><h3>Reconcile stock to the ledger</h3><div class="eq">Σ remaining stock value = stock valuation account balance</div><p>Compare both sides at the same date, company and product scope. If they differ, trace by reference and check category valuation mode, product category, dates, unposted entries and manual revaluations. A matching total is evidence that warehouse value and finance are integrated, not proof that every count is physically correct.</p><p class="src">Odoo 18.0 documentation, "Automatic inventory valuation", introduction and § Inventory valuation reporting; "Using inventory valuation", § Inventory valuation report</p></div><div class="formula"><h3>SAP goods-receipt document trail</h3><div class="eq">PO reference → goods receipt → material document</div><div class="eq">valuated receipt → accounting document</div><p>Posting with a purchase-order reference proposes the open PO items and updates PO history. The material document records material, quantity, plant and storage location. If the receipt is valuated, SAP also creates an accounting document. The assigned text does not name the clearing account.</p><p class="src">SAP-PROC Unit 2, "Posting a Goods Receipt for Stock Material"</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-05.html">‹ Lesson 5</a><a href="lesson-07.html">Lesson 7 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Video: Odoo, "Inventory valuation | Odoo Accounting", Odoo Tutorials (https://www.odoo.com/slides/accounting-and-invoicing-19). Embedded, not copied. Adapted from the Odoo 18.0 documentation, "Using inventory valuation", © Odoo S.A., CC BY-SA 4.0 (https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/product_management/inventory_valuation/using_inventory_valuation.html). Adapted from the Odoo 18.0 documentation, "Inventory adjustments", © Odoo S.A., CC BY-SA 4.0 (https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products.html). Adapted from the Odoo 18.0 documentation, "Stock valuation dashboard", © Odoo S.A., CC BY-SA 4.0 (https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/warehouses_storage/reporting/aging.html). Adapted from the Odoo 18.0 documentation, "Automatic inventory valuation", © Odoo S.A., CC BY-SA 4.0 (https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/product_management/inventory_valuation/inventory_valuation_config.html). Odoo 18 source, stock_account stock_move.py and stock_location.py, LGPLv3; behaviour described in my own words. See SAP Learning, <em>Business Processes in SAP S/4HANA Sourcing and Procurement</em>, Unit 2, "Posting a Goods Receipt for Stock Material" (https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-and-procurement), © SAP SE. Cited, not copied. The worked examples are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

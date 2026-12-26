@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 20: Binary search trees and AVL trees | Parth</title>
+  <meta name="description" content="Lesson 20 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Binary search trees and AVL trees.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 20: Binary search trees and AVL trees | Parth">
+  <meta property="og:description" content="Lesson 20 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Binary search trees and AVL trees.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-20.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="9c1d9e23c28984e42f587ad86f593ab49f65882f81cc3352afc2e61822c1787f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 10</span></p>
+      <h1><span class="study-num" translate="no">Lesson 20</span><span translate="no">Binary search trees and AVL trees</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L20:goal:0"><span>BST operations and in-order traversal; why height matters.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L20:goal:1"><span>AVL balance, rotations, and the O(log n) height proof.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L20:goal:2"><span>Augmenting a tree (subtree sizes) for rank queries.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L20:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="76dhtgZt38A" data-title="6. Binary Trees, Part 1 (MIT OpenCourseWare)"><img src="https://i.ytimg.com/vi/76dhtgZt38A/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-6-binary-trees-part-1/" target="_blank" rel="noopener">6.006 L6: Binary Trees, Part 1</a>, <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-7-binary-trees-part-2-avl/" target="_blank" rel="noopener">6.006 L7: Binary Trees, Part 2: AVL</a></p><p class="study-note">Lecture 6 of MIT 6.006 (Spring 2020): binary tree terminology, traversal order, and the dynamic operations, used for both sets and sequences. Lecture 7 (AVL) is the second Watch item.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L20:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 L6 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec6/" target="_blank" rel="noopener">notes</a>, L7 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec7/" target="_blank" rel="noopener">notes</a>; <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r06/" target="_blank" rel="noopener">Recitation 6</a> and <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r07/" target="_blank" rel="noopener">Recitation 7</a> (Python BST and AVL code)</li><li><a href="https://opendatastructures.org/ods-python/6_Binary_Trees.html" target="_blank" rel="noopener">ODS 6 Binary Trees</a> (6.2 BinarySearchTree)</li><li><em>Optional:</em> <a href="https://www.youtube.com/watch?v=CZkBqasoH8c" target="_blank" rel="noopener">AI: Rotations</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L20:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 PS4 Problem 4-1 "Binary Tree Practice" (solutions linked in Lesson 3).</li><li>6.006 Quiz 1 Problems 4 "Transforming Trees" and 7 "Where Am i?" (solutions linked in Lesson 6).</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L20:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>trees.py</code>: <code>AVLTree</code> (insert, delete, find, in-order, <code>range(lo, hi)</code>, <code>rank</code>). After every operation in tests, a checker walks the tree and asserts BST order, stored heights and |balance| ≤ 1. Gig use: gigs keyed by date; "all gigs between two dates". Bench: insert 10⁵ sorted dates into a plain BST vs AVL (watch the plain one degrade; use an iterative insert so Python's recursion limit doesn't stop it).</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-20-avl.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: an AVL tree with subtree sizes (insert, delete, rank and range queries) to write, with built-in checks. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L20:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Binary search trees</h3><div class="eq">find, insert, delete:  O(h)</div><div class="eq">in-order traversal:  O(n), sorted</div><p>Every key in a node's left subtree is smaller and every key in its right subtree larger. So an in-order traversal (left, node, right) lists the keys sorted, and find, insert and delete each follow one root-to-leaf path: O(h) for height h.</p><p class="src">6.006 Lecture 6 notes, "Terminology", "Tree Navigation" and "Dynamic Operations"; ODS 6.2</p></div><div class="formula"><h3>Why height matters</h3><div class="eq">worst h = n − 1;   balanced h = O(log n)</div><p>Inserting keys that are already sorted makes every new key a right child: the tree is a path and h = n − 1. e.g. 500 sorted inserts give height 499, so each later find walks up to 500 nodes. A balanced tree keeps h = O(log n): a perfectly balanced tree of 500 keys has height 8.</p><p class="src">6.006 Lecture 6 notes; Lecture 7 notes, "Height Balance"</p></div><div class="formula"><h3>AVL balance and its height bound</h3><div class="eq">F(h) = 1 + F(h − 1) + F(h − 2) ≥ 2F(h − 2)</div><div class="eq">F(h) ≥ 2<sup>h/2</sup>   ⇒   h ≤ 2 log<sub>2</sub> n</div><p>A node's skew is the height of its right subtree minus that of its left. An AVL tree keeps every skew in {−1, 0, 1}. The fewest nodes a height-h AVL tree can have grows like Fibonacci numbers: F(0) = 1, F(1) = 2, then 4, 7, 12, 20, 33. So 32 nodes can't reach height 6.</p><p class="src">6.006 Lecture 7 notes, "Height Balance" (the F(h) proof)</p></div><div class="formula"><h3>Rotations</h3><div class="eq">each insert or delete:  O(log n) rotations at most, O(log n) time</div><p>A rotation swaps a node with one of its children and moves one subtree across, in O(1), keeping the in-order sequence. After an insert or delete, walk up from the changed leaf and fix the lowest node with skew ±2: one rotation if its heavy child leans the same way (or is level), two (a double rotation) if it leans the other way. e.g. inserting 30, 10, 20 leaves 30 with skew −2 and 10 leaning right: rotate 10 left, then 30 right, and 20 becomes the root.</p><p class="src">6.006 Lecture 7 notes, "Rotations" and "Rotations Suffice"</p></div><div class="formula"><h3>Augmenting with subtree sizes</h3><div class="eq">size(x) = 1 + size(x.left) + size(x.right)</div><p>Store size(x) = 1 + size(left) + size(right) in every node and update it on the way back up after each change and inside each rotation: still O(log n) per operation. Then rank(k), the number of keys below k, adds up the left-subtree sizes (plus the node itself) every time the search for k goes right.</p><p class="src">6.006 Lecture 7 notes, "Steps to Augment a Binary Tree"</p></div><div class="formula"><h3>Range queries (written by me)</h3><div class="eq">O(log n + k)</div><p>To list every key in [lo, hi], search down from the root, skipping a left subtree when the node is below lo and a right subtree when it is above hi, and report in order. It visits O(log n) nodes on two boundary paths plus the k keys it reports.</p><p class="src">written by me from the BST order property (the plan's <code>range(lo, hi)</code> task)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-19.html">‹ Lesson 19</a><a href="lesson-21.html">Lesson 21 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes, recitations and lecture videos: MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020 (Erik Demaine, Jason Ku, Justin Solomon), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Book: Pat Morin, <em>Open Data Structures (in pseudocode)</em>, Edition 0.1G, <a href="https://creativecommons.org/licenses/by/2.5/ca/" target="_blank" rel="noopener">CC BY 2.5 CA</a>; the cards adapt its sections as named. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

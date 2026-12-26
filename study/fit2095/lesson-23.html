@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 23: Build, serve from Express and deploy | Parth</title>
+  <meta name="description" content="Lesson 23 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: Build, serve from Express and deploy.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 23: Build, serve from Express and deploy | Parth">
+  <meta property="og:description" content="Lesson 23 of Parth's free self-study of FIT2095 Full Stack Development: Build, serve from Express and deploy.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-23.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="395f550aedc365048b61fff8d2e651b3cd203aae04c792c3723cedd0ffd31190">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 12</span></p>
+      <h1><span class="study-num" translate="no">Lesson 23</span><span translate="no">Build, serve from Express and deploy</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L23:goal:0"><span><code>ng build</code> output (<code>dist/&lt;app&gt;/browser/</code>); serve it with <code>express.static</code> plus a fallback to <code>index.html</code> for Angular routes.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L23:goal:1"><span>Production settings: <code>NODE_ENV</code>, environment variables, a process manager, a reverse proxy.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L23:goal:2"><span>A free, no-card deploy target: your own machine (any spare PC or laptop running Linux, or WSL), reachable on your network.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L23:step:watch"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>no video; reading-based.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L23:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>angular.dev <a href="https://angular.dev/tools/cli/deployment" target="_blank" rel="noopener">Deployment</a> ("Routed apps must fall back to <code>index.html</code>"), <a href="https://angular.dev/tools/cli/build" target="_blank" rel="noopener">Building Angular apps</a></li><li>FSO 3b <a href="https://fullstackopen.com/en/part3/deploying_app_to_internet" target="_blank" rel="noopener">Deploying app to internet</a>: "Frontend production build" and "Serving static files from the backend" (its Fly.io/Render sections say a card may be needed: skip them)</li><li>Node.js Learn <a href="https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production" target="_blank" rel="noopener">Node.js, the difference between development and production</a></li><li>Express <a href="https://expressjs.com/en/5x/guide/behind-proxies/" target="_blank" rel="noopener">Express behind proxies</a>, <a href="https://expressjs.com/en/advanced/healthcheck-graceful-shutdown/" target="_blank" rel="noopener">Health Checks and Graceful Shutdown</a></li><li><a href="https://pm2.keymetrics.io/docs/usage/quick-start/" target="_blank" rel="noopener">PM2 Quick Start</a>, Caddy <a href="https://caddyserver.com/docs/quick-starts/reverse-proxy" target="_blank" rel="noopener">Reverse proxy quick-start</a></li><li><em>Optional:</em> Docker <a href="https://docs.docker.com/learn/paths/get-started-with-docker-containers/" target="_blank" rel="noopener">Get started with Docker containers</a>; Angular <a href="https://angular.dev/ecosystem/service-workers" target="_blank" rel="noopener">Service Workers &amp; PWAs</a> (Monash's 2024 labs made the app installable)</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L23:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>deploy the Lesson 5 Mini Message Board first (one process, no front end), then GigBoard.</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L23:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><code>npm run build</code> in <code>gigboard-ui</code>, copy or point Express at <code>dist/gigboard-ui/browser/</code>, add the <code>index.html</code> fallback after the API routes.</li><li><code>GET /healthz</code> returns <code>200</code>.</li><li>Run it with PM2 on your deploy machine, with Caddy in front on port 80; MongoDB on the same machine.</li><li>Check: a fresh browser on another device on your network can use every route, including a page refresh on <code>/gigs/123</code>.</li></ul></div><p class="step-actions"><a class="btn btn--primary" href="lesson-23-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: building the Angular app, serving it from Express with an index.html fallback, and running it on your own machine behind PM2 and Caddy. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card play-card"><h2>Play</h2><div translate="no"><p class="play-name">Route Order</p><p>Three levels: specific routes before dynamic ones, the wildcard last, then the deep-link order of static files, the API, the app's fallback and the 404 page.</p></div><p class="step-actions"><a class="btn btn--primary" href="../../play/route-order/" target="_blank" rel="noopener">▶ Play the game</a></p><p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L23:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>ng build, and serving it from Express</h3><pre class="code"><code>app.use(express.static(browserDir));
+app.get("/{*splat}", (req, res) =&gt; {
+  res.sendFile(join(browserDir, "index.html"));
+});</code></pre><p><code>ng build</code> writes the app to <code>dist/&lt;project&gt;/browser/</code>. Serve that folder with <code>express.static</code>, and after the API routes add a catch-all that returns <code>index.html</code>, so a refresh on an Angular route still loads the app. In Express 5 the wildcard needs a name.</p><p class="src">angular.dev, Deployment (“Routed apps must fall back to index.html”); Building Angular apps; Express, Upgrade to v5</p></div><div class="formula"><h3>Production settings</h3><pre class="code"><code>NODE_ENV=production node server.js
+
+app.set("trust proxy", "loopback");</code></pre><p>Node itself has no production mode, but some libraries read <code>NODE_ENV</code>, so always run with <code>NODE_ENV=production</code>: Express then caches view templates and gives less detailed error messages. Behind a reverse proxy on the same machine, set <code>trust proxy</code> so <code>req.ip</code> and <code>req.protocol</code> come from the proxy's headers.</p><p class="src">Node.js Learn, Node.js, the difference between development and production; Express, Production best practices: performance (“Set NODE_ENV to production”); Express behind proxies</p></div><div class="formula"><h3>Health check and graceful shutdown</h3><pre class="code"><code>app.get("/ready", (req, res) =&gt; res.sendStatus(200));
+const server = app.listen(3000);
+process.on("SIGTERM", () =&gt; {
+  server.close(() =&gt; process.exit(0));
+});</code></pre><p>A health route answers 200 while the app can serve. On <code>SIGTERM</code> (a stop or restart), stop taking new connections and exit when the open ones finish.</p><p class="src">Express, Health Checks and Graceful Shutdown</p></div><div class="formula"><h3>PM2</h3><pre class="code"><code>pm2 start server.js --name shop
+pm2 logs
+pm2 restart shop
+pm2 ecosystem      # writes ecosystem.config.js
+pm2 startup        # then run the line it prints
+pm2 save</code></pre><p>A process manager keeps the app running and restarts it if it crashes. <code>pm2 startup</code> sets up a start script (it may print a command to run with sudo), and <code>pm2 save</code> stores the process list, so the app comes back after a reboot.</p><p class="src">PM2, Quick Start (cited)</p></div><div class="formula"><h3>Caddy as a reverse proxy</h3><pre class="code"><code>caddy reverse-proxy --from :8080 --to :3000
+
+# or a Caddyfile:
+:8080 {
+  reverse_proxy 127.0.0.1:3000
+}</code></pre><p>Caddy takes the browser's request and passes it to your Node app. On Linux, ports below 1024 such as 80 need elevated rights (run as root, or give Caddy the <code>cap_net_bind_service</code> capability); the quick-start's first example avoids this with a high port.</p><p class="src">Caddy, Reverse proxy quick-start (cited)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-22.html">‹ Lesson 22</a><a href="lesson-24.html">Lesson 24 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Docs and tutorials: angular.dev (Google), documentation <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, code MIT; the cards are adapted from Deployment and Building Angular apps. Docs: Express 5.x documentation, Express contributors, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (per the expressjs.com repository; the site's footer says all rights reserved, so the cards cite it and use my own words). Method cards: Node.js Learn and API documentation, OpenJS Foundation and Node.js contributors (MIT); adapted from Node.js, the difference between development and production. Docs: PM2 and Caddy documentation: cited, not copied; the cards are in my own words. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

@@ -465,6 +465,7 @@ main.study {
 
 .study-credits p {
   margin: 0 0 var(--space-2);
+  overflow-wrap: anywhere; /* a bare source URL wraps instead of widening the page on a phone */
 }
 
 /* ---------- The unit page: lessons by week ---------- */
@@ -668,4 +669,9 @@ main.study {
   .lesson-row .row-state {
     margin-left: 0;
   }
+}
+
+/* long code (a URL pattern in a source key) wraps instead of widening the page on a phone */
+main :not(pre) > code {
+  overflow-wrap: anywhere;
 }

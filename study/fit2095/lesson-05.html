@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 5: EJS views, partials and forms | Parth</title>
+  <meta name="description" content="Lesson 5 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: EJS views, partials and forms.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 5: EJS views, partials and forms | Parth">
+  <meta property="og:description" content="Lesson 5 of Parth's free self-study of FIT2095 Full Stack Development: EJS views, partials and forms.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-05.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="fff5fb6a7717d045ffc9ffd697e93bf3c099c90216ed3ab7192e650fc3a12719">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 3</span></p>
+      <h1><span class="study-num" translate="no">Lesson 5</span><span translate="no">EJS views, partials and forms</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L5:goal:0"><span>Set EJS as the view engine; <code>&lt;%= %&gt;</code> (escaped) vs <code>&lt;%- %&gt;</code> (raw); passing data with <code>res.render</code>.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L5:goal:1"><span>Partials with <code>include</code> (header, footer, nav).</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L5:goal:2"><span>HTML form → <code>POST</code> → <code>req.body</code> via <code>express.urlencoded</code>; redirect after POST.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L5:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="yXEesONd_54" data-title="Node.js Crash Course Tutorial #7 - View Engines (Net Ninja)"><img src="https://i.ytimg.com/vi/yXEesONd_54/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=yXEesONd_54" target="_blank" rel="noopener">NN #7 View Engines</a></p><p class="study-note">Setting up EJS as a view engine, passing data to views, and partials. It uses Express 4 and CommonJS, so the setup lines differ a little from Express 5.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L5:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Odin <a href="https://www.theodinproject.com/lessons/nodejs-views" target="_blank" rel="noopener">Views</a> (EJS) and <a href="https://www.theodinproject.com/lessons/nodejs-forms-and-data-handling" target="_blank" rel="noopener">Forms and Data Handling</a></li><li>Express <a href="https://expressjs.com/en/5x/guide/using-template-engines/" target="_blank" rel="noopener">Using template engines with Express</a> (its examples use Pug; the setup is the same for EJS)</li><li><a href="https://ejs.co/" target="_blank" rel="noopener">EJS docs</a> (tags, includes)</li><li>MDN <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data" target="_blank" rel="noopener">Sending form data</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L5:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>Odin project <a href="https://www.theodinproject.com/lessons/node-path-nodejs-mini-message-board" target="_blank" rel="noopener">Mini Message Board</a>, steps 1–11 (skip deployment for now). Answer check: NN branch <a href="https://github.com/iamshaunjp/node-crash-course/tree/lesson-7" target="_blank" rel="noopener"><code>lesson-7</code></a>; Odin's community solutions weren't visible on the logged-out page, so they probably need a free sign-in.</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L5:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>GigBoard pages in EJS: gig list, gig detail, "add gig" form (POST → redirect to list), shared header/footer partials.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-05-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: EJS views to finish: the gig list, a gig's own page and an "add gig" form. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card play-card"><h2>Play</h2><div translate="no"><p class="play-name">Validation Gate</p><p>Four levels: scripts skip the form, so the rules belong in the schema; schema-only rules send typos on a round trip, so the form checks too; a ref doesn't check the item exists; and edits skip the schema unless runValidators is on.</p></div><p class="step-actions"><a class="btn btn--primary" href="../../play/validation-gate/" target="_blank" rel="noopener">▶ Play the game</a></p><p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L5:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>EJS as the view engine</h3><pre class="code"><code>app.set("views", "views");
+app.set("view engine", "ejs");
+app.get("/plants", (req, res) =&gt; {
+  res.render("plants", { title: "Plants", plants });
+});</code></pre><p>Name the engine once; <code>res.render</code> finds <code>views/plants.ejs</code> and fills it with the object you pass. Anything in <code>res.locals</code> is visible to every view too.</p><p class="src">Odin, Views; Express, Using template engines with Express</p></div><div class="formula"><h3>EJS tags</h3><pre class="code"><code>&lt;ul&gt;
+  &lt;% plants.forEach((p) =&gt; { %&gt;
+    &lt;li&gt;&lt;%= p.name %&gt;: $&lt;%= p.price %&gt;&lt;/li&gt;
+  &lt;% }) %&gt;
+&lt;/ul&gt;</code></pre><p><code>&lt;%= %&gt;</code> outputs the value with HTML escaped; <code>&lt;%- %&gt;</code> outputs it raw, unescaped; <code>&lt;% %&gt;</code> runs code with no output (loops, ifs); <code>&lt;%# %&gt;</code> is a comment.</p><p class="src">EJS docs, “Tags”</p></div><div class="formula"><h3>Partials with include</h3><pre class="code"><code>&lt;%- include("partials/header", { title }) %&gt;
+&lt;main&gt;
+  &lt;h1&gt;&lt;%= title %&gt;&lt;/h1&gt;
+&lt;/main&gt;
+&lt;%- include("partials/footer") %&gt;</code></pre><p><code>include</code> pastes another template in, with the data you pass. Use it with <code>&lt;%-</code> so the partial's HTML isn't escaped. The path is relative to the template that includes it.</p><p class="src">EJS docs, “Includes”; Odin, Views</p></div><div class="formula"><h3>Forms: name, POST and req.body</h3><div class="eq">POST /plants → 302 Location: /plants → GET /plants</div><pre class="code"><code>&lt;form method="POST" action="/plants"&gt;
+  &lt;label&gt;Name &lt;input name="plantName" required&gt;&lt;/label&gt;
+  &lt;label&gt;Price &lt;input name="price" type="number"&gt;&lt;/label&gt;
+  &lt;button&gt;Add&lt;/button&gt;
+&lt;/form&gt;
+&lt;!-- arrives as req.body.plantName, req.body.price --&gt;</code></pre><p>A form sends each field under its <code>name</code>; with <code>method=&quot;POST&quot;</code> the fields go in the body, which <code>express.urlencoded()</code> parses into <code>req.body</code>. After a successful POST, reply with a redirect so a refresh doesn't send the form again.</p><p class="src">MDN, Sending form data; Odin, Forms and Data Handling</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-04.html">‹ Lesson 4</a><a href="lesson-06.html">Lesson 6 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Reading: The Odin Project, NodeJS course, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards are adapted from Views and Forms and Data Handling and shared under the same licence. Method cards: MDN Web Docs, Mozilla and individual contributors, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>; the cards are adapted from Sending form data and shared under the same licence. Docs: Express 5.x documentation, Express contributors, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (per the expressjs.com repository; the site's footer says all rights reserved, so the cards cite it and use my own words). Docs: EJS (ejs.co): cited, not copied; the card is in my own words. Video: The Net Ninja, <em>Node.js Crash Course</em>, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

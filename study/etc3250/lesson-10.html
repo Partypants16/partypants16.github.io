@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ETC3250 Lesson 10: Bagging, random forests and boosting | Parth</title>
+  <meta name="description" content="Lesson 10 of Parth&#x27;s free self-study of ETC3250 Introduction to Machine Learning: Bagging, random forests and boosting.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ETC3250 Lesson 10: Bagging, random forests and boosting | Parth">
+  <meta property="og:description" content="Lesson 10 of Parth's free self-study of ETC3250 Introduction to Machine Learning: Bagging, random forests and boosting.">
+  <meta property="og:url" content="https://partypants16.github.io/study/etc3250/lesson-10.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="ba800af4d66631d95ced440d6e751094edb3ebd7476cd127ed34f74d0e51de15">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ETC3250</a> › <span translate="no">Week 5</span></p>
+      <h1><span class="study-num" translate="no">Lesson 10</span><span translate="no">Bagging, random forests and boosting</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="ETC3250:L10:goal:0"><span>Bagging and out-of-bag error; random forests (<code>mtry</code>); boosting (shrinkage, depth, number of trees).</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L10:goal:1"><span>Forest diagnostics: the vote matrix, variable importance, proximities.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L10:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="_cKAxjnInfA" data-title="Statistical Learning: 8.4 Bagging (Stanford Online)"><img src="https://i.ytimg.com/vi/_cKAxjnInfA/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=_cKAxjnInfA" target="_blank" rel="noopener">SL 8.4 Bagging</a>, <a href="https://www.youtube.com/watch?v=cdl4C2eCOHk" target="_blank" rel="noopener">SL 8.5 Boosting</a>; SQ <a href="https://www.youtube.com/watch?v=J4Wdy0Wc_xQ" target="_blank" rel="noopener">Random Forests Part 1</a>, <a href="https://www.youtube.com/watch?v=LsK-xG1cLYA" target="_blank" rel="noopener">AdaBoost</a>, <a href="https://www.youtube.com/watch?v=jxuNLH5dXCs" target="_blank" rel="noopener">Gradient Boost Part 3: Classification</a></p><p class="study-note">The first of two Stanford videos for this lesson (8.4 Bagging, then 8.5 Boosting), numbered by ISLR section, so they follow ISLR 8.2. StatQuest's three videos then cover random forests, AdaBoost and gradient boosting for classes.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L10:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://iml.numbat.space/week5/slides.html" target="_blank" rel="noopener">W5 slides</a>: "Random forests ", "Bagging and variable sampling", "Diagnostics", "Vote Matrix", "Variable importance", "Proximities", "Utilising diagnostics", "Boosted trees"</li><li>ISLR 8.2.1 Bagging, 8.2.2 Random Forests, 8.2.3 Boosting</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L10:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>ISLR 8 Ex 5 (majority vote vs average probability; check: compute both in R) and Ex 2 (stumps give an additive model; no key).</p></div></li><li class="step card" id="step-lab"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Lab</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L10:step:lab"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><a href="https://iml.numbat.space/week6/tutorial.html" target="_blank" rel="noopener">Tut 6</a> Exercises 2–4: random forest on penguins and the confused Gentoo; choosing variables for the bushfire-cause forest (votes in a tour, importance); can boosting detect bushfire cause better? Key: <a href="https://iml.numbat.space/week6/tutorialsol.html" target="_blank" rel="noopener">Tut 6 solutions</a>.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ETC3250:L10:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Bagging</h3><div class="eq">f̂<sub>bag</sub>(x) = <span class="frac"><span>1</span><span>B</span></span> Σ<sub>b</sub> f̂<sup>*b</sup>(x)</div><div class="eq">classes:  each tree votes, and the most common class wins</div><div class="eq">why it helps:  n independent values, each with variance σ<sup>2</sup>, have a mean with variance <span class="frac"><span>σ<sup>2</sup></span><span>n</span></span></div><p>Draw B bootstrap samples (n rows, with replacement), grow a deep, unpruned tree on each, then average (regression) or vote (classes). Each tree has low bias and high variance; averaging cuts the variance. A very large B doesn't overfit, so use enough trees for the error to settle.</p><p class="src">ISLR 8.2.1; W5 "Bagging and variable sampling"</p></div><div class="formula"><h3>Worked: majority vote or average probability (my numbers)</h3><div class="eq">5 trees give P(Red) = 0.3, 0.4, 0.45, 0.9, 0.95</div><div class="eq">majority vote (Red when P &gt; 0.5):  2 Red, 3 Green,  so Green</div><div class="eq">average probability:  <span class="frac"><span>3.0</span><span>5</span></span> = 0.6,  so Red</div><p>The two ways of combining trees can disagree when a few trees are very sure and the rest lean the other way. Practice: ISLR 8 Ex 5 asks for both on its own ten numbers; compute them in R afterwards, as the plan says.</p><p class="src">ISLR 8.2.1 (majority vote); the numbers are my own</p></div><div class="formula"><h3>Out-of-bag (OOB) error</h3><div class="eq">each tree uses about ⅔ of the observations;  the other ⅓ are out of bag</div><div class="eq">about B/3 OOB predictions per observation  →  one vote (or average)  →  OOB error</div><p>Each observation is predicted only by trees that never saw it, so the OOB error estimates test error without a separate cross-validation, and with a large B it is close to leave-one-out CV. W5's warning: <code>predict()</code> on the training rows gives almost no error, because every tree saw most of them. A randomForest fit keeps its OOB predictions in <code>rf$predicted</code> and prints the OOB error rate and confusion matrix.</p><p class="src">ISLR 8.2.1 ("Out-of-Bag Error Estimation"); W5 "Random forest fit and predicted values", "Diagnostics"</p></div><div class="formula"><h3>Random forests: a few predictors per split</h3><div class="eq">at each split, choose from a fresh random sample of m of the p predictors</div><div class="eq">classification:  m ≈ √p;   m = p is just bagging</div><div class="eq">e.g. p = 16:  m = 4,  so <span class="frac"><span>16 − 4</span><span>16</span></span> = 75% of splits can't use the strongest predictor</div><p>With one very strong predictor, bagged trees all split on it first and look alike, and averaging similar trees doesn't cut the variance much. Limiting each split to m candidates <strong>decorrelates</strong> the trees. A small m helps most when many predictors are correlated, and, as with bagging, more trees don't overfit. In code m is <code>mtry</code>.</p><p class="src">ISLR 8.2.2; W5 "Bagging and variable sampling"; the example is my own</p></div><div class="formula"><h3>Forest diagnostics: votes, importance, proximities</h3><pre class="code"><code>library(randomForest)
+rf &lt;- randomForest(cl ~ ., data = d, ntree = 1000,
+        importance = TRUE, proximity = TRUE)
+rf              # OOB error, confusion matrix
+rf$votes        # n x K OOB vote shares
+importance(rf)  # mean decrease accuracy and Gini
+rf$proximity    # n x n
+h &lt;- t(geozoo::f_helmert(3)[-1, ])
+tern &lt;- rf$votes %*% h   # 3 classes onto 2D</code></pre><p><strong>Vote matrix</strong>: for each observation, the share of its OOB trees voting for each class. Read it as predicted probabilities: rows far from every corner are the troublesome cases. Its rows add to 1, so K classes live in K − 1 dimensions; Cook and Laa drop the first row of a Helmert matrix to draw three classes as a triangle (a ternary diagram), and tour it for more. <strong>Importance</strong>: by permutation (shuffle one variable in the OOB rows and count the correct votes lost, averaged over the trees) or by Gini (the total fall in impurity from splits on that variable). <strong>Proximities</strong>: run every case down every tree, add 1 whenever two share a leaf, divide by the number of trees: a similarity matrix for clustering or spotting odd cases.</p><p class="src">W5 "Diagnostics", "Vote Matrix", "Variable importance", "Proximities", "Utilising diagnostics"; C&amp;L ch 15 §15.2 (adapted); not run here</p></div><div class="formula"><h3>Boosting</h3><div class="eq">start:  f̂(x) = 0,   r<sub>i</sub> = y<sub>i</sub></div><div class="eq">for b = 1, …, B:  fit a tree f̂<sup>b</sup> with d splits to (X, r)</div><div class="eq">f̂(x) ← f̂(x) + λ f̂<sup>b</sup>(x),     r<sub>i</sub> ← r<sub>i</sub> − λ f̂<sup>b</sup>(x<sub>i</sub>)</div><div class="eq">output:  f̂(x) = Σ<sub>b</sub> λ f̂<sup>b</sup>(x)</div><div class="eq">e.g. x = 1, 2, 3, 4,  y = 3, 5, 10, 12,  λ = 0.1,  stumps (d = 1)</div><div class="eq">tree 1 splits between 2 and 3, leaf means 4 and 11:  f̂ = (0.4, 0.4, 1.1, 1.1),  r = (2.6, 4.6, 8.9, 10.9)</div><div class="eq">tree 2, same split, leaf means 3.6 and 9.9:  f̂ = (0.76, 0.76, 2.09, 2.09)</div><p>Boosting grows small trees one after another, each fitted to what the model so far gets wrong, and adds only a shrunken piece of each: it learns slowly. Three tuning parameters: <strong>B</strong> (too many can overfit, slowly, so choose it by CV), <strong>λ</strong> (small, typically 0.01 or 0.001; a smaller λ needs a bigger B) and <strong>d</strong>, the splits per tree (often 1; it sets the interaction depth). Algorithm 8.2 is for regression; for classes, W5 describes the same loop on pseudo-residuals with re-weighted observations, fitted with xgboost. Practice: ISLR 8 Ex 2 asks what stumps do to the form of the model.</p><p class="src">ISLR 8.2.3, Algorithm 8.2, (8.10)–(8.12); W5 "Boosted trees"; the example is my own</p></div><div class="formula"><h3>In R with tidymodels</h3><pre class="code"><code>rand_forest(mtry = 4, trees = 1000) |&gt;
+  set_mode("classification") |&gt;
+  set_engine("randomForest")
+rand_forest(mtry = 4, trees = 1000) |&gt;
+  set_mode("classification") |&gt;
+  set_engine("ranger", importance = "permutation")
+boost_tree(trees = 500, tree_depth = 1,
+           learn_rate = 0.01) |&gt;
+  set_mode("classification") |&gt; set_engine("xgboost")</code></pre><p>Then <code>fit(cl ~ ., data = train)</code> on a spec, as W5 does. The engine's own object sits in <code>$fit</code>: W5 reads the votes from <code>p_fit_rf$fit$votes</code>. In <code>boost_tree()</code>, <code>trees</code> is B and <code>learn_rate</code> is λ; <code>tree_depth</code> caps each tree's depth, and depth 1 is a stump.</p><p class="src">W5 "Random forest fit and predicted values", "Vote Matrix", "Boosted trees (3/3)"; Tut 6 Ex 3 (the ranger engine setting only); not run here</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-09.html">‹ Lesson 9</a><a href="lesson-11.html">Lesson 11 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Slides: Monash University ETC3250/5250 <em>Introduction to Machine Learning</em> (Prof. Di Cook), <a href="https://iml.numbat.space/" target="_blank" rel="noopener">iml.numbat.space</a>, 2025 materials: no licence found, so cited, not copied; the cards are in my own words. Reading: James, Witten, Hastie &amp; Tibshirani, <em>An Introduction to Statistical Learning with Applications in R</em>, 2nd ed. (Springer, 2021; corrected June 2023), <a href="https://www.statlearning.com/" target="_blank" rel="noopener">statlearning.com</a>, all rights reserved: cited, not copied; the cards are in my own words. Reading and the diagnostics card: Cook, D. &amp; Laa, U., <em>Interactively exploring high-dimensional data and models in R</em>, online edition, <a href="https://dicook.github.io/mulgar_book/" target="_blank" rel="noopener">dicook.github.io/mulgar_book</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the card is adapted from §15.2 and shared under the same licence. Video: Hastie &amp; Tibshirani, <em>Statistical Learning with R</em>, Stanford Online, embedded from YouTube, not copied. The worked examples are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 3: HTTP and a plain Node.js server | Parth</title>
+  <meta name="description" content="Lesson 3 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: HTTP and a plain Node.js server.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 3: HTTP and a plain Node.js server | Parth">
+  <meta property="og:description" content="Lesson 3 of Parth's free self-study of FIT2095 Full Stack Development: HTTP and a plain Node.js server.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-03.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="45372326e370fdaae9fa003e2828b2eeaab6755f6af5c62039b8683ddc197dc2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 2</span></p>
+      <h1><span class="study-num" translate="no">Lesson 3</span><span translate="no">HTTP and a plain Node.js server</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L3:goal:0"><span>The request/response cycle: methods, URLs, headers, status codes.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L3:goal:1"><span><code>http.createServer</code>, routing on <code>req.url</code> and <code>req.method</code>.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L3:goal:2"><span>Serving HTML files and a 404 page; returning JSON.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L3:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="-HPZ1leCV8k" data-title="Node.js Crash Course Tutorial #3 - Clients &amp; Servers (Net Ninja)"><img src="https://i.ytimg.com/vi/-HPZ1leCV8k/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=-HPZ1leCV8k" target="_blank" rel="noopener">NN #3 Clients &amp; Servers</a>, <a href="https://www.youtube.com/watch?v=DQD00NAUPNk" target="_blank" rel="noopener">NN #4 Requests &amp; Responses</a></p><p class="study-note">What clients and servers are, with IP addresses, domains and ports, then a first server made with Node's <code>http</code> module. NN #4 (requests and responses) follows on with HTML pages, routing, status codes and redirects.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L3:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>MDN <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener">Overview of HTTP</a>, <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview" target="_blank" rel="noopener">Client-server overview</a></li><li>Node.js Learn <a href="https://nodejs.org/learn/http/anatomy-of-an-http-transaction" target="_blank" rel="noopener">Anatomy of an HTTP Transaction</a></li><li>Odin <a href="https://www.theodinproject.com/lessons/nodejs-introduction-to-the-back-end" target="_blank" rel="noopener">Introduction to the Back End</a>, <a href="https://www.theodinproject.com/lessons/nodejs-getting-started" target="_blank" rel="noopener">Getting Started</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L3:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>Odin project <a href="https://www.theodinproject.com/lessons/nodejs-basic-informational-site" target="_blank" rel="noopener">Basic Informational Site</a> (index, about, contact-me, 404). Answer check: compare with NN branch <a href="https://github.com/iamshaunjp/node-crash-course/tree/lesson-4" target="_blank" rel="noopener"><code>lesson-4</code></a>.</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L3:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>GigBoard v0 on <code>http</code> only: <code>/</code> and <code>/about</code> (HTML files), <code>/api/gigs</code> (JSON from <code>store.js</code>), and a 404 page.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-03-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: a plain Node.js http server to finish, with no framework: two HTML pages, a JSON route and a 404. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card play-card"><h2>Play</h2><div translate="no"><p class="play-name">Status Desk</p><p>Three levels: 200, 201 (with Location) or 204 when it worked, 400, 404, 409 or 500 by whose fault it is, then 303 after a form POST and 307 or 308 when an API moves.</p></div><p class="step-actions"><a class="btn btn--primary" href="../../play/status-desk/" target="_blank" rel="noopener">▶ Play the game</a></p><p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L3:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>An HTTP message</h3><pre class="code"><code>GET /plants?pot=small HTTP/1.1
+Host: localhost:3000
+Accept: text/html
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+
+&lt;h1&gt;Small plants&lt;/h1&gt;</code></pre><p>A request is a method, a path and the protocol version, then headers, a blank line and an optional body. A response starts with a status line (version, code, message), then headers, a blank line and the body. HTTP is stateless: each request stands alone.</p><p class="src">MDN, Overview of HTTP (“HTTP messages”)</p></div><div class="formula"><h3>http.createServer: routing on method and URL</h3><pre class="code"><code>import { createServer } from "node:http";
+const server = createServer((req, res) =&gt; {
+  if (req.method === "GET" &amp;&amp; req.url === "/") {
+    res.setHeader("Content-Type", "text/plain");
+    res.end("Nursery home");
+  } else {
+    res.statusCode = 404;
+    res.end("Not found");
+  }
+});
+server.listen(3000);</code></pre><p>The callback runs once per request. Look at <code>req.method</code> and <code>req.url</code>, set the status and headers, then end the response, or the browser waits forever. <code>req.url</code> includes the query string (<code>/?a=1</code>).</p><p class="src">Node.js Learn, Anatomy of an HTTP Transaction</p></div><div class="formula"><h3>JSON replies and redirects</h3><div class="eq">2xx success · 3xx redirect · 4xx client error · 5xx server error</div><pre class="code"><code>res.setHeader("Content-Type", "application/json");
+res.end(JSON.stringify([{ name: "Fern", price: 12 }]));
+
+res.statusCode = 301;
+res.setHeader("Location", "/shop");
+res.end();</code></pre><p>Send JSON as a string with its content type. A redirect is a 3xx status plus a <code>Location</code> header the browser follows (301 for moved for good).</p><p class="src">Node.js Learn, Anatomy of an HTTP Transaction; MDN, Overview of HTTP</p></div><div class="formula"><h3>Reading a request body</h3><pre class="code"><code>let body = "";
+req.on("data", (chunk) =&gt; { body += chunk; });
+req.on("end", () =&gt; {
+  const plant = JSON.parse(body);
+  res.end(`added ${plant.name}`);
+});</code></pre><p>A body arrives in chunks: collect them on <code>data</code> and use them on <code>end</code>. The order of these events is why the reply goes inside the <code>end</code> handler.</p><p class="src">Node.js Learn, Anatomy of an HTTP Transaction (“Request Body”)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-02.html">‹ Lesson 2</a><a href="lesson-04.html">Lesson 4 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Method cards: MDN Web Docs, Mozilla and individual contributors, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>; the cards are adapted from Overview of HTTP and shared under the same licence. Method cards: Node.js Learn and API documentation, OpenJS Foundation and Node.js contributors (MIT); adapted from Anatomy of an HTTP Transaction. Video: The Net Ninja, <em>Node.js Crash Course</em>, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

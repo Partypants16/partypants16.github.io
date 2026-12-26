@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 5: Order statistics: quickselect and median of medians | Parth</title>
+  <meta name="description" content="Lesson 5 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Order statistics: quickselect and median of medians.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 5: Order statistics: quickselect and median of medians | Parth">
+  <meta property="og:description" content="Lesson 5 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Order statistics: quickselect and median of medians.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-05.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="a05ea1277dc9087a7f47b49c309816232dc8cc2da57a93d4e085dc8d810489d2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 3</span></p>
+      <h1><span class="study-num" translate="no">Lesson 5</span><span translate="no">Order statistics: quickselect and median of medians</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L5:goal:0"><span>The k-th smallest without sorting.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L5:goal:1"><span>Quickselect: expected O(n); why a random pivot helps.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L5:goal:2"><span>Median of medians: worst-case O(n), and the recurrence behind it.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L5:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="EzeYI7p9MjU" data-title="2. Divide &amp; Conquer: Convex Hull, Median Finding (MIT OpenCourseWare)"><img src="https://i.ytimg.com/vi/EzeYI7p9MjU/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-2-divide-conquer-convex-hull-median-finding/" target="_blank" rel="noopener">6.046 L2: Divide &amp; Conquer: Convex Hull, Median Finding</a> (median finding part); <a href="https://www.youtube.com/watch?v=nFw6x7DoYbs" target="_blank" rel="noopener">AI: Randomized Linear-Time Selection</a>, <a href="https://www.youtube.com/watch?v=L5-4cPW5HoU" target="_blank" rel="noopener">AI: Deterministic Linear-Time Selection</a></p><p class="study-note">Lecture 2 of MIT 6.046J (Spring 2015). Only the median-finding part is for this lesson: it comes after the convex-hull part, as in the lecture notes.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L5:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Erickson ch 1: "Linear-Time Selection" (Quickselect, Good pivots, Analysis)</li><li>6.046 <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-2-notes/" target="_blank" rel="noopener">Lecture 2 notes</a> and <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-4-notes/" target="_blank" rel="noopener">Recitation 4: Randomized Median</a></li><li>KT slides: Divide and Conquer I, "median and selection"</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L5:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>AI PP 6.5 (answers: 5469 for the 10-element file, 4715 for the 100-element file). Bonus: the deterministic version.</li><li>6.046 Quiz 1 Problem 7 "Median of two sorted arrays" (<a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/quiz-1/" target="_blank" rel="noopener">quiz</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/mit6_046js15_quiz1sols/" target="_blank" rel="noopener">solutions</a>).</li><li><em>Stretch:</em> 6.046 PS4 Problem 4-2 "Quicksort Analysis" (<a class="btn" href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/problem-set-4/" target="_blank" rel="noopener">questions</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/solutions-to-problem-set-4/" target="_blank" rel="noopener">solutions</a>).</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L5:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>select.py</code>: <code>quickselect(a, k)</code> and <code>median_of_medians(a, k)</code>; test both against <code>sorted(a)[k]</code> for every k on small lists. Gig use: the median ticket price per suburb. Bench: worst-case input (already sorted, first-element pivot) vs random pivot vs median of medians.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-05-select.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: quickselect and median of medians to write, both finding the item of a given rank, with built-in checks. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L5:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Selection</h3><div class="eq">answer = sorted(a)[k]   (the oracle, O(n log n))</div><p>Find the item of rank k (the k-th smallest) without sorting everything. Sorting costs O(n log n); both methods below are O(n). Check your answers against <code>sorted(a)[k]</code> (0-based k, as in the plan's Code task).</p><p class="src">Erickson ch 1, "Linear-Time Selection"; 6.046 Lecture 2 notes</p></div><div class="formula"><h3>Quickselect</h3><div class="eq">k &lt; |L|:  recurse on L;   k = |L|:  return p;   k &gt; |L|:  recurse on R with k − |L| − 1</div><div class="eq">worst O(n<sup>2</sup>);   random pivot: expected O(n)</div><p>Partition around a pivot p into L (smaller) and R (larger), then keep only the side that holds rank k. e.g. a = [12, 3, 17, 8, 5, 21, 10], k = 3, pivot 10: L = [3, 8, 5] has 3 items, so k = |L| and the answer is 10 (sorted: 3, 5, 8, 10, …).</p><p class="src">Erickson ch 1, "Quickselect"; 6.046 Recitation 4</p></div><div class="formula"><h3>Why a random pivot gives expected O(n)</h3><div class="eq">E[work] ≤ 2(n + <span class="frac"><span>3</span><span>4</span></span>n + (<span class="frac"><span>3</span><span>4</span></span>)<sup>2</sup> n + …) = 8n</div><p>A random pivot lands in the middle half at least half the time, and then the part you keep has at most 3n/4 items. So on average every two rounds cut the size by a quarter, and the work is a geometric series in n.</p><p class="src">Erickson ch 1, "Quickselect"; 6.046 Recitation 4</p></div><div class="formula"><h3>Median of medians</h3><div class="eq">T(n) = T(⌈n/5⌉) + T(7n/10 + 6) + Θ(n)</div><div class="eq"><span class="frac"><span>1</span><span>5</span></span> + <span class="frac"><span>7</span><span>10</span></span> = <span class="frac"><span>9</span><span>10</span></span> &lt; 1  ⇒  T(n) = O(n)</div><p>Pick the pivot cleverly: arrange the items in columns of 5, find each column's median, and select the median of those medians recursively. At least 3(⌈n/10⌉ − 2) items are smaller than it and as many are larger, so the side you recurse on has at most about 7n/10 items.</p><p class="src">6.046 Lecture 2 notes, "Picking x Cleverly"; Erickson ch 1, "Good pivots"; KT slides, Divide and Conquer I (cited)</p></div><div class="formula"><h3>Solving that recurrence</h3><div class="eq">n (1 + 0.9 + 0.9<sup>2</sup> + …) = 10n</div><p>The master theorem doesn't apply (two different sub-sizes). The notes prove T(n) ≤ cn by substitution. A recursion tree shows why: each level does at most 9/10 of the work of the one above, so the total is at most 10 times the top level. With groups of 3 the fractions would be 1/3 + 2/3 = 1, every level would cost n, and you'd be back to n log n (my arithmetic).</p><p class="src">6.046 Lecture 2 notes, "Solving the Recurrence"; the groups-of-3 remark is mine</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-04.html">‹ Lesson 4</a><a href="lesson-06.html">Lesson 6 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes, recitations and lecture videos: MIT OpenCourseWare, 6.046J Design and Analysis of Algorithms, Spring 2015, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Book: Jeff Erickson, <em>Algorithms</em> (1st ed., 2019), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; the cards adapt its chapters as named and are shared under the same licence. Slides: Kevin Wayne, lecture slides for Kleinberg &amp; Tardos, <em>Algorithm Design</em> (© Pearson-Addison Wesley), cited, not adapted: the cards that name them are in my own words. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

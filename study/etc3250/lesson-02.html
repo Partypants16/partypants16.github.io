@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ETC3250 Lesson 2: Bias-variance, train/test splits and measuring accuracy | Parth</title>
+  <meta name="description" content="Lesson 2 of Parth&#x27;s free self-study of ETC3250 Introduction to Machine Learning: Bias-variance, train/test splits and measuring accuracy.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ETC3250 Lesson 2: Bias-variance, train/test splits and measuring accuracy | Parth">
+  <meta property="og:description" content="Lesson 2 of Parth's free self-study of ETC3250 Introduction to Machine Learning: Bias-variance, train/test splits and measuring accuracy.">
+  <meta property="og:url" content="https://partypants16.github.io/study/etc3250/lesson-02.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="4df74b4ec808ba6dc51d7215520c08f55f6349902437eabb6ed9570a9818f435">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ETC3250</a> › <span translate="no">Week 1</span></p>
+      <h1><span class="study-num" translate="no">Lesson 2</span><span translate="no">Bias-variance, train/test splits and measuring accuracy</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="ETC3250:L2:goal:0"><span>Reducible vs irreducible error; flexibility and the bias-variance trade-off.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L2:goal:1"><span>Training vs test error; why the split must be stratified and checked.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L2:goal:2"><span>Confusion matrix, accuracy, balanced accuracy, sensitivity/specificity, ROC; feature engineering.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L2:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="pvcEQfcO3pk" data-title="Statistical Learning: 2.3 Model Selection and Bias Variance Tradeoff (Stanford Online)"><img src="https://i.ytimg.com/vi/pvcEQfcO3pk/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=pvcEQfcO3pk" target="_blank" rel="noopener">SL 2.3 Model Selection and Bias Variance Tradeoff</a>, <a href="https://www.youtube.com/watch?v=BMJQ3LQ_QKU" target="_blank" rel="noopener">SL 2.4 Classification</a>; SQ <a href="https://www.youtube.com/watch?v=EuBBz3bI-aA" target="_blank" rel="noopener">Bias and Variance</a>, <a href="https://www.youtube.com/watch?v=Kdsp6soqA7o" target="_blank" rel="noopener">The Confusion Matrix</a>, <a href="https://www.youtube.com/watch?v=vP06aMoz4v8" target="_blank" rel="noopener">Sensitivity and Specificity</a>, <a href="https://www.youtube.com/watch?v=4jRBRDbJemM" target="_blank" rel="noopener">ROC and AUC</a></p><p class="study-note">Goes with ISLR 2.2.1–2.2.2. SL 2.4 then turns to classification, and the four StatQuest videos in Watch take bias and variance, the confusion matrix, sensitivity and specificity, and ROC one at a time.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L2:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://iml.numbat.space/week1/slides.html" target="_blank" rel="noopener">W1 slides</a>: "Parametric vs non-parametric", "Reducible vs irreducible error", "Flexible vs inflexible", "Bias vs variance", "Bias-variance tradeoff", "Training vs test splits", "Measuring accuracy for categorical response", "Receiver Operator Curves (ROC)", "Diagnosing the fit", "Feature engineering"</li><li>ISLR 2.2 (2.2.1 Measuring the Quality of Fit, 2.2.2 The Bias-Variance Trade-Off, 2.2.3 The Classification Setting)</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L2:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>ISLR 2 Ex 3, 5, 6 and 7. No key. For Ex 7 (k-NN by hand), check parts (a)–(c) in R with <code>dist()</code> on the six-row table.</p></div></li><li class="step card" id="step-lab"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Lab</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L2:step:lab"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><a href="https://iml.numbat.space/week2/tutorial.html" target="_blank" rel="noopener">Tut 2</a> Exercises 2–6: accuracy vs precision; a 60:40 stratified split of the 2019–20 bushfires data; the four bias-variance pictures; confusion table, accuracy and balanced accuracy for the predictions file; transforming the skewed <code>spam</code> variable and a new variable for the <code>olive</code> data. Key: <a href="https://iml.numbat.space/week2/tutorialsol.html" target="_blank" rel="noopener">Tut 2 solutions</a>.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ETC3250:L2:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Training error vs test error</h3><div class="eq">regression:  MSE = <span class="frac"><span>1</span><span>n</span></span> Σ<sub>i</sub> (y<sub>i</sub> − f̂(x<sub>i</sub>))<sup>2</sup></div><div class="eq">classification:  error rate = <span class="frac"><span>1</span><span>n</span></span> Σ<sub>i</sub> I(y<sub>i</sub> ≠ ŷ<sub>i</sub>)</div><div class="eq">work out each on the training data and on test data the fit never saw</div><p>I(·) is 1 when the statement inside is true and 0 otherwise. The number you care about is the <strong>test</strong> error, on new observations. Training error is usually smaller; when it's much smaller, the model is fitted too closely to the training sample (over-fitted) and won't predict new data as well.</p><p class="src">ISLR §2.2.1 eq. (2.5)–(2.6) and §2.2.3 eq. (2.8)–(2.9); W1 slides "Measuring accuracy for categorical response"</p></div><div class="formula"><h3>The bias-variance decomposition</h3><div class="eq">E(y<sub>0</sub> − f̂(x<sub>0</sub>))<sup>2</sup> = Var(f̂(x<sub>0</sub>)) + [Bias(f̂(x<sub>0</sub>))]<sup>2</sup> + Var(ε)</div><div class="eq">reducible: the first two terms;   irreducible: Var(ε)</div><div class="eq">e.g. Var(ε) = 2:  model A  1 + 9 + 2 = 12;  model B  3 + 2 + 2 = 7;  model C  10 + 0.5 + 2 = 12.5</div><p>The left side is the expected test MSE at a point x0: the average over many training sets. <strong>Variance</strong> is how much f̂ would change with a different training set; <strong>bias</strong> is the error from approximating a complicated truth with a simpler model. Both are ≥ 0, so no method gets below Var(ε). In the example (numbers in the order variance, bias², noise), B wins although C has the smallest bias. Practice: Ex 3 asks you to sketch and explain all five curves against flexibility, so this card only does the arithmetic; W1's "Bias vs variance" slides are where to check.</p><p class="src">ISLR §2.1.1 eq. (2.3) and §2.2.2 eq. (2.7); W1 slides "Reducible vs irreducible error" and "Bias vs variance"</p></div><div class="formula"><h3>k-nearest neighbours, a first classifier</h3><div class="eq">Pr(Y = j | X = x<sub>0</sub>) ≈ <span class="frac"><span>1</span><span>K</span></span> Σ<sub>i∈N<sub>0</sub></sub> I(y<sub>i</sub> = j),   N<sub>0</sub> = the K training points nearest x<sub>0</sub></div><div class="eq">distance:  √(Σ<sub>j</sub> (x<sub>ij</sub> − x<sub>0j</sub>)<sup>2</sup>);   predict the class with the biggest share</div><div class="eq">e.g. x<sub>0</sub> = (2, 3): the three nearest are 1 (Orange), 1.41 (Blue) and 2 (Blue) away:  K = 1 → Orange;  K = 3 → Blue, <span class="frac"><span>2</span><span>3</span></span></div><pre class="code"><code>tr &lt;- data.frame(x1 = c(1, 2, 3, 5, 0, 4),
+                 x2 = c(4, 1, 3, 2, 1, 5),
+                 y  = c("B", "B", "O", "O", "O", "B"))
+d &lt;- sqrt((tr$x1 - 2)^2 + (tr$x2 - 3)^2)
+round(d, 2)           # 1.41 2 1 3.16 2.83 2.83
+tr$y[order(d)[1:3]]   # "O" "B" "B"</code></pre><p>The Bayes classifier picks the class with the largest <strong>true</strong> Pr(Y = j | X = x0): the best possible, but unreachable because that probability is unknown. k-NN estimates it from the neighbours, and the choice of K can change the answer, as here. Practice: Ex 7 uses this method on its own six points.</p><p class="src">ISLR §2.2.3 eq. (2.10)–(2.12)</p></div><div class="formula"><h3>Confusion matrix and its rates</h3><div class="eq">rows = the true class, columns = the prediction:  true positives: TP, FN;   true negatives: FP, TN</div><div class="eq">sensitivity = <span class="frac"><span>TP</span><span>TP + FN</span></span>,   specificity = <span class="frac"><span>TN</span><span>TN + FP</span></span></div><div class="eq">accuracy = <span class="frac"><span>TP + TN</span><span>n</span></span>,   balanced accuracy = <span class="frac"><span>sensitivity + specificity</span><span>2</span></span></div><div class="eq">e.g. 10 positives (8 caught), 40 negatives (36 cleared):  accuracy <span class="frac"><span>44</span><span>50</span></span> = 0.88,  sensitivity 0.8,  specificity 0.9,  balanced 0.85</div><pre class="code"><code>library(yardstick)
+lv &lt;- c("pos", "neg")
+d &lt;- data.frame(
+  truth = factor(rep(lv, c(10, 40)), levels = lv),
+  pred  = factor(rep(c(lv, lv), c(8, 2, 4, 36)),
+                 levels = lv))
+conf_mat(d, truth, pred)      # rows = Prediction!
+sens(d, truth, pred)          # 0.8
+bal_accuracy(d, truth, pred)  # 0.85</code></pre><p>Sensitivity is also called recall or the true positive rate; specificity is the true negative rate. A false positive is a Type I error, a false negative Type II. <strong>Watch the layout:</strong> <code>conf_mat()</code> prints the predictions as rows and the truth as columns, the transpose of W1's table, and yardstick treats the first factor level as the positive class. With three or more classes, Tut 2 averages the per-class accuracies while <code>bal_accuracy()</code> averages (sensitivity + specificity) ÷ 2 per class, so they give different numbers (0.73 vs 0.80 on a toy example of mine). Lab: Tut 2 Ex 5 uses these on its own predictions.</p><p class="src">W1 slides "Confusion (misclassification) matrix" and "…: computing" (the yardstick calls)</p></div><div class="formula"><h3>ROC curve: moving the threshold</h3><div class="eq">predict positive when the predicted probability ≥ t</div><div class="eq">each t gives one point:  (1 − specificity, sensitivity)</div><div class="eq">e.g. positives score 0.9, 0.8, 0.6, 0.3 and negatives 0.7, 0.4, 0.2, 0.1:  t = 0.5 → (0.25, 0.75);  t = 0.25 → (0.5, 1)</div><pre class="code"><code>s &lt;- c(0.9, 0.8, 0.6, 0.3, 0.7, 0.4, 0.2, 0.1)
+y &lt;- rep(c("pos", "neg"), each = 4)
+roc_pt &lt;- function(t)
+  c(fpr = mean(s[y == "neg"] &gt;= t),
+    tpr = mean(s[y == "pos"] &gt;= t))
+roc_pt(0.5)    # 0.25 0.75
+roc_pt(0.25)   # 0.50 1.00</code></pre><p>An ROC curve needs predicted probabilities, not just labels. Sliding t from 1 down to 0 traces the curve from (0, 0) to (1, 1), where everything is called positive; the aim is to get the positives right without doing that. <code>yardstick::roc_curve(d, truth, &lt;probability column&gt;)</code> gives every point and <code>autoplot()</code> draws them.</p><p class="src">W1 slides "Receiver Operator Curves (ROC)"</p></div><div class="formula"><h3>A stratified training/test split, then check it</h3><div class="eq">stratify by the response: each class keeps about the same share in both sets</div><pre class="code"><code>library(rsample)
+d &lt;- data.frame(y = rep(c("A", "B"), c(4, 16)),
+                x = 1:20)
+set.seed(2026)
+s &lt;- initial_split(d, prop = 0.75, strata = y)
+table(training(s)$y)   # A 3, B 12
+table(testing(s)$y)    # A 1, B 4</code></pre><p>The training set fits the model (and can be split again for tuning); the test set is kept only for judging the final model. Without <code>strata</code>, a rare class can vanish from the test set: on this toy data some seeds leave it with no A at all. Then <strong>check</strong> the split: tabulate the classes in each set, and plot the predictors marked by set to see that the two look alike. Lab: Tut 2 Ex 3 asks for a split of its own data and the evidence that it's sound.</p><p class="src">W1 slides "Training vs test splits" and "Diagnosing the fit" ("check test set is similar to training")</p></div><div class="formula"><h3>Feature engineering</h3><p>New variables made from the old ones, to get a better fit; some methods do it automatically. W1's list, with the tidymodels recipe step for each: scaling, centring or sphering (<code>step_pca</code>); log, square-root or Box-Cox transforms (<code>step_log</code>); ratios of two variables (<code>step_ratio</code>); polynomials or splines such as x1², x1³ (<code>step_ns</code>); dummy variables, one binary column per category (<code>step_dummy</code>). Lab: Tut 2 Ex 6 asks which to use on two data sets; its key is your check.</p><p class="src">W1 slides "Feature engineering"</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-01.html">‹ Lesson 1</a><a href="lesson-03.html">Lesson 3 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Slides and tutorials: Prof. Di Cook, Monash ETC3250/5250 <em>Introduction to Machine Learning</em>, <a href="https://iml.numbat.space/" target="_blank" rel="noopener">iml.numbat.space</a> (2025 materials, no licence stated): the Week 1 slides are cited, not adapted. Reading: James, Witten, Hastie &amp; Tibshirani, <em>An Introduction to Statistical Learning with Applications in R</em>, 2nd ed. (Springer, 2021; corrected June 2023), <a href="https://www.statlearning.com/" target="_blank" rel="noopener">statlearning.com</a>, all rights reserved: §2.1.1 and §2.2 are cited, not adapted. Code uses the rsample and yardstick packages (MIT). The worked examples are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

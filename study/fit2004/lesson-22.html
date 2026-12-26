@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 22: Prefix tries | Parth</title>
+  <meta name="description" content="Lesson 22 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Prefix tries.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 22: Prefix tries | Parth">
+  <meta property="og:description" content="Lesson 22 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Prefix tries.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-22.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="d3034e7a9f9cdf1bfbca97dbad66828ec8b65a188d59be471acaf443da32e21a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 11</span></p>
+      <h1><span class="study-num" translate="no">Lesson 22</span><span translate="no">Prefix tries</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L22:goal:0"><span>A trie: one node per shared prefix; insert, search and prefix search in O(length).</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L22:goal:1"><span>Array vs dict children: speed vs memory.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L22:goal:2"><span>Uses: autocomplete, spell-check, sorting strings.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L22:step:watch"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>no video; reading-based.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L22:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Langmead <a href="https://www.cs.jhu.edu/~langmea/resources/lecture_notes/tries_and_suffix_tries.pdf" target="_blank" rel="noopener">Tries and suffix tries</a> (the tries half)</li><li>algs4 <a href="https://algs4.cs.princeton.edu/52trie/" target="_blank" rel="noopener">5.2 Tries</a> (R-way tries, ternary search tries)</li><li><em>Optional:</em> <a href="https://opendatastructures.org/ods-python/13_Data_Structures_Integers.html" target="_blank" rel="noopener">ODS 13</a> 13.1 BinaryTrie: A digital search tree</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L22:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>draw the trie for {gig, gigs, giggle, venue, vent} by hand; then list what <code>starts_with(&quot;gi&quot;)</code> returns. No key: check with your code.</p></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L22:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>strings.py</code>: <code>Trie</code> with <code>insert</code>, <code>contains</code>, <code>starts_with</code>, and <code>autocomplete(prefix, k)</code> returning the k most popular venue names (popularity = number of gigs). Tests: against a brute-force filter over the sorted list for 1,000 random prefixes. Measure memory with <code>tracemalloc</code> for dict children vs a 27-slot list.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-22-trie.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: a prefix trie with counts and top-k autocomplete to write, with built-in checks. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L22:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>A trie</h3><div class="eq">insert, contains, prefix walk:  O(|key|)</div><p>A tree with one node per distinct prefix of the stored keys and one edge per character. A key is a path from the root, and a flag on its last node marks that a key ends there (so a key can be a prefix of another). Insert, search and "is anything stored under this prefix?" each walk one path: O(length) steps, however many keys are stored.</p><p class="src">Langmead, "Tries and suffix tries" (tries); algs4 5.2 (cited)</p></div><div class="formula"><h3>Storing the children</h3><div class="eq">array:  R pointers per node;   dict:  one entry per existing child</div><p>An array of R slots per node (R = alphabet size; 27 in the plan's task) finds a child in O(1) but wastes space: 1,000 nodes × 27 slots = 27,000 pointers for only 999 edges. A dict stores only the children that exist. A ternary search tree gives each node three links (smaller, equal, larger), trading speed for memory; Langmead shows one.</p><p class="src">Langmead, "Tries and suffix tries" (the ternary search tree slide); algs4 5.2, R-way tries and TSTs (cited)</p></div><div class="formula"><h3>Prefix search</h3><div class="eq">O(|prefix| + size of the subtree below it)</div><p>Walk down the prefix's characters; if the walk falls off, nothing starts with it. Otherwise every key in the subtree below is a match: collect them with a DFS. Visiting children in alphabetical order lists them sorted, which is also how a trie sorts strings.</p><p class="src">Langmead, "Tries and suffix tries"; algs4 5.2 (cited)</p></div><div class="formula"><h3>Top k by popularity (written by me)</h3><pre class="code"><code>import heapq
+counts = {"rock": 7, "rose": 3, "roof": 7,
+          "rope": 5}
+key = lambda kv: (-kv[1], kv[0])
+print(heapq.nsmallest(2, counts.items(), key=key))</code></pre><p>Collect the (word, count) pairs under the prefix, then keep the k best. Sorting by (−count, word) puts the most popular first and breaks ties alphabetically; <code>heapq.nsmallest(k, …)</code> with the same key avoids sorting everything.</p><p class="src">written by me (no source teaches it); Python's heapq documentation</p></div><div class="formula"><h3>Binary tries for integers</h3><div class="eq">depth = w;   find, add, remove:  O(w)</div><p>ODS's BinaryTrie stores w-bit integers as root-to-leaf paths of bits (0 = left, 1 = right), so every operation takes O(w) steps regardless of n. It is the same idea with a two-letter alphabet.</p><p class="src">ODS 13.1, "BinaryTrie: A digital search tree" (optional)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-21.html">‹ Lesson 21</a><a href="lesson-23.html">Lesson 23 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Slides: Ben Langmead, lecture slides on tries, suffix trees and suffix arrays (Johns Hopkins), used with the author's stated permission. Reading: Robert Sedgewick and Kevin Wayne, <em>Algorithms</em> (4th ed.) booksite (all rights reserved), cited, not adapted. Book: Pat Morin, <em>Open Data Structures (in pseudocode)</em>, Edition 0.1G, <a href="https://creativecommons.org/licenses/by/2.5/ca/" target="_blank" rel="noopener">CC BY 2.5 CA</a>; the cards adapt its sections as named. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

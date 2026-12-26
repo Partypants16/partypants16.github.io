@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ETC3250 Lesson 9: Classification trees | Parth</title>
+  <meta name="description" content="Lesson 9 of Parth&#x27;s free self-study of ETC3250 Introduction to Machine Learning: Classification trees.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ETC3250 Lesson 9: Classification trees | Parth">
+  <meta property="og:description" content="Lesson 9 of Parth's free self-study of ETC3250 Introduction to Machine Learning: Classification trees.">
+  <meta property="og:url" content="https://partypants16.github.io/study/etc3250/lesson-09.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="f23f5ea446d04e97b7799cd19d3ffe5ac08764df1865ee86edb2a784bf0097f8">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ETC3250</a> › <span translate="no">Week 5</span></p>
+      <h1><span class="study-num" translate="no">Lesson 9</span><span translate="no">Classification trees</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="ETC3250:L9:goal:0"><span>Recursive binary splitting; Gini impurity, entropy and misclassification error.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L9:goal:1"><span>Stopping rules and pruning (<code>minsplit</code>, <code>cp</code>).</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L9:goal:2"><span>Algorithmic vs parametric methods: a tree's axis-parallel boundary vs LDA's oblique one.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L9:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="QNnayf--_yk" data-title="Statistical Learning: 8.1 Tree based methods (Stanford Online)"><img src="https://i.ytimg.com/vi/QNnayf--_yk/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=QNnayf--_yk" target="_blank" rel="noopener">SL 8.1 Tree based methods</a>, <a href="https://www.youtube.com/watch?v=JaoTOfTNOVk" target="_blank" rel="noopener">SL 8.2 More details on Trees</a>, <a href="https://www.youtube.com/watch?v=gLcfKSMKOb0" target="_blank" rel="noopener">SL 8.3 Classification Trees</a>; SQ <a href="https://www.youtube.com/watch?v=_L39rN6gz7Y" target="_blank" rel="noopener">Decision and Classification Trees</a></p><p class="study-note">The first of three Stanford videos for this lesson (8.1 to 8.3), numbered by ISLR section, so they follow ISLR 8.1: regression trees and pruning first, then classification trees. StatQuest's video then grows a classification tree step by step.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L9:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://iml.numbat.space/week5/slides.html" target="_blank" rel="noopener">W5 slides</a>: "Trees ", "Algorithm: growing a tree", "Common split criteria", "Stopping rules", "Comparison with LDA", "Limitations of trees"</li><li>ISLR 8.1 (The Basics of Decision Trees)</li><li>C&amp;L <a href="https://dicook.github.io/mulgar_book/15-forests.html" target="_blank" rel="noopener">ch 15 Trees and forests</a> (trees part)</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L9:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>ISLR 8 Ex 1, 3 and 4. No key; for Ex 3, your Gini and entropy curves should both peak at $\hat p = 0.5$ and be 0 at 0 and 1.</p></div></li><li class="step card" id="step-lab"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Lab</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L9:step:lab"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://iml.numbat.space/week6/tutorial.html" target="_blank" rel="noopener">Tut 6</a> Exercise 1 "Becoming a car mechanic": write the Gini formula, document the split function, compute every split on body mass, then grow the first two steps of an Adelie-vs-Chinstrap tree by hand. Key: <a href="https://iml.numbat.space/week6/tutorialsol.html" target="_blank" rel="noopener">Tut 6 solutions</a>.</li><li><em>Optional:</em> ISLR 8.3.1 lab (Carseats classification tree); check against the printed output.</li></ul></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ETC3250:L9:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Growing a tree: recursive binary splitting</h3><p>Start with every observation in one set. For each variable, sort its values, try every cut between neighbouring values, and score each cut by how impure the two buckets it makes are, taken together. Keep the best cut over all variables, split, then repeat inside each bucket until a stopping rule says stop. It's <strong>greedy</strong>: each split is the best one now, with no look-ahead. A leaf predicts its most common class, and its class proportions say how sure it is. A categorical variable splits by sending some of its categories left and the rest right, and a tree only drops an observation from the variables it is missing, not altogether. W5 "Illustration (2/2)" shows how the two buckets' impurities combine; Tut 6 Ex 1(b) asks you to write that as an equation, so it isn't given here.</p><p class="src">W5 "Algorithm: growing a tree", "Illustration" and the categorical and missing-value slide; ISLR 8.1.1–8.1.2</p></div><div class="formula"><h3>How impure is a node?</h3><div class="eq">classification error:  E = 1 − max<sub>k</sub> p̂<sub>mk</sub></div><div class="eq">Gini index:  G = Σ<sub>k</sub> p̂<sub>mk</sub> (1 − p̂<sub>mk</sub>)</div><div class="eq">entropy:  D = − Σ<sub>k</sub> p̂<sub>mk</sub> log p̂<sub>mk</sub></div><div class="eq">e.g. a node with 6 A, 3 B, 3 C:  p̂ = (0.5, 0.25, 0.25)</div><div class="eq">E = 0.5,   G = 0.25 + 0.1875 + 0.1875 = 0.625,   D ≈ 1.040</div><div class="eq">10 A, 1 B, 1 C:  E ≈ 0.167,  G ≈ 0.292,  D ≈ 0.566;   a pure node:  all three are 0</div><p>p̂_mk is the share of the training observations in node m that are class k. All three are smallest for a pure node. Gini and entropy are more sensitive to purity than the error rate, so they're used to choose splits: a split can leave both leaves predicting the same class and still be worth making, because one leaf becomes surer. For pruning, the error rate is preferable if prediction accuracy is the aim. Practice: ISLR 8 Ex 3 and Tut 6 Ex 1(a) ask for the two-class versions. Key 6's written answer and its own code disagree there, so check yours against ISLR (8.6) directly.</p><p class="src">ISLR 8.1.2, (8.5)–(8.7); W5 "Common split criteria"; the examples are my own (log is the natural log)</p></div><div class="formula"><h3>Stopping rules</h3><pre class="code"><code>rpart.control(minsplit = 20,
+              minbucket = round(minsplit / 3),
+              cp = 0.01, maxdepth = 30, xval = 10)
+# the defaults</code></pre><p><strong>minsplit</strong>: the fewest observations a node needs before a split is tried. <strong>minbucket</strong>: the fewest allowed in a leaf (set only one and rpart sets the other: minbucket = minsplit/3, or minsplit = 3 × minbucket). <strong>cp</strong>: a split that doesn't improve the overall fit by at least that fraction isn't tried. <strong>xval</strong>: the number of cross-validation folds rpart runs for its cp table. Smaller minsplit, minbucket or cp grow bigger trees.</p><p class="src">W5 "Stopping rules" and "Example: penguins [2/3]" (the defaults); rpart's help page for rpart.control, checked in R 4.6.1</p></div><div class="formula"><h3>Pruning by cost complexity</h3><div class="eq">minimise  Σ<sub>m</sub> Σ<sub>i in R<sub>m</sub></sub> (y<sub>i</sub> − ŷ<sub>R<sub>m</sub></sub>)<sup>2</sup> + α |T|</div><div class="eq">|T| = number of leaves;  α = 0 keeps the full tree;  bigger α keeps fewer leaves</div><div class="eq">e.g. tree A: 5 leaves, 12 training errors;  tree B: 3 leaves, 16 errors</div><div class="eq">α = 1:  A 12 + 5 = 17,  B 16 + 3 = 19,  so A;    α = 3:  A 27,  B 25,  so B;    they tie at α = 2</div><p>Grow a large tree first, then prune it back: as α rises, branches drop off in a nested order, so one sequence of subtrees covers every α. Choose α by K-fold cross-validation, then take that subtree from the tree grown on all the training data. The formula is the regression version; for a classification tree, put an error measure in place of the squared errors, as in my example. rpart's cp plays the part of α, scaled to the root node's error.</p><p class="src">ISLR 8.1.1, (8.4) and Algorithm 8.1, and 8.1.2 (pruning a classification tree); rpart's long introduction (Therneau and Atkinson), which defines cost = R(T) + cp × |T| × R(root); the example is my own</p></div><div class="formula"><h3>Trees versus LDA</h3><p>A tree splits on one variable at a time, so its boundaries are made of axis-parallel steps; LDA's boundary is an oblique line, built from a combination of variables. When the classes are separated along a combination (correlated variables within each class, elliptical clusters), a tree needs many steps to follow it and still misfits; a tree works best when the variables are roughly independent within each class. In its favour: no distribution is assumed, it mixes variable types and scales, copes with missing values, and is easy to explain. Against it: high variance (a small change in the data can change the whole tree), lower accuracy than other methods, and it sees only splits, not gaps between classes.</p><p class="src">C&amp;L ch 15 §15.1 (adapted); W5 "Comparison with LDA", "Limitations of trees"; ISLR 8.1.3–8.1.4</p></div><div class="formula"><h3>In R</h3><pre class="code"><code>library(rpart)
+fit &lt;- rpart(cl ~ x1 + x2, data = d, method = "class",
+             control = rpart.control(minsplit = 10))
+fit                # the splits, n, loss, class shares
+printcp(fit)       # cross-validated error by cp
+small &lt;- prune(fit, cp = 0.05)
+predict(small, new, type = "class")
+predict(small, new, type = "prob")
+rpart.plot::rpart.plot(small)</code></pre><p>The printed tree lists each node as split, n, loss (how many are misclassified), predicted class and the class shares, with * for a leaf. <code>printcp()</code>'s xerror column is the cross-validated error for each cp: look for where it stops falling. W5 fits the same model in tidymodels with <code>decision_tree() |&gt; set_engine(&quot;rpart&quot;) |&gt; set_mode(&quot;classification&quot;)</code>, passing <code>control = rpart.control(…)</code> to the engine.</p><p class="src">W5 "Example: penguins [1/3]–[3/3]" (the function calls only); rpart's help pages; run in R 4.6.1 on my own simulated data (rpart.plot isn't installed here, so that line wasn't run)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-08.html">‹ Lesson 8</a><a href="lesson-10.html">Lesson 10 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Slides: Monash University ETC3250/5250 <em>Introduction to Machine Learning</em> (Prof. Di Cook), <a href="https://iml.numbat.space/" target="_blank" rel="noopener">iml.numbat.space</a>, 2025 materials: no licence found, so cited, not copied; the cards are in my own words. Reading: James, Witten, Hastie &amp; Tibshirani, <em>An Introduction to Statistical Learning with Applications in R</em>, 2nd ed. (Springer, 2021; corrected June 2023), <a href="https://www.statlearning.com/" target="_blank" rel="noopener">statlearning.com</a>, all rights reserved: cited, not copied; the cards are in my own words. Reading and the trees-versus-LDA card: Cook, D. &amp; Laa, U., <em>Interactively exploring high-dimensional data and models in R</em>, online edition, <a href="https://dicook.github.io/mulgar_book/" target="_blank" rel="noopener">dicook.github.io/mulgar_book</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the card is adapted from §15.1 and shared under the same licence. Docs: rpart's help pages and long introduction (Therneau and Atkinson, the rpart package for R): cited for its defaults and cp, in my own words. Video: Hastie &amp; Tibshirani, <em>Statistical Learning with R</em>, Stanford Online, embedded from YouTube, not copied. The worked examples are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

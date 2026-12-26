@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 1: Algorithms, correctness and asymptotic analysis | Parth</title>
+  <meta name="description" content="Lesson 1 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Algorithms, correctness and asymptotic analysis.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 1: Algorithms, correctness and asymptotic analysis | Parth">
+  <meta property="og:description" content="Lesson 1 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Algorithms, correctness and asymptotic analysis.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-01.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="f9979960f7f2d5b009b73d8208154201c1c7bb20129d328054aff2670551b8ad">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 1</span></p>
+      <h1><span class="study-num" translate="no">Lesson 1</span><span translate="no">Algorithms, correctness and asymptotic analysis</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L1:goal:0"><span>Problem vs algorithm; arguing correctness (preconditions, postconditions, <strong>loop invariants</strong>) and termination.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L1:goal:1"><span>The word-RAM model of computation; counting steps.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L1:goal:2"><span>O, Θ and Ω; best, worst and average case; time vs space.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L1:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="ZA-tUyM_y7s" data-title="1. Algorithms and Computation (MIT OpenCourseWare)"><img src="https://i.ytimg.com/vi/ZA-tUyM_y7s/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-1-algorithms-and-computation/" target="_blank" rel="noopener">6.006 L1: Algorithms and Computation</a></p><p class="study-note">Lecture 1 of MIT 6.006 (Spring 2020). It follows the Lecture 1 notes: what a problem and an algorithm are, correctness, efficiency, and the word-RAM model of computation.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L1:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 L1 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec1/" target="_blank" rel="noopener">notes</a> and <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r01/" target="_blank" rel="noopener">Recitation 1</a> (Correctness, Efficiency, Asymptotic Notation, Model of Computation)</li><li>Erickson <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/book/00-intro.pdf" target="_blank" rel="noopener">ch 0 Introduction</a>: "Describing Algorithms" and "Analyzing Algorithms"</li><li><a href="https://opendatastructures.org/ods-python/1_Introduction.html" target="_blank" rel="noopener">ODS 1</a>: 1.3.3 Asymptotic Notation, 1.4 The Model of Computation, 1.5 Correctness, Time Complexity, and Space Complexity</li><li><em>Optional:</em> <a href="https://www.youtube.com/watch?v=QfRSeibcugw" target="_blank" rel="noopener">AI: Big-O Notation</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L1:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 PS1 Problem 1-1 "Asymptotic behavior of functions" (<a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-questions/" target="_blank" rel="noopener">questions</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-solutions/" target="_blank" rel="noopener">solutions</a>).</li><li>PSess 1 Problem 1-1 "Asymptotic behavior of functions" (<a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob1/" target="_blank" rel="noopener">questions</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob1sol/" target="_blank" rel="noopener">solutions</a>).</li><li>Written: state a loop invariant for binary search and prove it (initialisation, maintenance, termination). No key: compare with Erickson's "Analyzing Algorithms" style.</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L1:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Create <code>gigalgo/</code> with <code>pyproject.toml</code>, <code>src/gigalgo/__init__.py</code>, <code>tests/</code>, <code>bench/</code>, <code>data/</code> and <code>PROOFS.md</code>; <code>git init</code>.</li><li>Make the toy data: <code>data/venues.csv</code> (name, suburb, capacity), <code>data/gigs.csv</code> (title, venue, date, price, fee), <code>data/suburbs.csv</code> (edges between suburbs with made-up minutes).</li><li><code>search.py</code>: <code>binary_search(sorted_list, key)</code> with the invariant written as a comment and checked with <code>assert</code> in a debug mode.</li><li>Tests: compare with a linear scan on 1,000 random lists (brute-force check). <code>bench/bench_search.py</code>: time both with <code>timeit</code> for n = 10³…10⁶ and check the ratio grows like n / log n.</li></ul></div><p class="step-actions"><a class="btn btn--primary" href="lesson-01-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: the gigalgo package this course builds lesson by lesson, with binary search to write and its loop invariant checked in a debug mode (pytest tests included). Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L1:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Correctness by induction</h3><div class="eq">prove P(0);  then P(k) ⇒ P(k + 1);  so P(n) for every n</div><p>An algorithm is correct if it gives a correct output for every input. For a recursive algorithm, or a loop, argue by induction on the input size (or the number of passes): show the small case, then show that each step keeps the claim true. The 6.006 notes put it as: "For arbitrarily large inputs, algorithm must be recursive or loop in some way", so induction is the natural tool.</p><p class="src">6.006 Lecture 1 notes, "Correctness"; Erickson ch 0, "Analyzing Algorithms"</p></div><div class="formula"><h3>Loop invariants (written by me)</h3><div class="eq">Initialisation: true before the first pass</div><div class="eq">Maintenance: true before a pass ⇒ true after it</div><div class="eq">Termination: invariant + the exit condition ⇒ the result is right</div><pre class="code"><code>def biggest(a):
+    best, i = a[0], 1
+    while i &lt; len(a):
+        assert best == max(a[:i])  # invariant
+        best = max(best, a[i])
+        i += 1
+    return best
+
+print(biggest([7, 3, 9, 4]))</code></pre><p>A loop invariant is a statement about the loop's variables that holds every time the loop test runs. Prove three things and the loop is correct. The example keeps a running maximum: its invariant is checked with <code>assert</code> on every pass, the way the plan's Code task asks for binary search (whose invariant is yours to write).</p><p class="src">written by me from the plan's Written task (no Lesson 1 source names loop invariants)</p></div><div class="formula"><h3>The word-RAM model</h3><div class="eq">w ≥ log<sub>2</sub> n</div><div class="eq">O(1): +  −  ×  ÷  compare  read/write one word</div><p>Memory is an array of w-bit words. Reading or writing a word, and arithmetic, comparison and bit operations on words, each take O(1) time. A word must be able to hold any memory address, so w ≥ lg n for n items. e.g. a million items need w ≥ 20, since 2<sup>20</sup> = 1,048,576; a 64-bit machine is fine.</p><p class="src">6.006 Lecture 1 notes, "Model of Computation"; ODS 1.4</p></div><div class="formula"><h3>O, Ω and Θ</h3><div class="eq">f(n) = O(g(n)):  f(n) ≤ c · g(n)  for all n ≥ n<sub>0</sub></div><div class="eq">f(n) = Ω(g(n)):  f(n) ≥ c · g(n)  for all n ≥ n<sub>0</sub></div><div class="eq">f(n) = Θ(g(n)):  both</div><p>Asymptotic notation ignores constant factors and small n. e.g. f(n) = 3n<sup>2</sup> + 20n: f(n) ≤ 4n<sup>2</sup> once n ≥ 20 (since 20n ≤ n<sup>2</sup> there), and f(n) ≥ 3n<sup>2</sup> for every n ≥ 1, so f(n) = Θ(n<sup>2</sup>) with c = 4, n₀ = 20 for the upper bound.</p><p class="src">6.006 Recitation 1, "Asymptotic Notation"; ODS 1.3.3</p></div><div class="formula"><h3>The growth ladder</h3><div class="eq">1  &lt;  log n  &lt;  √n  &lt;  n  &lt;  n log n  &lt;  n<sup>2</sup>  &lt;  2<sup>n</sup>  &lt;  n!</div><p>Each class beats every class to its left for large enough n, whatever the constants. e.g. at n = 1,000: log₂ n ≈ 10, n log₂ n ≈ 9,966, n<sup>2</sup> = 1,000,000, and 2<sup>n</sup> has 302 digits. Changing a log's base only multiplies it by a constant, but a base change in an exponent changes the class.</p><p class="src">6.006 Recitation 1, "Asymptotic Notation" and its exercises (not solved here)</p></div><div class="formula"><h3>Worst, average, amortised; time and space</h3><div class="eq">average  = <span class="frac"><span>1 + 2 + … + n</span><span>n</span></span> = <span class="frac"><span>n + 1</span><span>2</span></span></div><p>Worst case bounds every input of size n; average (expected) case averages over inputs or over random choices; amortised bounds the total of a sequence of operations. Space counts the extra memory used. e.g. a linear search of 1,000 items makes 1 comparison at best and 1,000 at worst, and 500.5 on average if the key is present and every position is equally likely.</p><p class="src">ODS 1.5, "Correctness, Time Complexity, and Space Complexity"</p></div></div></aside></div>
+    <div class="study-pager"><span></span><a href="lesson-02.html">Lesson 2 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes, recitations and lecture videos: MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020 (Erik Demaine, Jason Ku, Justin Solomon), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Book: Jeff Erickson, <em>Algorithms</em> (1st ed., 2019), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; the cards adapt its chapters as named and are shared under the same licence. Book: Pat Morin, <em>Open Data Structures (in pseudocode)</em>, Edition 0.1G, <a href="https://creativecommons.org/licenses/by/2.5/ca/" target="_blank" rel="noopener">CC BY 2.5 CA</a>; the cards adapt its sections as named. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

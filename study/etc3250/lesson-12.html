@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ETC3250 Lesson 12: Review + mock midterm (2 h, open notes like Monash&#x27;s exam, no running code; R only for marking afterwards) | Parth</title>
+  <meta name="description" content="Lesson 12 of Parth&#x27;s free self-study of ETC3250 Introduction to Machine Learning: Review + mock midterm (2 h, open notes like Monash&#x27;s exam, no running code; R only for marking afterwards).">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ETC3250 Lesson 12: Review + mock midterm (2 h, open notes like Monash's exam, no running code; R only for marking afterwards) | Parth">
+  <meta property="og:description" content="Lesson 12 of Parth's free self-study of ETC3250 Introduction to Machine Learning: Review + mock midterm (2 h, open notes like Monash's exam, no running code; R only for marking afterwards).">
+  <meta property="og:url" content="https://partypants16.github.io/study/etc3250/lesson-12.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="af25c3cdffd5360456891f05bb1ee415400f4b2927bf4b0f98a9eac35f625487">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ETC3250</a> › <span translate="no">Week 6</span></p>
+      <h1><span class="study-num" translate="no">Lesson 12</span><span translate="no">Review + <strong>mock midterm</strong> (2 h, open notes like Monash's exam, no running code; R only for marking afterwards)</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="0" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 0 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><ol class="steps"></ol><section class="card"><h2>Section A (40 min, short answers)</h2><div translate="no"></div></section><section class="card"><h2>Section B (50 min, by hand)</h2><div translate="no"></div></section><section class="card"><h2>Section C (30 min, redo cold)</h2><div translate="no"><p><a href="https://iml.numbat.space/week2/tutorial.html" target="_blank" rel="noopener">Tut 2</a> Ex 5(b)–(d) and <a href="https://iml.numbat.space/week6/tutorial.html" target="_blank" rel="noopener">Tut 6</a> Ex 1(a)–(b).</p></div></section><section class="card"><h2>Marking</h2><div translate="no"><ul><li>Section A: check against the slides and ISLR sections named in Lessons 1–11.</li><li>Section B: no published key. Recompute every number in R afterwards (<code>solve()</code>, <code>yardstick</code>, <code>plogis()</code>, <code>dnorm()</code>); a mismatch means re-derive by hand.</li><li>Section C: <a href="https://iml.numbat.space/week2/tutorialsol.html" target="_blank" rel="noopener">Tut 2 solutions</a>, <a href="https://iml.numbat.space/week6/tutorialsol.html" target="_blank" rel="noopener">Tut 6 solutions</a>.</li><li>Log every error and every lookup you needed.</li></ul></div><p class="step-actions"><a class="btn btn--primary" href="lesson-12-mock-check.qmd" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: a Quarto file to mark your mock midterm with after you've sat it by hand: type in the questions' numbers and your answers, and it recomputes each one in R and says match or re-derive. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></section><section class="card"><h2>Also in the plan</h2><div translate="no"><p>Monash has no midterm (exercises, project, exam). This is practice only.</p><p>1. Why does test error go up again as flexibility rises, when training error keeps falling?</p><p>2. Balanced accuracy vs accuracy: when do they differ a lot, and which should you report?</p><p>3. What does a projection matrix have to satisfy? Why standardise before PCA (or not)?</p><p>4. LOOCV vs 10-fold CV: which has less bias, which less variance, and why?</p><p>5. Ridge vs lasso: which can set a coefficient exactly to 0, and why?</p><p>6. LDA vs QDA: which assumption differs, and how would you check it with a plot?</p><p>7. Why is a random forest's out-of-bag error a fair test error?</p><p>8. What does a hidden layer add that logistic regression can't do?</p><p>1. A1 Q1: compute $(X-A)^\top S^{-1}(X-A)$ for the matrices in <a href="https://iml.numbat.space/assignments/assign01.zip" target="_blank" rel="noopener">assign01.zip</a>.</p><p>2. A1 Q2 with <code>pred_data.csv</code> (in the A1 zip): accuracy and balanced accuracy for both models; sensitivity and 1−specificity at thresholds 0.3 and 0.4.</p><p>3. A2 Q2 (<a href="https://iml.numbat.space/assignments/assign02.zip" target="_blank" rel="noopener">assign02.zip</a>): explain each step from the logistic function to the logit; the class for $\beta_0=0.5, \beta_1=-2, x=-1$; the LDA class for $x_0$.</p><p>4. A3 Q1 (<a href="https://iml.numbat.space/assignments/assign03.zip" target="_blank" rel="noopener">assign03.zip</a>): predict the observation from the printed tree, then the three observations on each tree of the forest, by majority vote; which one is the model least sure about?</p><p>5. ISLR 4 Ex 7 (dividend probability with Bayes' theorem).</p></div></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ETC3250:L12:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>What the mock tests, by lesson</h3><p><strong>Section A:</strong> Q1 test versus training error as flexibility rises (Lesson 2); Q2 balanced accuracy versus accuracy (Lesson 2); Q3 projection matrices and standardising before PCA (Lesson 3, with the matrix basics from Lesson 1 and the tour's projections from Lesson 4); Q4 LOOCV versus 10-fold CV (Lesson 5); Q5 ridge versus lasso (Lesson 6); Q6 LDA versus QDA and checking the assumption with a plot (Lesson 8); Q7 out-of-bag error (Lesson 10); Q8 what a hidden layer adds (Lesson 11, set against Lesson 7). <strong>Section B:</strong> B1 transpose, inverse and matrix products (Lesson 1), the same quadratic form LDA uses (Lesson 8); B2 accuracy, balanced accuracy, sensitivity and specificity at a threshold (Lesson 2); B3 the logistic function and logit, a prediction, then the LDA rule (Lessons 7 and 8; A2 Q2's last, picture-based part isn't in the plan, so skip it); B4 reading a printed rpart tree (Lesson 9) and a forest's majority vote (Lesson 10); B5 Bayes' theorem with normal densities (Lesson 8). <strong>Section C:</strong> Tut 2 Ex 5(b)–(d) (Lesson 2); Tut 6 Ex 1(a)–(b) (Lesson 9). <strong>Two traps in the files.</strong> B2's data: the plan points to pred_data.csv in the A1 zip, but that copy is the Tut 2 file (35 rows; columns true, adelie, chinstrap), and the preview printed in the instructions shows it too. The question's own read_csv line loads the course's GitHub copy of pred_data.csv (54 rows; y, pred1, pred2 and the bilby and quokka columns), which is the one that matches the question, so use that. B4's forest: its trees are pictures in A3's .html, not in its text, so open the .html. And when you mark Section C, Key 6's written answer to Ex 1(a) and its own code don't agree: check both against ISLR (8.6) and Lesson 9.</p><p class="src">the plan's Lesson 12 questions; A1 Q1–Q2, A2 Q2 and A3 Q1 instructions; the A1 zip's pred_data.csv and the course's GitHub copy, both opened; ISLR 4 Ex 7; Tut 6 solutions; the mapping to plan lessons is my own</p></div><div class="formula"><h3>Sitting and marking it</h3><pre class="code"><code>solve(S)          # inverse
+t(A); A %*% B     # transpose, product
+plogis(z)         # logistic: z to p
+qlogis(p)         # logit: p to z
+dnorm(x, mean = m, sd = s)   # sd, not variance
+library(yardstick)
+accuracy(d, truth, estimate)
+bal_accuracy(d, truth, estimate)
+sens(d, truth, estimate)
+spec(d, truth, estimate)</code></pre><p>Two hours, open notes, no running code: about 40 minutes for Section A's short answers, 50 for Section B by hand and 30 for Section C done cold. Then mark. <strong>Section A</strong> against the slides and ISLR sections named in Lessons 1 to 11. <strong>Section B</strong> has no published key: recompute every number in R afterwards with the functions above, and where yours differs, re-derive it by hand to find the slip. <strong>Section C</strong> against the Tut 2 and Tut 6 solution pages. Log every error and every lookup you needed, then re-sit what you got wrong (the plan's Lesson 24 says so too). In yardstick, truth and estimate must both be factors, and for two classes the first level counts as the event unless you set event_level = "second".</p><p class="src">the plan's Lesson 12 and Lesson 24 marking notes; yardstick's sens() help page (event_level), cited</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-11.html">‹ Lesson 11</a><a href="lesson-13.html">Lesson 13 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Assignments, tutorials and solutions: Monash University ETC3250/5250 <em>Introduction to Machine Learning</em> (Prof. Di Cook), <a href="https://iml.numbat.space/" target="_blank" rel="noopener">iml.numbat.space</a>, 2025 materials: no licence found, so cited, not copied. Reading: James, Witten, Hastie &amp; Tibshirani, <em>An Introduction to Statistical Learning with Applications in R</em>, 2nd ed. (Springer, 2021; corrected June 2023), <a href="https://www.statlearning.com/" target="_blank" rel="noopener">statlearning.com</a>: ISLR 4 Ex 7 is cited, not copied. The topic map and the notes on the files are my own and give no answers. The starter code is my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

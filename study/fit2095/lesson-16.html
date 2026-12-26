@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 16: Angular CLI, components and binding | Parth</title>
+  <meta name="description" content="Lesson 16 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: Angular CLI, components and binding.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 16: Angular CLI, components and binding | Parth">
+  <meta property="og:description" content="Lesson 16 of Parth's free self-study of FIT2095 Full Stack Development: Angular CLI, components and binding.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-16.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="d074e9ae2befa981ca90639d27a74b59448395aae59de8ed96a9a4d6b9459373">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 8</span></p>
+      <h1><span class="study-num" translate="no">Lesson 16</span><span translate="no">Angular CLI, components and binding</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L16:goal:0"><span>Angular CLI: <code>ng new</code>, <code>ng serve</code>, <code>ng generate component</code>.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L16:goal:1"><span>Standalone components: the <code>@Component</code> decorator, template, styles, selector.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L16:goal:2"><span>Interpolation <code>{{ }}</code>, property binding <code>[ ]</code>, event binding <code>( )</code>; composing components.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L16:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="xAT0lHYhHMY" data-title="Introduction to Angular - Learning Angular (Part 1) (Angular)"><img src="https://i.ytimg.com/vi/xAT0lHYhHMY/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=xAT0lHYhHMY" target="_blank" rel="noopener">LA Part 1 Introduction to Angular</a>, <a href="https://www.youtube.com/watch?v=UnOwDuliqZA" target="_blank" rel="noopener">LA Part 2 Getting started with Angular</a>, <a href="https://www.youtube.com/watch?v=R0nRX8jD2D0" target="_blank" rel="noopener">LA Part 3 Components in Angular</a></p><p class="study-note">A short introduction to what Angular is. Parts 2 and 3 follow: setting up, then components. The videos are from 2023: where they differ from today's tutorial text, follow the text.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L16:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>angular.dev <a href="https://angular.dev/overview" target="_blank" rel="noopener">What is Angular?</a>, <a href="https://angular.dev/tools/cli/setup-local" target="_blank" rel="noopener">Local set-up</a></li><li>Essentials: <a href="https://angular.dev/essentials/components" target="_blank" rel="noopener">Composition with components</a>, <a href="https://angular.dev/essentials/templates" target="_blank" rel="noopener">Dynamic interfaces with templates</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L16:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>Tour 1 "Anatomy of a Component", 2 "Updating the component", 3 "Component composition", 6 "Property Binding", 7 "Event handling" (start at <a href="https://angular.dev/tutorials/learn-angular/1-components-in-angular" target="_blank" rel="noopener">step 1</a>; each has an answer).</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L16:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>First app 1–7 (<a href="https://angular.dev/tutorials/first-app/01-hello-world" target="_blank" rel="noopener">"Hello world!"</a> to "Add dynamic values to templates").</li><li>Then <code>ng new gigboard-ui</code> next to your server: a <code>header</code> component and a <code>gig-card</code> component showing hard-coded gigs typed with your Lesson 15 interfaces.</li></ul></div><p class="step-actions"><a class="btn btn--primary" href="lesson-16-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: your first Angular components (a header and a gig card), with checks to copy into the app. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L16:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Angular CLI</h3><pre class="code"><code>npm install -g @angular/cli
+ng new nursery
+cd nursery
+ng serve            # http://localhost:4200
+ng generate component plant-card</code></pre><p>Install the CLI once, make a project, then serve it with live reload on port 4200. <code>ng generate component</code> makes the component's files (in the 22.3 tutorial code, <code>plant-card/plant-card.ts</code>, with no <code>.component</code> in the name).</p><p class="src">angular.dev, Local set-up; First app 2</p></div><div class="formula"><h3>A component</h3><pre class="code"><code>import { Component } from "@angular/core";
+@Component({
+  selector: "app-plant-card",
+  template: `&lt;h3&gt;{{ name }}&lt;/h3&gt;&lt;p&gt;{{ price }} dollars&lt;/p&gt;`,
+  styles: `h3 { margin: 0; }`,
+})
+export class PlantCard {
+  name = "Fern";
+  price = 12;
+}</code></pre><p>A class with the <code>@Component</code> decorator: a <code>selector</code> (its HTML tag), a template and styles. Class fields are available in the template.</p><p class="src">angular.dev Essentials, Composition with components</p></div><div class="formula"><h3>Composing components</h3><pre class="code"><code>@Component({
+  selector: "app-root",
+  imports: [PlantCard],
+  template: `&lt;app-plant-card /&gt;`,
+})
+export class App {}</code></pre><p>To use one component inside another, add it to the <code>imports</code> array, then use its selector as a tag.</p><p class="src">angular.dev Essentials, Composition with components</p></div><div class="formula"><h3>Binding: {{ }}, [ ] and ( )</h3><pre class="code"><code>&lt;p&gt;{{ name }}: two for {{ price * 2 }}&lt;/p&gt;
+&lt;img [src]="photoUrl" [alt]="name" /&gt;
+&lt;button (click)="addToBasket()" [disabled]="soldOut"&gt;
+  Add
+&lt;/button&gt;</code></pre><p>Interpolation shows a value as text; square brackets bind a property to an expression; round brackets run a statement when an event fires (<code>$event</code> is the event object).</p><p class="src">angular.dev Essentials, Dynamic interfaces with templates</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-15.html">‹ Lesson 15</a><a href="lesson-17.html">Lesson 17 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Docs and tutorials: angular.dev (Google), documentation <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, code MIT; the cards are adapted from Local set-up and the Essentials pages on components and templates. Video: Angular, <em>Learning Angular</em>, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

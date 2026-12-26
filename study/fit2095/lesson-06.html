@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 6: Routers, controllers (MVC) and error handling | Parth</title>
+  <meta name="description" content="Lesson 6 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: Routers, controllers (MVC) and error handling.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 6: Routers, controllers (MVC) and error handling | Parth">
+  <meta property="og:description" content="Lesson 6 of Parth's free self-study of FIT2095 Full Stack Development: Routers, controllers (MVC) and error handling.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-06.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="3da62f97a3c5e9768d01bd0b7f095f818c2540c259724573d6fc8419f30d0589">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 3</span></p>
+      <h1><span class="study-num" translate="no">Lesson 6</span><span translate="no">Routers, controllers (MVC) and error handling</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L6:goal:0"><span><code>express.Router()</code>; controllers; a models/views/controllers/routes folder layout.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L6:goal:1"><span>Express 5 error handling: rejected promises in async handlers reach the error middleware.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L6:goal:2"><span>Configuration from environment variables (<code>process.env</code>, <code>node --env-file=.env</code>).</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L6:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="zW_tZR0Ir3Q" data-title="Node.js Crash Course Tutorial #11 - Express Router &amp; MVC (Net Ninja)"><img src="https://i.ytimg.com/vi/zW_tZR0Ir3Q/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=zW_tZR0Ir3Q" target="_blank" rel="noopener">NN #11 Express Router &amp; MVC</a></p><p class="study-note">Splitting an app into routes and controllers with <code>express.Router()</code>, the MVC layout. The video's code has no error handler or <code>.env</code>, which this lesson adds.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L6:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Odin <a href="https://www.theodinproject.com/lessons/nodejs-controllers" target="_blank" rel="noopener">Controllers</a>, <a href="https://www.theodinproject.com/lessons/nodejs-environment-variables" target="_blank" rel="noopener">Environment Variables</a></li><li>Express <a href="https://expressjs.com/en/5x/guide/error-handling/" target="_blank" rel="noopener">Error Handling</a>, <a href="https://expressjs.com/en/guide/migrating-5/" target="_blank" rel="noopener">Upgrade to Express v5</a> (skim: what changed from v4, since many tutorials are v4)</li><li>Node.js Learn <a href="https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs" target="_blank" rel="noopener">How to read environment variables from Node.js</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L6:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>refactor your Mini Message Board into <code>routes/</code> + <code>controllers/</code>. Answer check: NN branch <a href="https://github.com/iamshaunjp/node-crash-course/tree/lesson-11" target="_blank" rel="noopener"><code>lesson-11</code></a>.</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L6:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>GigBoard: <code>routes/gigs.js</code>, <code>controllers/gigController.js</code>, an error-handling middleware that renders <code>error.ejs</code>, a 404 view, <code>PORT</code> read from <code>.env</code> (add <code>.env</code> to <code>.gitignore</code>).</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-06-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: GigBoard split into a router and a controller, with an error handler to finish. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card play-card"><h2>Play</h2><div translate="no"><p class="play-name">Middleware Line</p><p>Four levels: the body parser before the route that reads it, the 404 catch-all after every route, the error handler last, then the whole line together.</p></div><p class="step-actions"><a class="btn btn--primary" href="../../play/middleware-line/" target="_blank" rel="noopener">▶ Play the game</a></p><p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L6:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>express.Router and controllers</h3><pre class="code"><code>// routes/plants.js
+import { Router } from "express";
+import * as plants from "../controllers/plants.js";
+const router = Router();
+router.get("/", plants.list);
+router.get("/:id", plants.show);
+export default router;
+// app.js
+app.use("/plants", router);</code></pre><p>A router is a mini app you mount on a path; its handlers live in a controller file, so the router only says which function answers which route.</p><p class="src">Odin, Routes and Controllers</p></div><div class="formula"><h3>Async errors in Express 5</h3><pre class="code"><code>export async function show(req, res) {
+  const plant = await findPlant(req.params.id); // throws?
+  if (!plant) throw new NotFoundError("No such plant");
+  res.json(plant);
+}</code></pre><p>In Express 5, a handler that returns a promise calls <code>next(err)</code> for you when it rejects or throws, so an <code>async</code> handler needs no <code>try</code>/<code>catch</code> just to reach the error handler.</p><p class="src">Express, Error Handling (“Catching errors”)</p></div><div class="formula"><h3>Error-handling middleware</h3><pre class="code"><code>class NotFoundError extends Error {
+  constructor(message) {
+    super(message);
+    this.statusCode = 404;
+  }
+}
+app.use((err, req, res, next) =&gt; {
+  console.error(err.stack);
+  res.status(err.statusCode ?? 500).send(err.message);
+});</code></pre><p>It has four parameters, <code>(err, req, res, next)</code>, and goes after all the routes. A custom error class can carry its own status code.</p><p class="src">Express, Error Handling (“Writing error handlers”); Odin, Controllers (“Creating custom errors”)</p></div><div class="formula"><h3>Configuration from environment variables</h3><pre class="code"><code># .env  (listed in .gitignore)
+PORT=4000
+
+// server.js
+const port = Number(process.env.PORT ?? 3000);
+app.listen(port);
+
+// run: node --env-file=.env server.js</code></pre><p>Read settings from <code>process.env</code>, with a default. Keep them in a <code>.env</code> file that is never committed, and load it with <code>node --env-file=.env</code> on a current Node; Node 18 doesn't have it (or <code>--env-file-if-exists</code>, or <code>process.loadEnvFile()</code>).</p><p class="src">Node.js Learn, How to read environment variables from Node.js; Odin, Environment Variables</p></div><div class="formula"><h3>Express 4 code you'll meet in tutorials</h3><p>Express 5 removed some Express 4 forms: <code>res.send(status)</code> (use <code>res.sendStatus</code>), <code>res.json(obj, status)</code> (use <code>res.status(s).json(obj)</code>), <code>res.redirect(&#x27;back&#x27;)</code>, <code>app.del</code> and <code>req.param()</code>. Many tutorials, including this lesson's video, are Express 4.</p><p class="src">Express, Upgrade to Express v5</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-05.html">‹ Lesson 5</a><a href="lesson-07.html">Lesson 7 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Reading: The Odin Project, NodeJS course, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards are adapted from Routes, Controllers and Environment Variables and shared under the same licence. Docs: Express 5.x documentation, Express contributors, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (per the expressjs.com repository; the site's footer says all rights reserved, so the cards cite it and use my own words). Method cards: Node.js Learn and API documentation, OpenJS Foundation and Node.js contributors (MIT); adapted from How to read environment variables from Node.js. Video: The Net Ninja, <em>Node.js Crash Course</em>, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

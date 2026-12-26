@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 19: Services, dependency injection and HttpClient | Parth</title>
+  <meta name="description" content="Lesson 19 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: Services, dependency injection and HttpClient.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 19: Services, dependency injection and HttpClient | Parth">
+  <meta property="og:description" content="Lesson 19 of Parth's free self-study of FIT2095 Full Stack Development: Services, dependency injection and HttpClient.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-19.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="5a4fa81f2708d1e8d3d5833b67fef77b19d81c01d5b1bbe7c1bae7a3ccd53d99">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 10</span></p>
+      <h1><span class="study-num" translate="no">Lesson 19</span><span translate="no">Services, dependency injection and HttpClient</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L19:goal:0"><span><code>@Injectable</code> services and <code>inject()</code>.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L19:goal:1"><span><code>provideHttpClient()</code>; <code>get</code>/<code>post</code>/<code>delete</code> return Observables; handling errors.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L19:goal:2"><span>Pointing the front end at the API: <code>cors</code> on Express in development.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L19:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="-jRxG84AzCI" data-title="Services in Angular - Learning Angular (Part 6) (Angular)"><img src="https://i.ytimg.com/vi/-jRxG84AzCI/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=-jRxG84AzCI" target="_blank" rel="noopener">LA Part 6 Services in Angular</a>, <a href="https://www.youtube.com/watch?v=5K10oYJ5Y-E" target="_blank" rel="noopener">LA Part 8 HTTP in Angular</a></p><p class="study-note">Services and dependency injection. The video uses <code>@Injectable</code>; Angular 22's tutorial uses <code>@Service()</code>, its shorter form. Part 8 (HTTP) is the lesson's second video.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L19:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Essentials <a href="https://angular.dev/essentials/dependency-injection" target="_blank" rel="noopener">Modular design with dependency injection</a>; skim the <a href="https://angular.dev/guide/di" target="_blank" rel="noopener">Dependency Injection overview</a></li><li>HTTP: <a href="https://angular.dev/guide/http/setup" target="_blank" rel="noopener">Setting up HttpClient</a>, <a href="https://angular.dev/guide/http/making-requests" target="_blank" rel="noopener">Making requests</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L19:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Tour 19 "Creating an injectable service", 20 "Injecting a dependency".</li><li>First app 9 "Angular services", 13 "Add search functionality", 14 "Add HTTP communication" (it uses <code>json-server</code>; answer check: the <code>src-final</code> folder of step 14).</li></ul></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L19:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>a <code>GigService</code> and <code>VenueService</code> that call <code>/api/v1/...</code>; the list and the add form now go through your Express API, and API <code>400</code> errors show on the form.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-19-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: services that call your Express API with HttpClient, showing the API's 400 errors on the form, with checks to copy in. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L19:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>A service</h3><pre class="code"><code>import { Service } from "@angular/core";
+@Service()
+export class Basket {
+  private items: string[] = [];
+  add(id: string) { this.items.push(id); }
+  count() { return this.items.length; }
+}</code></pre><p>A class marked <code>@Service()</code> is one shared instance for the whole app. In Angular 22, <code>@Service()</code> is a shorthand for <code>@Injectable({providedIn: &#x27;root&#x27;})</code>, which you'll see in older code.</p><p class="src">angular.dev, Dependency injection guide; Essentials, Modular design with dependency injection</p></div><div class="formula"><h3>inject()</h3><pre class="code"><code>export class Header {
+  private readonly basket = inject(Basket);
+  get count() { return this.basket.count(); }
+}</code></pre><p>Ask for a service with <code>inject()</code> in a field initialiser; Angular hands over the shared instance.</p><p class="src">angular.dev Essentials, Modular design with dependency injection</p></div><div class="formula"><h3>HttpClient requests are Observables</h3><pre class="code"><code>@Service()
+export class PlantApi {
+  private http = inject(HttpClient);
+  list() { return this.http.get&lt;Plant[]&gt;("/api/plants"); }
+  add(p: NewPlant) {
+    return this.http.post&lt;Plant&gt;("/api/plants", p);
+  }
+}</code></pre><p>Since Angular 21, HttpClient can be injected without setup (<code>provideHttpClient()</code> now adds features). Each method returns an Observable that sends the request only when subscribed, once per subscription.</p><p class="src">angular.dev, Setting up HttpClient; Making requests</p></div><div class="formula"><h3>Subscribing and handling failure</h3><pre class="code"><code>this.api.list().subscribe({
+  next: (plants) =&gt; this.plants.set(plants),
+  error: (err: HttpErrorResponse) =&gt;
+    this.message.set(`Load failed (${err.status})`),
+});</code></pre><p>Subscribe with <code>next</code> and <code>error</code>. A failed request arrives as an <code>HttpErrorResponse</code>: <code>status</code> is the HTTP code (0 if the server couldn't be reached) and <code>error</code> holds the body the server sent.</p><p class="src">angular.dev, Making requests (“Handling request failure”)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-18.html">‹ Lesson 18</a><a href="lesson-20.html">Lesson 20 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Docs and tutorials: angular.dev (Google), documentation <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, code MIT; the cards are adapted from the DI guide, Essentials DI and the HTTP guides. Video: Angular, <em>Learning Angular</em>, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

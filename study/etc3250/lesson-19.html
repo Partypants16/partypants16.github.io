@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ETC3250 Lesson 19: Model-based clustering (Gaussian mixtures) | Parth</title>
+  <meta name="description" content="Lesson 19 of Parth&#x27;s free self-study of ETC3250 Introduction to Machine Learning: Model-based clustering (Gaussian mixtures).">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ETC3250 Lesson 19: Model-based clustering (Gaussian mixtures) | Parth">
+  <meta property="og:description" content="Lesson 19 of Parth's free self-study of ETC3250 Introduction to Machine Learning: Model-based clustering (Gaussian mixtures).">
+  <meta property="og:url" content="https://partypants16.github.io/study/etc3250/lesson-19.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="25ea431593033bc6ebdbb062da4d86dfc5499b611b0dd0e5b75341256a0bf106">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ETC3250</a> › <span translate="no">Week 10</span></p>
+      <h1><span class="study-num" translate="no">Lesson 19</span><span translate="no">Model-based clustering (Gaussian mixtures)</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="ETC3250:L19:goal:0"><span>Clusters as a mixture of multivariate normals; EM in outline.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L19:goal:1"><span>The variance-covariance parametrisations (EII, VVV, VVE …) and counting their parameters.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L19:goal:2"><span>Choosing the model and number of clusters with BIC; checking the fit in the data space.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L19:step:watch"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>no video; reading-based.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L19:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://iml.numbat.space/week10/slides.html" target="_blank" rel="noopener">W10 slides</a>: "Overview", "Model-based clustering ", "Parametrisation of the var-cov matrices", "Example: penguins", "Example: surface"</li><li>HOML <a href="https://bradleyboehmke.github.io/HOML/model-clustering.html" target="_blank" rel="noopener">ch 22 Model-based Clustering</a>; C&amp;L <a href="https://dicook.github.io/mulgar_book/10-model-based.html" target="_blank" rel="noopener">ch 10 Model-based clustering</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L19:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>code along with HOML ch 22 (<code>mclust</code>). Check: your BIC plot and chosen model match the chapter's output.</p></div></li><li class="step card" id="step-lab"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Lab</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L19:step:lab"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><a href="https://iml.numbat.space/week11/tutorial.html" target="_blank" rel="noopener">Tut 11</a> Exercises 1–2 (model-based clustering of the transformed Spotify data with 1–15 clusters; parameter counts for VVE; then <code>c1</code> with its known 6 clusters, viewed in a tour). Key: <a href="https://iml.numbat.space/week11/tutorialsol.html" target="_blank" rel="noopener">Tut 11 solutions</a>.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-19-mclust-params.R" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: an R script that counts a Gaussian mixture model's parameters for each shape, checked against mclust's own count. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ETC3250:L19:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>The Gaussian mixture model</h3><div class="eq">f(x<sub>i</sub>) = Σ<sub>k=1</sub><sup>G</sup> π<sub>k</sub> f<sub>k</sub>(x<sub>i</sub>; μ<sub>k</sub>, Σ<sub>k</sub>)</div><div class="eq">f<sub>k</sub> = multivariate normal,   π<sub>k</sub> ≥ 0,   π<sub>1</sub> + … + π<sub>G</sub> = 1</div><div class="eq">membership:  z<sub>ik</sub> = P(point i is in cluster k);   uncertainty = 1 − max<sub>k</sub> z<sub>ik</sub></div><p>Each cluster is an ellipse-shaped normal with its own mean μ_k and variance-covariance Σ_k, mixed in proportions π_k. The parameters are estimated by maximum likelihood and the model is chosen by BIC (W10). Unlike k-means, every point gets a <strong>probability</strong> of belonging to each cluster: <code>fit$z</code> holds them, <code>fit$classification</code> is the most likely cluster, and <code>fit$uncertainty</code> is 1 minus the largest probability (checked in mclust), so the points split close to 50:50 are the uncertain ones HOML picks out.</p><p class="src">W10 slides, "Overview" (model-based part); C&amp;L ch 10 (opening); HOML §22.2; the uncertainty formula checked by running mclust 6.1.4</p></div><div class="formula"><h3>Volume, shape and orientation</h3><div class="eq">Σ<sub>k</sub> = λ<sub>k</sub> D<sub>k</sub> A<sub>k</sub> D<sub>k</sub>ᵀ</div><div class="eq">λ = volume,   A = shape,   D = orientation</div><div class="eq">three letters, one each for volume, shape, orientation:  E equal,  V varies,  I identity</div><div class="eq">e.g. VEV: volume varies from cluster to cluster, one shared shape, orientation varies</div><p>The letters say which parts the clusters share. Spherical models (EII, VII) have no shape or orientation to estimate, diagonal ones (EEI to VVI) are ellipses lined up with the axes, and general ones (EEE to VVV) can tilt. C&amp;L Table 10.1 gives each model's Σ_k and HOML Figure 22.3 draws them. Two slips on W10: model 1 is <strong>EII</strong> (the slide says EI), and volume is how much space a cluster's ellipse takes up, not its number of points, which is the mixing proportion π_k (HOML §22.3 blurs this too). W10's Summary: k-means and Ward's linkage give results like the EEI model (or VII, EEE).</p><p class="src">W10 slides, "Parametrisation of the var-cov matrices (1/2)" and "Summary"; C&amp;L ch 10, Table 10.1; HOML §22.3, Table 22.1 and Figure 22.3</p></div><div class="formula"><h3>Counting the parameters (written by me)</h3><div class="eq">m = G·d (means) + (G − 1) (mixing proportions) + the covariance terms</div><div class="eq">covariance terms:  EII 1,  VII G,  EEI d,  VVI G·d,  EEE <span class="frac"><span>d(d + 1)</span><span>2</span></span>,  VVV G·<span class="frac"><span>d(d + 1)</span><span>2</span></span></div><div class="eq">VVE:  G·d + <span class="frac"><span>d(d − 1)</span><span>2</span></span>   (λ<sub>k</sub> A<sub>k</sub> gives d values per cluster, plus one shared D)</div><div class="eq">e.g. d = 3, G = 2:  means 6 + mixing 1,  so EII 8,  VVI 13,  EEE 13,  VVE 16,  VVV 19</div><p>A full Σ has d variances and d(d − 1)/2 covariances (HOML §22.2), which is where d(d + 1)/2 comes from. No 2025 reading states the rule, so I wrote it out. It reproduces the df column HOML prints for its fits, and <code>nMclustParams(&quot;VVE&quot;, d = 3, G = 2)</code> in mclust returns 16. Practice: Tut 11 Ex 1(d) asks for this count on its own data. Work it out, then check it with <code>nMclustParams()</code>, because the counts in the Tut 11 key don't follow this rule.</p><p class="src">written by me (the plan's goal, which no 2025 source teaches); checked against the df printed in HOML §22.4–22.5 and mclust 6.1.4's nMclustParams()</p></div><div class="formula"><h3>EM in outline (written by me)</h3><div class="eq">E-step:  z<sub>ik</sub> = <span class="frac"><span>π<sub>k</sub> f<sub>k</sub>(x<sub>i</sub>)</span><span>Σ<sub>j</sub> π<sub>j</sub> f<sub>j</sub>(x<sub>i</sub>)</span></span></div><div class="eq">M-step:  π<sub>k</sub> = <span class="frac"><span>Σ<sub>i</sub> z<sub>ik</sub></span><span>n</span></span>,   μ<sub>k</sub> = <span class="frac"><span>Σ<sub>i</sub> z<sub>ik</sub> x<sub>i</sub></span><span>Σ<sub>i</sub> z<sub>ik</sub></span></span>,   Σ<sub>k</sub> = the z-weighted covariance, within the model's constraints</div><div class="eq">repeat until the log-likelihood stops rising</div><div class="eq">e.g. 1D data −1, 0, 1, 2, 4, 5;  start π = (0.5, 0.5),  μ = (0, 4),  σ = 1</div><div class="eq">E-step:  x = 1 → z<sub>1</sub> = 0.982;   x = 2 → z<sub>1</sub> = 0.5 (halfway, the most uncertain)</div><div class="eq">M-step:  π<sub>1</sub> ≈ 0.58,   μ<sub>1</sub> ≈ 0.28,   μ<sub>2</sub> ≈ 3.98</div><p>C&amp;L says only that mclust "uses the EM algorithm to fit the parameters for the mean, variance-covariance of each population, and the mixing proportion", and HOML's output says "fitted by EM algorithm"; no reading gives the steps, so this outline is mine. The E-step is the soft assignment, and the M-step is a weighted mean and covariance. Like k-means, it can settle on a local best, so the start matters. In the example the variances stay at 1 to keep it short.</p><p class="src">written by me (no reading gives the steps); C&amp;L ch 10 and HOML §22.4 name EM; my own numbers, checked in Python</p></div><div class="formula"><h3>Choosing the model and G with BIC</h3><div class="eq">BIC = 2 log L − m log n   (as mclust reports it: larger is better)</div><div class="eq">e.g. n = 200:  EII, G = 2, log L = −500, m = 8  →  −1000 − 8 log 200 ≈ −1042.4</div><div class="eq">VVE, G = 2, log L = −490, m = 16  →  −980 − 16 log 200 ≈ −1064.8,  so EII wins</div><pre class="code"><code>library(mclust)
+set.seed(2026)                         # my own data
+x &lt;- rbind(matrix(rnorm(120, 0, 1), ncol = 3),
+           matrix(rnorm(120, 3, 1), ncol = 3))
+colnames(x) &lt;- c("x1", "x2", "x3")
+fit &lt;- Mclust(x, G = 1:5)    # all 14 models, G = 1 to 5
+summary(fit)                 # EII, 2 components, df 8
+plot(fit, what = "BIC")
+2 * fit$loglik - fit$df * log(nrow(x))   # = fit$bic
+summary(fit, parameters = TRUE)    # means, variances</code></pre><p>Every parameter costs log n, so a more flexible model has to raise the log-likelihood enough to pay for itself: VVE's log-likelihood is 10 higher, worth 20 on the BIC scale, but its 8 extra parameters cost 8 log 200 ≈ 42.4. HOML's eq. (22.3) prints the other sign, −2 log L + m log n (smaller is better, as other software reports it), but mclust reports the larger-is-better form, which is why HOML says to maximise BIC. On my two round clusters (n = 80) <code>Mclust()</code> picks EII with 2 components and df 8, as the counting card says.</p><p class="src">W10 slides, "Overview" (model-based part); HOML §22.4 (eq. 22.3 and its printed output); C&amp;L ch 10; code run in R with mclust 6.1.4; the numbers are my own</p></div><div class="formula"><h3>Check the fit in the data space</h3><pre class="code"><code>library(mulgar); library(tourr)
+ell  &lt;- mc_ellipse(fit)   # $ell: ellipses, $mn: means
+both &lt;- dplyr::bind_rows(
+  data.frame(x, cl = factor(fit$classification),
+             type = "data"),
+  data.frame(ell$ell, type = "ellipse"))
+animate_xy(both[, 1:3], col = both$cl,
+           pch = ifelse(both$type == "data", 4, 20))</code></pre><p>BIC ranks the models but doesn't show whether the ellipses fit. C&amp;L draws each cluster's ellipse with <code>mc_ellipse()</code> and tours it with the data: points spilling outside the ellipses, or one real group cut in two, mean the model is wrong even when its BIC is highest. C&amp;L's advice is that the best choice may not be the model with the highest BIC: take the simplest one that matches the shape of the data. W10's Summary adds that model-based clustering works well when the clusters are neatly separated (even with nuisance variables), is thrown by nuisance observations (<code>Mclust()</code> has a <code>noise</code> option for them), and can model an odd-shaped cluster with several ellipses. This code continues from the BIC card's.</p><p class="src">C&amp;L §10.1–10.2 (adapted); W10 slides, "Summary"; code run in R with mclust 6.1.4, mulgar 1.0.8 and tourr 1.2.8</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-18.html">‹ Lesson 18</a><a href="lesson-20.html">Lesson 20 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Slides: Monash University ETC3250/5250 <em>Introduction to Machine Learning</em> (Prof. Di Cook), <a href="https://iml.numbat.space/" target="_blank" rel="noopener">iml.numbat.space</a> (2025 materials); no licence is stated, so they are cited, not adapted. Reading and the formula card: Cook, D. &amp; Laa, U., <em>Interactively exploring high-dimensional data and models in R</em>, <a href="https://dicook.github.io/mulgar_book/" target="_blank" rel="noopener">online edition</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards are adapted from ch 10 and shared under the same licence. Reading: Boehmke, B. &amp; Greenwell, B., <em>Hands-On Machine Learning with R</em> (CRC Press), <a href="https://bradleyboehmke.github.io/HOML/" target="_blank" rel="noopener">online</a>; copyright Taylor &amp; Francis, cited, not adapted. Code: the R packages mclust (GPL ≥ 2), mulgar and tourr (MIT). The parameter-count rule, the EM outline and the worked examples are my own. The starter code is my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

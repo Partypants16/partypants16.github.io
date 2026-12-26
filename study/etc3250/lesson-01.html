@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ETC3250 Lesson 1: Framing machine learning problems, notation and set-up | Parth</title>
+  <meta name="description" content="Lesson 1 of Parth&#x27;s free self-study of ETC3250 Introduction to Machine Learning: Framing machine learning problems, notation and set-up.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ETC3250 Lesson 1: Framing machine learning problems, notation and set-up | Parth">
+  <meta property="og:description" content="Lesson 1 of Parth's free self-study of ETC3250 Introduction to Machine Learning: Framing machine learning problems, notation and set-up.">
+  <meta property="og:url" content="https://partypants16.github.io/study/etc3250/lesson-01.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="86048fa68ceae9ab8b39179ce659121a3dd81fca028ae926e0d85247b96f8730">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ETC3250</a> › <span translate="no">Week 1</span></p>
+      <h1><span class="study-num" translate="no">Lesson 1</span><span translate="no">Framing machine learning problems, notation and set-up</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="ETC3250:L1:goal:0"><span>Supervised vs unsupervised; regression vs classification; prediction vs inference.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L1:goal:1"><span>The data matrix: <em>n</em> observations, <em>p</em> variables, $X_{n\times p}$; transpose, multiplication, inverse in R.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L1:goal:2"><span>A working R + RStudio set-up, a unit project, and asking for help with a reprex.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L1:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="LvySJGj-88U" data-title="Statistical Learning: 1.1 Opening Remarks (Stanford Online)"><img src="https://i.ytimg.com/vi/LvySJGj-88U/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=LvySJGj-88U" target="_blank" rel="noopener">SL 1.1 Opening Remarks</a>, <a href="https://www.youtube.com/watch?v=B9s8rpdNxU0" target="_blank" rel="noopener">SL 1.2 Examples and Framework</a>, <a href="https://www.youtube.com/watch?v=ox0cKk7h4o0" target="_blank" rel="noopener">SL 2.1 Introduction to Regression Models</a>, <a href="https://www.youtube.com/watch?v=uFwbrdvrAJs" target="_blank" rel="noopener">SL 2.2 Dimensionality and Structured Models</a>; SQ <a href="https://www.youtube.com/watch?v=Gv9_4yMHFhI" target="_blank" rel="noopener">A Gentle Introduction to Machine Learning</a></p><p class="study-note">The first lecture of Hastie and Tibshirani's free Stanford course, which follows ISLR section by section. The other videos in Watch (1.2, 2.1 and 2.2) go with this lesson's ISLR 2.1 reading.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L1:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://iml.numbat.space/week1/slides.html" target="_blank" rel="noopener">W1 slides</a>: "The big picture", "Types of problems", "Framing the problem", "Observations and variables: math", "Matrix multiplication: math", "Identity matrix", "Inverting a matrix: math", "Projections"</li><li>ISLR 2.1 (What Is Statistical Learning?)</li><li>C&amp;L <a href="https://dicook.github.io/mulgar_book/2-notation.html" target="_blank" rel="noopener">ch 2</a> section 2.1 (notation and R objects)</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L1:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>ISLR 2 Ex 1, 2 and 4 (no key: check each answer against ISLR 2.1).</p></div></li><li class="step card" id="step-lab"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Lab</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L1:step:lab"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://iml.numbat.space/week1/tutorial.html" target="_blank" rel="noopener">Tut 1</a> Exercises 1, 2 and 4 (the <code>dplyr</code>/<code>MASS</code> conflict and <code>reprex</code>; your own reprex; <code>knitr::purl()</code> on the Week 1 slides). Key: <a href="https://iml.numbat.space/week1/tutorialsol.html" target="_blank" rel="noopener">Tut 1 solutions</a>.</li><li>Exercise 3 (TensorFlow set-up) can wait until Lesson 11.</li><li>Type in the ISLR 2.3 lab "Introduction to R" (vectors, matrices, <code>solve()</code>, plots). Check: your output matches the book's printed output.</li></ul></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ETC3250:L1:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Three questions that frame a problem</h3><div class="eq">supervised:  a response y<sub>i</sub> is recorded for every x<sub>i</sub></div><div class="eq">unsupervised:  only the x<sub>i</sub>, no response</div><p><strong>Is there a response?</strong> Supervised learning has one to predict or explain; unsupervised learning (clustering, say) only has the predictors and looks for structure among them. ISLR also names the in-between case, semi-supervised, where only some rows have a response. <strong>What kind of response?</strong> A quantitative one makes it a regression problem, a qualitative (categorical) one a classification problem; the type of the predictors matters much less. <strong>What's the goal?</strong> Prediction treats the fitted model as a black box and only asks for accurate predictions; inference needs its form, to see which predictors matter and how. Practice: ISLR 2 Ex 2 and Ex 4 apply exactly these questions, so their scenarios aren't sorted here.</p><p class="src">W1 slides "Types of problems" and "Framing the problem"; ISLR §2.1.1, §2.1.4 and §2.1.5</p></div><div class="formula"><h3>The set-up: Y = f(X) + ε</h3><div class="eq">Y = f(X) + ε,   ε independent of X, with mean 0</div><div class="eq">prediction:  Ŷ = f̂(X)</div><div class="eq">training data:  𝒟 = {(y<sub>i</sub>, x<sub>i</sub>)},  i = 1, …, n,  each x<sub>i</sub> a vector of p values</div><p>f is the fixed but unknown systematic part; ε holds everything X can't explain. Statistical learning is a set of ways to estimate f from the n training pairs. Lesson 2 splits the error of Ŷ into the part a better f̂ could remove and the part it never can.</p><p class="src">ISLR §2.1 eq. (2.1)–(2.2) and §2.1.2; W1 slides "Response: math"</p></div><div class="formula"><h3>The data matrix, in maths and in R</h3><div class="eq">X<sub>n×p</sub>:  n rows (observations) × p columns (variables)</div><div class="eq">x<sub>ij</sub> = the value of variable j for observation i</div><div class="eq">the transpose X<sup>T</sup> is p × n:  row i of X becomes column i</div><pre class="code"><code>X &lt;- matrix(c(2, 5,
+              1, 3,
+              4, 0), ncol = 2, byrow = TRUE)
+dim(X)    # 3 2: n = 3, p = 2
+X[2, ]    # observation 2: 1 3
+X[, 1]    # variable 1: 2 1 4
+t(X)      # the 2 x 3 transpose</code></pre><p>Rows are observations, columns are variables. A matrix suits all-numeric data; once a categorical response sits beside the predictors, use a data frame or tibble instead.</p><p class="src">W1 slides "Data: math", "Observations and variables: math" and "…: computing"; C&amp;L ch 2 §2.1 (adapted)</p></div><div class="formula"><h3>Matrix multiplication</h3><div class="eq">(AB)<sub>ij</sub> = Σ<sub>k</sub> a<sub>ik</sub> b<sub>kj</sub></div><div class="eq">A<sub>n×p</sub> times B<sub>p×d</sub> gives an n × d matrix: the inner sizes must match</div><div class="eq">e.g. A = [2 1; 0 3],  B = [1 0; 4 1]:  AB = [6 1; 12 3],  BA = [2 1; 8 7]</div><pre class="code"><code>A &lt;- matrix(c(2, 1, 0, 3), 2, byrow = TRUE)
+B &lt;- matrix(c(1, 0, 4, 1), 2, byrow = TRUE)
+A %*% B   # 6 1 / 12 3
+B %*% A   # 2 1 / 8 7: not the same
+X %*% A   # (3 x 2)(2 x 2): fine, 3 x 2
+A %*% X   # error: non-conformable arguments</code></pre><p>Pour each row of the first matrix into each column of the second (rows are separated by ; in the brackets). Usually AB ≠ BA, and one of them may not exist at all. <code>%*%</code> is matrix multiplication; plain <code>*</code> multiplies cell by cell, and neither is the pipe. X is the matrix from the card above.</p><p class="src">W1 slides "Matrix multiplication: math" and "…: computing"</p></div><div class="formula"><h3>Identity and inverse</h3><div class="eq">I<sub>p</sub>: 1s on the diagonal, 0s elsewhere;  AI = IA = A</div><div class="eq">A = [a b; c d]:  A<sup>−1</sup> = <span class="frac"><span>1</span><span>ad − bc</span></span> [d −b; −c a],  only if ad − bc ≠ 0</div><div class="eq">e.g. A = [4 1; 2 3]:  ad − bc = 12 − 2 = 10,  A<sup>−1</sup> = [0.3 −0.1; −0.2 0.4]</div><pre class="code"><code>A &lt;- matrix(c(4, 1, 2, 3), 2, byrow = TRUE)
+solve(A)         # 0.3 -0.1 / -0.2 0.4
+A %*% solve(A)   # I, up to rounding (-1.1e-16)
+diag(1, 3)       # the 3 x 3 identity</code></pre><p>A A<sup>−1</sup> = I, and if AB = I then B = A<sup>−1</sup>. Only a square matrix can have an inverse, and only when its determinant (ad − bc for a 2 × 2) isn't 0. Expect tiny rounding errors like −1.1e-16 where the exact answer is 0.</p><p class="src">W1 slides "Identity matrix" and "Inverting a matrix: math"</p></div><div class="formula"><h3>Projections</h3><div class="eq">A<sub>p×d</sub> orthonormal: each column has length 1 and the columns are at right angles, so A<sup>T</sup> A = I<sub>d</sub></div><div class="eq">projected data:  Y<sub>n×d</sub> = XA;  one observation:  A<sup>T</sup> x<sub>i</sub></div><div class="eq">e.g. p = 3, d = 2, columns (0.6, 0.8, 0) and (0, 0, 1):  x = (5, 10, 2) → (0.6·5 + 0.8·10, 2) = (11, 2)</div><pre class="code"><code>A &lt;- matrix(c(0.6, 0.8, 0,
+              0,   0,   1), ncol = 2)
+colSums(A^2)          # 1 1: unit length
+sum(A[, 1] * A[, 2])  # 0: at right angles
+crossprod(A)          # t(A) %*% A = I_2
+c(5, 10, 2) %*% A     # 11 2</code></pre><p>d (≤ p) is the dimension you project into, and the result is like a shadow of the data. Lesson 3's principal components and Lesson 4's tours are both projections of this kind.</p><p class="src">W1 slides "Projections"; C&amp;L ch 2 §2.1 (adapted)</p></div></div></aside></div>
+    <div class="study-pager"><span></span><a href="lesson-02.html">Lesson 2 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Slides and tutorials: Prof. Di Cook, Monash ETC3250/5250 <em>Introduction to Machine Learning</em>, <a href="https://iml.numbat.space/" target="_blank" rel="noopener">iml.numbat.space</a> (2025 materials, no licence stated): the Week 1 slides are cited, not adapted. Reading: James, Witten, Hastie &amp; Tibshirani, <em>An Introduction to Statistical Learning with Applications in R</em>, 2nd ed. (Springer, 2021; corrected June 2023), <a href="https://www.statlearning.com/" target="_blank" rel="noopener">statlearning.com</a>, all rights reserved: §2.1 is cited, not adapted. Reading and the formula card: Cook &amp; Laa, <em>Interactively exploring high-dimensional data and models in R</em>, <a href="https://dicook.github.io/mulgar_book/" target="_blank" rel="noopener">online edition</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the data-matrix and projection cards are adapted from ch 2 §2.1 and shared under the same licence. The worked examples are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

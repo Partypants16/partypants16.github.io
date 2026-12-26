@@ -9151,6 +9151,3643 @@ def bfx3355_l23(wb: Workbook, task: list[str]) -> None:
             _om_C_add(ws, bc, "A19")
 
 
+# --------------------------------------------------------------------------- BFC2751 (26 Dec 2026)
+
+# ----- BFC2751 part_A
+# ----- BFC2751 part_A
+# --------------------------------------------------------------------------- BFC2751 (27 Dec 2026), Lessons 1-8
+# Derivatives. Same two-tab layout and blue input cells as BFX3355: any number in a blue cell can be replaced with
+# a Practice problem's data, and the Check tab then gives the answer to compare with. Defaults are my own (or the
+# plan's own Sheets numbers), never the Practice's or the sources' worked examples (TRACK8_ANALYSIS §4 "Avoid").
+# Market data: ASX contract specifications (A$25 a point and so on) are facts. ASX's margin file, RBA F1's bank
+# bill rates (ASX data) and F11.1's AUD/USD (WM/Reuters) are third-party data, so those cells hold EXAMPLE figures
+# and name the series to paste in. RBA F17 is the RBA's own series (CC BY 4.0), so Lesson 6 uses it with credit.
+
+_bfc2751_A_TYPE = "Type the Practice data into the blue cells to check your answers."
+
+
+def _bfc2751_A_top(ws, title: str, task: list[str], extra: str = "", merge: str = "A2:H2", height: int = 48) -> None:
+    """_d_top, but it drops only paired *emphasis* stars, so the plan's h* and N* keep theirs."""
+    clean = [re.sub(r"(?<!\w)\*(?=\S)(.+?)(?<=\S)\*(?!\w)", r"\1", t) for t in task]
+    ws["A1"] = title
+    ws["A1"].font = TITLE
+    ws["A2"] = "Task (from the plan): " + "  ·  ".join(clean) + extra
+    ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(merge)
+    ws.row_dimensions[2].height = height
+
+
+def _bfc2751_A_list(ws, rng: str, options) -> None:
+    """A dropdown (data validation list) on a range of blue cells."""
+    from openpyxl.worksheet.datavalidation import DataValidation
+    dv = DataValidation(type="list", formula1='"' + ",".join(options) + '"', allow_blank=False)
+    ws.add_data_validation(dv)
+    dv.add(rng)
+
+
+def _bfc2751_A_dash(ws, ref: str) -> None:
+    """A centred dash in a cell the table leaves empty on purpose."""
+    ws[ref] = "—"
+    ws[ref].alignment = Alignment(horizontal="center")
+
+
+def _bfc2751_A_tidy(ch) -> None:
+    """Title, legend and axis titles beside the plot, not drawn on top of it."""
+    _bfx3355_A_legend_off_plot(ch)
+    if ch.title is not None:
+        ch.title.overlay = False
+
+
+def _bfc2751_A_line(ws, title: str, xt: str, yt: str, series, first: int, last: int, anchor: str,
+                    h: float = 9, w: float = 16):
+    """A line chart over the table's rows with column A as the categories, so the x axis follows whatever
+    levels the blue cells put in column A. series: (column, name[, "dash"])."""
+    ch = LineChart()
+    ch.title = title
+    ch.style = 12
+    ch.x_axis.title, ch.y_axis.title = xt, yt
+    ch.x_axis.delete = ch.y_axis.delete = False
+    ch.x_axis.tickLblPos = "low"
+    ch.y_axis.number_format = "#,##0"
+    for k, (col, name, *kind) in enumerate(series):
+        s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), title=name)
+        s.marker.symbol = "none"
+        _om_A_look(s, k, kind[0] if kind else "line")
+        ch.series.append(s)
+    ch.set_categories(Reference(ws, min_col=1, min_row=first, max_row=last))
+    ch.height, ch.width = h, w
+    _bfc2751_A_tidy(ch)
+    ws.add_chart(ch, anchor)
+    return ch
+
+
+# --------------------------------------------------------------------------- Lesson 1
+
+def bfc2751_l1(wb: Workbook, task: list[str]) -> None:
+    """SPI 200 futures payoffs at expiry: long and short one contract entered at 8,500 (A$25 a point), the same for
+    N contracts, and the check that long + short = 0 in every row."""
+    first, n = 19, 21
+    last = first + n - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_A_top(ws, "BFC2751 Lesson 1: SPI 200 futures payoffs, long and short", task,
+                       extra=("  (A$25 a point is ASX's contract specification; the entry level and range are the "
+                              "plan's own sheet numbers.)"), merge="A2:H2", height=48)
+        _om_A_inputs(ws, [
+            ("Entry level: the futures price you trade at (index points)", 8500, "#,##0"),    # B3
+            ("A$ per index point (SPI 200: A$25, ASX 24 specifications p 5)", 25),            # B4
+            ("N: contracts for the bigger columns", 10),                                      # B5
+            ("Lowest index level in the table", 7500, "#,##0"),                               # B6
+            ("Step between rows (points)", 100),                                              # B7
+            ("An index level to read off (any level)", 9000, "#,##0"),                        # B8
+        ])
+        header(ws, 10, ["Summary", ""])
+        _om_A_rows(ws, tab, [
+            ("Contract value at entry (A$) = entry × A$ per point", "=B3*B4", "#,##0"),
+            ("Long 1 contract at the level in B8 = (level − entry) × A$ per point", "=(B8-B3)*B4", "#,##0"),
+            ("Short N contracts at that level = (entry − level) × A$ per point × N", "=(B3-B8)*B4*B5", "#,##0"),
+            ("Break-even level (long or short)", "=B3", "#,##0"),
+            ("Biggest loss for N long contracts in the table (MIN)", f"=MIN(E{first}:E{last})", "#,##0"),
+            ("Long + short = 0 in every row?", f'=IF(SUMPRODUCT(ABS(G{first}:G{last}))=0,"Yes","No")', None),
+        ], 11)
+        header(ws, first - 1, ["Index level at expiry S_T (from B6 and B7)", "Points moved = S_T − entry",
+                               "Long 1 contract (A$) = points × A$ per point",
+                               "Short 1 contract (A$) = (entry − S_T) × A$ per point", "Long N contracts (A$)",
+                               "Short N contracts (A$)", "Long + short, N each (should be 0)"])
+        for k in range(n):
+            r = first + k
+            c = ws.cell(row=r, column=1, value="=$B$6" if k == 0 else f"=A{r - 1}+$B$7")
+            c.number_format = "#,##0"
+            c.alignment = Alignment(horizontal="center")
+            fs = [(f"=A{r}-$B$3", "#,##0"), (f"=B{r}*$B$4", "#,##0"), (f"=($B$3-A{r})*$B$4", "#,##0"),
+                  (f"=C{r}*$B$5", "#,##0"), (f"=D{r}*$B$5", "#,##0"), (f"=E{r}+F{r}", "#,##0")]
+            for col, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=col), tab, f, fmt=fmt)
+        ws.row_dimensions[first - 1].height = 45
+        _om_A_widths(ws, [("A", 64), ("B", 14), ("C", 16), ("D", 17), ("E", 14), ("F", 14), ("G", 16)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: the summary, then the table from the formulas in its headers (the levels "
+                    "in column A come from B6 and B7, so you can move the table). A long gains A$25 for every point the "
+                    "index rises and a short loses the same: a futures pays (S_T − entry) × A$25 at expiry, with no "
+                    "premium, unlike an option. Chart the two one-contract columns against S_T. " + _bfc2751_A_TYPE +
+                    " (This lesson's Practice is short answers, so use the blue cells for any futures payoff question: "
+                    "another entry level, the Mini SPI at A$5 a point, or another number of contracts.)")
+        else:
+            note = ("Expected with these inputs: one contract is worth A$212,500 at entry. At 9,000 a long gains "
+                    "A$12,500 and 10 short contracts lose A$125,000; at 7,500, 10 long contracts lose A$250,000 (the "
+                    "table's biggest loss). Long + short is 0 in every row: a futures trade is zero-sum, so one side's "
+                    "gain is the other side's loss. " + _bfc2751_A_TYPE)
+            _bfc2751_A_line(ws, "Payoff at expiry, one SPI 200 contract", "index level at expiry", "A$",
+                            [(3, "Long"), (4, "Short", "dash")], first, last, "I3")
+        _om_A_note(ws, "D3", note, "D3:H16")
+
+
+# --------------------------------------------------------------------------- Lesson 2
+
+_bfc2751_A_LEGS = (  # leg, side, type, strike, premium (points), quantity, A$ per point; my own numbers
+    ("Leg 1", "Long", "Call", 8600, 120, 1, 10),
+    ("Leg 2", "Short", "Call", 8800, 55, 0, 10),
+    ("Leg 3", "Long", "Put", 8400, 85, 0, 10),
+    ("Leg 4", "Long", "Forward", 8550, 0, 0, 10),
+)
+
+
+def bfc2751_l2(wb: Workbook, task: list[str]) -> None:
+    """A payoff/profit generator: up to four legs (long/short call, put or forward, by dropdown), each leg's
+    intrinsic and time value, moneyness and break-even, a table of each leg's profit plus the total profit and
+    payoff over S_T, tested on a long XJO call (A$10 a point)."""
+    first, n = 21, 21
+    last = first + n - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_A_top(ws, "BFC2751 Lesson 2: a payoff and profit generator", task,
+                       extra=("  (XJO options are A$10 a point, ASX's specification; the strike, premium and other "
+                              "legs are my own numbers, not the Practice's.)"), merge="A2:O2", height=36)
+        _om_A_inputs(ws, [
+            ("S₀: index level now (for moneyness)", 8550, "#,##0"),        # B3
+            ("S_T to read off (any level)", 9000, "#,##0"),                # B4
+            ("Lowest S_T in the table", 7600, "#,##0"),                    # B5
+            ("Step between rows", 100),                                    # B6
+        ])
+        header(ws, 8, ["Leg", "Side (Long/Short)", "Type (Call/Put/Forward)", "Strike K (forward: the price agreed)",
+                       "Premium per unit (points; 0 for a forward)", "Quantity (contracts; 0 = not used)",
+                       "A$ per point (XJO: A$10)", "Sign: +1 long, −1 short",
+                       "Cash at the start (A$) = −sign × qty × A$ per point × premium",
+                       "Intrinsic value now (per unit, at S₀)", "Time value now = premium − intrinsic",
+                       "Moneyness now", "Break-even S_T", "Payoff at the S_T in B4 (A$)", "Profit at the S_T in B4 (A$)"])
+        for i, (name, side, typ, k, prem, qty, mult) in enumerate(_bfc2751_A_LEGS):
+            r = 9 + i
+            ws.cell(row=r, column=1, value=name).font = Font(bold=True)
+            for col, v, fmt in ((2, side, None), (3, typ, None), (4, k, "#,##0"), (5, prem, "0.00"), (6, qty, "0"),
+                                (7, mult, "0")):
+                _om_A_in(ws.cell(row=r, column=col), v, fmt)
+            pay = f'IF(C{r}="Call",MAX($B$4-D{r},0),IF(C{r}="Put",MAX(D{r}-$B$4,0),$B$4-D{r}))'
+            fs = [(f'=IF(B{r}="Long",1,-1)', "0"), (f"=-H{r}*F{r}*G{r}*E{r}", "#,##0.00"),
+                  (f'=IF(C{r}="Call",MAX($B$3-D{r},0),IF(C{r}="Put",MAX(D{r}-$B$3,0),"—"))', "0.00"),
+                  (f'=IF(C{r}="Forward","—",E{r}-J{r})', "0.00"),
+                  (f'=IF(C{r}="Forward","—",IF(J{r}>0,"In the money",IF($B$3=D{r},"At the money","Out of the money")))',
+                   None),
+                  (f'=IF(C{r}="Call",D{r}+E{r},IF(C{r}="Put",D{r}-E{r},D{r}))', "#,##0.00"),
+                  (f"=H{r}*F{r}*G{r}*{pay}", "#,##0.00"), (f"=N{r}+I{r}", "#,##0.00")]
+            for col, (f, fmt) in enumerate(fs, start=8):
+                _d_fill(ws.cell(row=r, column=col), tab, f, fmt=fmt)
+        ws.cell(row=13, column=1, value="All legs").font = Font(bold=True)
+        for col in (9, 14, 15):
+            L = ws.cell(row=8, column=col).column_letter
+            _d_fill(ws.cell(row=13, column=col), tab, f"=SUM({L}9:{L}12)", bold=True, fmt="#,##0.00")
+        _bfc2751_A_list(ws, "B9:B12", ("Long", "Short"))
+        _bfc2751_A_list(ws, "C9:C12", ("Call", "Put", "Forward"))
+        _om_A_rows(ws, tab, [
+            ("Net premium paid (A$; negative = received)", "=-I13", "#,##0.00"),
+            ("Total profit at the S_T in B4", "=O13", "#,##0.00"),
+            ("Most profit in the table (MAX)", f"=MAX(F{first}:F{last})", "#,##0.00"),
+            ("Biggest loss in the table (MIN)", f"=MIN(F{first}:F{last})", "#,##0.00"),
+        ], 15)
+        header(ws, first - 1, ["S_T: index level at expiry (from B5 and B6)", "Leg 1 profit (A$)", "Leg 2 profit (A$)",
+                               "Leg 3 profit (A$)", "Leg 4 profit (A$)", "Total profit (A$)",
+                               "Total payoff (A$) = profit + net premium paid"])
+        for k in range(n):
+            r = first + k
+            c = ws.cell(row=r, column=1, value="=$B$5" if k == 0 else f"=A{r - 1}+$B$6")
+            c.number_format = "#,##0"
+            c.alignment = Alignment(horizontal="center")
+            for leg in range(4):
+                L = 9 + leg
+                f = (f'=$H${L}*$F${L}*$G${L}*(IF($C${L}="Call",MAX(A{r}-$D${L},0),IF($C${L}="Put",'
+                     f'MAX($D${L}-A{r},0),A{r}-$D${L}))-$E${L})')
+                _d_fill(ws.cell(row=r, column=2 + leg), tab, f, fmt="#,##0")
+            _d_fill(ws.cell(row=r, column=6), tab, f"=SUM(B{r}:E{r})", fmt="#,##0")
+            _d_fill(ws.cell(row=r, column=7), tab, f"=F{r}+$B$15", fmt="#,##0")
+        ws.row_dimensions[8].height = 78
+        ws.row_dimensions[first - 1].height = 62
+        _om_A_widths(ws, [("A", 44), ("B", 13), ("C", 14), ("D", 12), ("E", 13), ("F", 12), ("G", 13), ("H", 10),
+                          ("I", 17), ("J", 13), ("K", 13), ("L", 16), ("M", 11), ("N", 14), ("O", 14)])
+        if tab == "Build":
+            note = ("Fill the yellow cells. Leg table: the sign (+1 for Long), the cash at the start (you pay the premium "
+                    "when you buy and receive it when you write), intrinsic and time value at S₀, moneyness, the "
+                    "break-even, and the payoff and profit at the S_T in B4. Then the table: each leg's profit = sign × "
+                    "quantity × A$ per point × (payoff per unit − premium), where a call pays MAX(S_T − K, 0), a put "
+                    "MAX(K − S_T, 0) and a forward S_T − K. Total payoff = total profit + the net premium paid. Chart the "
+                    "totals against S_T. Pick Side and Type from the dropdowns; quantity 0 switches a leg off. "
+                    + _bfc2751_A_TYPE + " (For OpenStax's currency options set A$ per point to 1 and move the table "
+                    "with B5 and B6.)")
+        else:
+            note = ("Expected with these inputs: a long XJO call, strike 8,600, premium 120 points, A$10 a point. It costs "
+                    "A$1,200, is out of the money at 8,550 (all 120 points are time value) and breaks even at 8,720. "
+                    "At 9,000 it pays A$4,000, a profit of A$2,800; the most it can lose is the A$1,200 premium (and at "
+                    "9,600, the top of the table, it makes A$8,800). Give Leg 2 a quantity of 1 to make a bull call "
+                    "spread. " + _bfc2751_A_TYPE)
+            _bfc2751_A_line(ws, "The whole position at expiry", "S_T: index level at expiry", "A$",
+                            [(6, "Total profit"), (7, "Total payoff", "dash")], first, last, "I20")
+            _bfc2751_A_line(ws, "Each leg's profit (a leg with quantity 0 stays at 0)", "S_T: index level at expiry",
+                            "A$", [(2 + leg, f"Leg {leg + 1}") for leg in range(4)], first, last, "I38")
+        _om_A_note(ws, "D15", note, "D15:O19")
+
+
+# --------------------------------------------------------------------------- Lesson 3
+
+_bfc2751_A_SETTLE = (8640, 8610, 8575, 8520, 8470, 8500, 8545, 8480, 8405, 8360, 8330, 8350, 8290, 8345, 8410,
+                     8455)   # day 0 (entry) then 15 days: made up; calls on days 4 and 12, a near miss on day 10
+
+
+def bfc2751_l3(wb: Workbook, task: list[str]) -> None:
+    """A margin account for 2 long SPI 200 contracts over 15 made-up days: daily variation margin, a broker-style
+    maintenance level (75% of initial) with top-ups back to initial, and the check that the variation margins add
+    up to (F_last − F_first) × 25 × 2."""
+    d0, d1 = 21, 36                     # day 0 (entry) .. day 15
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_A_top(ws, "BFC2751 Lesson 3: a margin account for 2 long SPI 200 contracts", task,
+                       extra=("  (Settlement prices are made up. The initial margin in B5 is an EXAMPLE, not ASX's "
+                              "figure: paste the current one.)"), merge="A2:I2", height=48)
+        _om_A_inputs(ws, [
+            ("Contracts (long)", 2),                                                                     # B3
+            ("A$ per index point (SPI 200: A$25)", 25),                                                  # B4
+            ("Initial margin per contract (A$): EXAMPLE, paste the current SPI 200 Price Scan Range", 16000,
+             "#,##0"),                                                                                   # B5
+            ("Maintenance level as a share of initial (a broker-style assumption)", 0.75, "0%"),          # B6
+        ])
+        header(ws, 8, ["Summary", ""])
+        _om_A_rows(ws, tab, [
+            ("Initial margin for the position = contracts × initial per contract", "=B3*B5", "#,##0"),
+            ("Maintenance level (A$) = share × initial margin", "=B6*B9", "#,##0"),
+            ("Fall that brings the first call (points) = (initial − maintenance) ÷ (A$ a point × contracts)",
+             "=(B9-B10)/(B4*B3)", "0.0"),
+            ("Sum of the daily variation margins", f"=SUM(D{d0 + 1}:D{d1})", "#,##0"),
+            ("(F_last − F_first) × A$ per point × contracts (LOOKUP finds the last price)",
+             f"=(LOOKUP(9.99E+307,B{d0}:B{d1})-B{d0})*B4*B3", "#,##0"),
+            ("Same?", '=IF(ROUND(B12-B13,6)=0,"Yes","No")', None),
+            ("Number of margin calls", f'=COUNTIF(F{d0 + 1}:F{d1},"Yes")', "0"),
+            ("Total topped up", f"=SUM(G{d0 + 1}:G{d1})", "#,##0"),
+            ("Final balance", f"=LOOKUP(9.99E+307,H{d0}:H{d1})", "#,##0"),
+            ("Final balance = initial + top-ups + variation margins?", '=IF(ROUND(B17-(B9+B16+B12),6)=0,"Yes","No")',
+             None),
+        ], 9)
+        header(ws, d0 - 1, ["Day", "Settlement price F (made up)", "ΔF = today − yesterday",
+                            "Variation margin = ΔF × A$ per point × contracts", "Balance before any call",
+                            "Margin call? (below the maintenance level)", "Top-up back to the initial margin",
+                            "Balance after", "Cumulative variation margin"])
+        for k, price in enumerate(_bfc2751_A_SETTLE):
+            r = d0 + k
+            ws.cell(row=r, column=1, value=k).alignment = Alignment(horizontal="center")
+            _om_A_in(ws.cell(row=r, column=2), price, "#,##0")
+            if k == 0:
+                for col in "CDEFG":
+                    _bfc2751_A_dash(ws, f"{col}{r}")
+                _d_fill(ws.cell(row=r, column=8), tab, "=$B$9", fmt="#,##0")
+                _bfc2751_A_dash(ws, f"I{r}")
+                continue
+            fs = [(f'=IF(B{r}="","",B{r}-B{r - 1})', "#,##0"), (f'=IF(B{r}="","",C{r}*$B$4*$B$3)', "#,##0"),
+                  (f'=IF(B{r}="","",H{r - 1}+D{r})', "#,##0"),
+                  (f'=IF(B{r}="","",IF(E{r}<$B$10,"Yes","No"))', None),
+                  (f'=IF(B{r}="","",IF(F{r}="Yes",$B$9-E{r},0))', "#,##0"),
+                  (f'=IF(B{r}="","",E{r}+G{r})', "#,##0"),
+                  (f'=IF(B{r}="","",SUM($D${d0 + 1}:D{r}))', "#,##0")]
+            for col, (f, fmt) in enumerate(fs, start=3):
+                _d_fill(ws.cell(row=r, column=col), tab, f, fmt=fmt)
+        ws.row_dimensions[d0 - 1].height = 62
+        _om_A_widths(ws, [("A", 80), ("B", 13), ("C", 12), ("D", 16), ("E", 13), ("F", 14), ("G", 14), ("H", 12),
+                          ("I", 14)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: the summary, then each day: the change in the settlement price, the variation "
+                    "margin (ΔF × A$25 × 2 contracts), the balance before any call, the call flag (below the maintenance "
+                    "level), the top-up (back to the initial margin, Hull's convention) and the balance after. Last, "
+                    "check that the variation margins add up to (F_last − F_first) × 25 × 2. Leave later days blank if a "
+                    "problem has fewer. B5 is an EXAMPLE: paste the current SPI 200 \"Price Scan Range\" (code AP on the "
+                    "\"IM parameters\" sheet of ASX Clear's margin-rates file; the plan quotes A$15,743 from August 2026, "
+                    "and the file changes often). ASX Clear itself pays and collects variation margin every day with no "
+                    "maintenance level: the 75% is a broker-style assumption. " + _bfc2751_A_TYPE +
+                    " (Recitation 4's silver: 1 contract, 25,000 a point.)")
+        else:
+            note = ("Expected with these inputs: initial margin A$32,000, maintenance A$24,000, so a fall of 160 points "
+                    "from entry brings the first call. Day 4 (8,470) leaves A$23,500: top up A$8,500. Day 10 comes "
+                    "close (A$25,000). Day 12 (8,290) leaves A$23,000: top up A$9,000. The variation margins add to "
+                    "−A$9,250 = (8,455 − 8,640) × 25 × 2, and the final balance A$40,250 = 32,000 + 17,500 topped up "
+                    "− 9,250. " + _bfc2751_A_TYPE)
+            for col, name in ((10, "Maintenance level (for the chart)"), (11, "Initial margin (for the chart)"),
+                              (12, "Balance before any call (for the chart)")):
+                cell = ws.cell(row=d0 - 1, column=col, value=name)
+                cell.font, cell.fill = HEAD, HEAD_FILL
+                cell.alignment = Alignment(horizontal="center", wrap_text=True)
+            for r in range(d0, d1 + 1):
+                ws.cell(row=r, column=10, value="=$B$10").number_format = "#,##0"
+                ws.cell(row=r, column=11, value="=$B$9").number_format = "#,##0"
+                ws.cell(row=r, column=12, value=f"=H{r}" if r == d0 else f'=IF(E{r}="",NA(),E{r})').number_format = "#,##0"
+            _om_A_widths(ws, [("J", 14), ("K", 14), ("L", 15)])
+            ch = _om_A_scatter(ws, "The margin account, day by day", "day", "A$",
+                               [(d0, d1, 1, 12, "Balance before any call", "marker"),
+                                (d0, d1, 1, 10, "Maintenance level", "dash"), (d0, d1, 1, 11, "Initial margin", "dash")],
+                               "N3", xmin=0, xmax=15)
+            ch.y_axis.number_format = "#,##0"
+            _bfc2751_A_tidy(ch)
+        _om_A_note(ws, "D3", note, "D3:I18")
+
+
+# --------------------------------------------------------------------------- Lesson 4
+
+_bfc2751_A_CLOSE = ((300, 305), (320, 318), (350, 352), (280, 290), (365, 360))   # (S2, F2) at close-out, A$/t
+
+
+def bfc2751_l4(wb: Workbook, task: list[str]) -> None:
+    """A wheat farmer's short hedge and a flour mill's long hedge set at F1, closed out in 5 (S2, F2) scenarios:
+    futures gain, spot sale or purchase, effective price = F1 + b2 in every row, and the spreads that show price
+    risk swapped for basis risk."""
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_A_top(ws, "BFC2751 Lesson 4: a farmer's short hedge, a mill's long hedge and basis risk", task,
+                       extra="  (Wheat in A$ a tonne; all prices are my own, not the Practice's.)", merge="A2:O2",
+                       height=36)
+        _om_A_inputs(ws, [("F₁: futures price when the hedge is set (A$/t)", 330), ("S₁: spot price that day (A$/t)", 318),
+                          ("Tonnes hedged", 500, "#,##0")])
+        header(ws, 8, ["Close-out scenario", "S₂: spot at close-out", "F₂: futures at close-out", "Basis b₂ = S₂ − F₂",
+                       "Farmer: futures gain per t = F₁ − F₂", "Farmer: spot sale per t = S₂",
+                       "Farmer: effective price = S₂ + (F₁ − F₂)", "Check: F₁ + b₂", "Same?",
+                       "Farmer: total received, hedged (A$)", "Farmer: unhedged revenue = S₂ × tonnes (A$)",
+                       "Mill: futures gain per t = F₂ − F₁", "Mill: spot purchase per t = S₂",
+                       "Mill: effective cost = S₂ − (F₂ − F₁)", "Mill: same as F₁ + b₂?"])
+        for i, (s2, f2) in enumerate(_bfc2751_A_CLOSE):
+            r = 9 + i
+            ws.cell(row=r, column=1, value=f"Scenario {i + 1}").font = Font(bold=True)
+            _om_A_in(ws.cell(row=r, column=2), s2, "0.00")
+            _om_A_in(ws.cell(row=r, column=3), f2, "0.00")
+            fs = [(f"=B{r}-C{r}", "0.00"), (f"=$B$3-C{r}", "0.00"), (f"=B{r}", "0.00"), (f"=B{r}+($B$3-C{r})", "0.00"),
+                  (f"=$B$3+D{r}", "0.00"), (f'=IF(ROUND(G{r}-H{r},9)=0,"Yes","No")', None), (f"=G{r}*$B$5", "#,##0"),
+                  (f"=B{r}*$B$5", "#,##0"), (f"=C{r}-$B$3", "0.00"), (f"=B{r}", "0.00"), (f"=B{r}-(C{r}-$B$3)", "0.00"),
+                  (f'=IF(ROUND(N{r}-H{r},9)=0,"Yes","No")', None)]
+            for col, (f, fmt) in enumerate(fs, start=4):
+                _d_fill(ws.cell(row=r, column=col), tab, f, bold=col in (7, 14), fmt=fmt)
+        _om_A_rows(ws, tab, [
+            ("Basis at the start b₁ = S₁ − F₁", "=B4-B3", "0.00"),
+            ("Market at the start: contango (F above S) or backwardation",
+             '=IF(B3>B4,"Contango",IF(B3<B4,"Backwardation","Flat"))', None),
+            ("Effective price = F₁ + b₂ in every row (farmer and mill)?",
+             '=IF(COUNTIF(I9:I13,"Yes")+COUNTIF(O9:O13,"Yes")=10,"Yes","No")', None),
+            ("Spread of the farmer's effective prices (highest − lowest)", "=MAX(G9:G13)-MIN(G9:G13)", "0.00"),
+            ("Spread of the unhedged spot prices", "=MAX(B9:B13)-MIN(B9:B13)", "0.00"),
+            ("Spread of the basis at close-out (the risk the hedge leaves)", "=MAX(D9:D13)-MIN(D9:D13)", "0.00"),
+            ("Farmer's average effective price", "=AVERAGE(G9:G13)", "0.00"),
+        ], 15)
+        ws.row_dimensions[8].height = 62
+        _om_A_widths(ws, [("A", 64), ("B", 11), ("C", 11), ("D", 11), ("E", 13), ("F", 12), ("G", 14), ("H", 11),
+                          ("I", 8), ("J", 14), ("K", 15), ("L", 13), ("M", 12), ("N", 14), ("O", 11)])
+        if tab == "Build":
+            note = ("Fill the yellow cells. For each close-out scenario: the basis b₂ = S₂ − F₂. The farmer (short hedge: "
+                    "sold futures at F₁, buys them back at F₂) gains F₁ − F₂ on the futures and sells the wheat for S₂, so "
+                    "the effective price is S₂ + (F₁ − F₂), which must equal F₁ + b₂. The flour mill (long hedge: bought "
+                    "futures at F₁) gains F₂ − F₁ and pays S₂, so its effective cost is S₂ − (F₂ − F₁): the same F₁ + b₂. "
+                    "Then the summary: hedging doesn't remove risk, it swaps price risk for basis risk. Chart the "
+                    "unhedged and hedged prices by scenario. " + _bfc2751_A_TYPE)
+        else:
+            note = ("Expected with these inputs: effective prices 325, 332, 328, 320 and 335 a tonne (F₁ + b₂ every "
+                    "time), and the mill's effective costs are the same numbers. Unhedged, the farmer's price ranges "
+                    "over A$85 a tonne (280 to 365); hedged, over A$15, exactly the range of the basis at close-out. At "
+                    "the start the market is in contango (b₁ = −12). " + _bfc2751_A_TYPE)
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Farmer: unhedged spot price vs hedged effective price"
+            ch.style = 10
+            ch.y_axis.title = "A$ a tonne"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.add_data(Reference(ws, min_col=2, min_row=8, max_row=13), titles_from_data=True)
+            ch.add_data(Reference(ws, min_col=7, min_row=8, max_row=13), titles_from_data=True)
+            ch.set_categories(Reference(ws, min_col=1, min_row=9, max_row=13))
+            from openpyxl.chart.series import SeriesLabel
+            for k, (s, name) in enumerate(zip(ch.series, ("Unhedged: sell at S₂", "Hedged: effective price"))):
+                _om_A_look(s, k, "bar")
+                s.tx = SeriesLabel(v=name)
+            ch.y_axis.scaling.min = 250
+            ch.height, ch.width = 9, 16
+            _bfc2751_A_tidy(ch)
+            ws.add_chart(ch, "A24")
+        _om_A_note(ws, "D15", note, "D15:O22")
+
+
+# --------------------------------------------------------------------------- Lesson 5
+
+def bfc2751_l5(wb: Workbook, task: list[str]) -> None:
+    """60 simulated monthly spot and futures returns with correlation ρ (NORM.S.INV(RAND()) and a Cholesky step),
+    h* by SLOPE and by ρσ_S/σ_F, hedged variance for h = 0..1.5 (lowest next to h*), and the SPI 200 index hedge
+    N* = βV_A/V_F with a cut to β = 0.5."""
+    s0, s1 = 4, 63                      # 60 months
+    h0, h1 = 4, 19                      # h = 0 .. 1.5
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_A_top(ws, "BFC2751 Lesson 5: the minimum-variance hedge ratio and an SPI 200 index hedge", task,
+                       extra=("  (σ_S and σ_F are my own; the portfolio, β, SPI level and target β are the plan's own "
+                              "sheet numbers. RAND() redraws on every recalculation: press F9.)"),
+                       merge="A2:L2", height=48)
+        _om_A_inputs(ws, [
+            ("ρ: correlation between spot and futures returns", 0.9, "0.00"),            # B3
+            ("σ_S: standard deviation of the spot return (a month)", 0.04, "0.00%"),       # B4
+            ("σ_F: standard deviation of the futures return (a month)", 0.045, "0.00%"),   # B5
+            ("V_A: portfolio value (A$)", 2000000, "#,##0"),                              # B6
+            ("β: the portfolio's beta", 1.2, "0.00"),                                     # B7
+            ("SPI 200 futures price (points)", 8500, "#,##0"),                            # B8
+            ("A$ per index point (SPI 200: A$25)", 25),                                   # B9
+            ("β*: the beta you want", 0.5, "0.00"),                                       # B10
+            ("Q_A: units to hedge (for N* = h*·Q_A ÷ Q_F)", 360000, "#,##0"),             # B11
+            ("Q_F: units in one futures contract", 20000, "#,##0"),                       # B12
+        ])
+        _om_A_rows(ws, tab, [
+            ("h* from the inputs = ρ·σ_S ÷ σ_F (what the sample should come close to)", "=B3*B4/B5", "0.0000"),
+            ("Sample σ_S = STDEV.S(spot)", f"=_xlfn.STDEV.S(H{s0}:H{s1})", "0.00%"),
+            ("Sample σ_F = STDEV.S(futures)", f"=_xlfn.STDEV.S(G{s0}:G{s1})", "0.00%"),
+            ("Sample ρ = CORREL(spot, futures)", f"=CORREL(H{s0}:H{s1},G{s0}:G{s1})", "0.000"),
+            ("h* = SLOPE(spot, futures)", f"=SLOPE(H{s0}:H{s1},G{s0}:G{s1})", "0.0000"),
+            ("h* = sample ρ × σ_S ÷ σ_F", "=B17*B15/B16", "0.0000"),
+            ("Do the two match?", '=IF(ROUND(B18-B19,9)=0,"Yes","No")', None),
+            ("Variance of the spot return (unhedged) = VAR.S(spot)", f"=_xlfn.VAR.S(H{s0}:H{s1})", "0.000000"),
+            ("Variance hedged at h* = VAR.S(column I)", f"=_xlfn.VAR.S(I{s0}:I{s1})", "0.000000"),
+            ("Hedge effectiveness = 1 − hedged ÷ unhedged", "=1-B22/B21", "0.000"),
+            ("Sample ρ² (should be the same)", "=B17^2", "0.000"),
+            ("Same?", '=IF(ROUND(B23-B24,9)=0,"Yes","No")', None),
+            ("Lowest variance in the h table (MIN)", f"=MIN(L{h0}:L{h1})", "0.000000"),
+            ("h with the lowest variance (INDEX/MATCH)", f"=INDEX(K{h0}:K{h1},MATCH(B26,L{h0}:L{h1},0))", "0.0"),
+            ("Is it the table's step nearest h*?", '=IF(ABS(B27-B18)<=0.05+1E-9,"Yes","No")', None),
+        ], 14)
+        header(ws, 30, ["Index hedge with SPI 200 futures", ""])
+        _om_A_rows(ws, tab, [
+            ("V_F: value of one contract = futures price × A$ per point", "=B8*B9", "#,##0"),
+            ("N* = β·V_A ÷ V_F (contracts to sell)", "=B7*B6/B31", "0.00"),
+            ("… rounded", "=ROUND(B32,0)", "0"),
+            ("To move β to β*: N = (β* − β)·V_A ÷ V_F (negative = sell)", "=(B10-B7)*B6/B31", "0.00"),
+            ("… rounded", "=ROUND(B34,0)", "0"),
+            ("Units form: N* = h*·Q_A ÷ Q_F (h* from SLOPE)", "=B18*B11/B12", "0.00"),
+        ], 31)
+        _om_A_head(ws, s0 - 1, 4, ["Month", "z₁ = NORM.S.INV(RAND())", "z₂ = NORM.S.INV(RAND())",
+                                    "Futures return = σ_F·z₁", "Spot return = σ_S·(ρ·z₁ + √(1 − ρ²)·z₂)",
+                                    "Hedged return = spot − h*·futures"])
+        for k in range(s1 - s0 + 1):
+            r = s0 + k
+            ws.cell(row=r, column=4, value=k + 1).alignment = Alignment(horizontal="center")
+            fs = [("=_xlfn.NORM.S.INV(RAND())", "0.000"), ("=_xlfn.NORM.S.INV(RAND())", "0.000"),
+                  (f"=$B$5*E{r}", "0.00%"), (f"=$B$4*($B$3*E{r}+SQRT(1-$B$3^2)*F{r})", "0.00%"),
+                  (f"=H{r}-$B$18*G{r}", "0.00%")]
+            for col, (f, fmt) in enumerate(fs, start=5):
+                _d_fill(ws.cell(row=r, column=col), tab, f, fmt=fmt)
+        _om_A_head(ws, h0 - 1, 11, ["h", "Variance of spot − h × futures = VAR.S(S) − 2h·COVARIANCE.S(S, F) + h²·VAR.S(F)"])
+        for k in range(h1 - h0 + 1):
+            r = h0 + k
+            ws.cell(row=r, column=11, value=round(0.1 * k, 1)).number_format = "0.0"
+            f = (f"=_xlfn.VAR.S($H${s0}:$H${s1})-2*K{r}*_xlfn.COVARIANCE.S($H${s0}:$H${s1},$G${s0}:$G${s1})"
+                 f"+K{r}^2*_xlfn.VAR.S($G${s0}:$G${s1})")
+            _d_fill(ws.cell(row=r, column=12), tab, f, fmt="0.000000")
+        ws.row_dimensions[s0 - 1].height = 62
+        _om_A_widths(ws, [("A", 64), ("B", 13), ("C", 3), ("D", 7), ("E", 12), ("F", 12), ("G", 12), ("H", 16),
+                          ("I", 14), ("J", 3), ("K", 6), ("L", 22)])
+        ws.freeze_panes = "A4"
+        if tab == "Build":
+            note = ("Fill the yellow cells. The table: two independent standard normals z₁ and z₂ with NORM.S.INV(RAND()), "
+                    "the futures return σ_F·z₁, and the Cholesky step for the spot return, σ_S·(ρ·z₁ + √(1 − ρ²)·z₂), "
+                    "which gives it correlation ρ with the futures. Then h* two ways (SLOPE of spot on futures, and "
+                    "sample ρ × σ_S ÷ σ_F: they match exactly, because both are Cov ÷ Var of the futures), the hedged "
+                    "column with h*, and the variance table for h = 0 to 1.5: its lowest value is at the step nearest "
+                    "h*. Then the index hedge. RAND() redraws on every change (F9), so the sample numbers move, but the "
+                    "checks still hold. " + _bfc2751_A_TYPE + " (This lesson's Practice has no official key: the sheet "
+                    "is the check.)")
+        else:
+            note = ("Expected: the inputs give a true h* of 0.9 × 4.0% ÷ 4.5% = 0.80. With 60 months the sample h* usually "
+                    "lands between about 0.70 and 0.90 and the sample ρ between about 0.85 and 0.95 (they move with F9), "
+                    "and SLOPE always equals ρ·σ_S/σ_F. The hedge removes ρ² of the variance (about 81%), and the "
+                    "variance table is lowest at the step next to h*. Index hedge: one contract is 8,500 × 25 = "
+                    "A$212,500, so N* = 1.2 × 2,000,000 ÷ 212,500 = 11.29 contracts to sell (11); cutting β to 0.5 needs "
+                    "(0.5 − 1.2) × 2,000,000 ÷ 212,500 = −6.59, so sell about 7 instead. N* = h*·Q_A ÷ Q_F is about "
+                    "0.80 × 18 = 14.4. " + _bfc2751_A_TYPE)
+            ws["K21"] = "h* line (for the chart)"
+            ws["K21"].font = Font(bold=True)
+            ws["K22"], ws["L22"] = "=B18", 0
+            ws["K23"], ws["L23"] = "=B18", f"=MAX(L{h0}:L{h1})"
+            for ref in ("K22", "K23"):
+                ws[ref].number_format = "0.000"
+            ch = _om_A_scatter(ws, "Hedged variance against the hedge ratio h", "hedge ratio h", "variance of the hedged return",
+                               [(h0, h1, 11, 12, "Variance"), (22, 23, 11, 12, "h* (SLOPE)", "dash")], "N3", xmin=0,
+                               xmax=1.5, ymin=0)
+            ch.y_axis.number_format = "0.0000"
+            _bfc2751_A_tidy(ch)
+            from openpyxl.chart.shapes import GraphicalProperties
+            sc = ScatterChart()
+            sc.title = "Monthly returns: the slope of this cloud is h*"
+            sc.style = 13
+            sc.x_axis.title, sc.y_axis.title = "futures return", "spot return"
+            sc.x_axis.delete = sc.y_axis.delete = False
+            sc.x_axis.tickLblPos = sc.y_axis.tickLblPos = "low"
+            sc.x_axis.number_format = sc.y_axis.number_format = "0%"
+            s = Series(Reference(ws, min_col=8, min_row=s0, max_row=s1), Reference(ws, min_col=7, min_row=s0, max_row=s1),
+                       title="Months")
+            s.marker.symbol = "circle"
+            s.marker.size = 5
+            s.marker.graphicalProperties = GraphicalProperties(solidFill="3B5BDB")
+            s.marker.graphicalProperties.line.solidFill = "3B5BDB"
+            s.graphicalProperties.line.noFill = True
+            sc.series.append(s)
+            sc.varyColors = False
+            sc.legend = None
+            sc.height, sc.width = 9, 16
+            _bfc2751_A_tidy(sc)
+            ws.add_chart(sc, "N21")
+        _om_A_note(ws, "A38", note, "A38:B54")
+
+
+# --------------------------------------------------------------------------- Lesson 6
+
+_bfc2751_A_F17 = (  # RBA F17, 30 Nov 2026 (CC BY 4.0): years, zero-coupon yield, discount factor
+    (1, 0.0471, 0.9540), (2, 0.0450, 0.9139), (3, 0.0444, 0.8753), (4, 0.0446, 0.8367), (5, 0.0450, 0.7983),
+)
+_bfc2751_A_F17FWD = (0.0445, 0.0434, 0.0427, 0.0424, 0.0425, 0.0427, 0.0431, 0.0435, 0.0440, 0.0445, 0.0451, 0.0456,
+                     0.0461, 0.0466, 0.0470, 0.0475, 0.0479)   # F17 forward rates at 1.0, 1.25, .. 5.0 years, 30 Nov 2026
+
+
+def bfc2751_l6(wb: Workbook, task: list[str]) -> None:
+    """F17's zero yields at 1-5 years: the compounding convention tested on its discount factors, conversions, 1-year
+    forwards compared with F17's own forward rates (mid-point and averaged over the year); annual spot and forward
+    rates from zero prices and from spot rates; and an FRA on A$10m at 4.20% settled the Australian way."""
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_A_top(ws, "BFC2751 Lesson 6: zero rates, forward rates and an FRA", task,
+                       extra=("  (Yields, discount factors and forward rates: RBA Statistical Table F17, 30 November "
+                              "2026, CC BY 4.0. Zero prices, spot rates and the FRA's rates are my own.)"),
+                       merge="A2:Q2", height=36)
+        _bfx3355_A_title(ws, "A8", "F17 zero-coupon yields (blue: paste the latest row of F17)")
+        header(ws, 9, ["Years t", "Zero yield y_t (F17)", "F17 discount factor", "e^(−y·t): continuous",
+                       "(1 + y)^(−t): annual", "Closer to F17's factor", "Annual-compounding equivalent e^y − 1",
+                       "Compounded m times a year: m·(e^(y/m) − 1)",
+                       "My 1-year forward f(t−1, t) = t·y_t − (t − 1)·y_(t−1)", "F17 forward at the mid-point t − 0.5",
+                       "F17 forwards averaged over the year (trapezoid)", "Gap: mine − mid-point", "Gap: mine − average",
+                       "Mid-point t − 0.5 (for the chart)"])
+        for i, (t, y, dfac) in enumerate(_bfc2751_A_F17):
+            r = 10 + i
+            ws.cell(row=r, column=1, value=t).alignment = Alignment(horizontal="center")
+            _om_A_in(ws.cell(row=r, column=2), y, "0.00%")
+            _om_A_in(ws.cell(row=r, column=3), dfac, "0.0000")
+            fs = [(f"=EXP(-B{r}*A{r})", "0.00000"), (f"=(1+B{r})^(-A{r})", "0.00000"),
+                  (f'=IF(ABS(D{r}-C{r})<ABS(E{r}-C{r}),"Continuous","Annual")', None), (f"=EXP(B{r})-1", "0.000%"),
+                  (f"=$B$16*(EXP(B{r}/$B$16)-1)", "0.000%")]
+            for col, (f, fmt) in enumerate(fs, start=4):
+                _d_fill(ws.cell(row=r, column=col), tab, f, fmt=fmt)
+            if t == 1:
+                for col in "IJKLM":
+                    _bfc2751_A_dash(ws, f"{col}{r}")
+                continue
+            a = 10 + 4 * (t - 2)                   # F17 forward at year t − 1 is in Q{a}
+            fs = [(f"=A{r}*B{r}-A{r - 1}*B{r - 1}", "0.000%"), (f"=Q{a + 2}", "0.000%"),
+                  (f"=(Q{a}/2+Q{a + 1}+Q{a + 2}+Q{a + 3}+Q{a + 4}/2)/4", "0.000%"), (f"=I{r}-J{r}", "0.000%"),
+                  (f"=I{r}-K{r}", "0.000%")]
+            for col, (f, fmt) in enumerate(fs, start=9):
+                _d_fill(ws.cell(row=r, column=col), tab, f, fmt=fmt)
+            ws.cell(row=r, column=14, value=t - 0.5).alignment = Alignment(horizontal="center")
+        _bfx3355_A_title(ws, "P8", "F17 forward rates")
+        _om_A_head(ws, 9, 16, ["Years", "F17 forward rate"])
+        for k, f in enumerate(_bfc2751_A_F17FWD):
+            r = 10 + k
+            ws.cell(row=r, column=16, value=1 + 0.25 * k).number_format = "0.00"
+            _om_A_in(ws.cell(row=r, column=17), f, "0.00%")
+        _om_A_inputs(ws, [("m for column H (2 = half-yearly, 4 = quarterly, 12 = monthly)", 2)], start=16)
+        _om_A_rows(ws, tab, [
+            ("F17's convention, from the discount factors", '=IF(COUNTIF(F10:F14,"Continuous")=5,"Continuous compounding",'
+                                                            '"Not all continuous: look again")', None),
+            ("Largest gap, mine vs F17's mid-point forward", "=MAX(MAX(L11:L14),-MIN(L11:L14))", "0.000%"),
+            ("Largest gap, mine vs F17's forwards averaged over the year", "=MAX(MAX(M11:M14),-MIN(M11:M14))", "0.000%"),
+            ("Round trip: LN(1 + annual equivalent) gives back the 1-year yield?",
+             '=IF(ROUND(LN(1+G10)-B10,12)=0,"Yes","No")', None),
+        ], 17)
+
+        _bfx3355_A_title(ws, "A28", "Annual compounding: zero prices → spot and forward rates")
+        header(ws, 29, ["Years t", "Zero price per 100 face (my own)", "Annual spot r_t = (100 ÷ P)^(1/t) − 1",
+                        "Forward f(t−1, t) = P_(t−1) ÷ P_t − 1 (P_0 = 100)",
+                        "Same from the spots: (1 + r_t)^t ÷ (1 + r_(t−1))^(t−1) − 1", "Match?"])
+        for i, p in enumerate((96.5, 92.8, 89.0, 85.1)):
+            r = 30 + i
+            ws.cell(row=r, column=1, value=i + 1).alignment = Alignment(horizontal="center")
+            _om_A_in(ws.cell(row=r, column=2), p, "0.000")
+            fs = [(f"=(100/B{r})^(1/A{r})-1", "0.000%"),
+                  (f"=100/B{r}-1" if i == 0 else f"=B{r - 1}/B{r}-1", "0.000%"),
+                  (f"=(1+C{r})^A{r}-1" if i == 0 else f"=(1+C{r})^A{r}/(1+C{r - 1})^A{r - 1}-1", "0.000%"),
+                  (f'=IF(ROUND(D{r}-E{r},9)=0,"Yes","No")', None)]
+            for col, (f, fmt) in enumerate(fs, start=3):
+                _d_fill(ws.cell(row=r, column=col), tab, f, fmt=fmt)
+        _bfx3355_A_title(ws, "A35", "Annual compounding: spot rates → forward rates")
+        header(ws, 36, ["Years t", "Annual spot rate r_t (my own)",
+                        "Forward f(t−1, t) = (1 + r_t)^t ÷ (1 + r_(t−1))^(t−1) − 1",
+                        "Zero price per 100 face = 100 ÷ (1 + r_t)^t", "Continuous equivalent LN(1 + r_t)",
+                        "Forward from year 1 to year t, a year: ((1 + r_t)^t ÷ (1 + r_1))^(1/(t − 1)) − 1"])
+        for i, s in enumerate((0.034, 0.0375, 0.0405, 0.043)):
+            r = 37 + i
+            ws.cell(row=r, column=1, value=i + 1).alignment = Alignment(horizontal="center")
+            _om_A_in(ws.cell(row=r, column=2), s, "0.00%")
+            fs = [(f"=(1+B{r})^A{r}-1" if i == 0 else f"=(1+B{r})^A{r}/(1+B{r - 1})^A{r - 1}-1", "0.000%"),
+                  (f"=100/(1+B{r})^A{r}", "0.000"), (f"=LN(1+B{r})", "0.000%")]
+            for col, (f, fmt) in enumerate(fs, start=3):
+                _d_fill(ws.cell(row=r, column=col), tab, f, fmt=fmt)
+            if i == 0:
+                _bfc2751_A_dash(ws, f"F{r}")
+            else:
+                _d_fill(ws.cell(row=r, column=6), tab, f"=((1+B{r})^A{r}/(1+$B$37))^(1/(A{r}-1))-1", fmt="0.000%")
+
+        _bfx3355_A_title(ws, "A42", "FRA: borrow for 3 months, starting in 6 months, at a locked-in rate")
+        _om_A_inputs(ws, [("N: notional (A$)", 10000000, "#,##0"), ("K: the FRA rate you lock in", 0.042, "0.00%"),
+                          ("d: days in the borrowing period (actual/365)", 91)], start=43)
+        header(ws, 47, ["L: BBSW on the fixing date", "L − K", "End-of-period amount N·(L − K)·d/365",
+                        "Settled at the start (Australian FRAs): ÷ (1 + L·d/365)", "Interest on the loan at BBSW: N·L·d/365",
+                        "Net interest = interest − end-of-period amount", "Effective rate = net ÷ (N·d/365)"])
+        for i, L in enumerate((0.035, 0.042, 0.05)):
+            r = 48 + i
+            _om_A_in(ws.cell(row=r, column=1), L, "0.00%")
+            fs = [(f"=A{r}-$B$44", "0.00%"), (f"=$B$43*B{r}*$B$45/365", "#,##0.00"),
+                  (f"=C{r}/(1+A{r}*$B$45/365)", "#,##0.00"), (f"=$B$43*A{r}*$B$45/365", "#,##0.00"),
+                  (f"=E{r}-C{r}", "#,##0.00"), (f"=F{r}/($B$43*$B$45/365)", "0.000%")]
+            for col, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=col), tab, f, bold=col == 4, fmt=fmt)
+        _om_A_rows(ws, tab, [("Effective rate = K in every scenario?",
+                              '=IF(AND(ROUND(G48-B44,9)=0,ROUND(G49-B44,9)=0,ROUND(G50-B44,9)=0),"Yes","No")', None)], 52)
+        for r in (9, 29, 36, 47):
+            ws.row_dimensions[r].height = 92 if r == 36 else 62
+        _om_A_widths(ws, [("A", 52), ("B", 13), ("C", 14), ("D", 15), ("E", 15), ("F", 13), ("G", 15), ("H", 16),
+                          ("I", 18), ("J", 14), ("K", 16), ("L", 11), ("M", 11), ("N", 11), ("O", 3), ("P", 8),
+                          ("Q", 12)])
+        if tab == "Build":
+            note = ("Fill the yellow cells. Top: F17's notes don't say how its yields are compounded, so test it: if "
+                    "e^(−y·t) is closer to F17's discount factors than (1 + y)^(−t), they're continuous. Convert each "
+                    "yield to annual and m-times-a-year rates. Then the 1-year forwards, f = t·y_t − (t − 1)·y_(t−1), "
+                    "against F17's forward-rate sheet: F17's forwards are rates at a point in time, so compare with the "
+                    "one at the middle of the year, or better their average over the year; the small gaps left are F17's "
+                    "rounding to 0.01%. Below: annual compounding from zero prices and from spot rates (where the "
+                    "Practice fits), and the FRA, which in Australia settles at the start of the period, discounted at "
+                    "BBSW. " + _bfc2751_A_TYPE + " To update F17, paste the latest row of its Yields, Discount factors "
+                    "and Forward rates sheets (Source: RBA, Statistical Table F17, CC BY 4.0).")
+        else:
+            note = ("Expected: all five factors are closer to e^(−y·t), so F17 is continuously compounded. Forwards 4.29%, "
+                    "4.32%, 4.52% and 4.66% against F17's mid-point forwards 4.27%, 4.31%, 4.51% and 4.70%: close, not "
+                    "equal (F17's are point forwards and its yields are rounded). Zero prices 96.5 to 85.1 give spot "
+                    "rates 3.63%, 3.81%, 3.96% and 4.12%. FRA on A$10m at 4.20% for 91 days: at BBSW 3.5% the borrower "
+                    "pays A$17,452.05 at the end, or A$17,301.09 settled at the start; at 4.2% nothing; at 5.0% it "
+                    "receives A$19,945.21 (A$19,699.63 at the start). Either way the net interest is A$104,712.33, an "
+                    "effective 4.20%. " + _bfc2751_A_TYPE + " F17 figures: RBA, Statistical Table F17, CC BY 4.0.")
+            ch = _om_A_scatter(ws, "F17 zero curve and forward rates (30 Nov 2026)", "years", "rate a year",
+                               [(10, 14, 1, 2, "Zero yields", "marker"), (11, 14, 14, 9, "My 1-year forwards", "marker"),
+                                (10, 26, 16, 17, "F17 forward rates", "dash")], "H16", xmin=1, xmax=5, h=9, w=17)
+            ch.y_axis.number_format = "0.00%"
+            ch.x_axis.tickLblPos = "low"
+            _bfc2751_A_tidy(ch)
+        _om_A_note(ws, "A3", note, "A3:Q6")
+        for r in (3, 4, 5, 6):
+            ws.row_dimensions[r].height = 24
+
+
+# --------------------------------------------------------------------------- Lesson 7
+
+def bfc2751_l7(wb: Workbook, task: list[str]) -> None:
+    """SPI 200 fair value: the third-Thursday expiry from the contract month, F = S·e^((r − q)T) (or annual), A$ per
+    contract, mispricing against a market price, a cash-and-carry table that nets to F_market − F_fair whatever the
+    index does, the value of an existing forward, known income, and the fair value closing in on S as expiry nears."""
+    from datetime import date
+    c0, c1 = 17, 26                     # convergence table: 90 .. 0 days left
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_A_top(ws, "BFC2751 Lesson 7: SPI 200 fair value and cash-and-carry", task,
+                       extra=("  (All numbers are my own, not the Practice's. B4 is an EXAMPLE rate, not F1's figure: "
+                              "paste the latest.)"), merge="A2:J2", height=48)
+        _om_A_inputs(ws, [
+            ("S: index level (points)", 8600, "#,##0"),                                                       # B3
+            ("r: interest rate a year (EXAMPLE: paste F1's 3-month bank bill rate)", 0.05, "0.00%"),           # B4
+            ("q: dividend yield a year", 0.04, "0.00%"),                                                     # B5
+            ("Today's date", date(2026, 12, 29), "d mmm yyyy"),                                              # B6
+            ("Contract month (any date in it)", date(2027, 3, 1), "mmm yyyy"),                               # B7
+            ("T in years, to override the dates (blank = use the dates)", None, "0.0000"),                    # B8
+            ("Compounding: 1 = continuous, 0 = annual", 1, "0"),                                             # B9
+            ("A$ per index point (SPI 200: A$25)", 25),                                                       # B10
+            ("Market futures price (points)", 8650, "#,##0.00"),                                             # B11
+            ("Index level at expiry (any value: it cancels out)", 8800, "#,##0.00"),                          # B12
+            ("K: the price in a long forward you already hold (points)", 8450, "#,##0.00"),                   # B13
+            ("I: present value of cash dividends (points, for the known-income line)", 60, "0.00"),           # B14
+        ])
+        header(ws, 16, ["Fair value", ""])
+        _om_A_rows(ws, tab, [
+            ("Expiry: the third Thursday of the contract month",
+             "=DATE(YEAR(B7),MONTH(B7),1)+MOD(5-WEEKDAY(DATE(YEAR(B7),MONTH(B7),1)),7)+14", "ddd d mmm yyyy"),
+            ("Days to expiry", "=B17-B6", "0"),
+            ("T in years = days ÷ 365 (or the override)", '=IF(B8="",B18/365,B8)', "0.0000"),
+            ("What $1 borrowed grows to: e^(rT), or (1 + r)^T", "=IF(B9=1,EXP(B4*B19),(1+B4)^B19)", "0.000000"),
+            ("Index to buy now so reinvested dividends make 1 unit at T: e^(−qT), or (1 + q)^(−T)",
+             "=IF(B9=1,EXP(-B5*B19),(1+B5)^(-B19))", "0.000000"),
+            ("Fair futures price F = S·e^((r − q)T) = S × B21 × B20", "=B3*B21*B20", "#,##0.00"),
+            ("A$ value per contract = F × A$ per point", "=B22*B10", "#,##0.00"),
+            ("Basis S − F (points)", "=B3-B22", "#,##0.00"),
+            ("Market − fair (points)", "=B11-B22", "#,##0.00"),
+            ("… in A$ per contract", "=B25*B10", "#,##0.00"),
+            ("What to do", '=IF(B25>0,"Rich: cash-and-carry (sell futures, borrow, buy the index)",IF(B25<0,"Cheap: '
+                           'reverse cash-and-carry (buy futures, short the index, lend)","Fair: no arbitrage"))', None),
+            ("Value of the forward you hold: f = (F − K)·e^(−rT) (points)", "=(B22-B13)/B20", "#,##0.00"),
+            ("… in A$ per contract", "=B28*B10", "#,##0.00"),
+            ("Known income instead of a yield: F = (S − I)·e^(rT)", "=(B3-B14)*B20", "#,##0.00"),
+        ], 17)
+        header(ws, 32, ["Cash-and-carry, per index point", "At 0", "At T"])
+        rows = [
+            ("Buy B21 units of the index (dividends reinvested: 1 unit at T, sold at the expiry level)",
+             "=-B3*B21", "=B12"),
+            ("Borrow what it costs at r, and repay at T", "=B3*B21", "=-B3*B21*B20"),
+            ("Sell 1 futures at the market price (cash-settled at the expiry level)", "=0", "=B11-B12"),
+            ("Net", "=SUM(B33:B35)", "=SUM(C33:C35)"),
+        ]
+        for i, (label, f0, fT) in enumerate(rows):
+            r = 33 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=r, column=2), tab, f0, bold=r == 36, fmt="#,##0.00")
+            _d_fill(ws.cell(row=r, column=3), tab, fT, bold=r == 36, fmt="#,##0.00")
+        _om_A_rows(ws, tab, [
+            ("Net at T = market − fair?", '=IF(ROUND(C36-B25,6)=0,"Yes","No")', None),
+            ("Profit from the right trade, A$ per contract (if it's cheap, every sign flips)", "=ABS(C36)*B10",
+             "#,##0.00"),
+        ], 37)
+        _om_A_head(ws, c0 - 1, 4, ["Days left to expiry", "Fair futures price (S, r, q as set)", "Basis S − F"])
+        for k in range(c1 - c0 + 1):
+            r = c0 + k
+            ws.cell(row=r, column=4, value=90 - 10 * k).alignment = Alignment(horizontal="center")
+            _d_fill(ws.cell(row=r, column=5), tab,
+                    f"=$B$3*IF($B$9=1,EXP(($B$4-$B$5)*D{r}/365),((1+$B$4)/(1+$B$5))^(D{r}/365))", fmt="#,##0.00")
+            _d_fill(ws.cell(row=r, column=6), tab, f"=$B$3-E{r}", fmt="#,##0.00")
+        ws.row_dimensions[c0 - 1].height = 45
+        _om_A_widths(ws, [("A", 84), ("B", 16), ("C", 13), ("D", 11), ("E", 15), ("F", 11)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: the expiry (the third Thursday: DATE(year, month, 1) + MOD(5 − WEEKDAY(that "
+                    "date), 7) + 14), the days and T, then the fair value from its two parts (what $1 borrowed grows "
+                    "to, and how much index to buy now so that reinvested dividends make it one unit at T), the value "
+                    "of a contract and the mispricing. The cash-and-carry table must net to 0 now and to (market − fair) "
+                    "at T whatever the index does (try another B12). Then the forward you hold, the known-income line "
+                    "and the table on the right: the fair value closes in on the index as expiry nears. B4 is an EXAMPLE: "
+                    "paste the latest 3-month bank bill rate from RBA table F1 (EOD 3-month BABs/NCDs, series "
+                    "FIRMMBAB90D; those are ASX data, so they aren't copied here). " + _bfc2751_A_TYPE + " (15.401 uses "
+                    "annual compounding: B9 = 0, q = 0, T in B8, A$ per point 1.)")
+        else:
+            note = ("Expected with these inputs: expiry Thursday 18 March 2027, 79 days, T = 0.2164. F = 8,600 × "
+                    "e^((5% − 4%) × 0.2164) = 8,618.63 points, A$215,465.85 a contract, a basis of −18.63. The market's "
+                    "8,650 is 31.37 points rich (A$784.15 a contract): sell futures, borrow and buy the index; the table "
+                    "nets 0 today and +31.37 at expiry whatever the index does. A long forward at 8,450 is worth 166.82 "
+                    "points (A$4,170.47). With 60 points of dividends as cash instead of a yield, F = 8,632.92. (Annual "
+                    "compounding gives 8,617.83.) " + _bfc2751_A_TYPE)
+            ch = _om_A_scatter(ws, "Fair value closes in on the index as expiry nears", "days left to expiry",
+                               "futures price (points)", [(c0, c1, 4, 5, "Fair futures price", "marker")], "H16",
+                               xmin=0, xmax=90, legend=False, h=8, w=14)
+            ch.x_axis.scaling.orientation = "maxMin"
+            ch.y_axis.number_format = "#,##0"
+            _bfc2751_A_tidy(ch)
+        _om_A_note(ws, "D3", note, "D3:J14")
+
+
+# --------------------------------------------------------------------------- Lesson 8
+
+def bfc2751_l8(wb: Workbook, task: list[str]) -> None:
+    """AUD/USD covered interest parity: the 3-month forward S·e^((r_USD − r_AUD)T), premium or discount and why,
+    a round trip (borrow USD, convert, invest AUD, sell AUD forward) worth 0 at the CIP forward; and a consumption
+    good's carry bound with storage, the cash-and-carry profit and the implied convenience yield."""
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_A_top(ws, "BFC2751 Lesson 8: AUD/USD covered interest parity, and carry for commodities", task,
+                       extra=("  (B3 to B5 are EXAMPLE figures, not RBA data: paste the latest. The lower block's "
+                              "commodity numbers are my own, not the Practice's.)"), merge="A2:J2", height=48)
+        _om_A_inputs(ws, [
+            ("S: spot, US$ per A$1 (EXAMPLE: paste F11.1's A$1 = USD)", 0.65, "0.0000"),                  # B3
+            ("r_AUD: 3-month rate a year (EXAMPLE: paste F1's 3-month bank bill rate)", 0.05, "0.00%"),    # B4
+            ("r_USD: 3-month rate a year (EXAMPLE: look one up or assume)", 0.043, "0.00%"),               # B5
+            ("T in years (3 months)", 0.25, "0.00"),                                                       # B6
+            ("US$ borrowed for the round trip", 1000000, "#,##0"),                                        # B7
+            ("A market forward to test (US$ per A$1)", 0.648, "0.0000"),                                   # B8
+        ])
+        header(ws, 10, ["Covered interest parity", ""])
+        _om_A_rows(ws, tab, [
+            ("CIP forward F = S·e^((r_USD − r_AUD)·T)", "=B3*EXP((B5-B4)*B6)", "0.000000"),
+            ("Forward points = (F − S) × 10,000", "=(B11-B3)*10000", "0.00"),
+            ("The AUD trades at a forward …", '=IF(B11<B3,"Discount",IF(B11>B3,"Premium","Neither"))', None),
+            ("Why (the higher-rate currency is worth less forward)",
+             '=IF(B4>B5,"AUD rate higher: worth less forward",IF(B4<B5,"AUD rate lower: worth more forward",'
+             '"Same rates: forward = spot"))', None),
+            ("Annualised forward premium LN(F ÷ S) ÷ T", "=LN(B11/B3)/B6", "0.000%"),
+            ("Same as r_USD − r_AUD?", '=IF(ROUND(B15-(B5-B4),9)=0,"Yes","No")', None),
+        ], 11)
+        header(ws, 18, ["Round trip: borrow US$, convert, invest A$, sell A$ forward", "At the CIP forward",
+                        "At the market forward (B8)"])
+        rows = [
+            ("1. Borrow US$ now", "=B7", "=B7"),
+            ("2. Convert to A$ at spot: US$ ÷ S", "=B19/$B$3", "=C19/$B$3"),
+            ("3. A$ at T after investing at r_AUD: × e^(r_AUD·T)", "=B20*EXP($B$4*$B$6)", "=C20*EXP($B$4*$B$6)"),
+            ("4. Sell those A$ forward: US$ received at T", "=B21*B11", "=C21*B8"),
+            ("5. Repay the US$ loan: −US$ × e^(r_USD·T)", "=-B19*EXP($B$5*$B$6)", "=-C19*EXP($B$5*$B$6)"),
+            ("Profit at T (US$) = 4 + 5", "=B22+B23", "=C22+C23"),
+        ]
+        for i, (label, fb, fc) in enumerate(rows):
+            r = 19 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=r, column=2), tab, fb, bold=r == 24, fmt="#,##0.00")
+            _d_fill(ws.cell(row=r, column=3), tab, fc, bold=r == 24, fmt="#,##0.00")
+        _om_A_rows(ws, tab, [
+            ("Zero at the CIP forward?", '=IF(ROUND(B24,4)=0,"Yes","No")', None),
+            ("Market forward − CIP forward (US$ per A$1)", "=B8-B11", "0.000000"),
+        ], 25)
+
+        _bfx3355_A_title(ws, "A28", "Consumption goods: storage, the carry bound and convenience yield")
+        _om_A_inputs(ws, [
+            ("S: spot price (per unit)", 520, "#,##0.00"),                                                  # B29
+            ("F: forward or futures price quoted", 548, "#,##0.00"),                                        # B30
+            ("r: interest rate a year", 0.045, "0.00%"),                                                   # B31
+            ("T in years", 0.75, "0.00"),                                                                  # B32
+            ("Storage cost per unit for the whole period", 12, "#,##0.00"),                                # B33
+            ("Storage paid: 0 = at the start (so it's financed too), 1 = at the end", 1, "0"),               # B34
+            ("Interest: 1 = continuous, 0 = simple (1 + r·T)", 1, "0"),                                    # B35
+            ("Units (quantity)", 1000, "#,##0"),                                                           # B36
+        ], start=29)
+        header(ws, 38, ["Carry bound", ""])
+        _om_A_rows(ws, tab, [
+            ("What $1 borrowed grows to: e^(rT), or 1 + r·T", "=IF(B35=1,EXP(B31*B32),1+B31*B32)", "0.000000"),
+            ("Carry bound: S × B39 + storage (× B39 too if paid at the start)", "=B29*B39+B33*IF(B34=0,B39,1)",
+             "#,##0.0000"),
+            ("Cash-and-carry profit per unit at T = F − bound", "=B30-B40", "#,##0.0000"),
+            ("… for the quantity", "=B41*B36", "#,##0.00"),
+            ("Verdict", '=IF(B41>0,"Arbitrage: borrow, buy, store, sell forward",IF(B41<0,"No cash-and-carry '
+                        'arbitrage. The reverse needs someone to lend you the good, so the gap can stay: that is the '
+                        'convenience yield","Exactly at the bound"))', None),
+            ("Market shape", '=IF(B30>B29,"Contango: F above S",IF(B30<B29,"Backwardation: F below S","Flat"))', None),
+            ("Implied convenience yield (continuous) = LN(bound ÷ F) ÷ T", "=LN(B40/B30)/B32", "0.000%"),
+            ("Carry implied by the quote, annual: (F ÷ S)^(1/T) − 1", "=(B30/B29)^(1/B32)-1", "0.000%"),
+            ("… continuous: LN(F ÷ S) ÷ T", "=LN(B30/B29)/B32", "0.000%"),
+            ("Implied income (dividend or convenience) yield, annual: r − the annual carry", "=B31-B46", "0.000%"),
+        ], 39)
+        _om_A_widths(ws, [("A", 78), ("B", 18), ("C", 18)])
+        if tab == "Build":
+            note = ("Fill the yellow cells. Top: the CIP forward F = S·e^((r_USD − r_AUD)·T), with S in US$ per A$1 (so the "
+                    "US$ rate is the home rate), the forward points, and whether the AUD is at a forward premium or "
+                    "discount. Then the round trip: borrow US$, convert at spot, invest in A$, sell the A$ forward, "
+                    "repay: at the CIP forward it makes exactly 0, at another forward it doesn't. Below: a consumption "
+                    "good's carry bound F ≤ (S + storage)·e^(rT). Above it, cash-and-carry is an arbitrage; below it, "
+                    "it isn't, because the reverse needs someone to lend you the good, and the gap is the convenience "
+                    "yield. B3 to B5 are EXAMPLES: paste the latest A$1 = USD rate from RBA table F11.1 (series FXRUSD) "
+                    "and the 3-month bank bill rate from table F1 (EOD 3-month BABs/NCDs, FIRMMBAB90D). Both are "
+                    "third-party data (WM/Reuters and ASX), so they aren't copied here. For r_USD, look up a 3-month "
+                    "US rate (the 3-month Treasury bill, say) or assume one. " + _bfc2751_A_TYPE + " (The orange-juice "
+                    "problems fit the lower block: simple interest in B35, storage at the start or the end in B34.)")
+        else:
+            note = ("Expected with these inputs: F = 0.6500 × e^((4.3% − 5.0%) × 0.25) = 0.648863, 11.37 points below "
+                    "spot: the AUD is at a forward discount because it earns more interest. The round trip makes 0 at "
+                    "that forward; at the market's 0.6480 it loses US$1,345.16, so the reverse (borrow A$, invest US$, "
+                    "buy A$ forward) would make money. Lower block: the bound is 520 × e^(4.5% × 0.75) + 12 = 549.85, "
+                    "above the quoted 548, so there's no cash-and-carry arbitrage (−1.85 a unit, −1,849.52 on 1,000 "
+                    "units) and the implied convenience yield is 0.45% a year; the quote is in contango. "
+                    + _bfc2751_A_TYPE)
+        _om_A_note(ws, "D3", note, "D3:J16")
+
+
+# ----- BFC2751 part_B
+# ----- BFC2751 part_B
+# --------------------------------------------------------------------------- BFC2751 (27 Dec 2026), Lessons 9-16
+# Derivatives. Same two-tab layout as BFX3355, with light-blue input cells: type a Practice problem's data there and
+# the Check tab gives the answer to compare with. The default numbers are my own, never the Practice's or the ASX
+# guide's worked examples. ASX contract specs (face values, multipliers, the bond futures formula) are facts. Market
+# data comes only from RBA tables whose source is the RBA itself (F2, F17: CC BY 4.0, credited on the sheet); index
+# levels and option premiums are my own examples, not quotes.
+
+_bfc2751_B_BLUE = PatternFill("solid", fgColor="D0EBFF")
+_bfc2751_B_TYPE = "Type the Practice data into the blue cells to check your answers."
+_bfc2751_B_COLOURS = ("3B5BDB", "E8590C", "2F9E44", "AE3EC9", "868E96")
+# RBA F17 zero-coupon yields (% a year, continuously compounded) at 0.25, 0.5, ..., 3 years, 30 Nov 2026
+_bfc2751_B_F17 = (4.84, 4.82, 4.77, 4.71, 4.65, 4.59, 4.54, 4.50, 4.48, 4.46, 4.45, 4.44)
+# RBA F2 3- and 10-year government bond yields (% a year), 16 Dec 2026 (published 18 Dec 2026)
+_bfc2751_B_F2 = (4.326, 4.668)
+
+
+def _bfc2751_B_top(ws, title: str, task: list[str], extra: str = "", merge: str = "A2:H2", height: int = 48) -> None:
+    """_d_top without its "*" strip, so the plan's N* keeps its asterisk."""
+    ws["A1"] = title
+    ws["A1"].font = TITLE
+    ws["A2"] = "Task (from the plan): " + "  ·  ".join(task) + extra
+    ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(merge)
+    ws.row_dimensions[2].height = height
+
+
+def _bfc2751_B_blue(cell, value, fmt: str | None = None) -> None:
+    """A blue input cell: a number (or a label) to overwrite with your own data."""
+    cell.value = value
+    cell.font = Font(bold=True)
+    cell.fill = _bfc2751_B_BLUE
+    if fmt:
+        cell.number_format = fmt
+
+
+def _bfc2751_B_inputs(ws, rows, start: int = 3, col: int = 1) -> None:
+    """(label, value[, number format]) rows: label right-aligned, value bold on blue."""
+    for i, row in enumerate(rows):
+        ws.cell(row=start + i, column=col, value=row[0]).alignment = Alignment(horizontal="right", wrap_text=True)
+        _bfc2751_B_blue(ws.cell(row=start + i, column=col + 1), row[1], row[2] if len(row) > 2 else None)
+
+
+def _bfc2751_B_rows(ws, tab: str, rows, start: int, col: int = 1) -> None:
+    """(label, formula, number format) rows: the label in col, the yellow/formula cell in col + 1."""
+    for i, (label, f, fmt) in enumerate(rows):
+        ws.cell(row=start + i, column=col, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+        _d_fill(ws.cell(row=start + i, column=col + 1), tab, f, bold=True, fmt=fmt)
+
+
+def _bfc2751_B_head(ws, row: int, col: int, names) -> None:
+    """Header cells (white on blue) from a given column."""
+    for k, name in enumerate(names):
+        cell = ws.cell(row=row, column=col + k, value=name)
+        cell.font, cell.fill = HEAD, HEAD_FILL
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+
+
+def _bfc2751_B_note(ws, ref: str, text: str, merge: str) -> None:
+    ws[ref] = text
+    ws[ref].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(merge)
+
+
+def _bfc2751_B_widths(ws, widths) -> None:
+    for col, width in widths:
+        ws.column_dimensions[col].width = width
+
+
+def _bfc2751_B_scatter(title: str, xt: str, yt: str, series, xfmt: str | None = None, yfmt: str | None = None,
+                       h: float = 9, w: float = 16, legend: bool = True):
+    """A line-style scatter chart. series: (x Reference, y Reference, name, kind), kind "line", "dash" or "marker"."""
+    ch = ScatterChart()
+    ch.title = title
+    ch.style = 13
+    ch.x_axis.title, ch.y_axis.title = xt, yt
+    ch.x_axis.delete = ch.y_axis.delete = False
+    for k, (xref, yref, name, kind) in enumerate(series):
+        s = Series(yref, xref, title=name)
+        colour = _bfc2751_B_COLOURS[k % len(_bfc2751_B_COLOURS)]
+        s.smooth = False
+        if kind == "marker":
+            s.marker.symbol = "circle"
+            s.marker.size = 6
+            s.marker.graphicalProperties.solidFill = colour
+            s.marker.graphicalProperties.line.solidFill = colour
+            s.graphicalProperties.line.solidFill = colour
+            s.graphicalProperties.line.width = 19050
+        else:
+            s.marker.symbol = "none"
+            s.graphicalProperties.line.solidFill = colour
+            s.graphicalProperties.line.width = 22225
+            if kind == "dash":
+                s.graphicalProperties.line.dashStyle = "dash"
+        ch.series.append(s)
+    if xfmt:
+        ch.x_axis.number_format = xfmt
+    if yfmt:
+        ch.y_axis.number_format = yfmt
+    ch.x_axis.tickLblPos = "low"                          # x labels at the bottom, even when y goes negative
+    if not legend:
+        ch.legend = None
+    ch.height, ch.width = h, w
+    return ch
+
+
+def _bfc2751_B_add(ws, ch, anchor: str) -> None:
+    """Add a chart with its title, legend and axis titles set not to overlay the plot."""
+    if ch.title is not None:
+        ch.title.overlay = False
+    if ch.legend is not None:
+        ch.legend.overlay = False
+    for ax in (ch.x_axis, ch.y_axis):
+        if ax.title is not None:
+            ax.title.overlay = False
+    ws.add_chart(ch, anchor)
+
+
+def _bfc2751_B_bill(price: str, face: str = "$B$4", days: str = "$B$5", year: str = "$B$6", plus: str = "") -> str:
+    """ASX 90 Day Bank Bill futures contract value at a price (an Excel expression), rounded to the cent like the
+    guide: face × 365 ÷ (365 + yield × days ÷ 100), yield = 100 − price (+ plus, e.g. "+0.01")."""
+    return f"ROUND({face}*{year}/({year}+(100-{price}{plus})*{days}/100),2)"
+
+
+def _bfc2751_B_bond(price: str, n: str, cpn: str = "$B$5", face: str = "$B$8") -> str:
+    """ASX Treasury Bond futures value J (not rounded) at a price, in the guide's steps: i = (100 − price) ÷ 200,
+    v = 1 ÷ (1 + i) and vⁿ and c(1 − vⁿ) ÷ i each rounded to 8 decimals, J = (G + 100vⁿ) × face ÷ 100 (i ≠ 0)."""
+    i = f"((100-{price})/200)"
+    vn = f"ROUND(ROUND(1/(1+{i}),8)^{n},8)"
+    return f"(ROUND({cpn}/2*(1-{vn})/{i},8)+100*{vn})*{face}/100"
+
+
+# --------------------------------------------------------------------------- Lesson 9
+
+def bfc2751_l9(wb: Workbook, task: list[str]) -> None:
+    """ASX 90 Day Bank Bill futures: contract value and tick value (the guide's value(price) − value(price − 0.01)),
+    a day's variation margin, a short hedge of a future A$20m bill issue with the effective borrowing rate at
+    BBSW 3%, 4% and 5%, and a table showing the tick value changing with the yield."""
+    s0, s1 = 32, 34                                        # BBSW scenarios
+    t0, t1 = 39, 49                                        # tick table
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_B_top(ws, "BFC2751 Lesson 9: ASX 90 Day Bank Bill futures: value, tick, margin and a borrowing hedge",
+                       task, extra=("  (The futures prices are my own, not the ASX guide's examples. Contract terms "
+                                    "are from the ASX 24 contract specifications.)"), merge="A2:G2", height=48)
+        # B3 price, B4 face, B5 days, B6 days in a year
+        _bfc2751_B_inputs(ws, [("Futures price (= 100 − yield)", 96.20, "0.000"),
+                               ("Face value of one contract ($, ASX spec)", 1000000, "#,##0"),
+                               ("Days in the bill", 90), ("Days in a year (Australian convention)", 365)])
+        header(ws, 8, ["Contract value and tick value", ""])
+        _bfc2751_B_rows(ws, tab, [
+            ("Yield (% a year) = 100 − price", "=100-B3", "0.000"),
+            ("Contract value = face × 365 ÷ (365 + yield × days ÷ 100), to the cent", "=" + _bfc2751_B_bill("B3"),
+             "#,##0.00"),
+            ("Contract value at price − 0.01 (yield + 0.01%)", "=" + _bfc2751_B_bill("B3", plus="+0.01"), "#,##0.00"),
+            ("Tick value = value(price) − value(price − 0.01), as in the ASX guide", "=B10-B11", "#,##0.00"),
+        ], start=9)
+
+        header(ws, 14, ["Variation margin on a day's move", ""])
+        # B15 contracts, B16 side, B17 trade price, B18 settlement price
+        _bfc2751_B_inputs(ws, [("Contracts", 15), ("Side: +1 bought, −1 sold", -1),
+                               ("Trade price (or yesterday's settlement price)", 96.355, "0.000"),
+                               ("Today's settlement price", 96.290, "0.000")], start=15)
+        _bfc2751_B_rows(ws, tab, [
+            ("Contract value at the trade price", "=" + _bfc2751_B_bill("B17"), "#,##0.00"),
+            ("Contract value at the settlement price", "=" + _bfc2751_B_bill("B18"), "#,##0.00"),
+            ("Variation margin = side × contracts × (settlement value − trade value): + received, − paid",
+             "=B16*B15*(B20-B19)", "#,##0.00"),
+        ], start=19)
+
+        header(ws, 23, ["Hedging a bill issue in 3 months: sell bill futures now", ""])
+        # B24 face to issue, B25 price sold, B26 margin over BBSW
+        _bfc2751_B_inputs(ws, [("Face value of the bills the company will issue ($)", 20000000, "#,##0"),
+                               ("Futures price when the hedge is sold", 96.20, "0.000"),
+                               ("Company's margin over BBSW (% a year; 0 = it borrows at BBSW)", 0, "0.00")], start=24)
+        _bfc2751_B_rows(ws, tab, [
+            ("Contracts to sell = face ÷ contract face", "=ROUND(B24/B4,0)", "0"),
+            ("Contract value at the price sold", "=" + _bfc2751_B_bill("B25"), "#,##0.00"),
+            ("Futures yield locked in + margin (% a year) = 100 − price sold + margin", "=100-B25+B26", "0.0000"),
+        ], start=27)
+        _bfc2751_B_head(ws, s0 - 1, 1, [
+            "BBSW at expiry (% a year)", "Futures settlement price = 100 − BBSW",
+            "Futures gain (+) or loss (−) on the short = contracts × (value sold − value at settlement)",
+            "Company's yield = BBSW + margin",
+            "Cash raised from the bills = face × 365 ÷ (365 + yield × days ÷ 100)", "Cash raised + futures gain",
+            "Effective borrowing rate (% a year) = (face ÷ (cash + gain) − 1) × 365 ÷ days × 100"])
+        for k, bbsw in enumerate((3.0, 4.0, 5.0)):
+            r = s0 + k
+            _bfc2751_B_blue(ws.cell(row=r, column=1), bbsw, "0.00")
+            fs = [(f"=100-A{r}", "0.000"),
+                  (f"=$B$27*($B$28-{_bfc2751_B_bill(f'B{r}')})", "#,##0.00"),
+                  (f"=A{r}+$B$26", "0.00"),
+                  (f"=$B$24*$B$6/($B$6+D{r}*$B$5/100)", "#,##0.00"),
+                  (f"=E{r}+C{r}", "#,##0.00"),
+                  (f"=($B$24/F{r}-1)*$B$6/$B$5*100", "0.0000")]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c in (3, 7), fmt=fmt)
+        _bfc2751_B_rows(ws, tab, [
+            ("Effective rate the same in all three, equal to the futures yield + margin (within 0.01; with a margin "
+             "over BBSW the lock is close, not exact)?",
+             f'=IF(AND(ABS(G{s0}-$B$29)<0.01,ABS(G{s0 + 1}-$B$29)<0.01,ABS(G{s1}-$B$29)<0.01),"Yes","No")', None),
+        ], start=36)
+
+        _bfc2751_B_head(ws, t0 - 1, 1, ["Yield (% a year)", "Futures price = 100 − yield", "Contract value",
+                                        "Tick value = value(price) − value(price − 0.01)"])
+        for k in range(t1 - t0 + 1):
+            r = t0 + k
+            ws.cell(row=r, column=1, value=round(1.8 + 0.5 * k, 1)).number_format = "0.0"
+            fs = [(f"=100-A{r}", "0.00"), ("=" + _bfc2751_B_bill(f"B{r}"), "#,##0.00"),
+                  (f"=C{r}-{_bfc2751_B_bill(f'B{r}', plus='+0.01')}", "0.00")]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        ws.row_dimensions[s0 - 1].height = 75
+        ws.row_dimensions[t0 - 1].height = 30
+        _bfc2751_B_widths(ws, [("A", 64), ("B", 16), ("C", 24), ("D", 14), ("E", 22), ("F", 17), ("G", 22)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: the yield and the contract value (rounded to the cent, as ASX does), the "
+                    "tick value, the day's variation margin, then the hedge: the contracts, the value at the price "
+                    "sold, and each BBSW scenario's futures gain and effective borrowing rate. Last, the tick table. "
+                    "The tick value follows the ASX guide (p 6): value(price) − value(price − 0.01), the value of a "
+                    "one-tick move, a positive number. The plan's bullet writes value(price) − value(price + 0.01), "
+                    "which is the same size with a minus sign. " + _bfc2751_B_TYPE)
+        else:
+            note = ("Expected with these inputs: at 96.20 (3.80%) a contract is worth $990,717.12 and a tick $24.20. "
+                    "Fifteen contracts sold at 96.355 and settled at 96.290 receive $2,361.15. The hedge: the futures "
+                    "lose $38,798.80 if BBSW is 3.0% and gain $9,676.00 at 4.0% and $57,914.80 at 5.0%; the bills plus "
+                    "the futures raise about $19,814,342 each time, an effective rate of 3.8000%: the 3.80% the "
+                    "futures locked in. With a margin over BBSW the rate is close to the futures yield + margin, not "
+                    "exact (0.50 gives 4.30% ± 0.003). The tick value falls as yields rise ($24.44 at 1.8%, $23.85 "
+                    "at 6.8%). Margins are really paid daily; this ignores the interest on them. " + _bfc2751_B_TYPE)
+            bc = BarChart()
+            bc.type = "col"
+            bc.title = "Futures gain or loss on the short hedge"
+            bc.style = 10
+            bc.x_axis.title, bc.y_axis.title = "BBSW at expiry (% a year)", "$"
+            bc.x_axis.delete = bc.y_axis.delete = False
+            bc.y_axis.number_format = "#,##0"
+            bc.add_data(Reference(ws, min_col=3, min_row=s0, max_row=s1), titles_from_data=False)
+            bc.set_categories(Reference(ws, min_col=1, min_row=s0, max_row=s1))
+            bc.varyColors = False
+            bc.series[0].invertIfNegative = False         # a loss bar stays coloured, not white
+            bc.series[0].graphicalProperties.solidFill = _bfc2751_B_COLOURS[0]
+            bc.x_axis.tickLblPos = "low"
+            bc.legend = None
+            bc.height, bc.width = 8, 14
+            _bfc2751_B_add(ws, bc, "I3")
+            ch = _bfc2751_B_scatter("The tick value changes with the yield", "yield (% a year)", "tick value ($)",
+                                    [(Reference(ws, min_col=1, min_row=t0, max_row=t1),
+                                      Reference(ws, min_col=4, min_row=t0, max_row=t1), "Tick value", "marker")],
+                                    xfmt="0.0", yfmt="0.00", h=8, w=14, legend=False)
+            _bfc2751_B_add(ws, ch, "I21")
+        _bfc2751_B_note(ws, "D3", note, "D3:G13")
+
+
+# --------------------------------------------------------------------------- Lesson 10
+
+def bfc2751_l10(wb: Workbook, task: list[str]) -> None:
+    """ASX 3 and 10 Year Treasury Bond futures by the guide's steps A–K (C, D, G rounded to 8 decimals, K to the
+    cent), DV01 by repricing at price − 0.01, the 10 Year contract's modified duration from its 20 cash flows, the
+    duration and DV01 hedge ratios for a A$5m portfolio, the contracts priced at RBA F2 yields, and a margin call."""
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_B_top(ws, "BFC2751 Lesson 10: ASX bond futures, DV01 and a duration hedge", task,
+                       extra=("  (The futures prices are my own, not the guide's 95.505 or 94.490: type those in to "
+                              "check the guide. Contract terms are from the ASX 24 contract specifications.)"),
+                       merge="A2:L2", height=48)
+        # B3 3Y price, B4 10Y price, B5 coupon, B6 n 3Y, B7 n 10Y, B8 face
+        _bfc2751_B_inputs(ws, [("3 Year futures price (= 100 − yield)", 96.255, "0.000"),
+                               ("10 Year futures price", 95.320, "0.000"),
+                               ("Coupon of the notional bond (% a year, ASX spec)", 6, "0.00"),
+                               ("Coupons left, 3 Year contract: n = 2 × 3", 6),
+                               ("Coupons left, 10 Year contract: n = 2 × 10", 20),
+                               ("Face value ($, ASX spec)", 100000, "#,##0")])
+        _bfc2751_B_head(ws, 10, 1, ["The guide's steps (C, D and G rounded to 8 decimals, K to the cent)", "3 Year",
+                                    "10 Year"])
+        steps = [  # (label, 3 Year formula, 10 Year formula, format)
+            ("A: yield = 100 − price", "=100-$B$3", "=100-$B$4", "0.000"),
+            ("B: i = A ÷ 200", "=B11/200", "=C11/200", "0.000000"),
+            ("C: v = 1 ÷ (1 + i), rounded to 8 decimals", "=ROUND(1/(1+B12),8)", "=ROUND(1/(1+C12),8)", "0.00000000"),
+            ("D: vⁿ, rounded to 8 decimals", "=ROUND(B13^$B$6,8)", "=ROUND(C13^$B$7,8)", "0.00000000"),
+            ("E: 1 − vⁿ", "=1-B14", "=1-C14", "0.00000000"),
+            ("F: c × E, with c = coupon ÷ 2", "=$B$5/2*B15", "=$B$5/2*C15", "0.00000000"),
+            ("G: F ÷ i, rounded to 8 decimals (if i = 0: c × n)", "=IF(B12=0,$B$5/2*$B$6,ROUND(B16/B12,8))",
+             "=IF(C12=0,$B$5/2*$B$7,ROUND(C16/C12,8))", "0.00000000"),
+            ("H: 100 × D", "=100*B14", "=100*C14", "0.000000"),
+            ("I: G + H", "=B17+B18", "=C17+C18", "0.00000000"),
+            ("J: I × face ÷ 100 (= I × 1,000)", "=B19*$B$8/100", "=C19*$B$8/100", "#,##0.00000"),
+            ("K: contract value = J rounded to the cent", "=ROUND(B20,2)", "=ROUND(C20,2)", "#,##0.00"),
+        ]
+        for k, (label, f3, f10, fmt) in enumerate(steps):
+            r = 11 + k
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=r, column=2), tab, f3, bold=r == 21, fmt=fmt)
+            _d_fill(ws.cell(row=r, column=3), tab, f10, bold=r == 21, fmt=fmt)
+
+        _bfc2751_B_head(ws, 23, 1, ["DV01: the value of a 0.01 move in price (one basis point of yield)", "3 Year",
+                                    "10 Year"])
+        for k, (label, f3, f10, fmt) in enumerate([
+                ("Price − 0.01", "=$B$3-0.01", "=$B$4-0.01", "0.000"),
+                ("J at price − 0.01 (not rounded: the guide's tick method)", "=" + _bfc2751_B_bond("B24", "$B$6"),
+                 "=" + _bfc2751_B_bond("C24", "$B$7"), "#,##0.00000"),
+                ("DV01 = J(price) − J(price − 0.01), rounded to the cent", "=ROUND(B20-B25,2)", "=ROUND(C20-C25,2)",
+                 "#,##0.00")]):
+            r = 24 + k
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=r, column=2), tab, f3, bold=r == 26, fmt=fmt)
+            _d_fill(ws.cell(row=r, column=3), tab, f10, bold=r == 26, fmt=fmt)
+
+        # The 10 Year contract's cash flows (per $100 face) for its duration: E..I, rows 11-30, summary 32-35
+        _bfc2751_B_head(ws, 10, 5, ["Coupon k", "Time (years) = k ÷ 2", "Cash flow per $100 face (n from B7)",
+                                    "PV = cash flow ÷ (1 + i)^k (i from C12)", "Time × PV"])
+        for k in range(1, 21):
+            r = 10 + k
+            ws.cell(row=r, column=5, value=k)
+            fs = [(f"=E{r}/2", "0.0"), (f"=IF(E{r}<=$B$7,$B$5/2+IF(E{r}=$B$7,100,0),0)", "0.00"),
+                  (f"=G{r}/(1+$C$12)^E{r}", "0.000000"), (f"=F{r}*H{r}", "0.000000")]
+            for c, (f, fmt) in enumerate(fs, start=6):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        for k, (label, f, fmt) in enumerate([
+                ("Price per $100 face = Σ PV", "=SUM(H11:H30)", "0.000000"),
+                ("× face ÷ 100 (close to J: J rounds v, vⁿ and G)", "=I32*$B$8/100", "#,##0.00"),
+                ("Macaulay duration (years) = Σ time × PV ÷ Σ PV", "=SUM(I11:I30)/I32", "0.0000"),
+                ("Modified duration = Macaulay ÷ (1 + i)", "=I34/(1+C12)", "0.0000")]):
+            r = 32 + k
+            ws.cell(row=r, column=5, value=label).alignment = Alignment(horizontal="right")
+            ws.merge_cells(f"E{r}:H{r}")
+            _d_fill(ws.cell(row=r, column=9), tab, f, bold=True, fmt=fmt)
+
+        header(ws, 28, ["Duration hedge with 10 Year futures", ""])
+        # B29 portfolio, B30 its modified duration, B31 futures duration override, B32 futures value override
+        _bfc2751_B_inputs(ws, [("Portfolio value ($)", 5000000, "#,##0"),
+                               ("Portfolio modified duration (years)", 6.5, "0.00"),
+                               ("Futures modified duration (blank = from the cash flows, I35)", None, "0.0000"),
+                               ("Futures contract value (blank = the 10 Year value, C21)", None, "#,##0.00")], start=29)
+        _bfc2751_B_rows(ws, tab, [
+            ("Futures modified duration used", '=IF(B31="",I35,B31)', "0.0000"),
+            ("Futures contract value used", '=IF(B32="",C21,B32)', "#,##0.00"),
+            ("Futures DV01 used: the 10 Year DV01 (C26), or value × duration × 0.0001 if you override",
+             '=IF(AND(B31="",B32=""),C26,B34*B33*0.0001)', "#,##0.00"),
+            ("Portfolio DV01 = value × modified duration × 0.0001", "=B29*B30*0.0001", "#,##0.00"),
+            ("N* by duration = P × D_P ÷ (V_F × D_F)", "=B29*B30/(B34*B33)", "0.000"),
+            ("N* by DV01 = portfolio DV01 ÷ futures DV01", "=B36/B35", "0.000"),
+            ("Gap between the two", "=B38-B37", "0.000"),
+            ("Contracts to sell (rounded)", "=ROUND(B37,0)", "0"),
+        ], start=33)
+
+        header(ws, 42, ["Price the contracts at RBA F2 yields", ""])
+        _bfc2751_B_inputs(ws, [("RBA F2 3 year bond yield (% a year, 16 Dec 2026)", _bfc2751_B_F2[0], "0.000"),
+                               ("RBA F2 10 year bond yield (% a year, 16 Dec 2026)", _bfc2751_B_F2[1], "0.000")],
+                          start=43)
+        _bfc2751_B_rows(ws, tab, [
+            ("3 Year futures price at that yield = 100 − yield", "=100-B43", "0.000"),
+            ("3 Year contract value (K)", f"=ROUND({_bfc2751_B_bond('B45', '$B$6')},2)", "#,##0.00"),
+            ("10 Year futures price at that yield", "=100-B44", "0.000"),
+            ("10 Year contract value (K)", f"=ROUND({_bfc2751_B_bond('B47', '$B$7')},2)", "#,##0.00"),
+        ], start=45)
+        ws.cell(row=49, column=1, value=(
+            "Source: RBA 2026, table F2 (Capital market yields – government bonds), series FCMYGBAG3D and "
+            "FCMYGBAG10D, 16 Dec 2026 (published 18 Dec 2026), CC BY 4.0. Paste the latest from F2.")).font = Font(
+            italic=True)
+
+        header(ws, 51, ["Variation margin on bond futures", ""])
+        # B52 contracts, B53 side, B54 n, B55 trade price, B56 settlement price
+        _bfc2751_B_inputs(ws, [("Contracts", 8), ("Side: +1 bought, −1 sold", 1),
+                               ("Coupons left n (6 = 3 Year, 20 = 10 Year)", 6),
+                               ("Trade price (or yesterday's settlement price)", 96.410, "0.000"),
+                               ("Today's settlement price", 96.335, "0.000")], start=52)
+        _bfc2751_B_rows(ws, tab, [
+            ("Contract value at the trade price (K)", f"=ROUND({_bfc2751_B_bond('B55', 'B54')},2)", "#,##0.00"),
+            ("Contract value at the settlement price (K)", f"=ROUND({_bfc2751_B_bond('B56', 'B54')},2)", "#,##0.00"),
+            ("Variation margin = side × contracts × (settlement value − trade value): + received, − paid",
+             "=B53*B52*(B58-B57)", "#,##0.00"),
+        ], start=57)
+        ws.row_dimensions[10].height = 45
+        ws.row_dimensions[23].height = 30
+        _bfc2751_B_widths(ws, [("A", 70), ("B", 16), ("C", 16), ("D", 3), ("E", 9), ("F", 12), ("G", 15),
+                               ("H", 16), ("I", 14)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: the guide's steps A to K for both contracts (ROUND(…, 8) at C, D and G, "
+                    "ROUND(…, 2) at K; pp 8–9 and 13–14), the DV01 by repricing at price − 0.01 (the guide's tick "
+                    "method, with J not rounded), the 10 Year contract's cash flows and duration, the two hedge "
+                    "ratios, the contracts at the F2 yields and the margin. The F2 yields are for government "
+                    "bonds; the futures yield trades close to them, not exactly at them. " + _bfc2751_B_TYPE +
+                    " (The guide's 95.505 gives $104,180.10. For 15.401 Problem 20, type the futures' modified "
+                    "duration and value into B31 and B32.)")
+        else:
+            note = ("Expected with these inputs: the 3 Year contract at 96.255 is worth $106,342.88 (DV01 $29.19) "
+                    "and the 10 Year at 95.320 $110,446.07 (DV01 $84.06). The 10 Year contract's modified duration "
+                    "is 7.6150 years, so hedging $5m at 6.5 takes N* = 38.642 contracts by duration and 38.663 by "
+                    "DV01: sell 39. At F2's yields for 16 Dec 2026 (4.326% and 4.668%) the contracts are worth "
+                    "$104,662.72 and $110,547.06. Eight 3 Year contracts bought at 96.410 and settled at 96.335 pay "
+                    "$1,758.96. " + _bfc2751_B_TYPE)
+        _bfc2751_B_note(ws, "E3", note, "E3:L8")
+
+
+# --------------------------------------------------------------------------- Lesson 11
+
+def bfc2751_l11(wb: Workbook, task: list[str]) -> None:
+    """A 3-year quarterly AUD swap on RBA F17's 30 Nov 2026 zero curve: discount factors, the par rate
+    (1 − P_n) ÷ Σ 0.25·P_i, then six months later (just after a payment and reset) with the curve shifted, the
+    value as B_fix − B_float and as a sum of FRAs, which agree to the cent."""
+    a0, a1 = 10, 21                                        # today's 12 quarterly dates
+    b0, b1 = 31, 40                                        # the 10 dates left six months later
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_B_top(ws, "BFC2751 Lesson 11: a 3-year quarterly AUD swap, its par rate and its value two ways", task,
+                       extra=("  (Fixed vs 3-month floating, quarterly, on RBA F17's zero curve; the shift and "
+                              "notional are my own.)"), merge="A2:H2", height=48)
+        # B3 notional, B4 side, B5 shift, B6 fixed rate override
+        _bfc2751_B_inputs(ws, [("Notional ($)", 10000000, "#,##0"), ("Side: +1 receive fixed, −1 pay fixed", 1),
+                               ("Shift in the curve six months later (percentage points)", 0.30, "0.00"),
+                               ("Fixed rate agreed at the start (blank = the par rate)", None, "0.00000%")])
+        _bfc2751_B_head(ws, a0 - 1, 1, ["Payment i", "Time t (years)",
+                                        "F17 zero yield, 30 Nov 2026 (% a year, continuous)",
+                                        "Discount factor P_i = EXP(−yield ÷ 100 × t)", "0.25 × P_i"])
+        for k in range(12):
+            r = a0 + k
+            ws.cell(row=r, column=1, value=k + 1)
+            ws.cell(row=r, column=2, value=0.25 * (k + 1)).number_format = "0.00"
+            _bfc2751_B_blue(ws.cell(row=r, column=3), _bfc2751_B_F17[k], "0.00")
+            _d_fill(ws.cell(row=r, column=4), tab, f"=EXP(-C{r}/100*B{r})", fmt="0.00000000")
+            _d_fill(ws.cell(row=r, column=5), tab, f"=0.25*D{r}", fmt="0.00000000")
+        header(ws, 23, ["Par swap rate today", ""])
+        _bfc2751_B_rows(ws, tab, [
+            ("Σ 0.25 × P_i (the annuity factor)", f"=SUM(E{a0}:E{a1})", "0.00000000"),
+            ("P_n: discount factor of the last payment", f"=D{a1}", "0.00000000"),
+            ("Par swap rate K = (1 − P_n) ÷ Σ 0.25 × P_i", "=(1-B25)/B24", "0.00000%"),
+            ("Fixed rate used (B6, or the par rate if B6 is blank)", '=IF(B6="",B26,B6)', "0.00000%"),
+            ("Value today = side × N × (K × Σ 0.25·P_i + P_n − 1): 0 at the par rate", "=B4*B3*(B27*B24+B25-1)",
+             "#,##0.00"),
+        ], start=24)
+
+        _bfc2751_B_head(ws, b0 - 1, 1, [
+            "Payments left i", "Time to go (years)", "Zero yield then = today's yield at that tenor + shift (%)",
+            "Discount factor then P_i", "Fixed leg cash flow = N × 0.25 × K (+ N at the end)",
+            "PV of the fixed cash flow", "Forward rate f_i = (P_(i−1) ÷ P_i − 1) ÷ 0.25 (P_0 = 1)",
+            "FRA value = N × 0.25 × (K − f_i) × P_i"])
+        for k in range(10):
+            r = b0 + k
+            ws.cell(row=r, column=1, value=k + 1)
+            ws.cell(row=r, column=2, value=0.25 * (k + 1)).number_format = "0.00"
+            prev = "1" if k == 0 else f"D{r - 1}"
+            fs = [(f"=C{a0 + k}+$B$5", "0.00"), (f"=EXP(-C{r}/100*B{r})", "0.00000000"),
+                  (f"=$B$3*0.25*$B$27+IF(A{r}={b1 - b0 + 1},$B$3,0)", "#,##0.00"), (f"=E{r}*D{r}", "#,##0.00"),
+                  (f"=({prev}/D{r}-1)/0.25", "0.00000%"), (f"=$B$3*0.25*($B$27-G{r})*D{r}", "#,##0.00")]
+            for c, (f, fmt) in enumerate(fs, start=3):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        header(ws, 42, ["Value six months later (just after a payment and its reset)", ""])
+        _bfc2751_B_rows(ws, tab, [
+            ("Fixed-rate bond B_fix = Σ PV of the fixed cash flows", f"=SUM(F{b0}:F{b1})", "#,##0.00"),
+            ("Floating-rate bond B_float = N (just after a reset it's worth par)", "=B3", "#,##0.00"),
+            ("(a) Value = side × (B_fix − B_float)", "=B4*(B43-B44)", "#,##0.00"),
+            ("(b) Value = side × Σ FRA values", f"=B4*SUM(H{b0}:H{b1})", "#,##0.00"),
+            ("Difference (a) − (b)", "=B45-B46", "#,##0.00"),
+            ("Agree to the cent?", '=IF(ROUND(B47,2)=0,"Yes","No")', None),
+        ], start=43)
+        ws.cell(row=50, column=1, value=(
+            "Source: RBA 2026, table F17 (Zero-coupon interest rates – analytical series), yields for 30 Nov 2026, "
+            "CC BY 4.0. Paste a newer day's row from F17's Yields sheet over column C.")).font = Font(italic=True)
+        ws.row_dimensions[a0 - 1].height = 45
+        ws.row_dimensions[b0 - 1].height = 60
+        _bfc2751_B_widths(ws, [("A", 64), ("B", 14), ("C", 20), ("D", 16), ("E", 20), ("F", 16), ("G", 20),
+                               ("H", 18)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: today's discount factors from the F17 yields (continuously compounded: "
+                    "F17's own Discount factors sheet matches them to 4 decimals), the par rate, then six months "
+                    "later, just after the second payment and the reset: the shifted yields, discount factors, the "
+                    "fixed leg and its PV, each quarter's forward rate and FRA value, and the two values. F17 is a "
+                    "government curve, standing in for the BBSW/OIS curves real swaps use. This lesson's Practice "
+                    "is short answer: for other swap problems, type their curve and rates into the blue cells.")
+        else:
+            note = ("Expected with these inputs: Σ 0.25·P_i = 2.78906904 and P₁₂ = 0.87529002, so the par rate is "
+                    "4.47138% and the swap is worth 0 today. Six months later, with the curve 0.30 points higher, "
+                    "receiving 4.47138% fixed on $10m is worth −$75,825.25 by both methods (difference $0.00): higher "
+                    "rates make the fixed leg worth less. They agree exactly because the forward rates telescope: "
+                    "Σ 0.25·f_i·P_i = 1 − P_n. Type other curves and rates into the blue cells to check other "
+                    "problems.")
+            ch = _bfc2751_B_scatter("Zero curve: today (F17) and six months later, shifted", "years to maturity",
+                                    "zero yield (% a year)",
+                                    [(Reference(ws, min_col=2, min_row=a0, max_row=a1),
+                                      Reference(ws, min_col=3, min_row=a0, max_row=a1), "Today", "marker"),
+                                     (Reference(ws, min_col=2, min_row=b0, max_row=b1),
+                                      Reference(ws, min_col=3, min_row=b0, max_row=b1), "Six months later", "marker")],
+                                    xfmt="0.00", yfmt="0.00", h=9, w=16)
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 3
+            _bfc2751_B_add(ws, ch, "J3")
+        _bfc2751_B_note(ws, "D3", note, "D3:H8")
+
+
+# --------------------------------------------------------------------------- Lesson 13
+
+def bfc2751_l13(wb: Workbook, task: list[str]) -> None:
+    """An options position ledger: three ETO trades (premium × 100 shares × contracts) and one XJO trade
+    (premium × A$10 × contracts): cash paid or received, intrinsic and time value now, value at a chosen expiry
+    level, P&L, and the check total P&L = Σ payoffs − net premium."""
+    from openpyxl.worksheet.datavalidation import DataValidation
+    first, last = 9, 12
+    trades = [("1 (ETO)", "ABC shares", "call", 1, 4, 100, 42.00, 1.35, 41.20, 44.10),
+              ("2 (ETO)", "ABC shares", "put", -1, 3, 100, 38.00, 0.90, 41.20, 44.10),
+              ("3 (ETO)", "DEF shares", "put", 1, 2, 100, 45.00, 2.10, 43.50, 42.60),
+              ("4 (XJO)", "S&P/ASX 200", "call", 1, 2, 10, 8700, 95, 8600, 8790)]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_B_top(ws, "BFC2751 Lesson 13: an options position ledger (ETOs and an XJO index option)", task,
+                       extra=("  (My own trades: share prices, the index level and the premiums are examples, not "
+                              "quotes.)"), merge="A2:P2", height=48)
+        _bfc2751_B_head(ws, first - 1, 1, [
+            "Trade", "Underlying", "Call or put", "Side (+1 buy, −1 write)", "Contracts",
+            "Multiplier (100 shares, or A$10 a point)", "Strike", "Premium (per share or index point)",
+            "Underlying price now", "Expiry level (choose)",
+            "Cash paid (−) or received (+) = −side × premium × multiplier × contracts",
+            "Intrinsic value now = MAX(S − K, 0) for a call, MAX(K − S, 0) for a put",
+            "Time value now = premium − intrinsic", "Payoff at expiry per share or point",
+            "Value at expiry = side × payoff × multiplier × contracts", "P&L at expiry = value + cash"])
+        for k, (name, und, typ, side, n, mult, strike, prem, spot, expiry) in enumerate(trades):
+            r = first + k
+            ws.cell(row=r, column=1, value=name).font = Font(bold=True)
+            for c, (v, fmt) in enumerate([(und, None), (typ, None), (side, "0"), (n, "0"), (mult, "0"),
+                                          (strike, "#,##0.00"), (prem, "#,##0.00"), (spot, "#,##0.00"),
+                                          (expiry, "#,##0.00")], start=2):
+                _bfc2751_B_blue(ws.cell(row=r, column=c), v, fmt)
+            ws.cell(row=r, column=3).alignment = Alignment(horizontal="center")
+            fs = [(f"=-D{r}*H{r}*F{r}*E{r}", "#,##0.00"),
+                  (f'=IF(C{r}="call",MAX(I{r}-G{r},0),MAX(G{r}-I{r},0))', "#,##0.00"),
+                  (f"=H{r}-L{r}", "#,##0.00"),
+                  (f'=IF(C{r}="call",MAX(J{r}-G{r},0),MAX(G{r}-J{r},0))', "#,##0.00"),
+                  (f"=D{r}*N{r}*F{r}*E{r}", "#,##0.00"), (f"=O{r}+K{r}", "#,##0.00")]
+            for c, (f, fmt) in enumerate(fs, start=11):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 16, fmt=fmt)
+        tr = last + 1
+        ws.cell(row=tr, column=1, value="Total").font = Font(bold=True)
+        for c in (11, 15, 16):
+            col = ws.cell(row=1, column=c).column_letter
+            _d_fill(ws.cell(row=tr, column=c), tab, f"=SUM({col}{first}:{col}{last})", bold=True, fmt="#,##0.00")
+        for k, (label, f, fmt) in enumerate([
+                ("Net premium paid = −(total cash): negative means a net premium received", f"=-K{tr}", "#,##0.00"),
+                ("Sum of the payoffs at expiry (total value)", f"=O{tr}", "#,##0.00"),
+                ("Total P&L at expiry (total of the P&L column)", f"=P{tr}", "#,##0.00"),
+                ("Sum of the payoffs − net premium", "=K16-K15", "#,##0.00"),
+                ("Difference (should be 0)", "=K17-K18", "#,##0.00"),
+                ("Total P&L = payoffs − net premium?", '=IF(ROUND(K19,6)=0,"Yes","No")', None)]):
+            r = 15 + k
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            ws.merge_cells(f"A{r}:J{r}")
+            _d_fill(ws.cell(row=r, column=11), tab, f, bold=True, fmt=fmt)
+        dv1 = DataValidation(type="list", formula1='"call,put"', allow_blank=False)
+        dv2 = DataValidation(type="list", formula1='"1,-1"', allow_blank=False)
+        ws.add_data_validation(dv1)
+        ws.add_data_validation(dv2)
+        dv1.add(f"C{first}:C{last}")
+        dv2.add(f"D{first}:D{last}")
+        ws.row_dimensions[first - 1].height = 90
+        _bfc2751_B_widths(ws, [("A", 10), ("B", 14), ("C", 9), ("D", 10), ("E", 10), ("F", 13), ("G", 10),
+                               ("H", 12), ("I", 12), ("J", 11), ("K", 18), ("L", 18), ("M", 13), ("N", 13),
+                               ("O", 16), ("P", 14)])
+        if tab == "Build":
+            note = ("Fill the yellow cells for each trade: the cash paid or received (negative when you pay), the "
+                    "intrinsic and time value now, the payoff and value at your chosen expiry level, and the P&L; "
+                    "then the totals and the check below. ETOs are usually 100 shares a contract; XJO options are "
+                    "A$10 an index point, European and cash settled (ASX contract specifications). Writers (side −1) "
+                    "also lodge margin with ASX Clear, which this ledger leaves out. " + _bfc2751_B_TYPE)
+        else:
+            note = ("Expected with these inputs: trade 1 pays $540 and is worth $840 at 44.10 (P&L +$300); trade 2 "
+                    "receives $270 and expires worthless (+$270); trade 3 pays $420, with $1.50 of intrinsic value "
+                    "now, and is worth $480 at 42.60 (+$60); the XJO call pays A$1,900 and is worth A$1,800 at 8,790 "
+                    "(−A$100). Net premium paid $2,590, payoffs $3,120, total P&L $530 both ways. "
+                    + _bfc2751_B_TYPE)
+        _bfc2751_B_note(ws, "A3", note, "A3:P6")
+        ws.row_dimensions[3].height = 22
+
+
+# --------------------------------------------------------------------------- Lesson 14
+
+def bfc2751_l14(wb: Workbook, task: list[str]) -> None:
+    """A put-call parity checker: c + PV(K) against p + S − D, the gap, the prices parity implies, the bounds, and
+    (if the gap isn't 0) the arbitrage trades with their cash flows now and at T for S_T below and above K."""
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_B_top(ws, "BFC2751 Lesson 14: a put-call parity checker with the bounds", task,
+                       extra="  (European options; my own prices.)", merge="A2:H2", height=48)
+        # B3 S .. B12 the high scenario
+        _bfc2751_B_inputs(ws, [("S: share price now", 52, "0.00"), ("K: strike (both options)", 50, "0.00"),
+                               ("r: risk-free rate (a year, continuous)", 0.04, "0.00%"),
+                               ("T: years to expiry", 0.5, "0.00"), ("c: European call price", 4.60, "0.00"),
+                               ("p: European put price", 1.80, "0.00"),
+                               ("D: PV of the dividends paid before expiry", 0, "0.00"),
+                               ("Price of a zero paying 100 at T (blank = 100 × e^(−rT); for problems that give a "
+                                "bond price)", None, "0.00"),
+                               ("S_T scenario below K", 40, "0.00"), ("S_T scenario above K", 60, "0.00")])
+        header(ws, 14, ["Put-call parity: c + PV(K) = p + S − D", ""])
+        _bfc2751_B_rows(ws, tab, [
+            ("PV(K) = K × e^(−rT), or K × bond price ÷ 100", '=IF(B10="",B4*EXP(-B5*B6),B4*B10/100)', "0.000000"),
+            ("Left side: c + PV(K) (a call plus a bond paying K)", "=B7+B15", "0.000000"),
+            ("Right side: p + S − D (a put plus the share, net of its dividends)", "=B8+B3-B9", "0.000000"),
+            ("Parity gap = left − right", "=B16-B17", "0.000000"),
+            ("Put price parity implies = c + PV(K) − S + D", "=B7+B15-B3+B9", "0.000000"),
+            ("Call price parity implies = p + S − D − PV(K)", "=B8+B3-B9-B15", "0.000000"),
+            ("Which side is cheap?", '=IF(ROUND(B18,6)=0,"neither: parity holds",IF(B18<0,"the left (call + bond)",'
+             '"the right (put + share)"))', None),
+            ("Arbitrage: +1 = buy the left side and sell the right, −1 = the reverse, 0 = none",
+             "=IF(ROUND(B18,6)=0,0,IF(B18<0,1,-1))", "0"),
+        ], start=15)
+        header(ws, 24, ["Bounds (European, with dividends D)", ""])
+        _bfc2751_B_rows(ws, tab, [
+            ("Call lower bound = MAX(S − D − PV(K), 0)", "=MAX(B3-B9-B15,0)", "0.000000"),
+            ("Call upper bound = S", "=B3", "0.00"),
+            ("Call price inside its bounds?", '=IF(AND(B7>=B25,B7<=B26),"Yes","No: arbitrage")', None),
+            ("Put lower bound = MAX(PV(K) − S + D, 0)", "=MAX(B15-B3+B9,0)", "0.000000"),
+            ("Put upper bound = PV(K)", "=B15", "0.000000"),
+            ("Put price inside its bounds?", '=IF(AND(B8>=B28,B8<=B29),"Yes","No: arbitrage")', None),
+        ], start=25)
+        _bfc2751_B_head(ws, 32, 1, ["Leg of the arbitrage", "Position (+ buy, − sell)", "Cash now",
+                                    "Cash at T, low scenario (S_T in B11)", "Cash at T, high scenario (S_T in B12)"])
+        legs = [("Call", "=$B$22", "=-B33*$B$7", "=B33*MAX($B$11-$B$4,0)", "=B33*MAX($B$12-$B$4,0)"),
+                ("Bond paying K at T (lend PV(K) if bought)", "=$B$22", "=-B34*$B$15", "=B34*$B$4", "=B34*$B$4"),
+                ("Put", "=-$B$22", "=-B35*$B$8", "=B35*MAX($B$4-$B$11,0)", "=B35*MAX($B$4-$B$12,0)"),
+                ("Share", "=-$B$22", "=-B36*$B$3", "=B36*$B$11", "=B36*$B$12"),
+                ("Dividends: borrow their PV if long the share (they repay it), lend it if short (it pays them)",
+                 "=B36", "=B37*$B$9", None, None)]
+        for k, (label, *fs) in enumerate(legs):
+            r = 33 + k
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+            for c, f in enumerate(fs, start=2):
+                if f is None:
+                    ws.cell(row=r, column=c, value=0).number_format = "0.000000"
+                else:
+                    _d_fill(ws.cell(row=r, column=c), tab, f, fmt="0" if c == 2 else "0.000000")
+        ws.cell(row=38, column=1, value="Total").alignment = Alignment(horizontal="right")
+        for c in (3, 4, 5):
+            col = ws.cell(row=1, column=c).column_letter
+            _d_fill(ws.cell(row=38, column=c), tab, f"=SUM({col}33:{col}37)", bold=True, fmt="0.000000")
+        _bfc2751_B_rows(ws, tab, [
+            ("Cash now = |gap| (the arbitrage profit)?", '=IF(ROUND(C38-ABS(B18),9)=0,"Yes","No")', None),
+            ("Nothing owed at T in either scenario?", '=IF(AND(ROUND(D38,9)=0,ROUND(E38,9)=0),"Yes","No")', None),
+        ], start=39)
+        ws.row_dimensions[32].height = 45
+        ws.row_dimensions[37].height = 30
+        _bfc2751_B_widths(ws, [("A", 66), ("B", 16), ("C", 14), ("D", 20), ("E", 20), ("F", 12), ("G", 12),
+                               ("H", 12)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: PV(K), the two sides of parity and the gap, the prices parity implies, "
+                    "which side is cheap, the bounds, then the arbitrage: buy the cheap side and sell the dear one, "
+                    "and show the cash now and at T in both scenarios (the totals at T should be 0, and the cash now "
+                    "the size of the gap). If you change K, set the two scenarios one below and one above it. "
+                    + _bfc2751_B_TYPE + " (For Dybvig P3 No. 2, type the bond price per 100 face into B10.)")
+        else:
+            note = ("Expected with these inputs: PV(K) = 49.009934, so c + PV(K) = 53.609934 against p + S = 53.80: "
+                    "a gap of −0.190066, so the call side is cheap. Buy the call and the bond, sell the put and short "
+                    "the share: +0.190066 now and nothing owed at T whether S_T is 40 or 60. Parity says the put "
+                    "should be 1.609934 (or the call 4.790066). Both prices are inside their bounds (call lower "
+                    "bound 2.990066). " + _bfc2751_B_TYPE)
+        _bfc2751_B_note(ws, "D3", note, "D3:H12")
+
+
+# --------------------------------------------------------------------------- Lesson 15
+
+def bfc2751_l15(wb: Workbook, task: list[str]) -> None:
+    """Lesson 2's leg formula extended to two-leg strategies on a A$45 share: a bull call spread, a bear put spread,
+    a covered call and a protective put, with maximum gain, maximum loss and break-even by formula, checked against
+    where each profit line crosses zero in the table."""
+    from openpyxl.worksheet.datavalidation import DataValidation
+    legs = [("Bull call spread", "Long call", 1, "call", 44, 2.60, 1),
+            ("Bull call spread", "Short call", -1, "call", 48, 0.90, 1),
+            ("Bear put spread", "Long put", 1, "put", 46, 2.20, 1),
+            ("Bear put spread", "Short put", -1, "put", 42, 0.60, 1),
+            ("Covered call", "Share", 1, "share", None, 45.00, 1),
+            ("Covered call", "Short call", -1, "call", 48, 0.90, 1),
+            ("Protective put", "Share", 1, "share", None, 45.00, 1),
+            ("Protective put", "Long put", 1, "put", 43, 0.70, 1)]
+    l0 = 5                                                 # legs in rows 5-12, two per strategy
+    first, last = 25, 55                                   # S_T = 30 .. 60
+
+    def leg(r: int, s: str) -> str:                       # the Lesson 2 leg formula, with "share" added
+        return (f'$C${r}*$G${r}*(IF($D${r}="call",MAX({s}-$E${r},0),IF($D${r}="put",MAX($E${r}-{s},0),{s}))'
+                f'-$F${r})')
+
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_B_top(ws, "BFC2751 Lesson 15: multi-leg strategies on a A$45 share", task,
+                       extra="  (My own premiums, per share: × 100 for one ETO contract.)", merge="A2:I2", height=48)
+        _bfc2751_B_head(ws, l0 - 1, 1, ["Strategy", "Leg", "Side (+1 buy, −1 sell)", "Type (call, put or share)",
+                                        "Strike (blank for the share)", "Premium (share: the price paid)",
+                                        "Quantity"])
+        for k, (strat, name, side, typ, strike, prem, qty) in enumerate(legs):
+            r = l0 + k
+            ws.cell(row=r, column=1, value=strat).font = Font(bold=True)
+            ws.cell(row=r, column=2, value=name)
+            for c, (v, fmt) in enumerate([(side, "0"), (typ, None), (strike, "0.00"), (prem, "0.00"), (qty, "0")],
+                                         start=3):
+                _bfc2751_B_blue(ws.cell(row=r, column=c), v, fmt)
+            ws.cell(row=r, column=4).alignment = Alignment(horizontal="center")
+        _bfc2751_B_head(ws, 14, 1, ["Results (per share)", "Bull call spread", "Bear put spread", "Covered call",
+                                    "Protective put"])
+        results = [
+            ("Net cost to set up = Σ side × quantity × premium (negative = a credit)",
+             [f"=C{a}*G{a}*F{a}+C{a + 1}*G{a + 1}*F{a + 1}" for a in (5, 7, 9, 11)], "0.00"),
+            ("Maximum gain by formula (bull: K₂ − K₁ − cost; bear: K_long − K_short − cost; covered: K − cost)",
+             ["=E6-E5-B15", "=E7-E8-C15", "=E10-D15", None], "0.00"),
+            ("Maximum loss by formula, as a positive amount (covered call: if the share falls to 0)",
+             ["=B15", "=C15", "=D15", "=E15-E12"], "0.00"),
+            ("Break-even by formula (bull: K₁ + cost; bear: K_long − cost; covered and protective: the cost)",
+             ["=E5+B15", "=E7-C15", "=D15", "=E15"], "0.00"),
+            ("Break-even where the table's profit crosses zero (helper columns F–I)",
+             [f"=MIN({c}{first}:{c}{last - 1})" for c in "FGHI"], "0.00"),
+            ("Formula and table agree?", [f'=IF(ABS({c}18-{c}19)<0.000001,"Yes","No")' for c in "BCDE"], None),
+            ("Highest profit in the table", [f"=MAX({c}{first}:{c}{last})" for c in "BCDE"], "0.00"),
+            ("Lowest profit in the table", [f"=MIN({c}{first}:{c}{last})" for c in "BCDE"], "0.00"),
+        ]
+        for k, (label, fs, fmt) in enumerate(results):
+            r = 15 + k
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+            for c, f in enumerate(fs, start=2):
+                if f is None:
+                    ws.cell(row=r, column=c, value="unlimited").alignment = Alignment(horizontal="right")
+                else:
+                    _d_fill(ws.cell(row=r, column=c), tab, f, bold=True, fmt=fmt)
+
+        _bfc2751_B_head(ws, first - 1, 1, ["S_T (share price at expiry)", "Bull call spread profit",
+                                           "Bear put spread profit", "Covered call profit", "Protective put profit",
+                                           "Bull call: zero crossing", "Bear put: zero crossing",
+                                           "Covered call: zero crossing", "Protective put: zero crossing"])
+        for k in range(last - first + 1):
+            r = first + k
+            ws.cell(row=r, column=1, value=30 + k).number_format = "0.00"
+            for j, a in enumerate((5, 7, 9, 11)):
+                _d_fill(ws.cell(row=r, column=2 + j), tab, f"={leg(a, f'$A{r}')}+{leg(a + 1, f'$A{r}')}", fmt="0.00")
+                if r < last:
+                    p = ws.cell(row=1, column=2 + j).column_letter
+                    _d_fill(ws.cell(row=r, column=6 + j), tab,
+                            f'=IF(SIGN({p}{r})<>SIGN({p}{r + 1}),$A{r}-{p}{r}*($A{r + 1}-$A{r})/({p}{r + 1}-{p}{r}),"")',
+                            fmt="0.00")
+        dv1 = DataValidation(type="list", formula1='"1,-1"', allow_blank=False)
+        dv2 = DataValidation(type="list", formula1='"call,put,share"', allow_blank=False)
+        ws.add_data_validation(dv1)
+        ws.add_data_validation(dv2)
+        dv1.add(f"C{l0}:C{l0 + 7}")
+        dv2.add(f"D{l0}:D{l0 + 7}")
+        ws.row_dimensions[l0 - 1].height = 45
+        ws.row_dimensions[first - 1].height = 45
+        _bfc2751_B_widths(ws, [("A", 70), ("B", 15), ("C", 15), ("D", 15), ("E", 15), ("F", 15), ("G", 15),
+                               ("H", 15), ("I", 15)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: each strategy's set-up cost, its maximum gain and loss and break-even by "
+                    "formula, then the profit table: each column adds its two legs with Lesson 2's leg formula, "
+                    "side × quantity × (payoff − premium), where a share's payoff is S_T and its premium the price "
+                    "paid. The helper columns find the zero crossing: IF(SIGN(profit) ≠ SIGN(next profit), "
+                    "S_T − profit × step ÷ (next − profit), \"\"). Chart the four profit columns against S_T. "
+                    + _bfc2751_B_TYPE + " (For the ASX module examples, change the strikes and premiums.)")
+        else:
+            note = ("Expected with these inputs: the 44/48 bull call spread costs 1.70: gain at most 2.30, lose at "
+                    "most 1.70, break even at 45.70. The 46/42 bear put spread costs 1.60: 2.40, 1.60 and 44.40. "
+                    "The covered call (share at 45, 48 call sold for 0.90) breaks even at 44.10 with the gain capped "
+                    "at 3.90. The protective put (43 put for 0.70) breaks even at 45.70 with the loss limited to "
+                    "2.70. Every break-even matches the table's zero crossing. " + _bfc2751_B_TYPE)
+            ch = _bfc2751_B_scatter("Profit at expiry (per share)", "share price at expiry S_T", "profit ($)",
+                                    [(Reference(ws, min_col=1, min_row=first, max_row=last),
+                                      Reference(ws, min_col=c, min_row=first, max_row=last), name, "line")
+                                     for c, name in ((2, "Bull call spread"), (3, "Bear put spread"),
+                                                     (4, "Covered call"), (5, "Protective put"))],
+                                    yfmt="0.00", h=10, w=17)
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 30, 60
+            _bfc2751_B_add(ws, ch, "K14")
+        _bfc2751_B_note(ws, "I3", note, "I3:P12")
+
+
+# --------------------------------------------------------------------------- Lesson 16
+
+def bfc2751_l16(wb: Workbook, task: list[str]) -> None:
+    """An XJO straddle and strangle at A$10 a point (break-evens, maximum loss, the move needed to profit) and a
+    3-strike call butterfly (cost, maximum profit, break-evens, and a check that its payoff is never negative)."""
+    first, last = 47, 79                                   # S_T = 7,800 .. 9,400 step 50
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _bfc2751_B_top(ws, "BFC2751 Lesson 16: XJO straddle, strangle and butterfly", task,
+                       extra="  (The index level and premiums are my own examples, not quotes.)", merge="A2:J2",
+                       height=48)
+        # B3 level, B4 A$ a point, B5-B7 straddle, B8-B11 strangle, B12-B17 butterfly
+        _bfc2751_B_inputs(ws, [("XJO level now (an example, not a quote)", 8600, "#,##0"),
+                               ("A$ per index point (ASX spec)", 10),
+                               ("Straddle: strike of the call and the put", 8600, "#,##0"),
+                               ("Straddle: call premium (points)", 210), ("Straddle: put premium (points)", 190),
+                               ("Strangle: put strike (the lower)", 8400, "#,##0"),
+                               ("Strangle: put premium (points)", 110),
+                               ("Strangle: call strike (the higher)", 8800, "#,##0"),
+                               ("Strangle: call premium (points)", 105),
+                               ("Butterfly: K1 (buy 1 call)", 8400, "#,##0"),
+                               ("Butterfly: K2 (sell 2 calls)", 8600, "#,##0"),
+                               ("Butterfly: K3 (buy 1 call)", 8800, "#,##0"),
+                               ("Butterfly: K1 call premium (points)", 330),
+                               ("Butterfly: K2 call premium (points)", 210),
+                               ("Butterfly: K3 call premium (points)", 120)])
+        header(ws, 19, ["Long straddle: buy the call and the put at one strike", ""])
+        _bfc2751_B_rows(ws, tab, [
+            ("Total premium (points) = call + put", "=B6+B7", "#,##0.00"),
+            ("Lower break-even = K − premium", "=B5-B20", "#,##0.00"),
+            ("Upper break-even = K + premium", "=B5+B20", "#,##0.00"),
+            ("Maximum loss (A$) = premium × A$ a point, if the index ends at K", "=B20*B4", "#,##0.00"),
+            ("Fall needed to profit = (level now − lower break-even) ÷ level now", "=(B3-B21)/B3", "0.00%"),
+            ("Rise needed to profit = (upper break-even − level now) ÷ level now", "=(B22-B3)/B3", "0.00%"),
+        ], start=20)
+        header(ws, 27, ["Long strangle: buy a lower-strike put and a higher-strike call", ""])
+        _bfc2751_B_rows(ws, tab, [
+            ("Total premium (points) = put + call", "=B9+B11", "#,##0.00"),
+            ("Lower break-even = put strike − premium", "=B8-B28", "#,##0.00"),
+            ("Upper break-even = call strike + premium", "=B10+B28", "#,##0.00"),
+            ("Maximum loss (A$) = premium × A$ a point, if the index ends between the strikes", "=B28*B4", "#,##0.00"),
+            ("Fall needed to profit", "=(B3-B29)/B3", "0.00%"),
+            ("Rise needed to profit", "=(B30-B3)/B3", "0.00%"),
+        ], start=28)
+        header(ws, 35, ["Call butterfly: buy K1, sell 2 × K2, buy K3", ""])
+        _bfc2751_B_rows(ws, tab, [
+            ("Net cost (points) = c1 − 2 × c2 + c3", "=B15-2*B16+B17", "#,##0.00"),
+            ("Net cost (A$)", "=B36*B4", "#,##0.00"),
+            ("Maximum profit (points), at S_T = K2: K2 − K1 − cost", "=B13-B12-B36", "#,##0.00"),
+            ("Maximum profit (A$)", "=B38*B4", "#,##0.00"),
+            ("Lower break-even = K1 + cost", "=B12+B36", "#,##0.00"),
+            ("Upper break-even = 2 × K2 − K1 − cost (= K3 − cost when the strikes are equally spaced)",
+             "=2*B13-B12-B36", "#,##0.00"),
+            ("Lowest butterfly payoff in the table (points, before the cost)", f"=MIN(F{first}:F{last})", "#,##0.00"),
+            ("Payoff never negative?", '=IF(B42>=0,"Yes","No")', None),
+        ], start=36)
+        _bfc2751_B_head(ws, first - 1, 1, ["Index at expiry S_T", "Straddle payoff (points)", "Straddle profit (A$)",
+                                           "Strangle payoff (points)", "Strangle profit (A$)",
+                                           "Butterfly payoff (points)", "Butterfly profit (A$)"])
+        for k in range(last - first + 1):
+            r = first + k
+            ws.cell(row=r, column=1, value=7800 + 50 * k).number_format = "#,##0"
+            fs = [(f"=MAX(A{r}-$B$5,0)+MAX($B$5-A{r},0)", "#,##0"), (f"=(B{r}-$B$20)*$B$4", "#,##0"),
+                  (f"=MAX($B$8-A{r},0)+MAX(A{r}-$B$10,0)", "#,##0"), (f"=(D{r}-$B$28)*$B$4", "#,##0"),
+                  (f"=MAX(A{r}-$B$12,0)-2*MAX(A{r}-$B$13,0)+MAX(A{r}-$B$14,0)", "#,##0"),
+                  (f"=(F{r}-$B$36)*$B$4", "#,##0")]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        ws.row_dimensions[first - 1].height = 30
+        _bfc2751_B_widths(ws, [("A", 70), ("B", 14), ("C", 14), ("D", 14), ("E", 14), ("F", 14), ("G", 14)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: each strategy's premium, break-evens and maximum loss, the move the "
+                    "index needs before the trade profits, the butterfly's cost and maximum profit, then the payoff "
+                    "table and the never-negative check. Chart the three profit columns against S_T. Straddles and "
+                    "strangles are long volatility: they lose the premium if the index stays put. Space the "
+                    "butterfly's strikes unequally and the payoff check can fail: try it. " + _bfc2751_B_TYPE)
+        else:
+            note = ("Expected with these inputs: the straddle costs 400 points (A$4,000, the most it can lose) and "
+                    "breaks even at 8,200 and 9,000: the index must move 4.65% either way. The strangle costs 215 "
+                    "points (A$2,150) and needs 8,185 or 9,015, a 4.83% move. The butterfly costs 30 points (A$300), "
+                    "makes at most 170 points (A$1,700) at 8,600, breaks even at 8,430 and 8,770, and its payoff is "
+                    "never negative. " + _bfc2751_B_TYPE)
+            ch = _bfc2751_B_scatter("Profit at expiry (A$, one contract each)", "XJO at expiry S_T", "profit (A$)",
+                                    [(Reference(ws, min_col=1, min_row=first, max_row=last),
+                                      Reference(ws, min_col=c, min_row=first, max_row=last), name, kind)
+                                     for c, name, kind in ((3, "Straddle", "line"), (5, "Strangle", "dash"),
+                                                           (7, "Butterfly", "line"))],
+                                    xfmt="#,##0", yfmt="#,##0", h=10, w=17)
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 7800, 9400
+            _bfc2751_B_add(ws, ch, "D19")
+        _bfc2751_B_note(ws, "D3", note, "D3:J17")
+
+
+# ----- BFC2751 part_C
+# ----- BFC2751 part_C
+# --------------------------------------------------------------------------- BFC2751 (27 Dec 2026), Lessons 17-23
+# Derivatives: trees, GBM, Black-Scholes, the Greeks, delta hedging and implied volatility. Same two-tab layout
+# and blue input cells as MGX3771 and BFX3355: any blue number can be replaced with a Practice problem's data,
+# and the Check tab then gives the answer to compare with. The defaults are my own, never the Practice's or the
+# lectures' worked examples (TRACK8_ANALYSIS §4 "Avoid"). Lessons 19 and 22 use fixed uniforms (blue cells, or
+# the Draws tab) through NORM.S.INV instead of RAND(), so Build and Check use the same paths and every
+# number is reproducible.
+
+_bfc2751_C_BLUE = PatternFill("solid", fgColor="D0EBFF")
+_bfc2751_C_TYPE = "Type the Practice data into the blue cells to check your answers."
+_bfc2751_C_NSD = "_xlfn.NORM.S.DIST"
+_bfc2751_C_COLOURS = ("3B5BDB", "E8590C", "2F9E44", "AE3EC9", "868E96", "F08C00", "1098AD", "C2255C",
+                      "5C940D", "495057")
+
+
+def _bfc2751_C_blue(cell, value, fmt: str | None = None) -> None:
+    """A blue input cell: a number (or a word) to overwrite with your own data."""
+    cell.value = value
+    cell.font, cell.fill = Font(bold=True), _bfc2751_C_BLUE
+    if fmt:
+        cell.number_format = fmt
+
+
+def _bfc2751_C_inputs(ws, rows, start: int = 3, col: int = 1) -> None:
+    """(label, value[, number format]) rows: label right-aligned, value bold on blue."""
+    for i, row in enumerate(rows):
+        ws.cell(row=start + i, column=col, value=row[0]).alignment = Alignment(horizontal="right")
+        _bfc2751_C_blue(ws.cell(row=start + i, column=col + 1), row[1], row[2] if len(row) > 2 else None)
+
+
+def _bfc2751_C_rows(ws, tab: str, rows, start: int, col: int = 1) -> None:
+    """(label, formula or [formulas], number format) rows: the label in col, the yellow/formula cells after it."""
+    for i, (label, fs, fmt) in enumerate(rows):
+        r = start + i
+        ws.cell(row=r, column=col, value=label).alignment = Alignment(horizontal="right")
+        for k, f in enumerate([fs] if isinstance(fs, str) else fs):
+            if f is not None:
+                _d_fill(ws.cell(row=r, column=col + 1 + k), tab, f, bold=True, fmt=fmt)
+
+
+def _bfc2751_C_head(ws, row: int, col: int, names) -> None:
+    """Header cells (white on blue) from a given column."""
+    for k, name in enumerate(names):
+        cell = ws.cell(row=row, column=col + k, value=name)
+        cell.font, cell.fill = HEAD, HEAD_FILL
+        cell.alignment = Alignment(horizontal="center", wrap_text=True)
+
+
+def _bfc2751_C_title(ws, ref: str, text: str) -> None:
+    """A bold block title above a table."""
+    ws[ref] = text
+    ws[ref].font = Font(bold=True)
+
+
+def _bfc2751_C_note(ws, ref: str, text: str, merge: str) -> None:
+    ws[ref] = text
+    ws[ref].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(merge)
+
+
+def _bfc2751_C_widths(ws, widths) -> None:
+    for col, w in widths:
+        ws.column_dimensions[col].width = w
+
+
+def _bfc2751_C_list(ws, ref: str, options) -> None:
+    """A drop-down list on an input cell (call/put, American/European)."""
+    from openpyxl.worksheet.datavalidation import DataValidation
+    dv = DataValidation(type="list", formula1='"' + ",".join(options) + '"', allow_blank=True)
+    ws.add_data_validation(dv)
+    dv.add(ref)
+
+
+def _bfc2751_C_look(s, k: int, kind: str = "line") -> None:
+    """Give series k its own colour. kind: "line", "thin", "dash", "marker" (a line with dots) or "points"
+    (dots only: the line gets noFill, never noFill and a colour together, which Excel rejects)."""
+    from openpyxl.chart.shapes import GraphicalProperties
+    colour = _bfc2751_C_COLOURS[k % len(_bfc2751_C_COLOURS)]
+    s.smooth = False
+    if kind in ("marker", "points"):
+        s.marker.symbol = "circle"
+        s.marker.size = 6 if kind == "points" else 5
+        s.marker.graphicalProperties = GraphicalProperties(solidFill=colour)
+        s.marker.graphicalProperties.line.solidFill = colour
+    else:
+        s.marker.symbol = "none"
+    if kind == "points":
+        s.graphicalProperties.line.noFill = True
+        return
+    s.graphicalProperties.line.solidFill = colour
+    s.graphicalProperties.line.width = {"thin": 9525, "marker": 12700}.get(kind, 22225)
+    if kind == "dash":
+        s.graphicalProperties.line.dashStyle = "dash"
+
+
+def _bfc2751_C_add(ws, ch, anchor: str) -> None:
+    """Add a chart with its legend and axis titles set not to overlay the plot."""
+    if ch.legend is not None:
+        ch.legend.overlay = False
+    for ax in (ch.x_axis, ch.y_axis):
+        ax.delete = False
+        if ax.title is not None:
+            ax.title.overlay = False
+    ws.add_chart(ch, anchor)
+
+
+def _bfc2751_C_scatter(ws, title: str, xt: str, yt: str, series, anchor: str, h: float = 9, w: float = 16,
+                       xmin=None, xmax=None, ymin=None, ymax=None, legend: bool = True, xfmt: str | None = None,
+                       yfmt: str | None = None):
+    """A line-style scatter chart. series: (x Reference, y Reference, name, kind)."""
+    ch = ScatterChart()
+    ch.title = title
+    ch.style = 13
+    ch.x_axis.title, ch.y_axis.title = xt, yt
+    for ax, lo, hi, fmt in ((ch.x_axis, xmin, xmax, xfmt), (ch.y_axis, ymin, ymax, yfmt)):
+        if lo is not None:
+            ax.scaling.min = lo
+        if hi is not None:
+            ax.scaling.max = hi
+        if fmt:
+            ax.number_format = fmt
+    for k, (xref, yref, name, kind) in enumerate(series):
+        s = Series(yref, xref, title=name)
+        _bfc2751_C_look(s, k, kind)
+        ch.series.append(s)
+    if not legend:
+        ch.legend = None
+    ch.height, ch.width = h, w
+    _bfc2751_C_add(ws, ch, anchor)
+    return ch
+
+
+def _bfc2751_C_d1(S: str, K: str, r: str, q: str, v: str, T: str) -> str:
+    """Black-Scholes d1 as an Excel expression (in brackets)."""
+    return f"((LN({S}/{K})+({r}-{q}+{v}^2/2)*{T})/({v}*SQRT({T})))"
+
+
+def _bfc2751_C_bs(S: str, K: str, r: str, q: str, v: str, T: str, kind: str) -> str:
+    """BSM price as an Excel expression: kind "call", "put", or an expression giving 1 (call) or -1 (put)."""
+    d1 = _bfc2751_C_d1(S, K, r, q, v, T)
+    d2 = f"({d1}-{v}*SQRT({T}))"
+    n = _bfc2751_C_NSD
+    if kind == "call":
+        return f"{S}*EXP(-{q}*{T})*{n}({d1},TRUE)-{K}*EXP(-{r}*{T})*{n}({d2},TRUE)"
+    if kind == "put":
+        return f"{K}*EXP(-{r}*{T})*{n}(-{d2},TRUE)-{S}*EXP(-{q}*{T})*{n}(-{d1},TRUE)"
+    return f"{kind}*({S}*EXP(-{q}*{T})*{n}({kind}*{d1},TRUE)-{K}*EXP(-{r}*{T})*{n}({kind}*{d2},TRUE))"
+
+
+def _bfc2751_C_uniforms(seed: int, rows: int, cols: int) -> list[list[float]]:
+    """Fixed uniforms (6 decimal places, strictly between 0 and 1) from a seeded generator, so the file is the
+    same every time it's built."""
+    import random
+    rng = random.Random(seed)
+    return [[min(max(round(rng.random(), 6), 0.000001), 0.999999) for _ in range(cols)] for _ in range(rows)]
+
+
+# --------------------------------------------------------------------------- Lesson 17
+
+def bfc2751_l17(wb: Workbook, task: list[str]) -> None:
+    """A one-step binomial pricer: Δ and B by replication, the price by risk-neutral discounting (they must
+    match) for a call and a put, put-call parity on the tree, and why the real-world chance doesn't matter."""
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFC2751 Lesson 17: a one-step binomial pricer (replication and risk-neutral valuation)", task,
+               extra=("  (My own numbers, not Dybvig's or FIN 451's. r is a yearly rate and Δt the step in years; "
+                      "or type the bond's gross growth for the step straight into B10, as Dybvig's problems give it.)"),
+               merge="A2:J2", height=48)
+        # B3 S0, B4 u, B5 d, B6 K, B7 r, B8 dt, B9 compounding, B10 R override, B11 real-world chance
+        _bfc2751_C_inputs(ws, [("S₀: share price today", 80, "0.00"), ("u: up factor (S_u = u·S₀)", 1.25, "0.0000"),
+                               ("d: down factor (S_d = d·S₀)", 0.85, "0.0000"), ("K: strike", 82, "0.00"),
+                               ("r: risk-free rate, a year", 0.04, "0.00%"),
+                               ("Δt: length of the step (years)", 0.5, "0.000"),
+                               ("Compounding: 1 = continuous e^(rΔt), 0 = once a year (1 + r)^Δt", 1),
+                               ("Or the bond's gross growth R for the step (blank = from r and Δt)", None, "0.0000"),
+                               ("Real-world chance of the up move (only for rows 36-39)", 0.7, "0.00")])
+        _bfc2751_C_head(ws, 13, 1, ["The tree", ""])
+        _bfc2751_C_rows(ws, tab, [
+            ("R = growth of 1 in bonds over the step", '=IF(B10="",IF(B9=1,EXP(B7*B8),(1+B7)^B8),B10)', "0.000000"),
+            ("S_u = u·S₀", "=B3*B4", "0.0000"),
+            ("S_d = d·S₀", "=B3*B5", "0.0000"),
+            ("No arbitrage: d < R < u?", '=IF(AND(B5<B14,B14<B4),"Yes","No: one asset beats the other in both states")',
+             None),
+        ], start=14)
+        _bfc2751_C_head(ws, 18, 1, ["", "Call", "Put"])
+        _bfc2751_C_rows(ws, tab, [
+            ("Payoff if up: V_u = MAX(S_u − K, 0) (put: MAX(K − S_u, 0))", ["=MAX(B15-B6,0)", "=MAX(B6-B15,0)"],
+             "0.0000"),
+            ("Payoff if down: V_d", ["=MAX(B16-B6,0)", "=MAX(B6-B16,0)"], "0.0000"),
+            ("Δ = (V_u − V_d)/(S_u − S_d): shares to hold", ["=(B19-B20)/($B$15-$B$16)", "=(C19-C20)/($B$15-$B$16)"],
+             "0.0000"),
+            ("B = (V_u − Δ·S_u)/R: bonds today (negative = borrowing)",
+             ["=(B19-B21*$B$15)/$B$14", "=(C19-C21*$B$15)/$B$14"], "0.0000"),
+            ("Price by replication = Δ·S₀ + B", ["=B21*$B$3+B22", "=C21*$B$3+C22"], "0.0000"),
+            ("Check, up state: Δ·S_u + B·R (= V_u)", ["=B21*$B$15+B22*$B$14", "=C21*$B$15+C22*$B$14"], "0.0000"),
+            ("Check, down state: Δ·S_d + B·R (= V_d)", ["=B21*$B$16+B22*$B$14", "=C21*$B$16+C22*$B$14"], "0.0000"),
+            ("Risk-neutral p = (R − d)/(u − d)", ["=($B$14-$B$5)/($B$4-$B$5)", "=($B$14-$B$5)/($B$4-$B$5)"], "0.000000"),
+            ("Price by risk-neutral discounting = (p·V_u + (1 − p)·V_d)/R",
+             ["=(B26*B19+(1-B26)*B20)/$B$14", "=(C26*C19+(1-C26)*C20)/$B$14"], "0.0000"),
+            ("Replication − risk-neutral (must be 0)", ["=B23-B27", "=C23-C27"], "0.000000"),
+            ("Do the two prices match?", ['=IF(ROUND(B28,9)=0,"Yes","No")', '=IF(ROUND(C28,9)=0,"Yes","No")'], None),
+        ], start=19)
+        _bfc2751_C_head(ws, 30, 1, ["Put-call parity on the tree", ""])
+        _bfc2751_C_rows(ws, tab, [
+            ("C + K/R: the call plus a bond that pays K", "=B23+B6/B14", "0.0000"),
+            ("P + S₀: the put plus the share", "=C23+B3", "0.0000"),
+            ("Parity gap (must be 0)", "=B31-B32", "0.000000"),
+            ("Does parity hold?", '=IF(ROUND(B33,9)=0,"Yes","No")', None),
+        ], start=31)
+        _bfc2751_C_head(ws, 35, 1, ["Why the real-world chance doesn't matter", "Call", "Put"])
+        _bfc2751_C_rows(ws, tab, [
+            ("Share: expected price next step at the real-world chance q: q·S_u + (1 − q)·S_d",
+             ["=B11*B15+(1-B11)*B16", None], "0.0000"),
+            ("Share: expected gross return over the step = that ÷ S₀", ["=B36/B3", None], "0.0000"),
+            ("Expected payoff at the real-world chance, discounted at R (the wrong price)",
+             ["=(B11*B19+(1-B11)*B20)/B14", "=(B11*C19+(1-B11)*C20)/B14"], "0.0000"),
+            ("The option's own expected gross return at the right price = E[payoff] ÷ price",
+             ["=(B11*B19+(1-B11)*B20)/B23", "=(B11*C19+(1-B11)*C20)/C23"], "0.0000"),
+        ], start=36)
+        _bfc2751_C_widths(ws, (("A", 70), ("B", 14), ("C", 14)))
+        if tab == "Build":
+            _bfc2751_C_note(ws, "D3", (
+                "Fill the yellow cells: R and the two share prices, then for the call and the put: the payoffs, Δ and "
+                "B from the two equations Δ·S_u + B·R = V_u and Δ·S_d + B·R = V_d, the price both ways (they must "
+                "match), put-call parity with K/R as the bond, and the real-world rows (change B11 and watch the "
+                "prices stay put). " + _bfc2751_C_TYPE + " For Dybvig P2 Problem 2 and FIN 451 P3 Problem 1, "
+                "type the bond's growth (next period ÷ today) as R in B10, and u and d as the share's two prices "
+                "÷ S₀; Δt then doesn't matter."), "D3:J11")
+        else:
+            _bfc2751_C_note(ws, "D3", (
+                "Expected with these inputs: S_u = 100, S_d = 68, R = 1.020201. Call: Δ = 0.5625, B = −37.4926 "
+                "(borrowing), price 7.5074 both ways. Put: Δ = −0.4375, B = 42.8837, price 7.8837. p = 0.425503, "
+                "and the parity gap is 0. At a real-world chance of 0.7 the share is expected to grow 13.0% in the "
+                "half-year, yet the call is still worth 7.5074, not the 12.3505 you'd get by discounting its "
+                "expected payoff at R: the price comes from replication, so q never enters it. "
+                + _bfc2751_C_TYPE), "D3:J11")
+
+
+# --------------------------------------------------------------------------- Lesson 18
+
+def bfc2751_l18(wb: Workbook, task: list[str]) -> None:
+    """An n-step CRR tree (n up to 50) on one sheet: a stock grid and a value grid (European or American,
+    call or put, dividend yield q, u/d overrides, a compounding switch), the European price by the binomial
+    sum as a check, a futures option (p = (1 − d)/(u − d)) and a table of the European price as n grows."""
+    from openpyxl.utils import get_column_letter as gcl
+    ns = [2, 5, 10, 15, 20, 30, 40, 50]
+    sg, vg, hp = 48, 102, 156          # header rows: stock grid, value grid, binomial-sum helper columns
+    h0, h1 = hp + 1, hp + 51
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFC2751 Lesson 18: an n-step CRR binomial tree (n up to 50), European or American", task,
+               extra=("  (My own numbers, not 15.401's or Dybvig's. Rates are yearly; with compounding 1 they're "
+                      "continuous, so growth per step is e^((r − q)Δt). The plan's tree is CRR: u = e^(σ√Δt), d = 1/u.)"),
+               merge="A2:L2", height=62)
+        # B3 S, B4 K, B5 r, B6 q, B7 sigma, B8 T, B9 n, B10 call/put, B11 American/European, B12 u, B13 d, B14 comp
+        _bfc2751_C_inputs(ws, [("S₀: share or index level (or a futures price F)", 100, "0.00"), ("K: strike", 105, "0.00"),
+                               ("r: risk-free rate, a year", 0.04, "0.00%"),
+                               ("q: dividend yield (r_f for a currency; = r for a futures)", 0, "0.00%"),
+                               ("σ: volatility, a year", 0.25, "0.00%"), ("T: years to expiry", 1, "0.000"),
+                               ("n: number of steps (1 to 50)", 50), ("Call or put", "put"),
+                               ("American or European", "American"),
+                               ("Override u (blank = CRR: e^(σ√Δt))", None, "0.0000"),
+                               ("Override d (blank = 1/u)", None, "0.0000"),
+                               ("Compounding: 1 = continuous, 0 = once a year (15.401; Dybvig's gross rates)", 1)])
+        _bfc2751_C_list(ws, "B10", ["call", "put"])
+        _bfc2751_C_list(ws, "B11", ["American", "European"])
+        _bfc2751_C_head(ws, 15, 1, ["The tree's numbers", ""])
+        _bfc2751_C_rows(ws, tab, [
+            ("n is a whole number from 1 to 50?", '=IF(AND(B9>=1,B9<=50,B9=INT(B9)),"Yes","No: the grids stop at 50")',
+             None),
+            ("Δt = T/n", "=B8/B9", "0.000000"),
+            ("u = e^(σ√Δt), or the override", '=IF(B12="",EXP(B7*SQRT(B17)),B12)', "0.000000"),
+            ("d = 1/u, or the override", '=IF(B13="",1/B18,B13)', "0.000000"),
+            ("Growth per step g = e^((r − q)Δt) (compounding 0: ((1 + r)/(1 + q))^Δt)",
+             "=IF(B14=1,EXP((B5-B6)*B17),((1+B5)/(1+B6))^B17)", "0.000000"),
+            ("Discount per step = e^(−rΔt) (compounding 0: 1/(1 + r)^Δt)", "=IF(B14=1,EXP(-B5*B17),1/(1+B5)^B17)",
+             "0.000000"),
+            ("Risk-neutral p = (g − d)/(u − d)", "=(B20-B19)/(B18-B19)", "0.000000"),
+            ("p between 0 and 1 (no arbitrage)?", '=IF(AND(B22>0,B22<1),"Yes","No: d < g < u fails")', None),
+            ("φ: 1 for a call, −1 for a put", '=IF(B10="call",1,-1)', "0"),
+            ("American (1) or European (0)", '=IF(B11="American",1,0)', "0"),
+            ("Option price (the value grid at i = 0, j = 0)", f"=B{vg + 1}", "0.0000"),
+            ("European price on the same tree, by the binomial sum (helper column B)", f"=B21^B9*SUM(B{h0}:B{h1})",
+             "0.0000"),
+            ("Early-exercise premium = price − European", "=B26-B27", "0.0000"),
+            ("European chosen: does the grid equal the binomial sum?",
+             '=IF(B25=0,IF(ROUND(B26-B27,9)=0,"Yes","No"),"(American chosen)")', None),
+        ], start=16)
+        _bfc2751_C_head(ws, 31, 1, ["A futures option: q = r, so p = (1 − d)/(u − d); European, by the binomial sum", ""])
+        # B32 F, B33 K, B34 r, B35 sigma, B36 T, B37 n, B38 call/put, B39 multiplier
+        _bfc2751_C_inputs(ws, [("F: SPI 200 futures price (points)", 8620, "#,##0.00"), ("K: strike (points)", 8600, "#,##0"),
+                               ("r: risk-free rate, a year (continuous)", 0.0494, "0.00%"),
+                               ("σ: volatility of the futures, a year", 0.16, "0.00%"),
+                               ("T: years to expiry", 0.25, "0.000"), ("n: steps (1 to 50)", 50), ("Call or put", "call"),
+                               ("A$ per index point", 25)], start=32)
+        _bfc2751_C_list(ws, "B38", ["call", "put"])
+        _bfc2751_C_rows(ws, tab, [
+            ("Δt = T/n", "=B36/B37", "0.000000"),
+            ("u = e^(σ√Δt)", "=EXP(B35*SQRT(B40))", "0.000000"),
+            ("d = 1/u", "=1/B41", "0.000000"),
+            ("p = (1 − d)/(u − d): a futures costs nothing, so it grows at 1 in a risk-neutral world",
+             "=(1-B42)/(B41-B42)", "0.000000"),
+            ("Futures option price (points) = e^(−rT) × the sum in helper column C", f"=EXP(-B34*B36)*SUM(C{h0}:C{h1})",
+             "#,##0.00"),
+            ("A$ per contract", "=B44*B39", "#,##0.00"),
+        ], start=40)
+
+        # The n table: the European price as n grows (CRR, overrides ignored)
+        _bfc2751_C_title(ws, "D10", "European price as n grows (CRR, the inputs in B3:B8, B10 and B14; overrides ignored)")
+        ws.cell(row=11, column=4, value="n (blue: pick your own, up to 50)").alignment = Alignment(horizontal="right")
+        labels = ["Δt = T/n", "u = e^(σ√Δt)", "d = 1/u", "p = (g − d)/(u − d)",
+                  "European price = whole-life discount × the sum below", "Change from the n to its left"]
+        for i, lab in enumerate(labels):
+            ws.cell(row=12 + i, column=4, value=lab).alignment = Alignment(horizontal="right")
+        for k, n in enumerate(ns):
+            c = 5 + k
+            L = gcl(c)
+            _bfc2751_C_blue(ws.cell(row=11, column=c), n)
+            fs = [(f"=$B$8/{L}$11", "0.0000"), (f"=EXP($B$7*SQRT({L}12))", "0.000000"), (f"=1/{L}13", "0.000000"),
+                  (f"=(IF($B$14=1,EXP(($B$5-$B$6)*{L}12),((1+$B$5)/(1+$B$6))^{L}12)-{L}14)/({L}13-{L}14)", "0.000000"),
+                  (f"=IF($B$14=1,EXP(-$B$5*$B$8),1/(1+$B$5)^$B$8)*SUM({L}{h0}:{L}{h1})", "0.0000")]
+            for i, (f, fmt) in enumerate(fs):
+                _d_fill(ws.cell(row=12 + i, column=c), tab, f, bold=i == 4, fmt=fmt)
+            if k == 0:
+                ws.cell(row=17, column=c, value="—").alignment = Alignment(horizontal="center")
+            else:
+                _d_fill(ws.cell(row=17, column=c), tab, f"={L}16-{gcl(c - 1)}16", fmt="0.0000")
+
+        # The two grids
+        _bfc2751_C_title(ws, f"A{sg - 1}", ("Stock price at each node = S₀·u^(j − i)·d^i, with i = down moves (rows) and "
+                                           "j = steps (columns); blank where j > n or i > j"))
+        _bfc2751_C_title(ws, f"A{vg - 1}", ("Option value at each node: the payoff at j = n; before that, the discounted "
+                                           "risk-neutral average of the two nodes to the right (and for an American "
+                                           "option the larger of that and exercising now)"))
+        for hr in (sg, vg):
+            _bfc2751_C_head(ws, hr, 1, ["i (down) \\ j (steps)"] + list(range(51)))
+        for i in range(51):
+            rs, rv = sg + 1 + i, vg + 1 + i
+            for r in (rs, rv):
+                ws.cell(row=r, column=1, value=i).font = Font(bold=True)
+            for j in range(51):
+                c = 2 + j
+                L, L2 = gcl(c), gcl(c + 1)
+                _d_fill(ws.cell(row=rs, column=c), tab,
+                        f'=IF(OR({L}${sg}>$B$9,$A{rs}>{L}${sg}),"",$B$3*$B$18^({L}${sg}-$A{rs})*$B$19^$A{rs})',
+                        fmt="0.00")
+                _d_fill(ws.cell(row=rv, column=c), tab,
+                        (f'=IF(OR({L}${vg}>$B$9,$A{rv}>{L}${vg}),"",IF({L}${vg}=$B$9,MAX($B$24*({L}{rs}-$B$4),0),'
+                         f'MAX($B$21*($B$22*{L2}{rv}+(1-$B$22)*{L2}{rv + 1}),$B$25*MAX($B$24*({L}{rs}-$B$4),0))))'),
+                        fmt="0.0000")
+
+        # Helper columns: the binomial-sum terms
+        _bfc2751_C_title(ws, f"A{hp - 1}", ("Binomial-sum terms: COMBIN(n, i)·p^(n − i)·(1 − p)^i × the payoff after i down "
+                                           "moves (0 when i > n). Their sum × the whole-life discount is the European "
+                                           "price; no Data Table needed."))
+        _bfc2751_C_head(ws, hp, 1, ["i (down moves)", "Main tree (B9, B18, B19, B22)", "Futures option (B32-B43)", ""]
+                        + [f"n table, column {gcl(5 + k)}" for k in range(len(ns))])
+        for i in range(51):
+            h = h0 + i
+            ws.cell(row=h, column=1, value=i).font = Font(bold=True)
+            _d_fill(ws.cell(row=h, column=2), tab,
+                    (f"=IF($A{h}>$B$9,0,COMBIN($B$9,$A{h})*$B$22^($B$9-$A{h})*(1-$B$22)^$A{h}"
+                     f"*MAX($B$24*($B$3*$B$18^($B$9-$A{h})*$B$19^$A{h}-$B$4),0))"), fmt="0.000000")
+            _d_fill(ws.cell(row=h, column=3), tab,
+                    (f'=IF($A{h}>$B$37,0,COMBIN($B$37,$A{h})*$B$43^($B$37-$A{h})*(1-$B$43)^$A{h}'
+                     f'*MAX(IF($B$38="call",1,-1)*($B$32*$B$41^($B$37-$A{h})*$B$42^$A{h}-$B$33),0))'), fmt="0.000000")
+            for k in range(len(ns)):
+                X = gcl(5 + k)
+                _d_fill(ws.cell(row=h, column=5 + k), tab,
+                        (f"=IF($A{h}>{X}$11,0,COMBIN({X}$11,$A{h})*{X}$15^({X}$11-$A{h})*(1-{X}$15)^$A{h}"
+                         f"*MAX($B$24*($B$3*{X}$13^({X}$11-$A{h})*{X}$14^$A{h}-$B$4),0))"), fmt="0.000000")
+
+        _bfc2751_C_widths(ws, [("A", 66), ("B", 13), ("C", 13), ("D", 46)]
+                          + [(gcl(c), 10) for c in range(5, 13)] + [(gcl(c), 9) for c in range(13, 53)])
+        practice = (" Practice: for 15.401 Final Q10 type its u and d into the overrides, r, compounding 0 (15.401 "
+                    "compounds once a year), T in years and n = 2, then switch American/European (if you're a cent off "
+                    "the key, look at how the key rounds before you doubt the tree). Dybvig's r is a gross rate per "
+                    "period: set compounding 0, T = n (a year a step) and r = his rate − 1; for his futures put, S₀ = "
+                    "the futures price and q = r.")
+        if tab == "Build":
+            _bfc2751_C_note(ws, "D3", (
+                "Fill the yellow cells: Δt, u and d (CRR unless you type an override), growth and discount per step, "
+                "p, φ and the American flag; then the stock grid (one formula, filled right and down) and the value "
+                "grid (one formula too: the payoff at j = n, otherwise the discounted risk-neutral average, and for an "
+                "American option the larger of that and exercising now). Then the binomial-sum helper columns at the "
+                "bottom, the futures block and the n table (chart its price against n). " + _bfc2751_C_TYPE
+                + practice), "D3:L8")
+        else:
+            _bfc2751_C_note(ws, "D3", (
+                "Expected with these inputs: Δt = 0.02, u = 1.035988, d = 0.965262, p = 0.502478. The American put is "
+                "worth 11.0475 and the European 10.4714, so early exercise is worth 0.5761. The n table zigzags as it "
+                "settles: 10.3337 (n = 2), 10.7184 (5), 10.4053 (15), 10.4714 (50), closing in on BSM's 10.4391 "
+                "(Lesson 20: keep these). SPI futures call: 280.98 points, A$7,024.46 a contract. Switch q to r_f "
+                "for a currency option." + practice), "D3:L8")
+            # BSM reference row (Check only), with r and q turned continuous when compounding is 0
+            ws.cell(row=18, column=4, value="BSM price for reference (Lesson 20)").alignment = Alignment(horizontal="right")
+            rc, qc = "IF($B$14=1,$B$5,LN(1+$B$5))", "IF($B$14=1,$B$6,LN(1+$B$6))"
+            for k in range(len(ns)):
+                cell = ws.cell(row=18, column=5 + k, value="=" + _bfc2751_C_bs("$B$3", "$B$4", rc, qc, "$B$7", "$B$8", "$B$24"))
+                cell.number_format = "0.0000"
+            xr = Reference(ws, min_col=5, max_col=12, min_row=11, max_row=11)
+            _bfc2751_C_scatter(ws, "European price as n grows, against BSM", "n (steps)", "option price",
+                               [(xr, Reference(ws, min_col=5, max_col=12, min_row=16, max_row=16), "Tree (CRR)", "marker"),
+                                (xr, Reference(ws, min_col=5, max_col=12, min_row=18, max_row=18), "BSM", "dash")],
+                               "N3", h=9, w=16, xmin=0, xmax=50, yfmt="0.00")
+
+
+# --------------------------------------------------------------------------- Lesson 19
+
+def bfc2751_l19(wb: Workbook, task: list[str]) -> None:
+    """1,000 GBM paths over 52 weeks from 52,000 fixed uniforms (a Draws tab, through NORM.S.INV): the sample
+    mean and variance of ln(S_T/S0) against (μ − σ²/2)T and σ²T, the lognormal mean and median, a histogram
+    of S_T, ten paths, and a check for the Practice's Itô result for G = S²."""
+    from openpyxl.utils import get_column_letter as gcl
+    first, paths, steps = 41, 1000, 52
+    last = first + paths - 1
+    LNT, ST, ST2 = gcl(2 + steps), gcl(3 + steps), gcl(4 + steps)        # BB, BC, BD
+    U = _bfc2751_C_uniforms(19011, paths, steps)
+    hb0, nb = 12, 20                                                      # histogram rows 12..31
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFC2751 Lesson 19: 1,000 GBM paths, the lognormal check and a histogram of S_T", task,
+               extra=("  (The random draws are 52,000 fixed uniforms on the Draws tab, turned into normal draws with "
+                      "NORM.S.INV, instead of RAND(): your Build and this Check use the same paths and agree exactly.)"),
+               merge="A2:Q2", height=48)
+        # B3 S0, B4 mu, B5 sigma, B6 T, B7 first bin, B8 bin width; B9 steps, B10 paths (fixed)
+        _bfc2751_C_inputs(ws, [("S₀: price today", 100, "0.00"), ("μ: expected return (drift), a year", 0.08, "0.00%"),
+                               ("σ: volatility, a year", 0.20, "0.00%"), ("T: years", 1, "0.00"),
+                               ("Histogram: lower edge of the first bin", 40, "0"), ("Histogram: bin width", 10, "0")])
+        for r, (lab, v) in ((9, ("Steps (weekly; fixed by the layout)", steps)), (10, ("Paths (fixed by the layout)", paths))):
+            ws.cell(row=r, column=1, value=lab).alignment = Alignment(horizontal="right")
+            ws.cell(row=r, column=2, value=v).font = Font(bold=True)
+        _bfc2751_C_head(ws, 11, 1, ["Per step", ""])
+        _bfc2751_C_rows(ws, tab, [
+            ("Δt = T/52", "=B6/B9", "0.000000"),
+            ("Drift per step = (μ − σ²/2)·Δt", "=(B4-B5^2/2)*B12", "0.000000"),
+            ("Volatility per step = σ·√Δt", "=B5*SQRT(B12)", "0.000000"),
+        ], start=12)
+        _bfc2751_C_head(ws, 15, 1, [f"ln(S_T/S₀) over the 1,000 paths (column {LNT})", ""])
+        rng = f"{LNT}{first}:{LNT}{last}"
+        _bfc2751_C_rows(ws, tab, [
+            ("Sample mean", f"=AVERAGE({rng})", "0.000000"),
+            ("Itô's target (μ − σ²/2)·T", "=(B4-B5^2/2)*B6", "0.000000"),
+            ("Standard error of the mean = sample SD/√paths", f"=_xlfn.STDEV.S({rng})/SQRT(B10)", "0.000000"),
+            ("Gap in standard errors = (mean − target)/SE", "=(B16-B17)/B18", "0.00"),
+            ("Within 3 standard errors?", '=IF(ABS(B19)<=3,"Yes","No")', None),
+            ("Sample variance (VAR.S)", f"=_xlfn.VAR.S({rng})", "0.000000"),
+            ("Target σ²·T", "=B5^2*B6", "0.000000"),
+            ("Standard error of the variance ≈ σ²T·√(2/(paths − 1))", "=B22*SQRT(2/(B10-1))", "0.000000"),
+            ("Gap in standard errors", "=(B21-B22)/B23", "0.00"),
+            ("Within 3 standard errors?", '=IF(ABS(B24)<=3,"Yes","No")', None),
+        ], start=16)
+        _bfc2751_C_head(ws, 26, 1, [f"S_T itself (column {ST})", ""])
+        srng = f"{ST}{first}:{ST}{last}"
+        _bfc2751_C_rows(ws, tab, [
+            ("Mean of S_T", f"=AVERAGE({srng})", "0.00"),
+            ("Lognormal mean S₀·e^(μT)", "=B3*EXP(B4*B6)", "0.00"),
+            ("Median of S_T", f"=MEDIAN({srng})", "0.00"),
+            ("Lognormal median S₀·e^((μ − σ²/2)T)", "=B3*EXP(B17)", "0.00"),
+            ("Skewness of S_T (SKEW; above 0 means a long right tail)", f"=SKEW({srng})", "0.000"),
+            ("Skewed right (mean above the median)?", '=IF(B27>B29,"Yes","No")', None),
+        ], start=27)
+        _bfc2751_C_head(ws, 33, 1, ["Check your Itô result for G = S² (the Practice)", ""])
+        ws.cell(row=34, column=1, value=("Your a in dG = a·G·dt + (…)·dz, from your working (blank until you've "
+                                         "done it)")).alignment = Alignment(horizontal="right")
+        _bfc2751_C_blue(ws.cell(row=34, column=2), None, "0.0000")
+        _bfc2751_C_rows(ws, tab, [
+            (f"Simulated mean of S_T² (column {ST2})", f"=AVERAGE({ST2}{first}:{ST2}{last})", "#,##0.0"),
+            ("a implied by the simulation = ln(mean of S_T² ÷ S₀²)/T", "=LN(B35/B3^2)/B6", "0.0000"),
+            ("Its standard error ≈ SD(S_T²)/(√paths × mean × T)",
+             f"=_xlfn.STDEV.S({ST2}{first}:{ST2}{last})/(SQRT(B10)*B35*B6)", "0.0000"),
+            ("Gap = (your a − simulated a)/SE (within about 3: the simulation agrees)",
+             '=IF(B34="","(type your a in B34)",(B34-B36)/B37)', "0.00"),
+        ], start=35)
+
+        # Histogram
+        _bfc2751_C_head(ws, hb0 - 1, 4, ["Bin from", "to (under)", f"Paths with S_T in the bin (COUNTIFS on {ST})",
+                                         "Share of paths"])
+        for k in range(nb):
+            r = hb0 + k
+            _d_fill(ws.cell(row=r, column=4), tab, f"=$B$7+{k}*$B$8", fmt="0")
+            _d_fill(ws.cell(row=r, column=5), tab, f"=D{r}+$B$8", fmt="0")
+            _d_fill(ws.cell(row=r, column=6), tab, f'=COUNTIFS(${ST}${first}:${ST}${last},">="&D{r},${ST}${first}:${ST}${last},"<"&E{r})',
+                    fmt="0")
+            _d_fill(ws.cell(row=r, column=7), tab, f"=F{r}/$B$10", fmt="0.0%")
+        ws.cell(row=hb0 + nb, column=5, value="Outside the bins").alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=hb0 + nb, column=6), tab, f"=B10-SUM(F{hb0}:F{hb0 + nb - 1})", bold=True, fmt="0")
+
+        # The grid of ln(S_t/S0)
+        _bfc2751_C_title(ws, f"A{first - 2}", ("The paths: ln(S_t/S₀) after each week. Week 0 is 0; each week adds the drift "
+                                               "per step + the volatility per step × NORM.S.INV(the uniform in the same "
+                                               "cell of the Draws tab)."))
+        _bfc2751_C_head(ws, first - 1, 1, ["Path \\ week"] + list(range(steps + 1))
+                        + ["S_T = S₀·e^(ln(S_T/S₀))", "S_T²"])
+        for p in range(paths):
+            r = first + p
+            ws.cell(row=r, column=1, value=p + 1)
+            ws.cell(row=r, column=2, value=0)
+            for j in range(1, steps + 1):
+                c = 2 + j
+                _d_fill(ws.cell(row=r, column=c), tab,
+                        f"={gcl(c - 1)}{r}+$B$13+$B$14*_xlfn.NORM.S.INV(Draws!{gcl(c)}{r})", fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=3 + steps), tab, f"=$B$3*EXP({LNT}{r})", fmt="0.00")
+            _d_fill(ws.cell(row=r, column=4 + steps), tab, f"={ST}{r}^2", fmt="#,##0.0")
+
+        _bfc2751_C_widths(ws, [("A", 64), ("B", 12), ("C", 9), ("D", 10), ("E", 10), ("F", 16), ("G", 10)]
+                          + [(gcl(c), 8) for c in range(8, 3 + steps)] + [(ST, 14), (ST2, 12)])
+        if tab == "Build":
+            _bfc2751_C_note(ws, "D3", (
+                "Fill the yellow cells: Δt and the drift and volatility per step, then the grid (one formula filled "
+                f"across and down: the cell to the left + drift + volatility × NORM.S.INV(the Draws tab's uniform in "
+                f"the same cell)), so column {LNT} is ln(S_T/S₀); then S_T and S_T², the checks on the left and the "
+                "histogram (COUNTIFS). Chart the histogram and a few paths. The Draws tab's uniforms are fixed so this "
+                "tab and the Check agree; for a fresh simulation, replace them with =RAND() (every number then moves on "
+                "F9, and each 3-standard-error check should still pass about 99.7% of the time). After your Practice "
+                "working, type your a for G = S² into B34."), "D3:Q9")
+        else:
+            _bfc2751_C_note(ws, "D3", (
+                "Expected with these draws: drift per step 0.001154, volatility per step 0.027735. ln(S_T/S₀) has mean "
+                "0.0570 against the target 0.06 (0.48 standard errors below) and variance 0.0406 against 0.04 (0.31 "
+                "above): both pass. S_T's mean (108.03; lognormal 108.33) is above its median (106.12; lognormal "
+                "106.18) and SKEW is 0.674: the lognormal leans right. The simulation puts a for G = S² at 0.1951 "
+                "± 0.0134: at σ = 20% that's too loose to settle every candidate, so also try your a at σ = 50%, where "
+                "any Itô correction stands far above the noise. Changing μ or σ moves every path."), "D3:Q9")
+            # Chart helper (Check only): ten paths of S_t, in columns BF..BP
+            hc = 6 + steps                                                       # BF
+            _bfc2751_C_head(ws, first - 1, hc, ["Week (chart)"] + [f"Path {p}" for p in range(1, 11)])
+            for t in range(steps + 1):
+                r = first + t
+                ws.cell(row=r, column=hc, value=t)
+                for p in range(1, 11):
+                    pr = first + p - 1
+                    ws.cell(row=r, column=hc + p,
+                            value=f"=$B$3*EXP(INDEX($B${pr}:${LNT}${pr},1,{gcl(hc)}{r}+1))").number_format = "0.00"
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Histogram of S_T (1,000 paths): skewed right"
+            ch.style = 10
+            ch.x_axis.title, ch.y_axis.title = "S_T (each bin's lower edge)", "paths"
+            ch.add_data(Reference(ws, min_col=6, min_row=hb0, max_row=hb0 + nb - 1), titles_from_data=False)
+            ch.set_categories(Reference(ws, min_col=4, min_row=hb0, max_row=hb0 + nb - 1))
+            ch.gapWidth = 10
+            ch.legend = None
+            ch.series[0].graphicalProperties.solidFill = _bfc2751_C_COLOURS[0]
+            ch.series[0].graphicalProperties.line.solidFill = _bfc2751_C_COLOURS[0]
+            ch.height, ch.width = 9, 14
+            _bfc2751_C_add(ws, ch, "I11")
+            xr = Reference(ws, min_col=hc, min_row=first, max_row=first + steps)
+            _bfc2751_C_scatter(ws, "Ten of the 1,000 paths", "week", "S_t", [
+                (xr, Reference(ws, min_col=hc + p, min_row=first, max_row=first + steps), f"Path {p}", "thin")
+                for p in range(1, 11)], "Q11", h=9, w=14, xmin=0, xmax=steps, legend=False)
+    # The shared draws
+    ws = wb.create_sheet("Draws")
+    ws["A1"] = "BFC2751 Lesson 19: the fixed random draws (uniforms between 0 and 1)"
+    ws["A1"].font = TITLE
+    _bfc2751_C_note(ws, "A2", (
+        "Each blue number is a uniform draw; NORM.S.INV turns it into a standard normal draw. They sit in the same "
+        "cells as the Build and Check grids (path rows 41-1040, week columns C-BB), so each grid cell uses the draw "
+        "in its own address here. Made once from a fixed seed; replace them with =RAND() for a fresh simulation."),
+        "A2:P5")
+    _bfc2751_C_head(ws, first - 1, 1, ["Path \\ week", "Week 0 (no draw)"] + list(range(1, steps + 1)))
+    for p in range(paths):
+        r = first + p
+        ws.cell(row=r, column=1, value=p + 1)
+        for j in range(steps):
+            cell = ws.cell(row=r, column=3 + j, value=U[p][j])
+            cell.fill = _bfc2751_C_BLUE
+            cell.number_format = "0.000000"
+    _bfc2751_C_widths(ws, [("A", 12), ("B", 10)] + [(gcl(c), 9) for c in range(3, 3 + steps)])
+
+
+# --------------------------------------------------------------------------- Lesson 20
+
+def bfc2751_l20(wb: Workbook, task: list[str]) -> None:
+    """A BSM pricer with NORM.S.DIST (call, put, parity gap, N(d2), Dybvig's near-the-money approximation),
+    Lesson 18's CRR tree at n = 50 by the binomial sum as a check, an XJO call with the index's dividend yield,
+    an SPI 200 futures option by Black's model, and a chart of call and put value against S."""
+    from openpyxl.utils import get_column_letter as gcl
+    th, t0 = 42, 43                          # binomial-sum helper: header row, first row (i = 0..50)
+    mults = [round(0.6 + 0.04 * k, 2) for k in range(21)]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFC2751 Lesson 20: a Black-Scholes-Merton pricer, an index option and Black's model", task,
+               extra=("  (My own numbers, not Dybvig's. Rates are continuous, a year. For a currency option put the "
+                      "foreign rate r_f in q, with S in A$ per unit of the foreign currency.)"),
+               merge="A2:L2", height=48)
+        # B3 S, B4 K, B5 r, B6 q, B7 sigma, B8 T
+        _bfc2751_C_inputs(ws, [("S: share price", 62, "0.00"), ("K: strike", 60, "0.00"),
+                               ("r: risk-free rate, a year (continuous)", 0.04, "0.00%"),
+                               ("q: dividend yield, a year (continuous)", 0, "0.00%"),
+                               ("σ: volatility, a year", 0.30, "0.00%"), ("T: years to expiry", 0.75, "0.000")])
+        _bfc2751_C_head(ws, 10, 1, ["Black-Scholes-Merton", ""])
+        _bfc2751_C_rows(ws, tab, [
+            ("d1 = (ln(S/K) + (r − q + σ²/2)T)/(σ√T)", "=(LN(B3/B4)+(B5-B6+B7^2/2)*B8)/(B7*SQRT(B8))", "0.000000"),
+            ("d2 = d1 − σ√T", "=B11-B7*SQRT(B8)", "0.000000"),
+            ("N(d1) = NORM.S.DIST(d1, TRUE)", "=_xlfn.NORM.S.DIST(B11,TRUE)", "0.000000"),
+            ("N(d2)", "=_xlfn.NORM.S.DIST(B12,TRUE)", "0.000000"),
+            ("Call c = S·e^(−qT)·N(d1) − K·e^(−rT)·N(d2)", "=B3*EXP(-B6*B8)*B13-B4*EXP(-B5*B8)*B14", "0.0000"),
+            ("Put p = K·e^(−rT)·N(−d2) − S·e^(−qT)·N(−d1)",
+             "=B4*EXP(-B5*B8)*_xlfn.NORM.S.DIST(-B12,TRUE)-B3*EXP(-B6*B8)*_xlfn.NORM.S.DIST(-B11,TRUE)", "0.0000"),
+            ("B = K·e^(−rT): the present value of the strike", "=B4*EXP(-B5*B8)", "0.0000"),
+            ("Parity gap = c − p − (S·e^(−qT) − B) (must be 0)", "=B15-B16-(B3*EXP(-B6*B8)-B17)", "0.000000"),
+            ("Does parity hold?", '=IF(ROUND(B18,9)=0,"Yes","No")', None),
+            ("N(d2): the risk-neutral chance the call ends in the money", "=B14", "0.0000"),
+            ("Near-the-money approximation: (S·e^(−qT) − B)/2 + 0.4·(S·e^(−qT) + B)/2·σ√T",
+             "=(B3*EXP(-B6*B8)-B17)/2+0.4*(B3*EXP(-B6*B8)+B17)/2*B7*SQRT(B8)", "0.0000"),
+            ("Approximation − BSM call", "=B21-B15", "0.0000"),
+        ], start=11)
+        _bfc2751_C_head(ws, 24, 1, ["Lesson 18's tree at n steps (CRR, European, by the binomial sum below)", ""])
+        ws.cell(row=25, column=1, value="n (1 to 50)").alignment = Alignment(horizontal="right")
+        _bfc2751_C_blue(ws.cell(row=25, column=2), 50)
+        _bfc2751_C_rows(ws, tab, [
+            ("Δt = T/n", "=B8/B25", "0.000000"),
+            ("u = e^(σ√Δt)", "=EXP(B7*SQRT(B26))", "0.000000"),
+            ("d = 1/u", "=1/B27", "0.000000"),
+            ("p = (e^((r − q)Δt) − d)/(u − d)", "=(EXP((B5-B6)*B26)-B28)/(B27-B28)", "0.000000"),
+            ("Tree call = e^(−rT) × the call terms below", f"=EXP(-B5*B8)*SUM(B{t0}:B{t0 + 50})", "0.0000"),
+            ("Tree put = e^(−rT) × the put terms below", f"=EXP(-B5*B8)*SUM(C{t0}:C{t0 + 50})", "0.0000"),
+            ("Tree call − BSM call", "=B30-B15", "0.0000"),
+            ("Within a few cents (under 0.05)?", '=IF(ABS(B32)<0.05,"Yes","No")', None),
+        ], start=26)
+
+        # XJO index option and Black's model, in D:E
+        _bfc2751_C_head(ws, 10, 4, ["XJO index option (q = the index's dividend yield)", ""])
+        _bfc2751_C_inputs(ws, [("Index level (points)", 8600, "#,##0.00"), ("Strike (points)", 8700, "#,##0"),
+                               ("r: risk-free rate (continuous)", 0.0494, "0.00%"),
+                               ("q: the index's dividend yield (continuous)", 0.04, "0.00%"),
+                               ("σ: volatility", 0.16, "0.00%"), ("T: years", 0.25, "0.000"), ("A$ per point", 10)],
+                          start=11, col=4)
+        _bfc2751_C_rows(ws, tab, [
+            ("d1", "=(LN(E11/E12)+(E13-E14+E15^2/2)*E16)/(E15*SQRT(E16))", "0.000000"),
+            ("d2", "=E18-E15*SQRT(E16)", "0.000000"),
+            ("Call (points)", "=E11*EXP(-E14*E16)*_xlfn.NORM.S.DIST(E18,TRUE)-E12*EXP(-E13*E16)*_xlfn.NORM.S.DIST(E19,TRUE)",
+             "#,##0.00"),
+            ("Put (points)",
+             "=E12*EXP(-E13*E16)*_xlfn.NORM.S.DIST(-E19,TRUE)-E11*EXP(-E14*E16)*_xlfn.NORM.S.DIST(-E18,TRUE)", "#,##0.00"),
+            ("Call, A$ per contract", "=E20*E17", "#,##0.00"),
+            ("Put, A$ per contract", "=E21*E17", "#,##0.00"),
+        ], start=18, col=4)
+        _bfc2751_C_head(ws, 25, 4, ["SPI 200 futures option: Black's model", ""])
+        _bfc2751_C_inputs(ws, [("F: futures price (points)", 8620, "#,##0.00"), ("K: strike (points)", 8600, "#,##0"),
+                               ("r: risk-free rate (continuous)", 0.0494, "0.00%"), ("σ: volatility of F", 0.16, "0.00%"),
+                               ("T: years", 0.25, "0.000"), ("A$ per point", 25)], start=26, col=4)
+        _bfc2751_C_rows(ws, tab, [
+            ("d1 = (ln(F/K) + σ²T/2)/(σ√T)", "=(LN(E26/E27)+E29^2/2*E30)/(E29*SQRT(E30))", "0.000000"),
+            ("d2 = d1 − σ√T", "=E32-E29*SQRT(E30)", "0.000000"),
+            ("Call = e^(−rT)·(F·N(d1) − K·N(d2)) (points)",
+             "=EXP(-E28*E30)*(E26*_xlfn.NORM.S.DIST(E32,TRUE)-E27*_xlfn.NORM.S.DIST(E33,TRUE))", "#,##0.00"),
+            ("Put = e^(−rT)·(K·N(−d2) − F·N(−d1)) (points)",
+             "=EXP(-E28*E30)*(E27*_xlfn.NORM.S.DIST(-E33,TRUE)-E26*_xlfn.NORM.S.DIST(-E32,TRUE))", "#,##0.00"),
+            ("Call, A$ per contract", "=E34*E31", "#,##0.00"),
+            ("BSM with S → F and q → r: call (points)", "=" + _bfc2751_C_bs("E26", "E27", "E28", "E28", "E29", "E30", "call"),
+             "#,##0.00"),
+            ("Same as Black's?", '=IF(ROUND(E37-E34,6)=0,"Yes","No")', None),
+        ], start=32, col=4)
+
+        # Call and put against S (for the chart), in G:L
+        _bfc2751_C_head(ws, 10, 7, ["S ÷ K", "S", "Call", "Put", "Call payoff now: MAX(S − K, 0)",
+                                    "Put payoff now: MAX(K − S, 0)"])
+        for k, m in enumerate(mults):
+            r = 11 + k
+            ws.cell(row=r, column=7, value=m).number_format = "0.00"
+            fs = [(f"=G{r}*$B$4", "0.00"), ("=" + _bfc2751_C_bs(f"H{r}", "$B$4", "$B$5", "$B$6", "$B$7", "$B$8", "call"), "0.0000"),
+                  ("=" + _bfc2751_C_bs(f"H{r}", "$B$4", "$B$5", "$B$6", "$B$7", "$B$8", "put"), "0.0000"),
+                  (f"=MAX(H{r}-$B$4,0)", "0.00"), (f"=MAX($B$4-H{r},0)", "0.00")]
+            for c, (f, fmt) in enumerate(fs, start=8):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+
+        # Binomial-sum helper
+        _bfc2751_C_title(ws, f"A{th - 1}", ("Binomial-sum terms for the tree check: COMBIN(n, i)·p^(n − i)·(1 − p)^i × the "
+                                            "payoff after i down moves (0 when i > n)"))
+        _bfc2751_C_head(ws, th, 1, ["i (down moves)", "Call term", "Put term"])
+        for i in range(51):
+            h = t0 + i
+            ws.cell(row=h, column=1, value=i).font = Font(bold=True)
+            common = f"COMBIN($B$25,$A{h})*$B$29^($B$25-$A{h})*(1-$B$29)^$A{h}"
+            node = f"$B$3*$B$27^($B$25-$A{h})*$B$28^$A{h}"
+            _d_fill(ws.cell(row=h, column=2), tab, f"=IF($A{h}>$B$25,0,{common}*MAX({node}-$B$4,0))", fmt="0.000000")
+            _d_fill(ws.cell(row=h, column=3), tab, f"=IF($A{h}>$B$25,0,{common}*MAX($B$4-{node},0))", fmt="0.000000")
+        _bfc2751_C_widths(ws, (("A", 72), ("B", 13), ("C", 13), ("D", 50), ("E", 13), ("F", 3), ("G", 9), ("H", 10),
+                               ("I", 10), ("J", 10), ("K", 14), ("L", 14)))
+        practice = (" Practice: type Dybvig P4 Problem 1 into B3:B8 (T in years, q = 0; the stock's mean return isn't "
+                    "an input: BSM doesn't use it), then Problem 2 for the approximation.")
+        if tab == "Build":
+            _bfc2751_C_note(ws, "D3", (
+                "Fill the yellow cells: d1, d2, N(d1), N(d2), the call and the put, the parity gap (it must be 0), "
+                "the near-the-money approximation, then the tree check (the binomial-sum terms at the bottom), the "
+                "XJO block, Black's model (and the same price from BSM with S → F, q → r) and the table on the right "
+                "(chart call and put against S, with their payoffs). " + _bfc2751_C_TYPE + practice), "D3:L8")
+        else:
+            _bfc2751_C_note(ws, "D3", (
+                "Expected with these inputs: d1 = 0.371582, d2 = 0.111774; call 8.2793, put 4.5060, parity gap 0; "
+                "N(d2) = 0.5445. The approximation gives 8.1338 (0.15 under). The tree at n = 50 gives 8.3081, 0.029 "
+                "above BSM. XJO call 235.34 points (A$2,353.38); Black's SPI call 281.34 points (A$7,033.45), the "
+                "same as BSM with S → F and q → r. " + _bfc2751_C_TYPE + practice), "D3:L8")
+            xr = Reference(ws, min_col=8, min_row=11, max_row=31)
+            _bfc2751_C_scatter(ws, "Value against S: the time value sits above the payoff", "share price S",
+                               "option value", [
+                                   (xr, Reference(ws, min_col=9, min_row=11, max_row=31), "Call", "line"),
+                                   (xr, Reference(ws, min_col=10, min_row=11, max_row=31), "Put", "line"),
+                                   (xr, Reference(ws, min_col=11, min_row=11, max_row=31), "Call payoff now", "dash"),
+                                   (xr, Reference(ws, min_col=12, min_row=11, max_row=31), "Put payoff now", "dash")],
+                               "G33", h=9, w=16, ymin=0)
+
+
+# --------------------------------------------------------------------------- Lesson 21
+
+def bfc2751_l21(wb: Workbook, task: list[str]) -> None:
+    """Analytic delta, gamma, vega, theta and rho for calls and puts (with q) on Lesson 20's inputs, a bump table
+    (S ± h, σ ± 0.01, r ± 0.0001, T ± a day) and every Greek against its finite-difference check to 3 dp, with
+    charts of delta and gamma against S for 3 expiries."""
+    from openpyxl.utils import get_column_letter as gcl
+    sgrid = list(range(40, 81, 2))
+    c0, c1 = 52, 52 + len(sgrid) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFC2751 Lesson 21: the Greeks, each checked against a bump", task,
+               extra=("  (Lesson 20's inputs, my own numbers. Units: vega per vol point, theta per day, rho per 1% of r; "
+                      "in those units every Greek should match its bump to 3 decimal places.)"),
+               merge="A2:I2", height=48)
+        # B3 S, B4 K, B5 r, B6 q, B7 sigma, B8 T, B9 h share, B10 dsigma, B11 dr, B12 days bump, B13 days a year,
+        # B14..B16 expiries for the charts
+        _bfc2751_C_inputs(ws, [("S: share price", 62, "0.00"), ("K: strike", 60, "0.00"),
+                               ("r: risk-free rate, a year (continuous)", 0.04, "0.00%"),
+                               ("q: dividend yield, a year (continuous)", 0, "0.00%"), ("σ: volatility, a year", 0.30, "0.00%"),
+                               ("T: years to expiry", 0.75, "0.000"), ("Bump h for S, as a share of S", 0.01, "0.0%"),
+                               ("Bump for σ", 0.01, "0.0000"), ("Bump for r", 0.0001, "0.0000"),
+                               ("Bump for time (days)", 1), ("Days a year (for theta per day)", 365),
+                               ("Chart expiry 1 (years)", 0.1, "0.00"), ("Chart expiry 2 (years)", 0.5, "0.00"),
+                               ("Chart expiry 3 (years)", 1.0, "0.00")])
+        _bfc2751_C_head(ws, 18, 1, ["Analytic Greeks", "Call", "Put"])
+        n = _bfc2751_C_NSD
+        _bfc2751_C_rows(ws, tab, [
+            ("d1", ["=(LN(B3/B4)+(B5-B6+B7^2/2)*B8)/(B7*SQRT(B8))", None], "0.000000"),
+            ("d2 = d1 − σ√T", ["=B19-B7*SQRT(B8)", None], "0.000000"),
+            ("φ(d1) = EXP(−(d1²)/2)/√(2π): the normal density", ["=EXP(-(B19^2)/2)/SQRT(2*PI())", None], "0.000000"),
+            ("Price", [f"=B3*EXP(-B6*B8)*{n}(B19,TRUE)-B4*EXP(-B5*B8)*{n}(B20,TRUE)",
+                       f"=B4*EXP(-B5*B8)*{n}(-B20,TRUE)-B3*EXP(-B6*B8)*{n}(-B19,TRUE)"], "0.0000"),
+            ("Delta: e^(−qT)·N(d1); put e^(−qT)·(N(d1) − 1)",
+             [f"=EXP(-B6*B8)*{n}(B19,TRUE)", f"=EXP(-B6*B8)*({n}(B19,TRUE)-1)"], "0.000000"),
+            ("Gamma: e^(−qT)·φ(d1)/(S·σ·√T), the same for both",
+             ["=EXP(-B6*B8)*B21/(B3*B7*SQRT(B8))", "=EXP(-B6*B8)*B21/(B3*B7*SQRT(B8))"], "0.000000"),
+            ("Vega per unit of σ: S·e^(−qT)·φ(d1)·√T", ["=B3*EXP(-B6*B8)*B21*SQRT(B8)", "=B3*EXP(-B6*B8)*B21*SQRT(B8)"],
+             "0.000000"),
+            ("Vega per vol point (÷ 100)", ["=B25/100", "=C25/100"], "0.000000"),
+            ("Theta per year: −S·φ(d1)·σ·e^(−qT)/(2√T) ∓ r·K·e^(−rT)·N(±d2) ± q·S·e^(−qT)·N(±d1)",
+             [f"=-B3*B21*B7*EXP(-B6*B8)/(2*SQRT(B8))-B5*B4*EXP(-B5*B8)*{n}(B20,TRUE)+B6*B3*EXP(-B6*B8)*{n}(B19,TRUE)",
+              f"=-B3*B21*B7*EXP(-B6*B8)/(2*SQRT(B8))+B5*B4*EXP(-B5*B8)*{n}(-B20,TRUE)-B6*B3*EXP(-B6*B8)*{n}(-B19,TRUE)"],
+             "0.000000"),
+            ("Theta per day (÷ days a year)", ["=B27/$B$13", "=C27/$B$13"], "0.000000"),
+            ("Rho per unit of r: K·T·e^(−rT)·N(d2); put −K·T·e^(−rT)·N(−d2)",
+             [f"=B4*B8*EXP(-B5*B8)*{n}(B20,TRUE)", f"=-B4*B8*EXP(-B5*B8)*{n}(-B20,TRUE)"], "0.000000"),
+            ("Rho per 1% of r (÷ 100)", ["=B29/100", "=C29/100"], "0.000000"),
+        ], start=19)
+
+        _bfc2751_C_head(ws, 32, 1, ["Bump scenario", "S", "σ", "r", "T (years)", "d1", "d2", "Call", "Put"])
+        scen = [("Base", "=$B$3", "=$B$7", "=$B$5", "=$B$8"),
+                ("S + h", "=$B$3*(1+$B$9)", "=$B$7", "=$B$5", "=$B$8"),
+                ("S − h", "=$B$3*(1-$B$9)", "=$B$7", "=$B$5", "=$B$8"),
+                ("σ + bump", "=$B$3", "=$B$7+$B$10", "=$B$5", "=$B$8"),
+                ("σ − bump", "=$B$3", "=$B$7-$B$10", "=$B$5", "=$B$8"),
+                ("r + bump", "=$B$3", "=$B$7", "=$B$5+$B$11", "=$B$8"),
+                ("r − bump", "=$B$3", "=$B$7", "=$B$5-$B$11", "=$B$8"),
+                ("A day later: T − days/days a year", "=$B$3", "=$B$7", "=$B$5", "=$B$8-$B$12/$B$13"),
+                ("A day earlier: T + days/days a year", "=$B$3", "=$B$7", "=$B$5", "=$B$8+$B$12/$B$13")]
+        for i, (name, *fs) in enumerate(scen):
+            r = 33 + i
+            ws.cell(row=r, column=1, value=name).alignment = Alignment(horizontal="right")
+            fs += [f"=(LN(B{r}/$B$4)+(D{r}-$B$6+C{r}^2/2)*E{r})/(C{r}*SQRT(E{r}))", f"=F{r}-C{r}*SQRT(E{r})",
+                   f"=B{r}*EXP(-$B$6*E{r})*{n}(F{r},TRUE)-$B$4*EXP(-D{r}*E{r})*{n}(G{r},TRUE)",
+                   f"=$B$4*EXP(-D{r}*E{r})*{n}(-G{r},TRUE)-B{r}*EXP(-$B$6*E{r})*{n}(-F{r},TRUE)"]
+            for c, f in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt="0.000000" if c != 2 else "0.0000")
+
+        _bfc2751_C_head(ws, 43, 1, ["Greek (units)", "Analytic call", "Bump call", "Difference", "Match to 3 dp?",
+                                    "Analytic put", "Bump put", "Difference", "Match to 3 dp?"])
+        greeks = [("Delta: [V(S + h) − V(S − h)]/2h", 23, "({v}34-{v}35)/($B$34-$B$35)"),
+                  ("Gamma: [V(S + h) − 2V(S) + V(S − h)]/h²", 24, "({v}34-2*{v}33+{v}35)/(($B$34-$B$33)^2)"),
+                  ("Vega per vol point: [V(σ + bump) − V(σ − bump)]/(2 × bump)/100", 26, "({v}36-{v}37)/($C$36-$C$37)/100"),
+                  ("Theta per day: [V(a day later) − V(a day earlier)]/(2 days)", 28, "({v}40-{v}41)/($E$41-$E$40)/$B$13"),
+                  ("Rho per 1%: [V(r + bump) − V(r − bump)]/(2 × bump)/100", 30, "({v}38-{v}39)/($D$38-$D$39)/100")]
+        for i, (name, ar, bump) in enumerate(greeks):
+            r = 44 + i
+            ws.cell(row=r, column=1, value=name).alignment = Alignment(horizontal="right")
+            fs = [f"=B{ar}", "=" + bump.format(v="H"), f"=B{r}-C{r}", f'=IF(ABS(D{r})<0.0005,"Yes","No")',
+                  f"=C{ar}", "=" + bump.format(v="I"), f"=F{r}-G{r}", f'=IF(ABS(H{r})<0.0005,"Yes","No")']
+            for c, f in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c in (5, 9), fmt=None if c in (5, 9) else "0.000000")
+        ws.cell(row=49, column=1, value="All ten match to 3 dp (gap under 0.0005)?").alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=49, column=2), tab, '=IF(COUNTIF(E44:E48,"Yes")+COUNTIF(I44:I48,"Yes")=10,"Yes","No")',
+                bold=True)
+
+        _bfc2751_C_head(ws, c0 - 1, 1, ["S (blue: your own range)", "Call delta, expiry 1", "Call delta, expiry 2",
+                                        "Call delta, expiry 3", "Gamma, expiry 1", "Gamma, expiry 2", "Gamma, expiry 3"])
+        for k, s in enumerate(sgrid):
+            r = c0 + k
+            _bfc2751_C_blue(ws.cell(row=r, column=1), s, "0.00")
+            for j, X in enumerate(("$B$14", "$B$15", "$B$16")):
+                d1 = _bfc2751_C_d1(f"$A{r}", "$B$4", "$B$5", "$B$6", "$B$7", X)
+                _d_fill(ws.cell(row=r, column=2 + j), tab, f"=EXP(-$B$6*{X})*{n}({d1},TRUE)", fmt="0.0000")
+                _d_fill(ws.cell(row=r, column=5 + j), tab,
+                        f"=EXP(-$B$6*{X})*EXP(-({d1}^2)/2)/SQRT(2*PI())/($A{r}*$B$7*SQRT({X}))", fmt="0.0000")
+        _bfc2751_C_widths(ws, [("A", 70)] + [(gcl(c), 13) for c in range(2, 10)])
+        if tab == "Build":
+            _bfc2751_C_note(ws, "D3", (
+                "Fill the yellow cells: the analytic Greeks from the formulas in their labels (call and put), the bump "
+                "table (each scenario's inputs, then d1, d2 and both prices), the comparison (each bump from the "
+                "formula in its label), then the delta and gamma table for the three expiries; chart delta and gamma "
+                "against S. Use vega per vol point, theta per day and rho per 1%: per unit of σ, vega and its bump "
+                "differ in the third decimal, so the 3 dp check needs the per-point units. " + _bfc2751_C_TYPE),
+                "D3:I16")
+        else:
+            _bfc2751_C_note(ws, "D3", (
+                "Expected with these inputs: call delta 0.644898 (put −0.355102), gamma 0.023114, vega 0.199917 per vol "
+                "point (19.9917 per unit of σ), theta −0.014429 a day for the call and −0.008048 for the put (−5.2665 "
+                "and −2.9375 a year), rho 0.237783 and −0.198918 per 1%. Bumps: delta 0.644840, gamma 0.023113, vega "
+                "0.199910, theta −0.014429, rho 0.237783: all ten agree to 3 dp. In the charts, delta turns into a "
+                "step and gamma into a spike at the strike as expiry nears. " + _bfc2751_C_TYPE), "D3:I16")
+            xr = Reference(ws, min_col=1, min_row=c0, max_row=c1)
+            names = ("expiry 1 (B14)", "expiry 2 (B15)", "expiry 3 (B16)")
+            _bfc2751_C_scatter(ws, "Call delta against S, three expiries", "share price S", "delta",
+                               [(xr, Reference(ws, min_col=2 + j, min_row=c0, max_row=c1), names[j], "line")
+                                for j in range(3)], "K3", h=9, w=15, ymin=0, ymax=1, yfmt="0.0")
+            _bfc2751_C_scatter(ws, "Gamma against S, three expiries", "share price S", "gamma",
+                               [(xr, Reference(ws, min_col=5 + j, min_row=c0, max_row=c1), names[j], "line")
+                                for j in range(3)], "K22", h=9, w=15, ymin=0, yfmt="0.00")
+
+
+# --------------------------------------------------------------------------- Lesson 22
+
+def bfc2751_l22(wb: Workbook, task: list[str]) -> None:
+    """Delta hedging 10 written XJO calls with SPI 200 futures over 13 weeks: one path in detail (weekly
+    rebalancing, futures P&L into a cash account with interest, final P&L vs the premium), 20 paths rebalanced
+    weekly and twice-weekly from fixed uniforms (the SD of hedging P&L for each), and a 3-leg position report
+    (delta, gamma, vega, equivalent shares, and the trades to go delta- and gamma-neutral)."""
+    from openpyxl.utils import get_column_letter as gcl
+    npath, nk = 20, 26
+    U = _bfc2751_C_uniforms(22001, npath, nk)
+    sp_t, sp0 = 42, 43                       # single path: header row, week 0 row (weeks 0..13 in rows 43..56)
+    sp13 = sp0 + 13
+    ub, sb, fb, nb, p2b, p1b = 66, 89, 112, 135, 158, 181   # first data rows of the six 20-row blocks (below N42:R62)
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFC2751 Lesson 22: delta hedging written XJO calls with SPI 200 futures", task,
+               extra=(f"  (My own numbers. Paths come from fixed uniforms (blue, rows {ub}-{ub + npath - 1}) through NORM.S.INV, not "
+                      "RAND(), so Build and Check use the same paths. Futures are priced F = S·e^((r − q)τ), expiring "
+                      "with the options; fractional contracts unless you switch rounding on.)"),
+               merge="A2:R2", height=48)
+        # B3 contracts, B4 XJO mult, B5 S0, B6 K, B7 sigma, B8 r, B9 q, B10 weeks (fixed), B11 SPI mult, B12 mu,
+        # B13 realised sigma, B14 rounding
+        _bfc2751_C_inputs(ws, [("XJO calls written (contracts)", 10), ("XJO: A$ per point", 10),
+                               ("S₀: index level", 8600, "#,##0.00"), ("K: strike", 8600, "#,##0"),
+                               ("σ: implied volatility, for the price and the deltas", 0.18, "0.00%"),
+                               ("r: risk-free rate, a year (continuous)", 0.0494, "0.00%"),
+                               ("q: the index's dividend yield (continuous)", 0.04, "0.00%")])
+        ws.cell(row=10, column=1, value="Weeks to expiry (fixed: the grids have 26 half-weeks)").alignment = \
+            Alignment(horizontal="right")
+        ws.cell(row=10, column=2, value=13).font = Font(bold=True)
+        _bfc2751_C_inputs(ws, [("SPI 200: A$ per point", 25),
+                               ("Paths: real-world drift μ, a year", 0.08, "0.00%"),
+                               ("Paths: realised volatility (= σ is a fair test; above σ, the hedger loses)", 0.18, "0.00%"),
+                               ("Round futures to whole contracts? (1 = yes, 0 = no)", 0)], start=11)
+        _bfc2751_C_head(ws, 16, 1, ["The hedge", ""])
+        _bfc2751_C_rows(ws, tab, [
+            ("T = weeks ÷ 52", "=B10/52", "0.000000"),
+            ("Δt = T ÷ 26 (half a week: the grids' step)", "=B17/26", "0.000000"),
+            ("d1 at the start", "=(LN(B5/B6)+(B8-B9+B7^2/2)*B17)/(B7*SQRT(B17))", "0.000000"),
+            ("Call premium (points) = S·e^(−qT)·N(d1) − K·e^(−rT)·N(d2)",
+             "=B5*EXP(-B9*B17)*_xlfn.NORM.S.DIST(B19,TRUE)-B6*EXP(-B8*B17)*_xlfn.NORM.S.DIST(B19-B7*SQRT(B17),TRUE)",
+             "#,##0.00"),
+            ("Premium received (A$) = premium × A$ per point × contracts", "=B20*B4*B3", "#,##0.00"),
+            ("Delta per call at the start = e^(−qT)·N(d1)", "=EXP(-B9*B17)*_xlfn.NORM.S.DIST(B19,TRUE)", "0.0000"),
+            ("Position delta (in calls) = −contracts × delta", "=-B3*B22", "0.0000"),
+            ("SPI futures to buy at the start = −position delta × 10 ÷ 25", "=-B23*B4/B11", "0.00"),
+        ], start=17)
+        _bfc2751_C_head(ws, 25, 1, ["Path 1, rebalanced weekly (the table from row 42)", ""])
+        _bfc2751_C_rows(ws, tab, [
+            ("Cash account at expiry (A$)", f"=L{sp13}", "#,##0.00"),
+            ("Payoff paid at expiry (A$) = MAX(S_T − K, 0) × A$ per point × contracts", f"=MAX(D{sp13}-B6,0)*B4*B3",
+             "#,##0.00"),
+            ("Hedging P&L (A$) = cash − payoff", "=B26-B27", "#,##0.00"),
+            ("… as a share of the premium received", "=B28/B21", "0.0%"),
+        ], start=26)
+        _bfc2751_C_head(ws, 30, 1, ["20 paths: weekly vs twice-weekly (one row per path from N42)", ""])
+        _bfc2751_C_rows(ws, tab, [
+            ("Mean hedging P&L, weekly (A$)", f"=AVERAGE(Q{sp0}:Q{sp0 + npath - 1})", "#,##0.00"),
+            ("Mean hedging P&L, twice-weekly (A$)", f"=AVERAGE(R{sp0}:R{sp0 + npath - 1})", "#,##0.00"),
+            ("Standard deviation of P&L, weekly (STDEV.S)", f"=_xlfn.STDEV.S(Q{sp0}:Q{sp0 + npath - 1})", "#,##0.00"),
+            ("Standard deviation of P&L, twice-weekly", f"=_xlfn.STDEV.S(R{sp0}:R{sp0 + npath - 1})", "#,##0.00"),
+            ("Ratio: twice-weekly SD ÷ weekly SD", "=B34/B33", "0.000"),
+            ("Theory: about √½ (the error falls with √(number of rebalances))", "=SQRT(1/2)", "0.000"),
+            ("Does the hedging error shrink?", '=IF(B34<B33,"Yes","No")', None),
+            ("Path 1's weekly P&L in the 20-path block = the table's?", f'=IF(ROUND(Q{sp0}-B28,6)=0,"Yes","No")', None),
+        ], start=31)
+
+        # Position report in N:R
+        _bfc2751_C_head(ws, 3, 14, ["Position report: a 3-leg book on one share (my own numbers)", "", "", "", ""])
+        _bfc2751_C_inputs(ws, [("Share price", 32, "0.00"), ("σ: volatility", 0.28, "0.00%"),
+                               ("r: risk-free rate (continuous)", 0.04, "0.00%"), ("q: dividend yield", 0, "0.00%"),
+                               ("Shares held (delta 1 each)", 0, "#,##0")], start=4, col=14)
+        _bfc2751_C_head(ws, 9, 14, ["Leg", "Leg 1", "Leg 2", "Leg 3", "Book"])
+        legs = (("call", 15, 30, 0.25, 100), ("call", -20, 34, 0.25, 100), ("put", 10, 30, 0.5, 100))
+        leg_labels = ["Call or put", "Contracts (+ bought, − written)", "Strike", "Years to expiry", "Shares per contract"]
+        fmts = [None, "#,##0", "0.00", "0.00", "#,##0"]
+        for i, lab in enumerate(leg_labels):
+            ws.cell(row=10 + i, column=14, value=lab).alignment = Alignment(horizontal="right")
+            for j, leg in enumerate(legs):
+                _bfc2751_C_blue(ws.cell(row=10 + i, column=15 + j), leg[i], fmts[i])
+        for j in range(3):
+            _bfc2751_C_list(ws, f"{gcl(15 + j)}10", ["call", "put"])
+        rows = [("d1", "=(LN($O$4/{c}12)+($O$6-$O$7+$O$5^2/2)*{c}13)/($O$5*SQRT({c}13))", "0.0000"),
+                ("Delta per option: e^(−qT)·(N(d1) − 1 for a put)",
+                 '=EXP(-$O$7*{c}13)*(_xlfn.NORM.S.DIST({c}15,TRUE)-IF({c}10="put",1,0))', "0.0000"),
+                ("Gamma per option", "=EXP(-$O$7*{c}13)*EXP(-({c}15^2)/2)/SQRT(2*PI())/($O$4*$O$5*SQRT({c}13))", "0.0000"),
+                ("Vega per option, per vol point", "=$O$4*EXP(-$O$7*{c}13)*EXP(-({c}15^2)/2)/SQRT(2*PI())*SQRT({c}13)/100",
+                 "0.0000"),
+                ("Position delta = contracts × shares × delta (equivalent shares)", "={c}11*{c}14*{c}16", "#,##0.0"),
+                ("Position gamma (shares of delta per $1 move)", "={c}11*{c}14*{c}17", "#,##0.00"),
+                ("Position vega (A$ per vol point)", "={c}11*{c}14*{c}18", "#,##0.00")]
+        for i, (lab, f, fmt) in enumerate(rows):
+            r = 15 + i
+            ws.cell(row=r, column=14, value=lab).alignment = Alignment(horizontal="right")
+            for j in range(3):
+                _d_fill(ws.cell(row=r, column=15 + j), tab, f.format(c=gcl(15 + j)), fmt=fmt)
+            if r >= 19:
+                _d_fill(ws.cell(row=r, column=18), tab, f"=SUM(O{r}:Q{r})", bold=True, fmt=fmt)
+        for i, (lab, f, fmt) in enumerate([
+                ("Equivalent share position of the book (options + shares held)", "=R19+O8", "#,##0.0"),
+                ("Delta-neutral now: shares to buy (+) or sell (−)", "=-R22", "#,##0.0"),
+                ("Gamma-neutral first: leg-1 options to buy (+) or sell (−)", "=-R20/(O14*O17)", "#,##0.00"),
+                ("… then shares to trade so delta is 0 as well", "=-(R22+R24*O14*O16)", "#,##0.0")]):
+            ws.cell(row=22 + i, column=14, value=lab).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=22 + i, column=18), tab, f, bold=True, fmt=fmt)
+
+        # Single path, weekly
+        _bfc2751_C_title(ws, f"A{sp_t - 1}", ("Path 1, rebalanced weekly: S is every second point of path 1 in the "
+                                              f"half-week grid (row {sb}); hold the futures for a week, then rebalance"))
+        _bfc2751_C_head(ws, sp_t, 1, ["Week", "t (years)", "Time left τ", "Index S", "SPI futures F = S·e^((r − q)τ)",
+                                      "d1", "Delta per call e^(−qτ)·N(d1)", "Position delta = −contracts × delta",
+                                      "Futures held = −position delta × 10 ÷ 25", "Trade this week (contracts)",
+                                      "Futures P&L over the past week (A$)", "Cash account (A$, with interest)"])
+        for w in range(14):
+            r = sp0 + w
+            ws.cell(row=r, column=1, value=w).alignment = Alignment(horizontal="center")
+            fs = {2: (f"=A{r}/52", "0.0000"), 3: (f"=$B$17-B{r}", "0.0000"),
+                  4: (f"=INDEX($B${sb}:$AB${sb},1,2*A{r}+1)", "#,##0.00"), 5: (f"=D{r}*EXP(($B$8-$B$9)*C{r})", "#,##0.00")}
+            if w < 13:
+                fs.update({6: (f"=(LN(D{r}/$B$6)+($B$8-$B$9+$B$7^2/2)*C{r})/($B$7*SQRT(C{r}))", "0.0000"),
+                           7: (f"=EXP(-$B$9*C{r})*_xlfn.NORM.S.DIST(F{r},TRUE)", "0.0000"),
+                           8: (f"=-$B$3*G{r}", "0.0000"),
+                           9: (f"=ROUND(-H{r}*$B$4/$B$11,IF($B$14=1,0,15))", "0.0000")})
+            else:
+                for c in (6, 7, 8):
+                    ws.cell(row=r, column=c, value="—").alignment = Alignment(horizontal="center")
+                ws.cell(row=r, column=9, value=0).number_format = "0.0000"      # the hedge is closed at expiry
+            fs[10] = (f"=I{r}" if w == 0 else f"=I{r}-I{r - 1}", "0.0000")
+            if w == 0:
+                ws.cell(row=r, column=11, value="—").alignment = Alignment(horizontal="center")
+                fs[12] = ("=$B$21", "#,##0.00")
+            else:
+                fs[11] = (f"=I{r - 1}*$B$11*(E{r}-E{r - 1})", "#,##0.00")
+                fs[12] = (f"=L{r - 1}*EXP($B$8*(B{r}-B{r - 1}))+K{r}", "#,##0.00")
+            for c, (f, fmt) in fs.items():
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+
+        # Per-path summary in N:R
+        _bfc2751_C_head(ws, sp_t, 14, ["Path", "Index at expiry S_T", "Payoff paid (A$)", "Hedging P&L, weekly (A$)",
+                                       "Hedging P&L, twice-weekly (A$)"])
+        for p in range(npath):
+            r = sp0 + p
+            ws.cell(row=r, column=14, value=p + 1).alignment = Alignment(horizontal="center")
+            fs = [(f"=AB{sb + p}", "#,##0.00"), (f"=MAX(O{r}-$B$6,0)*$B$4*$B$3", "#,##0.00"),
+                  (f"=$B$21*EXP($B$8*$B$17)-P{r}+SUM(B{p1b + p}:N{p1b + p})", "#,##0.00"),
+                  (f"=$B$21*EXP($B$8*$B$17)-P{r}+SUM(B{p2b + p}:AA{p2b + p})", "#,##0.00")]
+            for c, (f, fmt) in enumerate(fs, start=15):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+
+        # The six 20-path blocks
+        blocks = [(ub, "Fixed uniforms (blue): one per path and half-week; NORM.S.INV turns each into a normal draw",
+                   [f"half-week {k}" for k in range(1, nk + 1)]),
+                  (sb, "Index path S_k: S_(k+1) = S_k·e^((μ − σ_real²/2)Δt + σ_real·√Δt·NORM.S.INV(uniform k+1))",
+                   list(range(nk + 1))),
+                  (fb, "SPI futures F_k = S_k·e^((r − q)(T − k·Δt))", list(range(nk + 1))),
+                  (nb, "Futures held from half-week k: ROUND(contracts × 10 ÷ 25 × e^(−qτ)·N(d1), 0 if rounding is on)",
+                   list(range(nk))),
+                  (p2b, "Twice-weekly: futures P&L from k to k + 1, carried to expiry with interest: N_k × 25 × (F_(k+1) − F_k) × e^(r(T − (k+1)Δt))",
+                   list(range(nk))),
+                  (p1b, "Weekly: futures P&L from week j to j + 1 (half-weeks 2j to 2j + 2), carried to expiry with interest",
+                   list(range(13)))]
+        for b, title, heads in blocks:
+            _bfc2751_C_title(ws, f"A{b - 2}", title)
+            _bfc2751_C_head(ws, b - 1, 1, ["Path \\ week" if b == p1b else "Path \\ k"] + heads)
+            for p in range(npath):
+                ws.cell(row=b + p, column=1, value=p + 1).alignment = Alignment(horizontal="center")
+        for p in range(npath):
+            for k in range(nk):
+                _bfc2751_C_blue(ws.cell(row=ub + p, column=2 + k), U[p][k], "0.000000")
+            r = sb + p
+            _d_fill(ws.cell(row=r, column=2), tab, "=$B$5", fmt="#,##0.00")
+            for k in range(1, nk + 1):
+                c = 2 + k
+                _d_fill(ws.cell(row=r, column=c), tab,
+                        (f"={gcl(c - 1)}{r}*EXP(($B$12-$B$13^2/2)*$B$18+$B$13*SQRT($B$18)"
+                         f"*_xlfn.NORM.S.INV({gcl(c - 1)}{ub + p}))"), fmt="#,##0.00")
+            for k in range(nk + 1):
+                L = gcl(2 + k)
+                _d_fill(ws.cell(row=fb + p, column=2 + k), tab,
+                        f"={L}{sb + p}*EXP(($B$8-$B$9)*($B$17-{L}${fb - 1}*$B$18))", fmt="#,##0.00")
+            for k in range(nk):
+                L, L2 = gcl(2 + k), gcl(3 + k)
+                tau = f"($B$17-{L}${nb - 1}*$B$18)"
+                d1 = f"(LN({L}{sb + p}/$B$6)+($B$8-$B$9+$B$7^2/2)*{tau})/($B$7*SQRT({tau}))"
+                _d_fill(ws.cell(row=nb + p, column=2 + k), tab,
+                        f"=ROUND($B$3*$B$4/$B$11*EXP(-$B$9*{tau})*_xlfn.NORM.S.DIST({d1},TRUE),IF($B$14=1,0,15))",
+                        fmt="0.0000")
+                _d_fill(ws.cell(row=p2b + p, column=2 + k), tab,
+                        (f"={L}{nb + p}*$B$11*({L2}{fb + p}-{L}{fb + p})"
+                         f"*EXP($B$8*($B$17-({L}${p2b - 1}+1)*$B$18))"), fmt="#,##0.00")
+            for j in range(13):
+                L = gcl(2 + j)
+                nr, fr = nb + p, fb + p
+                _d_fill(ws.cell(row=p1b + p, column=2 + j), tab,
+                        (f"=INDEX($B{nr}:$AA{nr},1,2*{L}${p1b - 1}+1)*$B$11*(INDEX($B{fr}:$AB{fr},1,2*{L}${p1b - 1}+3)"
+                         f"-INDEX($B{fr}:$AB{fr},1,2*{L}${p1b - 1}+1))*EXP($B$8*($B$17-(2*{L}${p1b - 1}+2)*$B$18))"),
+                        fmt="#,##0.00")
+
+        _bfc2751_C_widths(ws, [("A", 66), ("B", 12)] + [(gcl(c), 12) for c in range(3, 13)] + [("M", 12), ("N", 56)]
+                          + [(gcl(c), 13) for c in range(15, 19)] + [(gcl(c), 11) for c in range(19, 29)])
+        if tab == "Build":
+            _bfc2751_C_note(ws, "D3", (
+                "Fill the yellow cells: the premium and starting hedge; path 1's weekly table (delta at each week, "
+                "futures held = −position delta × 10 ÷ 25, the futures P&L each week paid into a cash account that "
+                f"earns r, the hedge closed at expiry); then the six blocks from row {ub - 2} (the index paths, futures "
+                "prices, futures held, and each period's futures P&L carried to expiry) and the summary at N42, which "
+                "gives the SD of hedging P&L for weekly and twice-weekly rebalancing. Last, the position report at "
+                "N3: total delta, gamma, vega, the equivalent share position, and the trades that make the book "
+                "delta-neutral (and gamma-neutral first, with leg 1). Change the blue uniforms for new paths; with "
+                "only 20 paths, a draw can show twice-weekly no better than weekly (about 1 run in 4 here), so try a "
+                "few."), "D3:L14")
+        else:
+            _bfc2751_C_note(ws, "D3", (
+                "Expected with these inputs: premium 315.34 points (A$31,534.38); starting delta 0.5231, so buy 2.09 "
+                "futures. Path 1 ends with a hedging P&L of −A$3,157.25 (−10.0% of the premium: one path is noisy). "
+                "Over 20 paths the SD of hedging P&L falls from A$6,019 (weekly) to A$4,187 (twice-weekly): a ratio "
+                "of 0.696, close to √½ = 0.707, so the error shrinks as you rebalance more often. Position report: "
+                "the book is +19.8 equivalent shares (sell 19.8 shares to be delta-neutral), gamma −4.44 and vega "
+                "+A$36.12 a vol point; buying 0.60 more leg-1 contracts makes it gamma-neutral, then sell 63.3 shares. "
+                "Mean P&L over the 20 paths: +A$1,510 weekly, +A$403 twice-weekly. " + _bfc2751_C_TYPE),
+                "D3:L14")
+            ch = BarChart()
+            ch.type = "col"
+            ch.grouping = "clustered"
+            ch.title = "Hedging P&L per path: weekly vs twice-weekly"
+            ch.style = 10
+            ch.x_axis.title, ch.y_axis.title = "path", "hedging P&L (A$)"
+            ch.add_data(Reference(ws, min_col=17, max_col=18, min_row=sp_t, max_row=sp0 + npath - 1), titles_from_data=True)
+            ch.set_categories(Reference(ws, min_col=14, min_row=sp0, max_row=sp0 + npath - 1))
+            for k, s in enumerate(ch.series):
+                s.graphicalProperties.solidFill = _bfc2751_C_COLOURS[k]
+                s.graphicalProperties.line.solidFill = _bfc2751_C_COLOURS[k]
+            ch.x_axis.tickLblPos = "low"
+            ch.height, ch.width = 9, 18
+            _bfc2751_C_add(ws, ch, "D16")
+
+
+# --------------------------------------------------------------------------- Lesson 23
+
+def bfc2751_l23(wb: Workbook, task: list[str]) -> None:
+    """Implied volatility by 30 rows of bisection on [0.01, 2.00], historical volatility from a pasted price
+    series (STDEV.S of daily log returns × √252), and a smile test: market prices from σ(K) = a + c(1 − K/S)
+    + b(1 − K/S)² (c = 0 is the plan's smile), recovered by seven bisections and charted."""
+    from openpyxl.utils import get_column_letter as gcl
+    b0, b1 = 22, 51                                   # bisection rows
+    hv0, hv1 = 10, 270                                # historical-vol price rows (261 prices)
+    strikes = [80, 90, 95, 100, 105, 110, 120]
+    sm0 = 13                                          # smile summary rows 13..19
+    sb0, sb1 = 24, 53                                 # smile bisection rows
+    import math
+    import random
+    rng = random.Random(23023)
+    prices = [24.50]                                  # a made-up share: 61 closes, about 28% volatility
+    for _ in range(60):
+        prices.append(round(prices[-1] * math.exp(0.0002 + 0.28 / math.sqrt(252) * rng.gauss(0, 1)), 2))
+    ph = 'IF($B$3="call",1,-1)'
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFC2751 Lesson 23: implied volatility by bisection, historical volatility and a smile test", task,
+               extra=("  (My own numbers, not Dybvig's. The price series is made up (61 closes), not a real share's: paste "
+                      "your own. LibreOffice's Tools ▸ Goal Seek (or Excel's What-If ▸ Goal Seek) on B17 gives the same σ.)"),
+               merge="A2:R2", height=48)
+        # B3 call/put, B4 S, B5 K, B6 T, B7 r, B8 q, B9 price, B10 lo, B11 hi
+        _bfc2751_C_inputs(ws, [("Call or put", "call"), ("S: share price", 48, "0.00"), ("K: strike", 50, "0.00"),
+                               ("T: years to expiry", 0.25, "0.0000"), ("r: risk-free rate (continuous)", 0.04, "0.00%"),
+                               ("q: dividend yield (continuous)", 0, "0.00%"), ("Market price of the option", 2.10, "0.0000"),
+                               ("Low end of the search: σ_lo", 0.01, "0.0000"), ("High end: σ_hi", 2.00, "0.0000")])
+        _bfc2751_C_list(ws, "B3", ["call", "put"])
+        _bfc2751_C_head(ws, 13, 1, ["Implied volatility", ""])
+        _bfc2751_C_rows(ws, tab, [
+            ("BSM price at σ_lo", "=" + _bfc2751_C_bs("$B$4", "$B$5", "$B$7", "$B$8", "$B$10", "$B$6", ph), "0.0000"),
+            ("BSM price at σ_hi", "=" + _bfc2751_C_bs("$B$4", "$B$5", "$B$7", "$B$8", "$B$11", "$B$6", ph), "0.0000"),
+            ("Is the market price between them?", '=IF(AND(B14<B9,B9<B15),"Yes","No: widen the range or check the price")',
+             None),
+            ("Implied σ: the mid in step 30", f"=D{b1}", "0.000000"),
+            ("BSM at that σ − market price (should be about 0)", f"=F{b1}-B9", "0.000000000"),
+            ("Width of the range after 30 halvings = (σ_hi − σ_lo)/2^30", "=(B11-B10)/2^30", "0.0E+00"),
+        ], start=14)
+        _bfc2751_C_head(ws, b0 - 1, 1, ["Step", "σ low", "σ high", "σ mid = (low + high)/2", "d1 at mid",
+                                        "BSM price at mid", "Too high or too low?"])
+        for k in range(30):
+            r = b0 + k
+            ws.cell(row=r, column=1, value=k + 1).alignment = Alignment(horizontal="center")
+            if k == 0:
+                lo, hi = "=$B$10", "=$B$11"
+            else:
+                lo, hi = f"=IF(F{r - 1}>$B$9,B{r - 1},D{r - 1})", f"=IF(F{r - 1}>$B$9,D{r - 1},C{r - 1})"
+            fs = [(lo, "0.000000"), (hi, "0.000000"), (f"=(B{r}+C{r})/2", "0.000000"),
+                  (f"=(LN($B$4/$B$5)+($B$7-$B$8+D{r}^2/2)*$B$6)/(D{r}*SQRT($B$6))", "0.0000"),
+                  (f"={ph}*($B$4*EXP(-$B$8*$B$6)*_xlfn.NORM.S.DIST({ph}*E{r},TRUE)"
+                   f"-$B$5*EXP(-$B$7*$B$6)*_xlfn.NORM.S.DIST({ph}*(E{r}-D{r}*SQRT($B$6)),TRUE))", "0.000000"),
+                  (f'=IF(F{r}>$B$9,"too high: σ is lower","too low: σ is higher")', None)]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+
+        # Historical volatility in I:K
+        _bfc2751_C_head(ws, 3, 9, ["Historical volatility", ""])
+        ws.cell(row=4, column=9, value="Trading days a year").alignment = Alignment(horizontal="right")
+        _bfc2751_C_blue(ws.cell(row=4, column=10), 252)
+        _bfc2751_C_rows(ws, tab, [
+            ("Number of daily returns", f"=COUNT(K{hv0}:K{hv1})", "0"),
+            ("Daily standard deviation of log returns (STDEV.S)", f"=_xlfn.STDEV.S(K{hv0}:K{hv1})", "0.000000"),
+            ("Annualised historical volatility = daily SD × √(days a year)", "=J6*SQRT(J4)", "0.00%"),
+        ], start=5, col=9)
+        _bfc2751_C_head(ws, hv0 - 1, 9, ["Day", "Close (blue: paste yours, oldest first)", "Log return ln(P_t/P_(t−1))"])
+        for k in range(hv1 - hv0 + 1):
+            r = hv0 + k
+            ws.cell(row=r, column=9, value=k).alignment = Alignment(horizontal="center")
+            _bfc2751_C_blue(ws.cell(row=r, column=10), prices[k] if k < len(prices) else None, "0.00")
+            if k == 0:
+                ws.cell(row=r, column=11, value="—").alignment = Alignment(horizontal="center")
+            else:
+                _d_fill(ws.cell(row=r, column=11), tab, f'=IF(OR(J{r}="",J{r - 1}=""),"",LN(J{r}/J{r - 1}))', fmt="0.000000")
+
+        # Smile test in M onwards
+        _bfc2751_C_head(ws, 3, 13, ["Smile test: \"market\" prices from σ(K), then σ recovered by bisection", ""])
+        # N4 S, N5 T, N6 r, N7 q, N8 a, N9 b, N10 c
+        _bfc2751_C_inputs(ws, [("S: share price", 100, "0.00"), ("T: years", 0.5, "0.00"),
+                               ("r (continuous)", 0.04, "0.00%"), ("q (continuous)", 0, "0.00%"),
+                               ("a: the at-the-money level", 0.20, "0.0000"), ("b: the curve, × (1 − K/S)²", 0.10, "0.0000"),
+                               ("c: a tilt, × (1 − K/S) (0 = the plan's smile; try 0.3 for an equity skew)", 0, "0.0000")],
+                          start=4, col=13)
+        _bfc2751_C_head(ws, sm0 - 1, 13, ["Strike K (blue)", "True σ(K) = a + c·(1 − K/S) + b·(1 − K/S)²",
+                                          "Market call price (BSM at the true σ)", "Recovered σ (step 30 below)",
+                                          "Recovered − true", "Match to 6 dp?"])
+        for j, K in enumerate(strikes):
+            r = sm0 + j
+            base = 14 + 4 * j
+            _bfc2751_C_blue(ws.cell(row=r, column=13), K, "0.00")
+            fs = [("=$N$8+$N$10*(1-M{r}/$N$4)+$N$9*(1-M{r}/$N$4)^2".format(r=r), "0.000000"),
+                  ("=" + _bfc2751_C_bs("$N$4", f"M{r}", "$N$6", "$N$7", f"N{r}", "$N$5", "call"), "0.0000"),
+                  (f"={gcl(base + 2)}{sb1}", "0.000000"), (f"=P{r}-N{r}", "0.000000000"),
+                  (f'=IF(ABS(Q{r})<0.0000005,"Yes","No")', None)]
+            for c, (f, fmt) in enumerate(fs, start=14):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 16, fmt=fmt)
+        r = sm0 + len(strikes)
+        ws.cell(row=r, column=17, value="All seven match?").alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=r, column=18), tab, f'=IF(COUNTIF(R{sm0}:R{r - 1},"Yes")=7,"Yes","No")', bold=True)
+        _bfc2751_C_title(ws, f"M{sb0 - 2}", ("One bisection per strike, on the same [σ_lo, σ_hi] as B10:B11: if the "
+                                             "price at mid is above the market price, σ is lower (high = mid), else higher"))
+        heads = ["Step"]
+        for j in range(len(strikes)):
+            heads += [f"Strike {j + 1}: σ low", "σ high", "σ mid", "price at mid"]
+        _bfc2751_C_head(ws, sb0 - 1, 13, heads)
+        for k in range(30):
+            r = sb0 + k
+            ws.cell(row=r, column=13, value=k + 1).alignment = Alignment(horizontal="center")
+            for j in range(len(strikes)):
+                base = 14 + 4 * j
+                LO, HI, MID, PR = (gcl(base + i) for i in range(4))
+                mkt, Kc = f"$O${sm0 + j}", f"$M${sm0 + j}"
+                if k == 0:
+                    lo, hi = "=$B$10", "=$B$11"
+                else:
+                    lo = f"=IF({PR}{r - 1}>{mkt},{LO}{r - 1},{MID}{r - 1})"
+                    hi = f"=IF({PR}{r - 1}>{mkt},{MID}{r - 1},{HI}{r - 1})"
+                fs = [lo, hi, f"=({LO}{r}+{HI}{r})/2",
+                      "=" + _bfc2751_C_bs("$N$4", Kc, "$N$6", "$N$7", f"{MID}{r}", "$N$5", "call")]
+                for i, f in enumerate(fs):
+                    _d_fill(ws.cell(row=r, column=base + i), tab, f, fmt="0.000000")
+
+        _bfc2751_C_widths(ws, [("A", 58), ("B", 12), ("C", 12), ("D", 14), ("E", 10), ("F", 14), ("G", 20), ("H", 3),
+                               ("I", 54), ("J", 16), ("K", 16), ("L", 3), ("M", 64)]
+                          + [(gcl(c), 12) for c in range(14, 14 + 4 * len(strikes))])
+        if tab == "Build":
+            _bfc2751_C_note(ws, "D3", (
+                "Fill the yellow cells: the prices at both ends, then 30 bisection rows (mid, BSM at mid, then keep the "
+                "half that still holds the market price); the historical volatility block (I3: log returns, STDEV.S, "
+                "× √252); and the smile test (M3: true σ for each strike, its market price, then one bisection per "
+                "strike); chart true and recovered σ against K. " + _bfc2751_C_TYPE + " Practice: Dybvig P4 Problem 3 "
+                "is a call: type S, K, T = 1/12, r and the price into B4:B9."), "D3:G12")
+        else:
+            _bfc2751_C_note(ws, "D3", (
+                "Expected with these inputs: BSM gives 0.0000 at σ = 0.01 and 17.9250 at 2.00, so the price is inside; "
+                "30 halvings give σ = 0.286869 (range under 2 × 10⁻⁹). The made-up series gives 26.64% a year "
+                "(daily SD 0.016780 over 60 returns). "
+                "Smile: the recovered σ are 0.204, 0.201, 0.20025, 0.200, 0.20025, 0.201, 0.204, all within 6 dp. "
+                + _bfc2751_C_TYPE + " Practice: Dybvig P4 Problem 3 goes in B4:B9 (T = 1/12)."), "D3:G12")
+            xr = Reference(ws, min_col=13, min_row=sm0, max_row=sm0 + len(strikes) - 1)
+            _bfc2751_C_scatter(ws, "The smile: true σ(K) and the σ recovered from prices", "strike K", "volatility σ", [
+                (xr, Reference(ws, min_col=14, min_row=sm0, max_row=sm0 + len(strikes) - 1), "True σ(K)", "line"),
+                (xr, Reference(ws, min_col=16, min_row=sm0, max_row=sm0 + len(strikes) - 1), "Recovered by bisection",
+                 "points")], "T3", h=9, w=15, yfmt="0.000")
+
+
+# --------------------------------------------------------------------------- FIT3138 (26 Dec 2026)
+
+# ----- FIT3138 part_A
+# --------------------------------------------------------------------------- FIT3138 (27 Dec 2026)
+
+# ----- FIT3138 part_A
+# Real-time enterprise systems. This unit's hands-on steps are done in Odoo 18, whose posted figures are the
+# key; these sheets are for the lessons whose step is a calculation (FIFO vs AVCO, the MRP record, the 5-year
+# TCO, plus production costing and the simulation's round log). Same two tabs and blue input cells as MGX3771:
+# the defaults are my own numbers, never the Practice's or the cards'; blue cells also take the figures read
+# off Odoo, and the Check tab then says whether they match.
+
+_fit3138_A_TYPE = "Type the Practice data into the blue cells to check your answers."
+
+
+def _fit3138_A_clean(task: list[str], fallback: list[str]) -> list[str]:
+    """The plan's task lines without the answers it prints in them ("($500 / $400)", "Expected $371.25."). A
+    lesson whose hands-on bullet isn't named "Sheets" gets nothing from task_lines(): then the plan's own words
+    passed in as fallback."""
+    out = [re.sub(r"\s*Expected \$[\d,.]*\d\.?", "", re.sub(r"\s*\(\$[^)]*\)", "", t)) for t in task]
+    return [t for t in out if t.strip()] or fallback
+
+
+def _fit3138_A_list(ws, cells: str, options: list[str]) -> None:
+    """A drop-down list on a range (works in Excel, LibreOffice Calc and Google Sheets)."""
+    from openpyxl.worksheet.datavalidation import DataValidation
+    dv = DataValidation(type="list", formula1='"' + ",".join(options) + '"', allow_blank=True)
+    ws.add_data_validation(dv)
+    dv.add(cells)
+
+
+def _fit3138_A_flag(odoo: str, sheet: str, what: str = "Odoo") -> str:
+    """Blank until the figure from Odoo is typed in, then Yes or how far apart they are."""
+    return (f'=IF({odoo}="","",IF(ABS({odoo}-{sheet})<0.005,"Yes",'
+            f'"No: {what} − sheet = "&TEXT({odoo}-{sheet},"#,##0.00")))')
+
+
+# --------------------------------------------------------------------------- Lesson 14
+
+_fit3138_A_L14_PARTS = (("Cedar board", 4, 9.50), ("Corner post", 4, 2.25), ("Screw pack", 1, 3.40),
+                        ("Liner", 1, 5.10), (None, None, None), (None, None, None))
+_fit3138_A_L14_OPS = (("Cut and assemble", 48, 0, 35, 444), ("Seal and inspect", 42, 0, 12, 150),
+                      (None, None, None, None, None))
+
+
+def fit3138_l14(wb: Workbook, task: list[str]) -> None:
+    """A manufacturing order's cost (my own planter box): components (quantity × cost) + operations
+    (minutes ÷ 60 × $ an hour), planned vs real (the work orders' minutes), and the three production
+    postings (components → WIP, labour → WIP, WIP → finished goods) with blue cells for Odoo's figures."""
+    task = _fit3138_A_clean(task, [
+        "Buy enough components for 5 bikes (reuse the P2P flow), then create, run and close an MO for 5 Touring "
+        "Bikes.", "Check, by journal entry: components out of stock into Work in Process, then Work in Process "
+        "into stock for the finished bikes.", "Compare the bike's unit cost on the product with your hand figure. "
+        "If they differ, find out which costs Odoo included, and write down why."])
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "FIT3138 Lesson 14: what a manufacturing order costs, and what it posts", task,
+               extra="  (A garden planter box with my own numbers, not the Practice's bike.)", merge="A2:I2",
+               height=48)
+        # B3 product, B4 MO quantity, B5 operations in the finished value? (1/0)
+        _om_A_inputs(ws, [("Finished product", "Garden planter box"), ("MO quantity (units made)", 12),
+                          ("Does Odoo count operation costs in the finished goods' value? (1 = yes, 0 = no)", 1)])
+        ws["A5"].alignment = Alignment(horizontal="right", wrap_text=True)
+
+        _om_A_head(ws, 8, 1, ["Component", "Quantity per unit", "Unit cost ($): the product's Cost field",
+                              "Cost per finished unit", "Cost for the whole MO"])
+        for i, (name, q, c) in enumerate(_fit3138_A_L14_PARTS):
+            r = 9 + i
+            _om_A_in(ws.cell(row=r, column=1), name)
+            _om_A_in(ws.cell(row=r, column=2), q)
+            _om_A_in(ws.cell(row=r, column=3), c, "#,##0.00")
+            _d_fill(ws[f"D{r}"], tab, f'=IF(A{r}="","",B{r}*C{r})', fmt="#,##0.00")
+            _d_fill(ws[f"E{r}"], tab, f'=IF(A{r}="","",D{r}*$B$4)', fmt="#,##0.00")
+        ws["A15"] = "Components in all"
+        ws["A15"].font = Font(bold=True)
+        _d_fill(ws["D15"], tab, "=SUM(D9:D14)", bold=True, fmt="#,##0.00")
+        _d_fill(ws["E15"], tab, "=SUM(E9:E14)", bold=True, fmt="#,##0.00")
+
+        _om_A_head(ws, 17, 1, ["Operation", "Work centre cost ($ an hour)", "Employee cost ($ an hour; 0 if not set)",
+                               "Planned minutes per unit (the BoM)", "Planned cost per unit",
+                               "Real minutes for the whole MO (the work orders; blank = as planned)",
+                               "Real cost per unit"])
+        for i, (name, wc, emp, mins, real) in enumerate(_fit3138_A_L14_OPS):
+            r = 18 + i
+            _om_A_in(ws.cell(row=r, column=1), name)
+            _om_A_in(ws.cell(row=r, column=2), wc, "#,##0.00")
+            _om_A_in(ws.cell(row=r, column=3), emp, "#,##0.00")
+            _om_A_in(ws.cell(row=r, column=4), mins)
+            _om_A_in(ws.cell(row=r, column=6), real)
+            _d_fill(ws[f"E{r}"], tab, f'=IF(A{r}="","",D{r}/60*(B{r}+C{r}))', fmt="#,##0.00")
+            _d_fill(ws[f"G{r}"], tab, f'=IF(A{r}="","",IF(F{r}="",E{r},F{r}/60*(B{r}+C{r})/$B$4))', fmt="#,##0.00")
+        ws["A21"] = "Operations in all"
+        ws["A21"].font = Font(bold=True)
+        _d_fill(ws["E21"], tab, "=SUM(E18:E20)", bold=True, fmt="#,##0.00")
+        _d_fill(ws["G21"], tab, "=SUM(G18:G20)", bold=True, fmt="#,##0.00")
+
+        _om_A_head(ws, 23, 1, ["Cost per unit", "Planned (the BoM's estimate)", "Real (after the work orders)",
+                               "Odoo's figure (type it)", "Odoo matches the real figure?"])
+        rows = [("Components", "=D15", "=D15"),
+                ("Operations", "=E21", "=G21"),
+                ("Full cost = components + operations", "=B24+B25", "=C24+C25"),
+                ("Value Odoo puts on each unit = components + switch × operations (compare with the product's "
+                 "Cost)", "=B24+$B$5*B25", "=C24+$B$5*C25"),
+                ("The whole MO at that value", "=B27*$B$4", "=C27*$B$4")]
+        for i, (label, fp, fr) in enumerate(rows):
+            r = 24 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+            _d_fill(ws[f"B{r}"], tab, fp, bold=True, fmt="#,##0.00")
+            _d_fill(ws[f"C{r}"], tab, fr, bold=True, fmt="#,##0.00")
+            _om_A_in(ws[f"D{r}"], None, "#,##0.00")
+            _d_fill(ws[f"E{r}"], tab, _fit3138_A_flag(f"D{r}", f"C{r}"))
+        ws.row_dimensions[27].height = 30
+
+        _om_A_head(ws, 30, 1, ["Journal entry (one MO)", "Debit", "Credit", "Amount (sheet)",
+                               "Odoo's posted amount (type it)", "Matches?"])
+        entries = [("1. Consume the components", "Work in Process", "Stock valuation (components)", "=E15"),
+                   ("2. Operation (labour) cost, if Odoo posts it", "Work in Process",
+                    "The work centre's expense account", "=$B$5*C25*$B$4"),
+                   ("3. Produce the finished goods", "Stock valuation (finished goods)", "Work in Process",
+                    "=C28")]
+        for i, (label, dr, cr, f) in enumerate(entries):
+            r = 31 + i
+            ws.cell(row=r, column=1, value=label)
+            ws.cell(row=r, column=2, value=dr)
+            ws.cell(row=r, column=3, value=cr)
+            _d_fill(ws[f"D{r}"], tab, f, bold=True, fmt="#,##0.00")
+            _om_A_in(ws[f"E{r}"], None, "#,##0.00")
+            _d_fill(ws[f"F{r}"], tab, _fit3138_A_flag(f"E{r}", f"D{r}"))
+        ws["A34"] = "Work in Process left after the three entries (0 when every cost in has gone out)"
+        ws["A34"].alignment = Alignment(horizontal="right", wrap_text=True)
+        ws.row_dimensions[34].height = 30
+        _d_fill(ws["D34"], tab, "=D31+D32-D33", bold=True, fmt="#,##0.00")
+
+        _om_A_widths(ws, [("A", 44), ("B", 22), ("C", 26), ("D", 16), ("E", 18), ("F", 20), ("G", 13), ("H", 3),
+                          ("I", 14)])
+        ws.row_dimensions[8].height = 45
+        ws.row_dimensions[17].height = 60
+        ws.row_dimensions[23].height = 30
+        if tab == "Build":
+            note = ("Fill the yellow cells. A component costs quantity × its Cost; an operation costs minutes ÷ 60 × "
+                    "(work centre + employee $ an hour). Planned uses the BoM's minutes, real the work orders' "
+                    "minutes for the whole MO ÷ the MO quantity. Then the three entries: the components go into "
+                    "Work in Process, the labour (if Odoo posts it) too, and the finished goods come out at their "
+                    "value. After your MO, type Odoo's figures into the blue cells of columns D and E. "
+                    + _fit3138_A_TYPE + " (Leave the real minutes blank to cost the Practice's bike as planned.)")
+        else:
+            note = ("Expected with these inputs: components $55.50 a unit ($666.00 for 12), operations $36.40 "
+                    "planned but $38.35 real (cutting took 37 minutes a unit, not 35), so $91.90 planned and $93.85 "
+                    "real. The entries: $666.00 in, $460.20 of labour in, $1,126.20 out, leaving $0.00. If Odoo's "
+                    "unit cost is lower, try the switch at 0: it may value the goods at components only, and then "
+                    "Work in Process keeps no labour. If no labour entry appears, Work in Process keeps a credit "
+                    "balance the size of the labour. " + _fit3138_A_TYPE)
+        _om_A_note(ws, "D3", note, "D3:I7")
+        for r in range(3, 8):
+            ws.row_dimensions[r].height = 30
+        ws.freeze_panes = "A8"
+
+
+# --------------------------------------------------------------------------- Lesson 15
+
+_fit3138_A_L15 = (("Receive", 15, 12.00), ("Receive", 10, 15.00), ("Sell", 18, None), ("Receive", 13, 12.60),
+                  ("Sell", 9, None), (None, None, None), (None, None, None), (None, None, None))
+
+
+def fit3138_l15(wb: Workbook, task: list[str]) -> None:
+    """FIFO vs AVCO from one list of receipts and sales (my own): FIFO as layers (units still in each
+    receipt's layer = MAX(0, MIN(layer size, received up to that layer − sold so far))), AVCO as a running
+    average; COGS and closing stock both ways, and blue cells for Odoo's figures on the two test products."""
+    from openpyxl.utils import get_column_letter
+    first, n = 11, len(_fit3138_A_L15)
+    last = first + n - 1
+    lay = [get_column_letter(10 + k) for k in range(n)]           # J..Q: one column per step's layer
+    task = _fit3138_A_clean(task, ["Receive, receive, then sell: compute cost of goods sold and closing stock "
+                                   "under FIFO and AVCO."])
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "FIT3138 Lesson 15: FIFO vs AVCO from the same receipts and sales", task,
+               extra=("  (My own receipts and sales, not the Practice's. Rows with no event are skipped, so the "
+                      "Practice fits in the first three rows.)"), merge="A2:W2", height=36)
+        ws["A9"] = "Receipts and sales (blue: type over them)"
+        ws["A9"].font = Font(bold=True, size=12)
+        ws["J8"] = "FIFO layers: units left in each step's layer after the row's step"
+        ws["J8"].font = Font(bold=True, size=12)
+        ws["R8"] = "FIFO"
+        ws["R8"].font = Font(bold=True, size=12)
+        ws["T8"] = "AVCO (moving average)"
+        ws["T8"].font = Font(bold=True, size=12)
+        ws["I9"] = "Unit cost of each layer:"
+        ws["I9"].alignment = Alignment(horizontal="right")
+        header(ws, 10, ["Step", "Event (Receive or Sell)", "Quantity", "Unit cost of a receipt ($)", "Units in",
+                        "Units out", "Received so far", "Sold so far", "On hand after"])
+        _om_A_head(ws, 10, 10, list(range(1, n + 1)))
+        for c in lay:
+            ws[f"{c}10"].number_format = '"Layer "0'
+            ws[f"{c}9"] = f"=D{first + lay.index(c)}"
+            ws[f"{c}9"].number_format = "0.00"
+            ws[f"{c}9"].font = Font(italic=True)
+        _om_A_head(ws, 10, 18, ["Stock value after", "Cost of this sale", "Average cost before",
+                                "Cost of this sale", "Stock value after", "Average cost after"])
+        for k, (ev, q, cost) in enumerate(_fit3138_A_L15):
+            r = first + k
+            ws.cell(row=r, column=1, value=k + 1).alignment = Alignment(horizontal="center")
+            _om_A_in(ws[f"B{r}"], ev)
+            _om_A_in(ws[f"C{r}"], q)
+            _om_A_in(ws[f"D{r}"], cost, "#,##0.00")
+            # given bookkeeping columns (the same on both tabs)
+            ws[f"E{r}"] = f'=IF(B{r}="Receive",C{r},0)'
+            ws[f"F{r}"] = f'=IF(B{r}="Sell",C{r},0)'
+            ws[f"G{r}"] = f"=SUM(E${first}:E{r})"
+            ws[f"H{r}"] = f"=SUM(F${first}:F{r})"
+            ws[f"I{r}"] = f"=G{r}-H{r}"
+            for j, c in enumerate(lay):
+                lr = first + j
+                _d_fill(ws[f"{c}{r}"], tab, f"=IF({c}$10>$A{r},0,MAX(0,MIN($E${lr},$G${lr}-$H{r})))")
+            prev = r - 1
+            _d_fill(ws[f"R{r}"], tab, f"=SUMPRODUCT(J{r}:Q{r},J$9:Q$9)", fmt="#,##0.00")
+            _d_fill(ws[f"S{r}"], tab, (f"=E{r}*D{r}-R{r}" if k == 0 else f"=R{prev}+E{r}*D{r}-R{r}"), fmt="#,##0.00")
+            _d_fill(ws[f"T{r}"], tab, ("=0" if k == 0 else f"=W{prev}"), fmt="0.00##")
+            _d_fill(ws[f"U{r}"], tab, f"=F{r}*T{r}", fmt="#,##0.00")
+            _d_fill(ws[f"V{r}"], tab, (f"=E{r}*D{r}-U{r}" if k == 0 else f"=V{prev}+E{r}*D{r}-U{r}"), fmt="#,##0.00")
+            _d_fill(ws[f"W{r}"], tab, f"=IF(I{r}=0,T{r},V{r}/I{r})", fmt="0.00##")
+        _fit3138_A_list(ws, f"B{first}:B{last}", ["Receive", "Sell"])
+
+        s = last + 3                                                # 21: the results table
+        _om_A_head(ws, s, 1, ["Result", None, None, None, "FIFO", "AVCO", "Odoo: FIFO product (type it)",
+                              "Odoo: AVCO product (type it)", "FIFO matches Odoo?", "AVCO matches Odoo?"])
+        ws.merge_cells(start_row=s, start_column=1, end_row=s, end_column=4)
+        res = [("Cost of goods sold", f"=SUM(S{first}:S{last})", f"=SUM(U{first}:U{last})"),
+               ("Closing stock value", f"=R{last}", f"=V{last}"),
+               ("Cost of goods sold + closing stock", f"=E{s + 1}+E{s + 2}", f"=F{s + 1}+F{s + 2}")]
+        for i, (label, ff, fa) in enumerate(res):
+            r = s + 1 + i
+            ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=4)
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws[f"E{r}"], tab, ff, bold=True, fmt="#,##0.00")
+            _d_fill(ws[f"F{r}"], tab, fa, bold=True, fmt="#,##0.00")
+            if i < 2:
+                _om_A_in(ws[f"G{r}"], None, "#,##0.00")
+                _om_A_in(ws[f"H{r}"], None, "#,##0.00")
+                _d_fill(ws[f"I{r}"], tab, _fit3138_A_flag(f"G{r}", f"E{r}"))
+                _d_fill(ws[f"J{r}"], tab, _fit3138_A_flag(f"H{r}", f"F{r}"))
+        _om_A_rows(ws, tab, [
+            ("Cost of all the receipts = Σ units in × unit cost", f"=SUMPRODUCT(E{first}:E{last},D{first}:D{last})",
+             "#,##0.00"),
+            ("Both methods split that same total?", f'=IF(AND(ROUND(E{s + 3}-E{s + 5},2)=0,'
+                                                    f'ROUND(F{s + 3}-E{s + 5},2)=0),"Yes","No")', None),
+            ("Units on hand at the end", f"=I{last}", "0"),
+            ("AVCO unit cost at the end", f"=W{last}", "0.00##"),
+            ("FIFO COGS − AVCO COGS (above 0: FIFO reports less profit)", f"=E{s + 1}-F{s + 1}", "#,##0.00"),
+            ("Lowest stock after any step (below 0: a sale of goods you didn't have)", f"=MIN(I{first}:I{last})", "0"),
+        ], s + 5, label_col=1, value_col=5, merge_to=4)
+
+        _om_A_widths(ws, [("A", 7), ("B", 12), ("C", 10), ("D", 12), ("E", 9), ("F", 9), ("G", 11), ("H", 11),
+                          ("I", 12)] + [(c, 10) for c in lay] + [(c, 13) for c in "RSTUVW"])
+        ws.row_dimensions[10].height = 45
+        ws.row_dimensions[s].height = 30
+        ws.freeze_panes = f"C{first}"
+        if tab == "Build":
+            note = ("Fill the yellow cells. FIFO keeps each receipt as a layer: after each step, the units still in "
+                    "layer k = MAX(0, MIN(the layer's size, received up to layer k − sold so far)), and 0 for a layer "
+                    "not received yet (a layer number above the row's step). Stock value = SUMPRODUCT(the row's "
+                    "layers, the layer costs in row 9); cost of a sale = value before + what came in − value after. "
+                    "AVCO: a sale goes out at the average before it; value after = value before + what came in − "
+                    "cost of the sale; average after = value ÷ units on hand. Then type Odoo's figures for your two "
+                    "test products into the blue cells of the results. " + _fit3138_A_TYPE
+                    + " Clear any rows you don't need.")
+        else:
+            note = ("Expected with these inputs: FIFO cost of goods sold $355.20 and closing stock $138.60 (11 units "
+                    "at $12.60); AVCO $352.89 and $140.91 (11 at $12.81). Both split the same $493.80. Prices rose, "
+                    "then fell: FIFO's second sale took the last $15 units, so here FIFO reports $2.31 less profit. "
+                    "Odoo keeps the AVCO cost to the cent, so an AVCO figure a few cents off is rounding, not a "
+                    "mistake. " + _fit3138_A_TYPE)
+            ch = BarChart()
+            ch.type = "col"
+            ch.grouping = "clustered"
+            ch.title = "Same receipts, split two ways"
+            ch.style = 10
+            ch.y_axis.title = "$"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.add_data(Reference(ws, min_col=5, max_col=6, min_row=s, max_row=s + 2), titles_from_data=True)
+            ch.set_categories(Reference(ws, min_col=1, min_row=s + 1, max_row=s + 2))
+            for k, ser in enumerate(ch.series):
+                _om_A_look(ser, k, "bar")
+            ch.height, ch.width = 8, 13
+            _om_C_add(ws, ch, f"L{s}")
+        _om_A_note(ws, "A3", note, "A3:W7")
+        for r in range(3, 8):
+            ws.row_dimensions[r].height = 18
+
+
+# --------------------------------------------------------------------------- Lesson 16
+
+_fit3138_A_L16 = (  # component, quantity per unit, on hand, on order, min, max, multiple, vendor lead time (days)
+    ("Frame", 1, 3, 0, 2, 6, 1, 5), ("Wheel", 3, 10, 6, 4, 22, 4, 3), ("Drive kit", 1, 9, 0, 0, 0, 1, 7),
+    ("Cargo box", 1, 2, 0, 0, 0, 1, 4), (None,) * 8, (None,) * 8)
+
+
+def fit3138_l16(wb: Workbook, task: list[str]) -> None:
+    """An MRP record for one MTO sales order (my own cargo trike): gross = quantity per × MO quantity, net =
+    MAX(0, gross − on hand − on order) (the lot-for-lot planned order), and what Odoo's min/max rule orders
+    instead (up to Max, rounded down to the multiple; up when Max is 0), with order-by dates worked back from
+    the ship date, and blue cells for Odoo's RFQ quantities with the cause of each difference."""
+    import datetime as _dt
+    first, n = 17, len(_fit3138_A_L16)
+    last = first + n - 1
+    task = _fit3138_A_clean(task, ["An MRP record (gross requirement, on hand, net, planned order) for one sales "
+                                   "order, exploded to its components."])
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "FIT3138 Lesson 16: an MRP record for one sales order, and what Odoo's rules will order", task,
+               extra=("  (A cargo trike with my own numbers, not the Practice's bike. Type your own product, "
+                      "Lesson 14 stock and rules over the blue cells.)"), merge="A2:T2", height=36)
+        # B3 product, B4 SO qty, B5 usable stock, B6 ship date, B7 sales security, B8 manufacturing LT,
+        # B9 purchase security, B10 today
+        _om_A_inputs(ws, [
+            ("Finished product (on the sales order)", "Cargo trike – custom colour"),
+            ("Quantity on the sales order", 7),
+            ("Finished units in stock the order may use (0 under MTO: the MO is for the whole order)", 0),
+            ("Promised ship date", _dt.date(2027, 5, 20), "d mmm yyyy"),
+            ("Sales security lead time (days)", 1),
+            ("Manufacturing lead time (days)", 4),
+            ("Purchase security lead time (days)", 2),
+            ("Today's date (for the 'late?' column)", _dt.date(2027, 5, 9), "d mmm yyyy"),
+        ])
+        _om_A_rows(ws, tab, [
+            ("MO quantity = sales order − usable stock", "=MAX(0,B4-B5)", "0"),
+            ("Delivery order date = ship date − sales security", "=B6-B7", "d mmm yyyy"),
+            ("MO start (components needed) = delivery date − manufacturing lead time", "=B13-B8", "d mmm yyyy"),
+        ], 12)
+
+        _om_A_head(ws, first - 1, 1, [
+            "Component", "Quantity per finished unit", "On hand (your Lesson 14 stock)",
+            "Already on order (open RFQs and POs)", "Min", "Max", "Multiple", "Vendor lead time (days)",
+            "Gross requirement = quantity per × MO quantity", "Net requirement = MRP's planned order (lot-for-lot)",
+            "Forecast after the MO = on hand + on order − gross", "Below Min?", "Up to Max = MAX(Min, Max) − forecast",
+            "The rule's order (rounded to the multiple)", "Order by = MO start − purchase security − vendor lead",
+            "Late?", "Odoo's RFQ quantity (type it)", "Difference: Odoo − net", "Likely cause", "Your cause (pick)"])
+        for i, row in enumerate(_fit3138_A_L16):
+            r = first + i
+            for c, v in enumerate(row, start=1):
+                _om_A_in(ws.cell(row=r, column=c), v)
+            blank = f'$A{r}=""'
+            fs = [("I", f"=B{r}*$B$12", "0"), ("J", f"=MAX(0,I{r}-C{r}-D{r})", "0"),
+                  ("K", f"=C{r}+D{r}-I{r}", "0"), ("L", f'=IF(K{r}<E{r},"Yes","No")', None),
+                  ("M", f"=IF(K{r}<E{r},MAX(E{r},F{r})-K{r},0)", "0"),
+                  ("N", f"=IF(M{r}=0,0,IF(OR(G{r}<=0,MOD(M{r},G{r})=0),M{r},"
+                        f"IF(F{r}=0,M{r}+G{r}-MOD(M{r},G{r}),M{r}-MOD(M{r},G{r}))))", "0"),
+                  ("O", f'=IF(MAX(J{r},N{r})=0,"",$B$14-$B$9-H{r})', "d mmm yyyy"),
+                  ("P", f'=IF(O{r}="","",IF(O{r}<$B$10,"Late","On time"))', None)]
+            for col, f, fmt in fs:
+                _d_fill(ws[f"{col}{r}"], tab, f'=IF({blank},"",{f[1:]})', fmt=fmt)
+            _om_A_in(ws[f"Q{r}"], None)
+            _d_fill(ws[f"R{r}"], tab, f'=IF(OR({blank},Q{r}=""),"",Q{r}-J{r})', fmt="0")
+            _d_fill(ws[f"S{r}"], tab, (
+                f'=IF(OR({blank},Q{r}=""),"",IF(Q{r}=J{r},"none: it is the net requirement",IF(Q{r}=N{r},'
+                f'"the min/max rule (and its multiple)",IF(Q{r}<J{r},"less than the net: stock or open orders '
+                f'you didn\'t count?","more than both: check Max, the multiple, open RFQs"))))'))
+            _om_A_in(ws[f"T{r}"], None)
+        _fit3138_A_list(ws, f"T{first}:T{last}", ["none", "min/max", "multiple", "lead time", "existing stock",
+                                                 "open orders", "other"])
+        t = last + 1
+        ws[f"A{t}"] = "In all"
+        ws[f"A{t}"].font = Font(bold=True)
+        for col in "IJN":
+            _d_fill(ws[f"{col}{t}"], tab, f"=SUM({col}{first}:{col}{last})", bold=True, fmt="0")
+        _d_fill(ws[f"Q{t}"], tab, f'=IF(COUNT(Q{first}:Q{last})=0,"",SUM(Q{first}:Q{last}))', bold=True, fmt="0")
+
+        _om_A_widths(ws, [("A", 56), ("B", 13), ("C", 13), ("D", 14), ("E", 8), ("F", 8), ("G", 9), ("H", 11),
+                          ("I", 14), ("J", 15), ("K", 15), ("L", 9), ("M", 13), ("N", 13), ("O", 15), ("P", 9),
+                          ("Q", 13), ("R", 12), ("S", 30), ("T", 15)])
+        ws.row_dimensions[first - 1].height = 75
+        ws.freeze_panes = f"B{first}"
+        if tab == "Build":
+            note = ("Fill the yellow cells: the MO quantity and dates, then one row per component. Gross = quantity "
+                    "per × MO quantity; net = MAX(0, gross − on hand − on order), which is the MRP record's planned "
+                    "order (lot-for-lot). Odoo's min/max rule looks at the forecast (on hand + on order − gross): "
+                    "below Min, it orders up to Max (MAX(Min, Max) − forecast), rounded down to the multiple so stock "
+                    "stays at or under Max (rounded up if Max is 0, as in a 0/0/1 rule). Order by = MO start − "
+                    "purchase security − vendor lead time. After the ERP step, type each RFQ quantity Odoo created "
+                    "into column Q and pick a cause for every difference. " + _fit3138_A_TYPE)
+        else:
+            note = ("Expected with these inputs: MO for 7, delivery 19 May, MO start 15 May. Net requirements: Frame "
+                    "4, Wheel 5, Drive kit 0 (stock covers it), Cargo box 5. The rules order more: Frame 10 (up to "
+                    "Max 6 from −4), Wheel 24 (27 rounded down to a multiple of 4), Cargo box 5 (a 0/0/1 rule orders "
+                    "just the shortage). The Frame had to be ordered by 8 May, so it is late. If Odoo's RFQ is "
+                    "missing, the need may fall outside the rule's lead-time window: run the replenishment report. "
+                    + _fit3138_A_TYPE)
+            ch = BarChart()
+            ch.type = "col"
+            ch.grouping = "clustered"
+            ch.title = "Net requirement vs what the rule orders"
+            ch.style = 10
+            ch.y_axis.title = "units"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            for k, (col, name) in enumerate(((10, "Net requirement"), (14, "The rule's order"),
+                                             (17, "Odoo's RFQ"))):
+                ser = Series(Reference(ws, min_col=col, min_row=first, max_row=last), title=name)
+                _om_A_look(ser, k, "bar")
+                ch.series.append(ser)
+            ch.set_categories(Reference(ws, min_col=1, min_row=first, max_row=last))
+            ch.height, ch.width = 8, 16
+            _om_C_add(ws, ch, f"I{t + 2}")
+        _om_A_note(ws, "D3", note, "D3:L11")
+
+
+# --------------------------------------------------------------------------- Lesson 18
+
+_fit3138_A_L18 = ((600, 23, 30, 360), (700, 16, 20, 360), (760, 17, 15, 372), (None,) * 4, (None,) * 4)
+
+
+def fit3138_l18(wb: Workbook, task: list[str]) -> None:
+    """The self-run simulation's spreadsheet (my own demand rule): demand = a − b·(price − reference), rounded,
+    plus RANDBETWEEN(−k, k); a price table with the margin-maximising price; and a round log (units sold,
+    revenue, COGS, margin) checked against the ledger's sales and COGS typed into blue cells."""
+    p0, p1 = 11, 43                                   # the price table: reference − 200 to + 600 in steps of 25
+    g0, g1 = 47, 51                                   # the round log: 3 rounds and 2 spare
+    task = _fit3138_A_clean(task, [
+        "Practice: write simple demand rules in a spreadsheet: demand = 20 − 0.02 × (price − 700), rounded, with "
+        "a ±3 random term. Plan 3 rounds.", "ERP: run 3 rounds (one \"day\" each, about 20 minutes).",
+        "After each round, log revenue, gross margin (Journal Items: sales − cost of goods sold), stock value and "
+        "cash.", "Check: your round-3 margin is the same in your sheet and in the ledger."])
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "FIT3138 Lesson 18: a demand rule, a price plan and a round log for the simulation", task,
+               extra="  (My own demand rule and rounds, not the plan's: type the plan's rule into the blue cells.)",
+               merge="A2:S2", height=48)
+        # B3 a, B4 b, B5 reference price, B6 random term, B7 planning unit cost
+        _om_A_inputs(ws, [("a: demand at the reference price (units a round)", 26),
+                          ("b: units lost for each $1 above the reference price", 0.04),
+                          ("Reference price ($)", 500), ("Random term: ± this many units", 2),
+                          ("Unit cost for planning ($; e.g. your stock's FIFO cost)", 360, "#,##0.00")])
+        header(ws, p0 - 1, ["Price ($)", "Demand from the rule (rounded, before the random term)",
+                            "Revenue = price × demand", "Gross margin = demand × (price − unit cost)"])
+        for k in range(p1 - p0 + 1):
+            r = p0 + k
+            ws[f"A{r}"] = f"=$B$5{-200 + 25 * k:+d}"
+            ws[f"A{r}"].number_format = "#,##0"
+            _d_fill(ws[f"B{r}"], tab, f"=MAX(0,ROUND($B$3-$B$4*(A{r}-$B$5),0))", fmt="0")
+            _d_fill(ws[f"C{r}"], tab, f"=A{r}*B{r}", fmt="#,##0")
+            _d_fill(ws[f"D{r}"], tab, f"=B{r}*(A{r}-$B$7)", fmt="#,##0")
+        _om_A_rows(ws, tab, [
+            ("Highest margin (MAX)", f"=MAX(D{p0}:D{p1})", "#,##0"),
+            ("Price that gives it (INDEX/MATCH)", f"=INDEX(A{p0}:A{p1},MATCH(G{p0},D{p0}:D{p1},0))", "#,##0"),
+            ("Demand at that price", f"=INDEX(B{p0}:B{p1},MATCH(G{p0},D{p0}:D{p1},0))", "0"),
+            ("Demand reaches 0 at: reference + a ÷ b", "=B5+B3/B4", "#,##0"),
+        ], p0, label_col=5, value_col=7, merge_to=6)
+
+        ws[f"A{g0 - 2}"] = "Round log: one row per round"
+        ws[f"A{g0 - 2}"].font = Font(bold=True, size=12)
+        header(ws, g0 - 1, ["Round", "Price you set ($)", "Demand from the rule", "Random term: RANDBETWEEN(−k, k)",
+                            "Demand drawn", "Demand you used (type the number you drew)",
+                            "Units you could sell (stock + arrivals)", "Units sold",
+                            "Unit cost of those sold (Odoo's valuation)", "Revenue", "Cost of goods sold",
+                            "Gross margin", "Margin %", "Sales in Journal Items (type it)",
+                            "COGS in Journal Items (type it)", "Gross margin in the ledger", "Same as your sheet?",
+                            "Stock value at the end (type it)", "Cash at the end (type it)"])
+        for k, (price, used, avail, ucost) in enumerate(_fit3138_A_L18):
+            r = g0 + k
+            ws.cell(row=r, column=1, value=k + 1).alignment = Alignment(horizontal="center")
+            _om_A_in(ws[f"B{r}"], price, "#,##0")
+            _om_A_in(ws[f"F{r}"], used)
+            _om_A_in(ws[f"G{r}"], avail)
+            _om_A_in(ws[f"I{r}"], ucost, "#,##0.00")
+            for col in "NORS":
+                _om_A_in(ws[f"{col}{r}"], None, "#,##0.00")
+            dem = f'IF(F{r}="",E{r},F{r})'
+            fs = [("C", f'=IF(B{r}="","",MAX(0,ROUND($B$3-$B$4*(B{r}-$B$5),0)))', "0"),
+                  ("D", f'=IF(B{r}="","",RANDBETWEEN(-$B$6,$B$6))', "0"),
+                  ("E", f'=IF(B{r}="","",MAX(0,C{r}+D{r}))', "0"),
+                  ("H", f'=IF(B{r}="","",IF(G{r}="",{dem},MIN({dem},G{r})))', "0"),
+                  ("J", f'=IF(B{r}="","",H{r}*B{r})', "#,##0.00"),
+                  ("K", f'=IF(B{r}="","",H{r}*I{r})', "#,##0.00"),
+                  ("L", f'=IF(B{r}="","",J{r}-K{r})', "#,##0.00"),
+                  ("M", f'=IF(OR(B{r}="",J{r}=0),"",L{r}/J{r})', "0.0%"),
+                  ("P", f'=IF(OR(N{r}="",O{r}=""),"",N{r}-O{r})', "#,##0.00"),
+                  ("Q", _fit3138_A_flag(f"P{r}", f"L{r}", "ledger").replace(f'IF(P{r}="",""',
+                                                                           f'IF(OR(B{r}="",P{r}=""),""'), None)]
+            for col, f, fmt in fs:
+                _d_fill(ws[f"{col}{r}"], tab, f, fmt=fmt)
+        t = g1 + 1
+        ws[f"A{t}"] = "In all"
+        ws[f"A{t}"].font = Font(bold=True)
+        for col in "HJKL":
+            _d_fill(ws[f"{col}{t}"], tab, f"=SUM({col}{g0}:{col}{g1})", bold=True,
+                    fmt="0" if col == "H" else "#,##0.00")
+
+        _om_A_widths(ws, [("A", 52), ("B", 14), ("C", 16), ("D", 17), ("E", 17), ("F", 24), ("G", 13), ("H", 10),
+                          ("I", 14), ("J", 12), ("K", 12), ("L", 12), ("M", 9), ("N", 13), ("O", 13), ("P", 13),
+                          ("Q", 22), ("R", 13), ("S", 13)])
+        ws.row_dimensions[p0 - 1].height = 45
+        ws.row_dimensions[g0 - 1].height = 60
+        if tab == "Build":
+            note = ("Fill the yellow cells. The rule: demand = MAX(0, ROUND(a − b × (price − reference), 0)), then add "
+                    "RANDBETWEEN(−k, k) each round. Fill the price table, find the price with the highest margin "
+                    "(MAX, then INDEX/MATCH), and plan your three prices. RANDBETWEEN draws again every time the sheet "
+                    "changes, so type the demand you drew into the blue 'demand you used' column before you enter the "
+                    "sales orders. After each round, type the ledger's sales and COGS (Journal Items) and the stock "
+                    "value and cash: the round's margin should match yours. " + _fit3138_A_TYPE)
+        else:
+            note = ("Expected with these inputs: demand 26 at $500, falling 1 unit for every $25 more; the margin peaks "
+                    "at $750 (16 units, $6,240 at $360 a unit) and demand reaches 0 at $1,150. The log: 23, 16 and 15 "
+                    "units sold (round 3 ran out of stock), margins $5,520, $5,440 and $5,820, $16,780 in all. The "
+                    "'random term' column changes each time the sheet recalculates: that is RANDBETWEEN working. "
+                    + _fit3138_A_TYPE)
+            for args in (("Gross margin against price", "price ($)", "gross margin ($)",
+                          [(p0, p1, 1, 4, "Gross margin")], "I3"),
+                         ("Demand against price (the rule)", "price ($)", "units a round",
+                          [(p0, p1, 1, 2, "Demand", "marker")], "I20")):
+                ch = _om_A_scatter(ws, *args, h=8, w=14, legend=False)
+                ch.x_axis.tickLblPos = "low"                  # margins go below 0: keep the prices at the bottom
+                ch.x_axis.number_format = ch.y_axis.number_format = "#,##0"
+                for ax in (ch.x_axis, ch.y_axis):
+                    ax.title.overlay = False
+        _om_A_note(ws, "C3", note, "C3:G8")
+        for r in range(3, 9):
+            ws.row_dimensions[r].height = 24
+
+
+# --------------------------------------------------------------------------- Lesson 19
+
+_fit3138_A_L19 = (  # label, (a), (b), (c), number format, my note on the default
+    ("Licence or subscription ($ a user a month)", 0, 48, 120, "#,##0.00",
+     "(b) and (c): my assumed prices. Type the price you read on Odoo's pricing page, and its date."),
+    ("Price rise a year, from year 2", 0, 0.04, 0.05, "0.0%", "My guess: subscriptions rise each year."),
+    ("Server or hardware bought in year 0 ($)", 3000, 0, 0, "#,##0", "A small server (or a year's prepaid cloud VM)."),
+    ("Implementation in year 0: set-up, data migration, training ($)", 14000, 10000, 30000, "#,##0",
+     "My guess: more for the proprietary system's partner."),
+    ("Hosting a year: server, backups, domain ($)", 2400, 0, 0, "#,##0", "Included in (b) and (c)."),
+    ("Admin time (hours a month)", 11, 4, 4, "0", "Updates, backups, users: more when you host it yourself."),
+    ("Admin cost ($ an hour)", 55, 55, 55, "#,##0.00", "My guess."),
+    ("Support contract a year ($)", 1500, 0, 3000, "#,##0", "(a): a partner on call; (b): included."),
+    ("Upgrade cost each time ($)", 4000, 0, 0, "#,##0", "(a): moving to a new major version yourself."),
+    ("Upgrade every how many years (0 = never)", 2, 0, 0, "0", "Cloud upgrades come with the subscription."),
+    ("Other cost a year: paid apps, add-ons, storage ($)", 0, 600, 0, "#,##0", "My guess: (b) one paid add-on."),
+)
+
+
+def fit3138_l19(wb: Workbook, task: list[str]) -> None:
+    """A 5-year TCO for three ways to run the ERP (my own assumptions): year 0 = set-up, years 1-5 = running
+    costs (licences × users × 12 with a yearly rise, hosting, admin time, support, upgrades every n years,
+    other), each year discounted at r; present value, a check with NPV(), the ranking and a cumulative chart."""
+    from openpyxl.chart.shapes import GraphicalProperties
+    from openpyxl.utils import get_column_letter
+    yrs = [get_column_letter(2 + t) for t in range(6)]            # B..G = years 0..5
+    opts = (("(a) Odoo Community, self-hosted", "B"), ("(b) Odoo Online (Standard or Custom)", "C"),
+            ("(c) A proprietary cloud ERP", "D"))
+    a0 = 9                                                        # assumption rows 9..19
+    blk = [26 + 11 * i for i in range(3)]                         # block title rows: 26, 37, 48
+    task = _fit3138_A_clean(task, ["A 5-year TCO model with your own assumptions written out, for (a) Odoo "
+                                   "Community self-hosted, (b) Odoo Online, (c) a proprietary cloud ERP. Net present "
+                                   "value."])
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "FIT3138 Lesson 19: a 5-year total cost of ownership, three ways", task,
+               extra=("  (Every number is my own assumption, not Odoo's prices or the Practice's: type yours over the "
+                      "blue cells and write where each comes from.)"), merge="A2:H2", height=60)
+        _om_A_inputs(ws, [("Users", 18), ("Discount rate a year", 0.09, "0.0%"),
+                          ("Date you read the prices", "type the date")])
+        _om_A_head(ws, a0 - 1, 1, ["Assumption", opts[0][0], opts[1][0], opts[2][0], "Where each figure comes from "
+                                                                                     "(your note)"])
+        ws.merge_cells(start_row=a0 - 1, start_column=5, end_row=a0 - 1, end_column=8)
+        for i, (label, va, vb, vc, fmt, note) in enumerate(_fit3138_A_L19):
+            r = a0 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+            for col, v in (("B", va), ("C", vb), ("D", vc)):
+                _om_A_in(ws[f"{col}{r}"], v, fmt)
+            ws.merge_cells(start_row=r, start_column=5, end_row=r, end_column=8)
+            _om_A_in(ws[f"E{r}"], note)
+            ws[f"E{r}"].font = Font(italic=True)
+            ws[f"E{r}"].alignment = Alignment(wrap_text=True, vertical="top")
+        # rows: 9 price, 10 rise, 11 server, 12 implementation, 13 hosting, 14 hours, 15 rate, 16 support,
+        #       17 upgrade cost, 18 upgrade every, 19 other
+
+        header(ws, 22, ["Year t", 0, 1, 2, 3, 4, 5, "5 years in all"])
+        ws["A23"] = "Discount factor = 1 ÷ (1 + r)^t"
+        ws["A23"].alignment = Alignment(horizontal="right")
+        for t, c in enumerate(yrs):
+            _d_fill(ws[f"{c}23"], tab, f"=1/(1+$B$4)^{c}$22", fmt="0.0000")
+        lines = ["Licences or subscription = users × price × 12 × (1 + rise)^(t − 1)",
+                 "Server and implementation (year 0)", "Hosting", "Admin time = hours × 12 × $ an hour", "Support",
+                 "Upgrades (in years that are a multiple of 'every')", "Other", "Cost this year",
+                 "Discounted = cost × discount factor"]
+        for (oname, oc), b0 in zip(opts, blk):
+            ws[f"A{b0}"] = oname
+            ws[f"A{b0}"].font = Font(bold=True, size=12)
+            for k, label in enumerate(lines):
+                r = b0 + 1 + k
+                ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+                for t, c in enumerate(yrs):
+                    if k == 7:
+                        f = f"=SUM({c}{b0 + 1}:{c}{b0 + 7})"
+                    elif k == 8:
+                        f = f"={c}{b0 + 8}*{c}$23"
+                    elif k == 1:
+                        f = f"={oc}$11+{oc}$12" if t == 0 else None
+                    elif t == 0:
+                        f = None
+                    else:
+                        f = {0: f"=$B$3*{oc}$9*12*(1+{oc}$10)^({c}$22-1)", 2: f"={oc}$13",
+                             3: f"={oc}$14*12*{oc}$15", 4: f"={oc}$16",
+                             5: f"=IF(AND({oc}$18>0,MOD({c}$22,MAX(1,{oc}$18))=0),{oc}$17,0)", 6: f"={oc}$19"}[k]
+                    cell = ws[f"{c}{r}"]
+                    if f is None:
+                        cell.value = 0
+                        cell.number_format = "#,##0"
+                        cell.font = Font(color="868E96")
+                    else:
+                        _d_fill(cell, tab, f, bold=k >= 7, fmt="#,##0")
+                _d_fill(ws[f"H{r}"], tab, f"=SUM(B{r}:G{r})", bold=k >= 7, fmt="#,##0")
+
+        s = blk[-1] + 11                                           # 59: the summary
+        _om_A_head(ws, s, 1, ["Option", "5 years in all (not discounted)", "Present value of the costs at r",
+                              "The same with Excel's NPV(): year 0 + NPV(r, years 1-5)",
+                              "Rank by present value (1 = cheapest)", "Average $ a user a month (not discounted)"])
+        for i, ((oname, oc), b0) in enumerate(zip(opts, blk)):
+            r = s + 1 + i
+            ws[f"A{r}"] = f"=A{b0}"
+            _d_fill(ws[f"B{r}"], tab, f"=H{b0 + 8}", bold=True, fmt="#,##0")
+            _d_fill(ws[f"C{r}"], tab, f"=H{b0 + 9}", bold=True, fmt="#,##0")
+            _d_fill(ws[f"D{r}"], tab, f"=B{b0 + 8}+NPV($B$4,C{b0 + 8}:G{b0 + 8})", fmt="#,##0")
+            _d_fill(ws[f"E{r}"], tab, f"=RANK(C{r},$C${s + 1}:$C${s + 3},1)")
+            _d_fill(ws[f"F{r}"], tab, f"=B{r}/$B$3/60", fmt="#,##0.00")
+        _om_A_rows(ws, tab, [
+            ("Cheapest by present value", f"=INDEX(A{s + 1}:A{s + 3},MATCH(MIN(C{s + 1}:C{s + 3}),C{s + 1}:C{s + 3},0))",
+             None),
+            ("Cheapest without discounting", f"=INDEX(A{s + 1}:A{s + 3},MATCH(MIN(B{s + 1}:B{s + 3}),B{s + 1}:B{s + 3},0))",
+             None),
+            ("Present values agree with NPV()?", f'=IF(SUMPRODUCT(ABS(ROUND(C{s + 1}:C{s + 3}-D{s + 1}:D{s + 3},2)))=0,'
+                                                 f'"Yes","No")', None),
+        ], s + 5, label_col=1, value_col=2)
+
+        c0 = s + 10                                                # 69: cumulative present value, for the chart
+        header(ws, c0, ["Cumulative present value of the costs", "Year 0", "Year 1", "Year 2", "Year 3", "Year 4",
+                        "Year 5"])
+        for i, ((oname, oc), b0) in enumerate(zip(opts, blk)):
+            r = c0 + 1 + i
+            ws[f"A{r}"] = f"=A{b0}"
+            for t, c in enumerate(yrs):
+                f = f"={c}{b0 + 9}" if t == 0 else f"={yrs[t - 1]}{r}+{c}{b0 + 9}"
+                _d_fill(ws[f"{c}{r}"], tab, f, fmt="#,##0")
+
+        _om_A_widths(ws, [("A", 58), ("B", 17), ("C", 17), ("D", 17), ("E", 14), ("F", 14), ("G", 14), ("H", 15)])
+        ws.row_dimensions[a0 - 1].height = 32
+        ws.row_dimensions[s].height = 45
+        if tab == "Build":
+            note = ("Fill the yellow cells. Year 0 is the set-up before go-live; each later year's costs are counted "
+                    "at its end. Licences = users × price a month × 12 × (1 + rise)^(t − 1); upgrades only in years "
+                    "that are a multiple of 'every' (MOD). Discount each year's cost by 1 ÷ (1 + r)^t and add them up: "
+                    "that is the present value of the costs (the NPV of an all-cost project). Check it with Excel's "
+                    "NPV(), which discounts from year 1, so add year 0 yourself. No key: the choice is yours to argue. "
+                    + _fit3138_A_TYPE)
+        else:
+            note = ("Expected with these inputs: (a) $80,800 over 5 years, present value $66,609; (b) $82,356, present "
+                    "value $65,994; (c) $201,424, present value $162,425. Discounting changes the order here: (a) is "
+                    "cheapest without it, but its year-0 cost and upgrades come early while (b)'s rising "
+                    "subscription comes later, so (b) is cheapest in present value. Change the users, the admin "
+                    "hours or the rate and watch the ranking move. " + _fit3138_A_TYPE)
+            ch = LineChart()
+            ch.title = "Cumulative present value of the costs"
+            ch.style = 12
+            ch.x_axis.title, ch.y_axis.title = "year", "$ (present value)"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.y_axis.number_format = "#,##0"
+            for k in range(3):
+                ser = Series(Reference(ws, min_col=2, max_col=7, min_row=c0 + 1 + k), title=opts[k][0])
+                ser.marker.symbol = "circle"
+                ser.marker.size = 5
+                _om_A_look(ser, k)
+                ser.marker.graphicalProperties = GraphicalProperties(solidFill=_om_A_COLOURS[k])
+                ser.marker.graphicalProperties.line.solidFill = _om_A_COLOURS[k]
+                ch.series.append(ser)
+            ch.set_categories(Reference(ws, min_col=2, max_col=7, min_row=22))
+            ch.height, ch.width = 9, 16
+            _om_C_add(ws, ch, f"J{a0 - 1}")
+        _om_A_note(ws, "D3", note, "D3:H7")
+        for r in range(3, 8):
+            ws.row_dimensions[r].height = 26
+        ws.freeze_panes = "B9"
+
+
 LESSONS = {
     ("ECC2000", 1): ecc2000_l1,
     ("ECC2000", 2): ecc2000_l2,
@@ -9223,6 +12860,33 @@ LESSONS = {
     ("BFX3355", 21): bfx3355_l21,
     ("BFX3355", 22): bfx3355_l22,
     ("BFX3355", 23): bfx3355_l23,
+    ("BFC2751", 1): bfc2751_l1,
+    ("BFC2751", 2): bfc2751_l2,
+    ("BFC2751", 3): bfc2751_l3,
+    ("BFC2751", 4): bfc2751_l4,
+    ("BFC2751", 5): bfc2751_l5,
+    ("BFC2751", 6): bfc2751_l6,
+    ("BFC2751", 7): bfc2751_l7,
+    ("BFC2751", 8): bfc2751_l8,
+    ("BFC2751", 9): bfc2751_l9,
+    ("BFC2751", 10): bfc2751_l10,
+    ("BFC2751", 11): bfc2751_l11,
+    ("BFC2751", 13): bfc2751_l13,
+    ("BFC2751", 14): bfc2751_l14,
+    ("BFC2751", 15): bfc2751_l15,
+    ("BFC2751", 16): bfc2751_l16,
+    ("BFC2751", 17): bfc2751_l17,
+    ("BFC2751", 18): bfc2751_l18,
+    ("BFC2751", 19): bfc2751_l19,
+    ("BFC2751", 20): bfc2751_l20,
+    ("BFC2751", 21): bfc2751_l21,
+    ("BFC2751", 22): bfc2751_l22,
+    ("BFC2751", 23): bfc2751_l23,
+    ("FIT3138", 14): fit3138_l14,
+    ("FIT3138", 15): fit3138_l15,
+    ("FIT3138", 16): fit3138_l16,
+    ("FIT3138", 18): fit3138_l18,
+    ("FIT3138", 19): fit3138_l19,
 }
 
 

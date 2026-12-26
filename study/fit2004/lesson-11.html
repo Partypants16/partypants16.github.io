@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 11: Greedy proofs: interval scheduling + portfolio checkpoint 2 | Parth</title>
+  <meta name="description" content="Lesson 11 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Greedy proofs: interval scheduling + portfolio checkpoint 2.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 11: Greedy proofs: interval scheduling + portfolio checkpoint 2 | Parth">
+  <meta property="og:description" content="Lesson 11 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Greedy proofs: interval scheduling + portfolio checkpoint 2.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-11.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="b658d865e2ec9ed4149d643af56f4051189c0cde08ce5ec26b86065c44f9b113">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 6</span></p>
+      <h1><span class="study-num" translate="no">Lesson 11</span><span translate="no">Greedy proofs: interval scheduling + <strong>portfolio checkpoint 2</strong></span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L11:goal:0"><span>The greedy pattern and when it fails.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L11:goal:1"><span>Interval scheduling (earliest finish first) and interval partitioning (fewest rooms).</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L11:goal:2"><span>Exchange arguments and "greedy stays ahead".</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L11:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="2P-yW7LQr08" data-title="1. Course Overview, Interval Scheduling (MIT OpenCourseWare)"><img src="https://i.ytimg.com/vi/2P-yW7LQr08/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-1-course-overview-interval-scheduling/" target="_blank" rel="noopener">6.046 L1: Overview, Interval Scheduling</a>; <a href="https://www.youtube.com/watch?v=oyLxydVkQwo" target="_blank" rel="noopener">AI: Scheduling: Correctness Proof (Part 1)</a></p><p class="study-note">Lecture 1 of MIT 6.046J (Spring 2015). After the course overview it does interval scheduling: why some greedy rules fail and why earliest finish works.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L11:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Erickson <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf" target="_blank" rel="noopener">ch 4 Greedy Algorithms</a>: "Storing Files on Tape", "Scheduling Classes", "General Pattern"</li><li>KT slides: <a href="https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/04GreedyAlgorithmsI.pdf" target="_blank" rel="noopener">Greedy Algorithms I</a> (interval scheduling, interval partitioning)</li><li>6.046 <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-6-notes/" target="_blank" rel="noopener">Recitation 6: Greedy Algorithms: More Examples</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L11:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 PS2 Problem 2-5 "Beaver Bookings" (talk bookings: a written algorithm and a Python function; <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps2-template/" target="_blank" rel="noopener">template</a> with <code>tests.py</code>; solutions linked in Lesson 2).</li><li>AI PP 13.4 (greedy scheduling; answers 68615 and 67247 on the site).</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L11:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>greedy.py</code>: <code>max_gigs(gigs)</code> (the most non-overlapping gigs one sound engineer can cover) and <code>min_stages(gigs)</code> (interval partitioning). Tests: against brute force over all subsets for n ≤ 15. Write the exchange argument in <code>PROOFS.md</code>.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-11-greedy.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: two greedy interval problems to write: the most gigs one sound engineer can cover, and the fewest stages that fit every gig. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card"><h2>Portfolio checkpoint 2</h2><div translate="no"><p>graph, topo, paths, mst and greedy modules tested and cross-checked; proofs for Dijkstra, the cut property and interval scheduling; <code>REPORT.md</code> updated.</p></div></section><section class="card"><h2>Also in the plan</h2><div translate="no"><p>Interval scheduling isn't on the topic list reported for recent offerings. It's here because it teaches the <strong>exchange argument</strong> that the Dijkstra and MST proofs use, and gigs are intervals.</p></div></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L11:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>The greedy pattern</h3><div class="eq">sort by the rule, then one pass:  usually O(n log n)</div><p>Make the choice that looks best now, never undo it, and repeat on what's left. It's fast, but it's only right when you can prove the choice is safe. Try small counterexamples before trusting a greedy rule.</p><p class="src">Erickson ch 4, "General Pattern"; 6.046 Lecture 1</p></div><div class="formula"><h3>Interval scheduling: earliest finish first</h3><div class="eq">sort by end time, then scan:  O(n log n)</div><p>To fit the most non-overlapping intervals (half-open [start, end), so touching ones don't clash), repeatedly take the compatible interval that finishes first. Other rules look sensible and fail. e.g. shortest first on [0, 5), [4, 6), [5, 10) takes only [4, 6), but [0, 5) and [5, 10) fit; earliest start on [0, 10), [1, 2), [3, 4) takes only [0, 10).</p><p class="src">Erickson ch 4, "Scheduling Classes"; 6.046 Lecture 1; KT slides, Greedy Algorithms I (cited)</p></div><div class="formula"><h3>Exchange arguments (the general pattern)</h3><div class="eq">OPT without the greedy choice  →  swap  →  OPT′ with it,  cost(OPT′) ≤ cost(OPT)</div><p>To show a greedy choice is safe: take any optimal solution that doesn't make it, swap the greedy choice in for one of its choices, and show the result is still feasible and no worse. Then induct on what's left. "Greedy stays ahead" is the cousin: show that after each step the greedy partial solution is at least as good as any other.</p><p class="src">Erickson ch 4, "General Pattern"</p></div><div class="formula"><h3>Interval partitioning (my words)</h3><div class="eq">stages needed = depth = max number of intervals covering one point</div><p>To put all intervals on as few stages (rooms) as possible, no schedule can use fewer stages than the depth: the most intervals that overlap at one moment. Going through the intervals by start time and reusing any free stage meets that bound. e.g. [0, 3), [1, 4), [2, 5), [4, 6): at time 2.5 three overlap, so at least 3 stages.</p><p class="src">KT slides, Greedy Algorithms I, "interval partitioning" (cited, not adapted)</p></div><div class="formula"><h3>Storing files on tape</h3><div class="eq">cost(file k) = L<sub>1</sub> + L<sub>2</sub> + … + L<sub>k</sub></div><div class="eq">with frequencies:  sort by  <span class="frac"><span>L<sub>i</sub></span><span>F<sub>i</sub></span></span>  increasing</div><p>Reading a file costs the lengths of everything before it on the tape. To minimise the total (or average) cost, store the files shortest first; with access frequencies, sort by length ÷ frequency. e.g. lengths 2, 5, 8 in that order cost 2 + 7 + 15 = 24; in the order 8, 5, 2 they cost 8 + 13 + 15 = 36.</p><p class="src">Erickson ch 4, "Storing Files on Tape"</p></div><div class="formula"><h3>When greedy fails</h3><div class="eq">greedy:  7 + 1 + 1 + 1  (4 coins);   best:  5 + 5  (2 coins)</div><p>Always taking the biggest coin works for some coin sets, not all. e.g. coins {1, 5, 7}, amount 10: greedy takes 7 + 1 + 1 + 1 (4 coins), but 5 + 5 uses 2. Lesson 13 fixes this with dynamic programming, and Lesson 15 does the same for intervals with fees.</p><p class="src">Erickson ch 3, "Warning: Greed is Stupid" (the idea); KT slides, Greedy Algorithms I, coin changing (cited); my numbers</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-10.html">‹ Lesson 10</a><a href="lesson-12.html">Lesson 12 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Book: Jeff Erickson, <em>Algorithms</em> (1st ed., 2019), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; the cards adapt its chapters as named and are shared under the same licence. Notes, recitations and lecture videos: MIT OpenCourseWare, 6.046J Design and Analysis of Algorithms, Spring 2015, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Slides: Kevin Wayne, lecture slides for Kleinberg &amp; Tardos, <em>Algorithm Design</em> (© Pearson-Addison Wesley), cited, not adapted: the cards that name them are in my own words. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

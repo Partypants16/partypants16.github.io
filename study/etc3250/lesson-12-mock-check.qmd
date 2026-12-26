@@ -1,0 +1,172 @@
+---
+title: "Lesson 12 starter: mark your mock midterm with R"
+format: html
+---
+
+**Task:** after you've sat the mock midterm by hand (no code), type the numbers the questions give
+and your Section B answers into this file. Its Check section recomputes every number in R and says,
+item by item, *match* or *re-derive*.
+
+**You need:** R 4.6 or later with tidyverse and tidymodels (for yardstick), RStudio or Quarto,
+and an internet connection (B2's data is downloaded from the course's GitHub repo).
+
+**Run the check:** after you've typed everything in, press Render. The Check section prints R's
+value for each item, so render only after you've sat the paper.
+
+**What's checked:** B1, B2, B3 and B5. B4 (the tree and the forest) has nothing to recompute:
+trace each observation down the printed tree and the forest's pictures again, and compare with
+your votes. Section A is marked against the slides and ISLR, Section C against the Tutorial 2
+and Tutorial 6 solution pages.
+
+**Why you type the numbers in:** the question papers (the assignment zips and ISLR) aren't free
+to copy, so this file holds none of their numbers. Copy them from the papers exactly as printed.
+
+*Credits: starter and check written for this study plan; nothing is copied from the papers. The
+questions are in the course's 2024 assignment files (https://iml.numbat.space/) and in ISLR
+(James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed., 4.8
+Exercise 7, https://www.statlearning.com/), both cited. B2's data is read from
+https://github.com/numbats/iml (data/pred_data.csv).*
+
+## 1. The numbers the questions give (type them from the papers)
+
+```{r}
+# TODO (step 1): B1, from Assignment 1, Question 1
+b1_S <- NULL        # the 2 x 2 matrix S: matrix(c(...), nrow = 2, byrow = TRUE)
+b1_X <- NULL        # the column vector X: matrix(c(...), ncol = 1)
+b1_A <- NULL        # the column vector A
+
+# TODO (step 2): B3, from Assignment 2, Question 2
+b3_beta0 <- NULL    # the logistic regression's beta_0
+b3_beta1 <- NULL    # its beta_1
+b3_x <- NULL        # the observation's x
+b3_S <- NULL        # the pooled variance-covariance matrix (2 x 2)
+b3_mean_A <- NULL   # class A's sample mean: a vector of length 2
+b3_mean_B <- NULL   # class B's sample mean
+b3_x0 <- NULL       # the observation x_0 to classify
+
+# TODO (step 3): B5, from ISLR 4.8, Exercise 7
+b5_mean_yes <- NULL # mean of X for the companies that issued a dividend
+b5_mean_no <- NULL  # mean of X for those that didn't
+b5_var <- NULL      # the variance of X (the same for both groups)
+b5_prior_yes <- NULL # the share of companies that issued a dividend (0 to 1)
+b5_x <- NULL        # this company's X
+```
+
+B2 uses the course repo's `pred_data.csv` (54 rows: `y`, `pred1`, `pred2`, `bilby1`, `bilby2`,
+`quokka1`, `quokka2`), the file the question describes. The copy inside the Assignment 1 zip,
+and the preview printed in its instructions, are a different 35-row file: don't use them.
+
+```{r}
+pred_url <- "https://raw.githubusercontent.com/numbats/iml/master/data/pred_data.csv"
+```
+
+## 2. Your answers (from your hand working)
+
+```{r}
+# TODO (step 4): replace each NA with your answer. Numbers to 3 decimal places are plenty.
+my <- list(
+  b1 = NA,             # (X - A)' S^-1 (X - A)
+  b2_acc_1 = NA,       # model 1: accuracy (as a share, e.g. 0.75, not 75%)
+  b2_bal_1 = NA,       # model 1: balanced accuracy
+  b2_acc_2 = NA,       # model 2: accuracy
+  b2_bal_2 = NA,       # model 2: balanced accuracy
+  b2_sens_1_t3 = NA,   # model 1, threshold 0.3: sensitivity (bilby is the positive class)
+  b2_fpr_1_t3 = NA,    # model 1, threshold 0.3: 1 - specificity
+  b2_sens_1_t4 = NA,   # model 1, threshold 0.4
+  b2_fpr_1_t4 = NA,
+  b2_sens_2_t3 = NA,   # model 2, threshold 0.3
+  b2_fpr_2_t3 = NA,
+  b2_sens_2_t4 = NA,   # model 2, threshold 0.4
+  b2_fpr_2_t4 = NA,
+  b3_prob = NA,        # the logistic regression's predicted probability for x
+  b3_class = NA,       # 1 if that probability is 0.5 or more, otherwise 0
+  b3_lda_diff = NA,    # delta_A(x_0) - delta_B(x_0), the difference of the two discriminant
+                       #   scores (equal priors, as the question gives none)
+  b3_lda_class = NA,   # "A" or "B"
+  b5 = NA              # P(dividend | X = this company's X)
+)
+```
+
+## 3. Check (render only after you've sat the paper)
+
+```{r}
+#| error: true
+#| message: false
+#| warning: false
+library(readr)
+library(dplyr)
+library(yardstick)
+
+pred <- NULL
+pred <- local({
+  inputs <- c("b1_S", "b1_X", "b1_A", "b3_beta0", "b3_beta1", "b3_x", "b3_S", "b3_mean_A",
+              "b3_mean_B", "b3_x0", "b5_mean_yes", "b5_mean_no", "b5_var", "b5_prior_yes", "b5_x")
+  still_null <- inputs[vapply(inputs, function(v) is.null(get(v)), logical(1))]
+  if (length(still_null) > 0) cat("Still NULL in section 1:", paste(still_null, collapse = ", "), "\n")
+  stopifnot("Type in every number in section 1 first (steps 1 to 3)" = length(still_null) == 0)
+  stopifnot("b1_S and b3_S must be 2 x 2 matrices" =
+              all(dim(as.matrix(b1_S)) == c(2, 2)) && all(dim(as.matrix(b3_S)) == c(2, 2)))
+  p <- tryCatch(read_csv(pred_url, show_col_types = FALSE), error = function(e) NULL)
+  stopifnot("Couldn't download B2's pred_data.csv: check your internet connection" = !is.null(p))
+  stopifnot("B2's file isn't the one the question describes (it needs y, pred1, pred2, bilby1, bilby2)" =
+              all(c("y", "pred1", "pred2", "bilby1", "bilby2") %in% names(p)))
+  p
+})
+ready <- !is.null(pred)
+```
+
+```{r}
+#| eval: !expr ready
+lv <- c("bilby", "quokka")                        # bilby first: yardstick's event level
+pred <- pred |> mutate(across(c(y, pred1, pred2), \(v) factor(v, levels = lv)))
+cut_at <- function(p, t) factor(ifelse(p >= t, "bilby", "quokka"), levels = lv)
+
+r <- list()
+gap <- as.matrix(b1_X) - as.matrix(b1_A)
+r$b1 <- drop(t(gap) %*% solve(b1_S) %*% gap)
+r$b2_acc_1 <- accuracy_vec(pred$y, pred$pred1)
+r$b2_bal_1 <- bal_accuracy_vec(pred$y, pred$pred1)
+r$b2_acc_2 <- accuracy_vec(pred$y, pred$pred2)
+r$b2_bal_2 <- bal_accuracy_vec(pred$y, pred$pred2)
+for (m in 1:2) for (t in c(3, 4)) {
+  est <- cut_at(pred[[paste0("bilby", m)]], t / 10)
+  r[[sprintf("b2_sens_%d_t%d", m, t)]] <- sens_vec(pred$y, est)
+  r[[sprintf("b2_fpr_%d_t%d", m, t)]] <- 1 - spec_vec(pred$y, est)
+}
+r$b3_prob <- plogis(b3_beta0 + b3_beta1 * b3_x)
+r$b3_class <- as.numeric(r$b3_prob >= 0.5)
+S_inv <- solve(b3_S)
+score <- function(mu) drop(t(b3_x0) %*% S_inv %*% mu - 0.5 * t(mu) %*% S_inv %*% mu)
+r$b3_lda_diff <- score(b3_mean_A) - score(b3_mean_B)
+r$b3_lda_class <- if (r$b3_lda_diff > 0) "A" else "B"
+f_yes <- dnorm(b5_x, mean = b5_mean_yes, sd = sqrt(b5_var))   # sd, not the variance
+f_no <- dnorm(b5_x, mean = b5_mean_no, sd = sqrt(b5_var))
+r$b5 <- b5_prior_yes * f_yes / (b5_prior_yes * f_yes + (1 - b5_prior_yes) * f_no)
+
+judge <- function(yours, theirs) {
+  if (is.null(yours) || length(yours) != 1 || is.na(yours)) return("not answered")
+  if (is.character(theirs)) return(if (toupper(trimws(yours)) == theirs) "match" else "re-derive")
+  if (!is.numeric(yours)) return("re-derive")
+  if (abs(yours - theirs) <= 0.005 + 0.005 * abs(theirs)) "match" else "re-derive"
+}
+status <- vapply(names(r), function(nm) judge(my[[nm]], r[[nm]]), character(1))
+show <- function(v) {
+  if (is.null(v) || length(v) != 1) return("")
+  if (is.numeric(v)) format(round(v, 4)) else as.character(v)
+}
+marks <- data.frame(item = names(r),
+                    yours = vapply(names(r), function(nm) show(my[[nm]]), character(1)),
+                    R = vapply(r, show, character(1)),
+                    status = status, row.names = NULL)
+knitr::kable(marks)
+```
+
+```{r}
+#| eval: !expr ready
+#| error: true
+local({
+  stopifnot("Some items are not answered or don't match R (see the table): re-derive those by hand, and log each slip" =
+              all(status == "match"))
+  cat("All checks passed\n")
+})
+```

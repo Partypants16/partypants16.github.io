@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ETC3250 Lesson 22: Project part 1: water point availability (about 4 h) | Parth</title>
+  <meta name="description" content="Lesson 22 of Parth&#x27;s free self-study of ETC3250 Introduction to Machine Learning: Project part 1: water point availability (about 4 h).">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ETC3250 Lesson 22: Project part 1: water point availability (about 4 h) | Parth">
+  <meta property="og:description" content="Lesson 22 of Parth's free self-study of ETC3250 Introduction to Machine Learning: Project part 1: water point availability (about 4 h).">
+  <meta property="og:url" content="https://partypants16.github.io/study/etc3250/lesson-22.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="bc767ad4e1df156bd11ffb82a159283bb10a1a1258b38acb1898a93b3820f006">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ETC3250</a> › <span translate="no">Week 11</span></p>
+      <h1><span class="study-num" translate="no">Lesson 22</span><span translate="no"><strong>Project part 1: water point availability</strong> (about 4 h)</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L22:step:watch"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>no video.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L22:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><code>project/project-instructions.html</code> inside <a href="https://iml.numbat.space/assignments/project.zip" target="_blank" rel="noopener">project.zip</a> (the data come from the <a href="https://www.waterpointdata.org" target="_blank" rel="noopener">Water Point Data Exchange</a>; the zip has <code>water_train.csv</code>, <code>water_test.csv</code>, <code>sample_submission.csv</code>)</li><li>Julia Silge, <a href="https://juliasilge.com/blog/water-sources/" target="_blank" rel="noopener">"Predict availability in #TidyTuesday water sources with random forest models"</a> (the post the project is based on)</li><li>tidymodels <a href="https://www.tidymodels.org/start/recipes/" target="_blank" rel="noopener">Preprocess your data with recipes</a>, <a href="https://www.tidymodels.org/start/case-study/" target="_blank" rel="noopener">A predictive modeling case study</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L22:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>none beyond the lab.</p></div></li><li class="step card" id="step-lab"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Lab</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L22:step:lab"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>checklist (tick each one):</p><ul><li>[ ] Split <code>water_train.csv</code> 75:25, stratified on <code>status_id</code>, with a fixed seed. The 25% is your <strong>holdout</strong> (it plays Kaggle's role). Don't touch it until Lesson 23.</li><li>[ ] Explore the training part: class balance, missing values, skewed variables, a map of the (disguised) coordinates.</li><li>[ ] A <code>recipe</code>: dummy variables for <code>water_tech_category</code> and the other categories, a feature from <code>report_date</code> and <code>install_year</code> (for example, age), normalising where needed.</li><li>[ ] Two baselines with 10-fold CV: logistic regression and a single tree. Report <code>bal_accuracy</code> from <code>yardstick</code>.</li></ul></div><p class="step-actions"><a class="btn btn--primary" href="lesson-22-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: the project's first part: an R script for an honest, reproducible tidymodels workflow, from a holdout split to two baseline models scored by cross-validated balanced accuracy. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card"><h2>Marking</h2><div translate="no"><p>no key. Your CV balanced accuracy is the check; compare your approach with Julia Silge's post.</p></div></section><section class="card"><h2>Also in the plan</h2><div translate="no"><p>Mirrors Monash's <em>Project</em> (20% in the 2026 Handbook). Monash ran it as a class-only Kaggle competition ("maji safi"), scored on <strong>balanced accuracy</strong>. That competition needs a Monash email, and the test file has no labels, so here you make your own labelled test set.</p></div></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ETC3250:L22:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Split once, stratified, and put the holdout away</h3><div class="eq">75 : 25 split, stratified on the outcome: both parts keep its class shares</div><div class="eq">e.g. my 1,000 orders, 23.2% late:  training 750 (23.2% late),  holdout 250 (23.2% late)</div><pre class="code"><code>library(tidymodels)
+set.seed(2250)
+spl   &lt;- initial_split(cafe, prop = 0.75, strata = late)
+train &lt;- training(spl)
+hold  &lt;- testing(spl)        # untouched until Lesson 23
+train |&gt; count(late) |&gt; mutate(prop = n / sum(n))</code></pre><p>With an imbalanced outcome a plain random split can leave the two parts with different class shares; <code>strata</code> samples within each class, so both keep the same balance. Setting a seed makes the split reproducible. Everything after this (exploring, the recipe, cross-validation) uses the training part only.</p><p class="src">tidymodels Get started, "Preprocess your data with recipes" (Data splitting) and "Evaluate your model with resampling" (Data splitting); code run in R with rsample 1.3.2 on my own data</p></div><div class="formula"><h3>A recipe: roles, dates, dummies, scaling</h3><pre class="code"><code>rec &lt;- recipe(late ~ ., data = train) |&gt;
+  update_role(order_id, new_role = "ID") |&gt;
+  step_date(ordered, features = c("dow", "month"),
+            keep_original_cols = FALSE) |&gt;
+  step_dummy(all_nominal_predictors()) |&gt;
+  step_zv(all_predictors()) |&gt;
+  step_normalize(all_numeric_predictors())
+prep(rec) |&gt; bake(new_data = NULL)   # look at the result</code></pre><p>A recipe is a plan: it's estimated on the training data and then applied unchanged to any new data. <code>update_role()</code> keeps an ID column without using it as a predictor; <code>step_date()</code> turns a date into day-of-week and month factors; <code>step_dummy()</code> makes indicator columns (a recipe never does this for you, unlike a model formula); <code>step_zv()</code> drops columns with only one value; <code>step_normalize()</code> centres and scales. <code>step_mutate()</code> adds any feature of your own from existing columns. On my data the baked training set has 750 rows and 23 columns.</p><p class="src">tidymodels Get started, "Preprocess your data with recipes" (Create recipe and roles; Create features) and "A predictive modeling case study" (Create the recipe); code run in R with recipes 1.4.0 on my own data</p></div><div class="formula"><h3>A workflow and 10-fold cross-validation</h3><div class="eq">CV estimate = the average of the 10 assessment-fold scores</div><pre class="code"><code>folds &lt;- vfold_cv(train, v = 10, strata = late)
+lr_wf &lt;- workflow() |&gt;
+  add_recipe(rec) |&gt;
+  add_model(logistic_reg())            # glm engine
+tree_wf &lt;- lr_wf |&gt;
+  update_model(decision_tree(mode = "classification"))
+res &lt;- fit_resamples(lr_wf, folds,
+                     metrics = metric_set(bal_accuracy))
+collect_metrics(res)   # mean and std_err over 10 folds</code></pre><p>Each fold takes a turn as the <strong>assessment</strong> set while the other nine (the <strong>analysis</strong> set) fit the model, and the recipe is re-estimated inside every fold, so nothing from the assessment rows leaks into the preprocessing. Never score a model on the rows it was trained on: that resubstitution estimate is too optimistic, worst of all for flexible models such as trees and forests. Run the tree workflow the same way and compare the two means with their standard errors.</p><p class="src">tidymodels Get started, "Evaluate your model with resampling" (Estimating performance; Resampling to the rescue; Fit a model with resampling); TMWR §10.1–10.3; code run in R with tune 2.1.0 on my own data</p></div><div class="formula"><h3>Balanced accuracy</h3><div class="eq">balanced accuracy = <span class="frac"><span>sensitivity + specificity</span><span>2</span></span></div><div class="eq">e.g. 200 rows, 60 n and 140 y;  the model gets 45 of the n and 126 of the y right</div><div class="eq">sensitivity = 45/60 = 0.75,  specificity = 126/140 = 0.90,  balanced = 0.825;   plain accuracy = 171/200 = 0.855</div><div class="eq">always say y:  accuracy 0.70,  balanced accuracy 0.50</div><pre class="code"><code>truth &lt;- factor(rep(c("n", "y", "n", "y"),
+                    c(45, 14, 15, 126)))
+pred  &lt;- factor(rep(c("n", "n", "y", "y"),
+                    c(45, 14, 15, 126)))
+tab &lt;- tibble(truth, pred)
+bal_accuracy(tab, truth, pred)   # 0.825
+accuracy(tab, truth, pred)       # 0.855</code></pre><p>The project is scored on balanced accuracy because the classes are imbalanced: a model that predicts the bigger class every time looks fine on plain accuracy but gets only 0.5 here. With two classes it's the average of the two classes' hit rates, so Tut 2's definition and yardstick's agree; with three or more classes they can differ. Put it in <code>metric_set(bal_accuracy)</code> so CV (and Lesson 23's tuning) reports it.</p><p class="src">the 2024 project instructions (Rules: scored on balanced accuracy); yardstick documentation (<code>?bal_accuracy</code>: the average of <code>sens()</code> and <code>spec()</code>); code run in R with yardstick 1.5.0; my own counts</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-21.html">‹ Lesson 21</a><a href="lesson-23.html">Lesson 23 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Project: Monash University ETC3250/5250 <em>Introduction to Machine Learning</em> (Prof. Di Cook), 2024 project instructions in <a href="https://iml.numbat.space/assignments/project.zip" target="_blank" rel="noopener">project.zip</a>; no licence is stated, so they are cited, not adapted. Readings: tidymodels, <a href="https://www.tidymodels.org/start/" target="_blank" rel="noopener">Get started</a>; Kuhn, M. &amp; Silge, J., <a href="https://www.tmwr.org" target="_blank" rel="noopener"><em>Tidy Modeling with R</em></a>; cited, with the function calls used as the packages document them. Code: the R packages rsample, recipes, parsnip, workflows, tune and yardstick (MIT). The café data and the worked examples are my own. The starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

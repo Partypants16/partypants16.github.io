@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 18: Forms and validation | Parth</title>
+  <meta name="description" content="Lesson 18 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: Forms and validation.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 18: Forms and validation | Parth">
+  <meta property="og:description" content="Lesson 18 of Parth's free self-study of FIT2095 Full Stack Development: Forms and validation.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-18.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="7138bd4d59147e23c6fd629bb4d0a9266e043148700a8aae3c297b4c0f4c1091">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 9</span></p>
+      <h1><span class="study-num" translate="no">Lesson 18</span><span translate="no">Forms and validation</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L18:goal:0"><span>Template-driven vs reactive forms; <code>FormControl</code>, <code>FormGroup</code>.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L18:goal:1"><span>Built-in validators and showing error messages only after a field is touched.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L18:goal:2"><span>Where Angular's newer signal forms fit.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L18:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="kWbk-dOJaNQ" data-title="Forms in Angular - Learning Angular (Part 7) (Angular)"><img src="https://i.ytimg.com/vi/kWbk-dOJaNQ/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=kWbk-dOJaNQ" target="_blank" rel="noopener">LA Part 7 Forms in Angular</a></p><p class="study-note">Reactive forms: a <code>FormGroup</code> of <code>FormControl</code>s bound to an HTML form, and reading its values, as in First app 12. The guides add template-driven forms and validation.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L18:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>angular.dev <a href="https://angular.dev/guide/forms" target="_blank" rel="noopener">Forms overview</a>, <a href="https://angular.dev/guide/forms/reactive-forms" target="_blank" rel="noopener">Reactive forms</a>, <a href="https://angular.dev/guide/forms/form-validation" target="_blank" rel="noopener">Validate form input</a></li><li><em>Optional:</em> Essentials <a href="https://angular.dev/essentials/signal-forms" target="_blank" rel="noopener">Forms with signals</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L18:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Tour 15 "Forms", 16 "Getting form control values", 17 "Reactive forms", 18 "Validating forms".</li><li>First app 12 "Integrate Angular forms".</li><li><em>Optional:</em> <a href="https://angular.dev/tutorials/signal-forms" target="_blank" rel="noopener">Learn Angular Signal Forms</a> steps 1–5.</li></ul></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L18:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>an "add gig" reactive form with the <strong>same rules as your Mongoose schema</strong> (required title, price ≥ 0, date in the future, venue chosen). For now it adds to the local signal list.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-18-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: a reactive "add gig" form with the same rules as your Mongoose schema, with a check to copy in. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card play-card"><h2>Play</h2><div translate="no"><p class="play-name">Validation Gate</p><p>Four levels: scripts skip the form, so the rules belong in the schema; schema-only rules send typos on a round trip, so the form checks too; a ref doesn't check the item exists; and edits skip the schema unless runValidators is on.</p></div><p class="step-actions"><a class="btn btn--primary" href="../../play/validation-gate/" target="_blank" rel="noopener">▶ Play the game</a></p><p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L18:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Template-driven vs reactive</h3><pre class="code"><code>// template-driven
+imports: [FormsModule],
+template: `&lt;input [(ngModel)]="search" /&gt; {{ search }}`,</code></pre><p>Template-driven forms keep the model in the template (<code>FormsModule</code>, <code>[(ngModel)]</code>): quick for small forms. Reactive forms build the model in the class (<code>ReactiveFormsModule</code>, <code>FormGroup</code>, <code>FormControl</code>): explicit, easier to test and to validate in code.</p><p class="src">angular.dev, Forms overview</p></div><div class="formula"><h3>A reactive form</h3><pre class="code"><code>form = new FormGroup({
+  name: new FormControl("", [Validators.required,
+                             Validators.minLength(2)]),
+  qty: new FormControl(1, Validators.min(1)),
+});
+&lt;form [formGroup]="form" (ngSubmit)="save()"&gt;
+  &lt;input formControlName="name" /&gt;
+  &lt;input formControlName="qty" type="number" /&gt;
+  &lt;button [disabled]="form.invalid"&gt;Save&lt;/button&gt;
+&lt;/form&gt;</code></pre><p>Each <code>FormControl</code> has a starting value and validators; the <code>FormGroup</code> collects them. Bind the group with <code>[formGroup]</code>, each input with <code>formControlName</code>, and submit with <code>(ngSubmit)</code>.</p><p class="src">angular.dev, Reactive forms</p></div><div class="formula"><h3>Errors only after the field is touched</h3><pre class="code"><code>get name() { return this.form.controls.name; }
+
+@if (name.invalid &amp;&amp; (name.dirty || name.touched)) {
+  @if (name.hasError("required")) {
+    &lt;small&gt;Name is required&lt;/small&gt;
+  }
+}</code></pre><p>Show a message when the control is invalid and the user has changed it (<code>dirty</code>) or left it (<code>touched</code>), not before. <code>hasError</code> picks the message.</p><p class="src">angular.dev, Validate form input</p></div><div class="formula"><h3>A custom validator</h3><pre class="code"><code>export const notBlank: ValidatorFn = (c) =&gt;
+  String(c.value ?? "").trim() === ""
+    ? { blank: true }
+    : null;</code></pre><p>A validator is a function of the control that returns <code>null</code> when the value is fine, or an object naming the error. Here "  " fails with <code>{ blank: true }</code> and "Fern" passes.</p><p class="src">angular.dev, Validate form input (“Defining custom validators”)</p></div><div class="formula"><h3>Signal forms</h3><pre class="code"><code>model = signal({ name: "", qty: 1 });
+plantForm = form(this.model);
+&lt;input [formField]="plantForm.name" /&gt;</code></pre><p>The newer approach: keep the model in a signal, pass it to <code>form()</code>, and bind inputs with <code>[formField]</code>. Optional in this lesson.</p><p class="src">angular.dev Essentials, Forms with signals</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-17.html">‹ Lesson 17</a><a href="lesson-19.html">Lesson 19 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Docs and tutorials: angular.dev (Google), documentation <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, code MIT; the cards are adapted from Forms overview, Reactive forms, Validate form input and Essentials Forms with signals. Video: Angular, <em>Learning Angular</em>, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

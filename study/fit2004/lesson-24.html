@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 24: Final practice + capstone + portfolio checkpoint 4 | Parth</title>
+  <meta name="description" content="Lesson 24 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Final practice + capstone + portfolio checkpoint 4.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 24: Final practice + capstone + portfolio checkpoint 4 | Parth">
+  <meta property="og:description" content="Lesson 24 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Final practice + capstone + portfolio checkpoint 4.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-24.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="6e8f4667740ddb3b5d832563bd45e947f24db687f3f128c21e242e86c27b32c5">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 12</span></p>
+      <h1><span class="study-num" translate="no">Lesson 24</span><span translate="no"><strong>Final practice + capstone + portfolio checkpoint 4</strong></span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="0" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 0 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><ol class="steps"></ol><section class="card"><h2>Section A (2 h 10 min, closed book, written; the 2025 exam&#x27;s length)</h2><div translate="no"><ul><li>6.006 Final Problems 2 "Decision Problems", 3 "Sorting Sorts", 6 "Limited Connections", 7 "On the Street" and 9 "Separated Subsets" (<a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_final/" target="_blank" rel="noopener">final</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_final_sol/" target="_blank" rel="noopener">solutions</a>).</li><li>6.006 Quiz 3 Problem 4 "Limited-Unlimited" (<a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_q3_pdf/" target="_blank" rel="noopener">quiz</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_q3_sol_pdf/" target="_blank" rel="noopener">solutions</a>).</li><li>6.046 Quiz 2 Problem 4 "Maze Marathoner" (flow; links in Lesson 19).</li><li>Two of your own: insert 5 keys into an AVL tree and show each rotation; build the suffix array of <code>mississippi$</code> and use it to find <code>ssi</code>.</li></ul></div></section><section class="card"><h2>Section B (capstone, about 6 h across the week)</h2><div translate="no"><p><code>gigalgo plan</code>, a command-line tool over your toy data:</p><ul><li>[ ] <code>route FROM TO</code>: quickest drive (Dijkstra) with the path.</li><li>[ ] <code>crew DATE</code>: assign crew to that night's gigs (max-flow matching), or say why it's infeasible.</li><li>[ ] <code>best-night BAND</code>: the most total fee without overlaps (weighted interval scheduling).</li><li>[ ] <code>find PREFIX</code>: venue autocomplete (trie) and <code>search TEXT</code> over descriptions (suffix array).</li><li>[ ] Every module has tests, brute-force checks and a NetworkX cross-check where one exists; <code>pytest</code> is green.</li><li>[ ] <code>PROOFS.md</code> has at least 8 correctness arguments; <code>REPORT.md</code> has the timing tables and one paragraph per module on its complexity.</li></ul></div></section><section class="card"><h2>Marking</h2><div translate="no"><p>Section A against MIT's solutions (your own two questions: check with your code). Section B: every box ticked and the test suite green. Log what you'd fix with another week.</p></div></section><section class="card"><h2>Also in the plan</h2><div translate="no"><p>Monash has no exam in 2026 (portfolio + in-class tests). Section A is still worth doing: it's what an in-class test or a 2025-style exam looks like.</p></div></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L24:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>What Section A covers, by lesson</h3><p><strong>6.006 Final Problem 2, Decision Problems</strong> (ten true-or-false parts): asymptotics (Lesson 1), a recurrence and merge sort (Lesson 2), amortised cost (Lesson 6), heaps and balanced trees (Lessons 3 and 20), breadth-first search on a directed graph (Lessons 7 and 8), Bellman-Ford witnesses (Lesson 16), all-pairs shortest paths (Lesson 17), and knapsack, subset sum and pseudo-polynomial time (Lessons 14 and 15; the P ≠ NP part goes a little beyond this plan: 6.006's Lecture 18 notes only point ahead to it). <strong>Problem 3, Sorting Sorts:</strong> sorting (Lessons 2–5). <strong>Problems 6, Limited Connections, and 7, On the Street:</strong> graph problems (Lessons 7–10 and 16–17). <strong>Problem 9, Separated Subsets, and Quiz 3 Problem 4, Limited-Unlimited:</strong> Lessons 13–15. <strong>6.046 Quiz 2 Problem 4, Maze Marathoner:</strong> network flow (Lessons 18–19). <strong>Your own two:</strong> AVL rotations (Lesson 20) and a suffix array (Lesson 23).</p><p class="src">the titles and statements of the papers named in the plan's Lesson 24 (6.006 Spring 2020 Final and Quiz 3; 6.046J Spring 2015 Quiz 2)</p></div><div class="formula"><h3>How to sit it</h3><p>2 hours 10 minutes, closed book, written: the 2025 exam's length. MIT's papers run at about a point a minute, and the MIT problems listed come to 147 points, so you won't finish everything in the slot: skim them all first, as the papers advise, do what you can in 130 minutes, mark where you stopped, then finish untimed. For each algorithm, a clear description in English, an argument that it's correct and its running time. Section B, the capstone, is marked by your own tests: every box ticked and the suite green, then log what you'd fix with another week.</p><p class="src">the plan's Lesson 24 rules; the cover pages of the 6.006 Final and Quiz 3; the 147-point total is my arithmetic</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-23.html">‹ Lesson 23</a><span></span></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Papers named: MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020, and 6.046J Design and Analysis of Algorithms, Spring 2015, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; only their titles and topics are described here. The topic map is my own. The starter code is my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

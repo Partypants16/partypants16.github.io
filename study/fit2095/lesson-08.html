@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 8: Milestone 1: backend server (in-memory CRUD, about 4 h) | Parth</title>
+  <meta name="description" content="Lesson 8 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: Milestone 1: backend server (in-memory CRUD, about 4 h).">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 8: Milestone 1: backend server (in-memory CRUD, about 4 h) | Parth">
+  <meta property="og:description" content="Lesson 8 of Parth's free self-study of FIT2095 Full Stack Development: Milestone 1: backend server (in-memory CRUD, about 4 h).">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-08.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="d18b06b16c348e137522e97fe961913221303eebbac0fe5b94f6fde6ce52f4f1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 4</span></p>
+      <h1><span class="study-num" translate="no">Lesson 8</span><span translate="no"><strong>Milestone 1: backend server</strong> (in-memory CRUD, about 4 h)</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L8:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="VVGgacjzc2Y" data-title="Node.js Crash Course Tutorial #10 - Get, Post &amp; Delete Requests (Net Ninja)"><img src="https://i.ytimg.com/vi/VVGgacjzc2Y/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><em>optional</em> <a href="https://www.youtube.com/watch?v=VVGgacjzc2Y" target="_blank" rel="noopener">NN #10 Get, Post &amp; Delete Requests</a> (the delete-from-the-browser part)</p><p class="study-note">Optional, as the plan says: watch the part on deleting from the browser.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L8:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>Express <a href="https://expressjs.com/en/advanced/best-practice-security/" target="_blank" rel="noopener">Production Best Practices: Security</a> (skim: never trust input).</p></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L8:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>none beyond the build.</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L8:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>GigBoard Milestone 1 checklist (tick each one; this list is your marking key):</p><ul><li>[ ] Two entities in memory: <strong>Venue</strong> (name, suburb, capacity) and <strong>Gig</strong> (title, date, price, venueId), each with a generated ID.</li><li>[ ] EJS pages for each entity: list, add (form), detail, delete.</li><li>[ ] Server-side validation (required fields, price ≥ 0, capacity a whole number, venue must exist), with the form re-rendered showing the errors and the typed values.</li><li>[ ] A stats page: number of gigs, number of venues, the next gig.</li><li>[ ] JSON endpoints <code>GET /api/gigs</code> and <code>GET /api/venues</code>.</li><li>[ ] Router + controller layout, error middleware, 404 page, <code>PORT</code> from <code>.env</code>.</li><li>[ ] All Lesson 7 tests pass, plus one new test per new route.</li><li>[ ] <code>README.md</code>: how to install, run and test.</li></ul></div><p class="step-actions"><a class="btn btn--primary" href="lesson-08-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: Milestone 1, the whole backend server (venues and gigs, EJS pages, a JSON API and tests): a checklist and a check to mark it with. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card"><h2>Also in the plan</h2><div translate="no"><p>Mirrors Monash <em>Assignment 1: Building a Backend Server</em> (25%).</p></div></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L8:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Where each checklist item was taught</h3><p><strong>Two entities with IDs:</strong> Lessons 1 and 4. <strong>EJS list, add, detail and delete pages:</strong> Lesson 5. <strong>Server-side validation that re-renders the form:</strong> Lesson 5 (forms) with Lesson 6 (controllers). <strong>Stats page and JSON endpoints:</strong> Lessons 1 and 4. <strong>Router, controllers, error middleware, 404, <code>PORT</code> from <code>.env</code>:</strong> Lessons 4 and 6. <strong>Tests:</strong> Lesson 7. Build it from your own code; the checklist is the marking key.</p><p class="src">the plan's Milestone 1 checklist and its Lessons 1–7</p></div><div class="formula"><h3>Security checklist: never trust input</h3><p>Express leaves security decisions to you. The checks that matter for this milestone: validate every value from <code>req.body</code>, <code>req.query</code> and <code>req.params</code> before use; copy fields by name rather than merging <code>req.body</code> into your objects; let the template engine escape HTML; register the error handler after all routes; set <code>NODE_ENV=production</code> in production.</p><p class="src">Express, Security checklist (“Untrusted input”, “Response sinks”, “Error handling”)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-07.html">‹ Lesson 7</a><a href="lesson-09.html">Lesson 9 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Docs: Express 5.x documentation, Express contributors, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (per the expressjs.com repository; the site's footer says all rights reserved, so the cards cite it and use my own words). Video: The Net Ninja, <em>Node.js Crash Course</em>, embedded from YouTube, not copied. The starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

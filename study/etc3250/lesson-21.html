@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ETC3250 Lesson 21: Evaluating and comparing clustering results | Parth</title>
+  <meta name="description" content="Lesson 21 of Parth&#x27;s free self-study of ETC3250 Introduction to Machine Learning: Evaluating and comparing clustering results.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ETC3250 Lesson 21: Evaluating and comparing clustering results | Parth">
+  <meta property="og:description" content="Lesson 21 of Parth's free self-study of ETC3250 Introduction to Machine Learning: Evaluating and comparing clustering results.">
+  <meta property="og:url" content="https://partypants16.github.io/study/etc3250/lesson-21.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="0b716f4f090cbd840933d445dd343f691331f4d2aaea0e0bbc414b4206ea6afe">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ETC3250</a> › <span translate="no">Week 11</span></p>
+      <h1><span class="study-num" translate="no">Lesson 21</span><span translate="no">Evaluating and comparing clustering results</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="ETC3250:L21:goal:0"><span>Confusion tables to compare two clusterings; the slides' cluster metrics (within-cluster SS, WB ratio, Hubert Gamma, Dunn, Calinski-Harabasz), from the <code>fpc</code> package.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L21:goal:1"><span>Numerical and visual summaries; showing the clusters in the data space (convex hulls, tours).</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L21:step:watch"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>no video; reading-based.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L21:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://iml.numbat.space/week11/slides.html" target="_blank" rel="noopener">W11 slides</a>: "How do you know you got it right?", "Confusion tables: comparing results", "Cluster metrics", "Numerical summaries", "Visual summaries", "Low-dimensional representations", "Model-in-the-data-space", "Convex hulls"</li><li>C&amp;L <a href="https://dicook.github.io/mulgar_book/12-summary-clust.html" target="_blank" rel="noopener">ch 12 Summarising and comparing clustering results</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L21:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>C&amp;L <a href="https://dicook.github.io/mulgar_book/12-summary-clust.html" target="_blank" rel="noopener">ch 12</a> "Exercises" (no key).</p></div></li><li class="step card" id="step-lab"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Lab</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L21:step:lab"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><a href="https://iml.numbat.space/week12/tutorial.html" target="_blank" rel="noopener">Tut 12</a>, all parts (risk-taking survey of Australian tourists: the shape of the data in 6D, which method suits it, <em>k</em>-means, hierarchical, <em>k</em>-means over a range of <em>k</em>, the best result). Key: <a href="https://iml.numbat.space/week12/tutorialsol.html" target="_blank" rel="noopener">Tut 12 solutions</a>. The tutorial's <code>read_csv()</code> link to the book site returned 404 on the check date: use the course's copy, <code>readRDS(url(&quot;https://raw.githubusercontent.com/numbats/iml/master/data/risk_MSA.rds&quot;))</code>.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-21-risk-fix.qmd" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: a Quarto file for the tourist risk-survey tutorial, with the data step fixed and an empty chunk for each part. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ETC3250:L21:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Comparing two clusterings: the confusion table</h3><div class="eq">relabelled so the big counts sit on the diagonal:  9 of 10 points agree</div><pre class="code"><code>cl1 &lt;- c(1, 1, 1, 1, 2, 2, 2, 3, 3, 3)   # my own
+cl2 &lt;- c(3, 3, 3, 2, 1, 1, 1, 2, 2, 2)
+table(cl1, cl2)
+#    cl2
+# cl1 1 2 3
+#   1 0 1 3
+#   2 3 0 0
+#   3 0 3 0
+table(cl1, cl2 = factor(cl2, levels = c(3, 1, 2)))</code></pre><p>Cluster labels are arbitrary, so the same groups can come back under different numbers. Match them first: reorder one method's columns (or relabel it) until the large counts sit on the top-left to bottom-right diagonal. Two methods that agree give a few large cells among mostly empty ones. Then look at the disagreements in the data space, for example by linking the table to a tour, as C&amp;L §12.2 does with crosstalk and detourr.</p><p class="src">W11 slides, "Confusion tables: comparing results (1/3)–(3/3)"; C&amp;L §12.2 (adapted); code run in R; my own labels</p></div><div class="formula"><h3>Within-cluster SS and the WB ratio</h3><div class="eq">within SS = Σ<sub>k</sub> Σ<sub>i∈k</sub> ‖x<sub>i</sub> − x̄<sub>k</sub>‖<sup>2</sup>   (low is good)</div><div class="eq">WB ratio = <span class="frac"><span>average within-cluster distance</span><span>average between-cluster distance</span></span>   (low is good)</div><div class="eq">e.g. 1D:  cluster A = 1, 2, 3;  cluster B = 7, 8</div><div class="eq">within SS = (1 + 0 + 1) + (0.25 + 0.25) = 2.5</div><div class="eq">within distances: A 1, 2, 1 (mean 4/3), B 1;  fpc weights by size:  (3 · 4/3 + 2 · 1)/5 = 1.2</div><div class="eq">between distances: 6, 7, 5, 6, 4, 5 (mean 5.5);   WB ratio = 1.2/5.5 ≈ 0.218</div><p>Both always fall as you add clusters, so look for a large drop rather than the lowest value (W9). fpc's <code>within.cluster.ss</code> is the k-means objective when the distances are Euclidean. Its average within-cluster distance weights each cluster's mean distance by the cluster's size, so here it is 1.2, not 1.25, the plain mean of the four within-cluster pairs (checked in fpc).</p><p class="src">W9 slides, "Choosing k with cluster statistics (1/2)"; W11 slides, "Cluster metrics"; fpc 2.2.15, run on my own numbers</p></div><div class="formula"><h3>Dunn index and Calinski-Harabasz</h3><div class="eq">Dunn = <span class="frac"><span>smallest distance between points in different clusters</span><span>largest distance between points in one cluster</span></span>   (high is good)</div><div class="eq">CH = <span class="frac"><span>B/(k − 1)</span><span>W/(n − k)</span></span>   (B, W = between and within sums of squares; high is good)</div><div class="eq">same data:  Dunn = 4/2 = 2</div><div class="eq">total SS = 38.8,  W = 2.5,  B = 36.3:   CH = <span class="frac"><span>36.3/1</span><span>2.5/3</span></span> = 43.56</div><p>Dunn compares the narrowest gap between clusters with the widest cluster, so one stray point can change it a lot. CH is between-cluster spread over within-cluster spread, each divided by its degrees of freedom. W9 writes CH with the diagonal entries of the between and within matrices summed, which adds up to the same sums of squares.</p><p class="src">W9 slides, "Choosing k with cluster statistics (1/2)"; fpc 2.2.15, run on my own numbers</p></div><div class="formula"><h3>Hubert Gamma: the slide's and fpc's differ</h3><div class="eq">W9:  Γ = <span class="frac"><span>s+ − s−</span><span>s+ + s−</span></span></div><div class="eq">s+ = number of (within, between) pairs of distances with within &lt; between;   s− = with within &gt; between</div><div class="eq">fpc's pearsongamma = the correlation between each pair's distance and 1 if the pair is in different clusters, 0 if not</div><div class="eq">same data:  all 4 × 6 comparisons have within &lt; between, so Γ = 24/24 = 1;   pearsongamma ≈ 0.935</div><p>Both should be high, but they are different statistics: W9 defines a count of concordant pairs, while its code (and W11's) reports fpc's <code>pearsongamma</code>, a Pearson correlation. On perfectly separated data the slide's version is exactly 1 and fpc's is still below 1, so never compare a number from one with the other.</p><p class="src">W9 slides, "Choosing k with cluster statistics (1/2)" and "(2/2)"; W11 slides, "Cluster metrics"; fpc 2.2.15, run on my own numbers</p></div><div class="formula"><h3>All five in one call</h3><pre class="code"><code>library(fpc)
+x  &lt;- c(1, 2, 3, 7, 8)          # my own 1D data
+cl &lt;- c(1, 1, 1, 2, 2)
+s  &lt;- cluster.stats(dist(x), cl)
+s$within.cluster.ss   # 2.5
+s$wb.ratio            # 0.218
+s$dunn                # 2
+s$ch                  # 43.56
+s$pearsongamma        # 0.935</code></pre><p>Give it a distance matrix and a clustering. To choose k, work out the five for each k and plot them, as W9 does for k-means: they often disagree, and the slides call that not unusual. In an idealistic setting (separated, round clusters) the metrics are all perfect, but real data have nuisance variables, nuisance points and odd shapes, so look at the clusters in the data space as well (W11).</p><p class="src">W9 slides, "Choosing k with cluster statistics (2/2)"; W11 slides, "Cluster metrics (1/2)" and "(2/2)"; code run in R with fpc 2.2.15</p></div><div class="formula"><h3>Summaries, pictures, and getting it right</h3><p>For each cluster report the <strong>size</strong>, a <strong>centre</strong> (the mean) and the <strong>spread</strong> (standard deviations; all the covariances are unwieldy to print) (C&amp;L §12.1, W11). Then picture them: the means, with a band of one standard deviation, as a parallel coordinate plot; the clusters coloured in a tour, or the dendrogram drawn in the data space; <strong>convex hulls</strong>, the bounding shape of each cluster, which assume nothing about its shape and work in p dimensions too (mulgar's <code>gen_chull()</code>, built on cxhull); and for model-based results, the ellipses of Lesson 19. Low-dimensional views (PCA, projection pursuit, non-linear reduction, a SOM, or LDA once you have labels) help, but two principal components can hide clusters that only show on a later one. W11's closing question, "How do you know you got it right?": are the groups useful (does marketing to each one differently pay off?), do they match the shape of the data, are they stable under the bootstrap or CV, and do they make sense to someone who knows the domain?</p><p class="src">W11 slides, "Numerical summaries", "Visual summaries", "Model-in-the-data-space", "Convex hulls", "Low-dimensional representations" and "How do you know you got it right?"; C&amp;L §12.1 (adapted)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-20.html">‹ Lesson 20</a><a href="lesson-22.html">Lesson 22 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Slides: Monash University ETC3250/5250 <em>Introduction to Machine Learning</em> (Prof. Di Cook), <a href="https://iml.numbat.space/" target="_blank" rel="noopener">iml.numbat.space</a> (2025 materials); no licence is stated, so they are cited, not adapted. Reading and the formula card: Cook, D. &amp; Laa, U., <em>Interactively exploring high-dimensional data and models in R</em>, <a href="https://dicook.github.io/mulgar_book/" target="_blank" rel="noopener">online edition</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards are adapted from ch 12 and shared under the same licence. Code: the R package fpc (GPL). The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

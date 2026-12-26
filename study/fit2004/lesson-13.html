@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 13: Dynamic programming I: memoisation, coin change, unbounded knapsack | Parth</title>
+  <meta name="description" content="Lesson 13 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Dynamic programming I: memoisation, coin change, unbounded knapsack.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 13: Dynamic programming I: memoisation, coin change, unbounded knapsack | Parth">
+  <meta property="og:description" content="Lesson 13 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Dynamic programming I: memoisation, coin change, unbounded knapsack.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-13.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="15187b45b946e3c1f9eea9ccc629155ac2c4e6926e3b8a7a1acc9d23795300ae">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 7</span></p>
+      <h1><span class="study-num" translate="no">Lesson 13</span><span translate="no">Dynamic programming I: memoisation, coin change, unbounded knapsack</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L13:goal:0"><span>Overlapping subproblems and optimal substructure; MIT's SRTBOT recipe.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L13:goal:1"><span>Top-down (memoised) vs bottom-up; time = subproblems × work per subproblem.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L13:goal:2"><span>Coin change (fewest coins), unbounded knapsack, and <strong>rebuilding the solution</strong> from the table.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L13:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="r4-cftqTcdI" data-title="15. Dynamic Programming, Part 1: SRTBOT, Fib, DAGs, Bowling (MIT OpenCourseWare)"><img src="https://i.ytimg.com/vi/r4-cftqTcdI/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-15-dynamic-programming-part-1-srtbot-fib-dags-bowling/" target="_blank" rel="noopener">6.006 L15: Dynamic Programming, Part 1: SRTBOT, Fib, DAGs, Bowling</a>; <a href="https://www.youtube.com/watch?v=27nK8C-GCPM" target="_blank" rel="noopener">AI: Principles of Dynamic Programming</a></p><p class="study-note">Lecture 15 of MIT 6.006 (Spring 2020): the SRTBOT recipe, memoisation, and dynamic programming as shortest paths in a DAG of subproblems.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L13:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 L15 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec15/" target="_blank" rel="noopener">notes</a> and <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r15/" target="_blank" rel="noopener">Recitation 15</a> (exercises "Simplified Blackjack" and "Text Justification", solved in the notes)</li><li>Erickson <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf" target="_blank" rel="noopener">ch 3 Dynamic Programming</a>: "Mātrāvṛtta" (Memo(r)ization, Dynamic Programming: Fill Deliberately, Don't Remember Everything After All), "The Pattern: Smart Recursion", "Warning: Greed is Stupid"</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L13:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>PSess 9 Problem 9-1 "Coin Crafting" (<a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob9/" target="_blank" rel="noopener">questions</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob9sol/" target="_blank" rel="noopener">solutions</a>).</li><li>6.046 <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-5-notes/" target="_blank" rel="noopener">Recitation 5: Dynamic Programming: More Examples</a> (worked in the notes).</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L13:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>dp.py</code>: <code>min_coins(amount, coins)</code> top-down (<code>functools.cache</code>) and bottom-up, both returning the coins used; <code>unbounded_knapsack</code>. Gig use: making change at the door from a float of $5/$10/$20 notes. Tests: against plain recursion for small amounts; a case where greedy gives the wrong answer. Bench time and memory (<code>tracemalloc</code>) of the two versions.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-13-dp-coins.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: coin change top-down and bottom-up, and the unbounded knapsack, each returning what it chose, with built-in checks. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L13:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>SRTBOT</h3><div class="eq">Subproblems,  Relate,  Topological order,  Base cases,  Original problem,  Time</div><div class="eq">time = number of subproblems × work per subproblem</div><p>6.006's recipe for a dynamic program. Write all six down before coding. Overlapping subproblems (the same call made many times) and optimal substructure (a best answer built from best sub-answers) are what make it pay.</p><p class="src">6.006 Lecture 15 notes, "Dynamic Programming" (SRT BOT)</p></div><div class="formula"><h3>Top-down or bottom-up</h3><pre class="code"><code>from functools import cache
+
+@cache
+def choose(n, k):
+    if k == 0 or k == n:
+        return 1
+    return choose(n - 1, k - 1) + choose(n - 1, k)
+
+print(choose(30, 15), choose.cache_info().currsize)</code></pre><p>Top-down: write the plain recursion and cache its results (memoise). Bottom-up: fill a table in an order where every subproblem's inputs come first. Same answers, same big-O; bottom-up avoids Python's recursion limit and can keep less of the table. e.g. C(n, k) = C(n − 1, k − 1) + C(n − 1, k) has O(nk) subproblems.</p><p class="src">6.006 Lecture 15 notes, "Re-using Subproblem Solutions"</p></div><div class="formula"><h3>Coin change: fewest coins</h3><div class="eq">C[0] = 0,   C[v] = 1 + min<sub>coins c ≤ v</sub> C[v − c]   (∞ if no coin fits)</div><div class="eq">O(nV)</div><p>C[v] is the fewest coins making v. The last coin is some c ≤ v, so try each. e.g. coins {1, 3, 4}: C[0…6] = 0, 1, 2, 1, 1, 2, 2. Greedy pays 6 as 4 + 1 + 1, but C[6] = 2 (3 + 3). The table has V + 1 entries and each tries n coins: O(nV), which is pseudo-polynomial (polynomial in the amount, not in its number of digits).</p><p class="src">6.046 Recitation 5, "Make change"; KT slides, Dynamic Programming I, coin changing (cited; assigned in Lesson 14)</p></div><div class="formula"><h3>Rebuilding the answer</h3><div class="eq">choice[v] = the c that gave C[v];   v → v − choice[v] → … → 0</div><p>Store which choice won at each subproblem (the arg-min), then follow those choices from the original problem back to a base case. e.g. with coins {1, 3, 4}, the best last coin for 6 is 3 and for 3 is 3, so 6 = 3 + 3.</p><p class="src">6.006 Lecture 15 notes (parent pointers, as for shortest paths); 6.046 Recitation 5</p></div><div class="formula"><h3>Unbounded knapsack</h3><div class="eq">K[0] = 0,   K[c] = max(0, max<sub>w<sub>i</sub> ≤ c</sub> v<sub>i</sub> + K[c − w<sub>i</sub>])</div><div class="eq">O(nW)</div><p>Each item (weight wᵢ, value vᵢ) can be taken any number of times. K[c] is the best value with capacity c. e.g. items (2, 3) and (3, 5), capacity 7: K[0…7] = 0, 0, 3, 5, 6, 8, 10, 11, so 11 (2 + 2 + 3 by weight). The 0/1 version, where each item is used at most once, needs a second index: Lesson 14.</p><p class="src">6.006 Recitation 18, "Exercise: Unbounded Knapsack" (assigned in Lesson 15)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-12.html">‹ Lesson 12</a><a href="lesson-14.html">Lesson 14 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes, recitations and lecture videos: MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020 (Erik Demaine, Jason Ku, Justin Solomon), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Notes, recitations and lecture videos: MIT OpenCourseWare, 6.046J Design and Analysis of Algorithms, Spring 2015, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Slides: Kevin Wayne, lecture slides for Kleinberg &amp; Tardos, <em>Algorithm Design</em> (© Pearson-Addison Wesley), cited, not adapted: the cards that name them are in my own words. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

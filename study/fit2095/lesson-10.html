@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 10: Mongoose: schemas, models and CRUD from Express | Parth</title>
+  <meta name="description" content="Lesson 10 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: Mongoose: schemas, models and CRUD from Express.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 10: Mongoose: schemas, models and CRUD from Express | Parth">
+  <meta property="og:description" content="Lesson 10 of Parth's free self-study of FIT2095 Full Stack Development: Mongoose: schemas, models and CRUD from Express.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-10.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="1b81e7b0773368a842633072b2c121fedea4e019e547dd36fd8fe3631b5f39da">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 5</span></p>
+      <h1><span class="study-num" translate="no">Lesson 10</span><span translate="no">Mongoose: schemas, models and CRUD from Express</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L10:goal:0"><span><code>mongoose.connect</code> (local URI from <code>.env</code>); Schema → Model.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L10:goal:1"><span><code>create</code>, <code>find</code>, <code>findById</code>, <code>findByIdAndUpdate</code>, <code>findByIdAndDelete</code> with <code>async</code>/<code>await</code>.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L10:goal:2"><span>Showing database data in EJS views.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L10:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="bxsemcrY4gQ" data-title="Node.js Crash Course Tutorial #9 - MongoDB (Net Ninja)"><img src="https://i.ytimg.com/vi/bxsemcrY4gQ/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=bxsemcrY4gQ" target="_blank" rel="noopener">NN #9 MongoDB</a> from 6:51 ("mongoose", "getting &amp; saving data", "outputting documents in views"), <a href="https://www.youtube.com/watch?v=VVGgacjzc2Y" target="_blank" rel="noopener">NN #10 Get, Post &amp; Delete Requests</a></p><p class="study-note">Start at 6:51 (“mongoose”) and watch to the end: saving data, and showing documents in views. The video uses Mongoose 5 and <code>.then</code> chains; the docs show the newer <code>await</code> form.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L10:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Mongoose <a href="https://mongoosejs.com/docs/index.html" target="_blank" rel="noopener">Getting Started</a>, <a href="https://mongoosejs.com/docs/guide.html" target="_blank" rel="noopener">Schemas</a>, <a href="https://mongoosejs.com/docs/models.html" target="_blank" rel="noopener">Models</a>, <a href="https://mongoosejs.com/docs/queries.html" target="_blank" rel="noopener">Queries</a>, <a href="https://mongoosejs.com/docs/connections.html" target="_blank" rel="noopener">Connecting to MongoDB</a></li><li>MDN <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs/mongoose" target="_blank" rel="noopener">Express Tutorial Part 3: Using a Database (with Mongoose)</a>: "Mongoose primer" and "Connect to MongoDB" (it uses Atlas but says a local install works)</li><li>FSO 3c <a href="https://fullstackopen.com/en/part3/saving_data_to_mongo_db" target="_blank" rel="noopener">Saving data to MongoDB</a>: "Schema" to "Using database in route handlers"</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L10:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>FSO Exercise 3.12 "Command-line database", pointed at your local MongoDB instead of Atlas. Answer check: NN branches <a href="https://github.com/iamshaunjp/node-crash-course/tree/lesson-9" target="_blank" rel="noopener"><code>lesson-9</code></a> and <a href="https://github.com/iamshaunjp/node-crash-course/tree/lesson-10" target="_blank" rel="noopener"><code>lesson-10</code></a>.</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L10:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>replace GigBoard's in-memory store with Mongoose <code>Gig</code> and <code>Venue</code> models. Every page and API route now reads and writes MongoDB.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-10-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: Mongoose models and a database connection to finish, so every page and API route reads and writes MongoDB. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L10:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Connecting</h3><pre class="code"><code>import mongoose from "mongoose";
+await mongoose.connect(process.env.MONGODB_URI);
+
+# .env
+MONGODB_URI=mongodb://127.0.0.1:27017/nursery</code></pre><p>Await <code>mongoose.connect</code> with the address from <code>.env</code>. For a local server use <code>127.0.0.1</code>, not <code>localhost</code>: Node 18 and later may resolve <code>localhost</code> to an IPv6 address the server isn't listening on.</p><p class="src">Mongoose, Connecting to MongoDB</p></div><div class="formula"><h3>Schema → model</h3><pre class="code"><code>const plantSchema = new mongoose.Schema(
+  { name: String, price: Number, pot: String },
+  { timestamps: true },
+);
+export const Plant = mongoose.model("Plant", plantSchema);</code></pre><p>A schema lists the fields and their types; <code>mongoose.model</code> compiles it into a model, the class you query with. The model <code>Plant</code> uses the collection <code>plants</code> (lower-case, plural). <code>timestamps</code> adds <code>createdAt</code> and <code>updatedAt</code>.</p><p class="src">Mongoose, Schemas; Models</p></div><div class="formula"><h3>CRUD with await</h3><pre class="code"><code>const fern = await Plant.create({ name: "Fern",
+  price: 12 });
+const small = await Plant.find({ pot: "small" })
+  .sort({ price: 1 });
+const one = await Plant.findById(fern._id);
+one.price = 10;
+await one.save();
+await Plant.findByIdAndDelete(fern._id);</code></pre><p>Queries are thenables, not promises: <code>await</code> runs them. For updates, Full Stack Open recommends <code>findById</code> then <code>save()</code>, because <code>save</code> runs the full validation.</p><p class="src">Mongoose, Queries; Models; Full Stack Open 3c</p></div><div class="formula"><h3>toJSON: an id string, no _id or __v</h3><pre class="code"><code>plantSchema.set("toJSON", {
+  transform: (doc, ret) =&gt; {
+    ret.id = ret._id.toString();
+    delete ret._id;
+    delete ret.__v;
+  },
+});</code></pre><p>A transform on the schema shapes the JSON a document becomes: copy <code>_id</code> to a string <code>id</code> and drop the internal fields.</p><p class="src">Full Stack Open 3c (“Connecting the backend to a database”)</p></div><div class="formula"><h3>Documents in EJS views</h3><pre class="code"><code>app.get("/plants", async (req, res) =&gt; {
+  const plants = await Plant.find().sort({ name: 1 });
+  res.render("plants", { title: "Plants", plants });
+});</code></pre><p>Query in the route handler, then pass the results to <code>res.render</code> as before: the view doesn't know they came from MongoDB.</p><p class="src">Full Stack Open 3c (“Using database in route handlers”); MDN Express tutorial Part 3</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-09.html">‹ Lesson 9</a><a href="lesson-11.html">Lesson 11 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Docs: Mongoose documentation (MIT); the cards are adapted from Getting Started, Schemas, Models, Queries and Connections. Reading: Full Stack Open (University of Helsinki), <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>; the cards are adapted from part 3c and shared under the same licence. Method cards: MDN Web Docs, Mozilla and individual contributors, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>; the cards are adapted from Express Tutorial Part 3 and shared under the same licence. Video: The Net Ninja, <em>Node.js Crash Course</em>, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

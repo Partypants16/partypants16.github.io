@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 2: Async JavaScript, npm and the event loop | Parth</title>
+  <meta name="description" content="Lesson 2 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: Async JavaScript, npm and the event loop.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 2: Async JavaScript, npm and the event loop | Parth">
+  <meta property="og:description" content="Lesson 2 of Parth's free self-study of FIT2095 Full Stack Development: Async JavaScript, npm and the event loop.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-02.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="f0917fa35761a2087f7da7f0d9a1c20971681d4a85ab20fdacf31ded97ab9532">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 1</span></p>
+      <h1><span class="study-num" translate="no">Lesson 2</span><span translate="no">Async JavaScript, npm and the event loop</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L2:goal:0"><span>Callbacks → promises → <code>async</code>/<code>await</code>; handling errors with <code>try</code>/<code>catch</code>.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L2:goal:1"><span>Blocking vs non-blocking I/O and the event loop.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L2:goal:2"><span>npm, <code>package.json</code>, scripts, dependencies vs devDependencies.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L2:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="OIBIXYLJjsI" data-title="Node.js Crash Course Tutorial #2 - Node.js Basics (Net Ninja)"><img src="https://i.ytimg.com/vi/OIBIXYLJjsI/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=OIBIXYLJjsI" target="_blank" rel="noopener">NN #2 Node.js Basics</a>, <a href="https://www.youtube.com/watch?v=bdHE2wHT-gQ" target="_blank" rel="noopener">NN #5 NPM</a></p><p class="study-note">Node's basics: the global object, modules, and reading and writing files with <code>fs</code>. NN #5 (npm) is the lesson's second video.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L2:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing" target="_blank" rel="noopener">Introducing asynchronous JavaScript</a>, <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Promises" target="_blank" rel="noopener">How to use promises</a></li><li>Node.js Learn: <a href="https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking" target="_blank" rel="noopener">Overview of Blocking vs Non-Blocking</a>, <a href="https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager" target="_blank" rel="noopener">An introduction to the npm package manager</a>, <a href="https://nodejs.org/learn/manipulating-files/reading-files-with-nodejs" target="_blank" rel="noopener">Reading files with Node.js</a></li><li><em>Optional:</em> <a href="https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick" target="_blank" rel="noopener">The Node.js Event Loop</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L2:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>MDN <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Sequencing_animations" target="_blank" rel="noopener">Challenge: Sequencing animations</a> (all three versions: callbacks, promise chain, <code>async</code>/<code>await</code>). Check against the <a href="https://mdn.github.io/learning-area/javascript/asynchronous/sequencing-animations/finished/" target="_blank" rel="noopener">finished example</a> (view its source).</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L2:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><code>data/gigs.json</code> with your 10 gigs.</li><li><code>store.js</code>: <code>async loadGigs()</code> and <code>async saveGigs()</code> using <code>fs/promises</code>.</li><li>Add <code>&quot;start&quot;: &quot;node --watch scripts/stats.js&quot;</code> and check it re-runs when you save.</li></ul></div><p class="step-actions"><a class="btn btn--primary" href="lesson-02-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: a store module to finish that loads and saves the gigs as a JSON file with async/await. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card play-card"><h2>Play</h2><div translate="no"><p class="play-name">Event Loop Diner</p><p>Four levels: what waits and what runs at once, nextTick before promises before timers, one callback at a time round the loop (setImmediate before a 0 ms timer inside a file callback), then async/await with the queues hidden.</p></div><p class="step-actions"><a class="btn btn--primary" href="../../play/event-loop-diner/" target="_blank" rel="noopener">▶ Play the game</a></p><p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L2:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Promises: then, catch, finally</h3><pre class="code"><code>const wait = (ms, v) =&gt;
+  new Promise((ok) =&gt; setTimeout(() =&gt; ok(v), ms));
+wait(100, 3)
+  .then((n) =&gt; n * 2)
+  .then((n) =&gt; console.log(n))     // 6
+  .catch((err) =&gt; console.error(err))
+  .finally(() =&gt; console.log("done"));</code></pre><p>A promise is a value that arrives later. Each <code>.then</code> gets the previous step's result, and returning a value (or another promise) passes it down the chain; one <code>.catch</code> at the end handles a failure at any step; <code>.finally</code> runs either way. This prints 6, then done.</p><p class="src">MDN, How to use promises (“Chaining promises”, “Catching errors”)</p></div><div class="formula"><h3>async and await, try and catch, Promise.all</h3><pre class="code"><code>async function total() {
+  try {
+    const [a, b] = await Promise.all([
+      wait(50, 4),
+      wait(80, 6),
+    ]);
+    return a + b;  // 10
+  } catch (err) {
+    console.error("failed:", err.message);
+  }
+}</code></pre><p><code>await</code> pauses only this async function until the promise settles; a rejection becomes an exception you catch with <code>try</code>/<code>catch</code>. <code>Promise.all</code> waits for every promise at once, so the two waits overlap: the total here is 10, after about 80 ms, not 130.</p><p class="src">MDN, How to use promises (“async and await”, “Combining multiple promises”)</p></div><div class="formula"><h3>Blocking vs non-blocking</h3><pre class="code"><code>import { readFileSync, readFile } from "node:fs";
+readFileSync("notes.txt", "utf8");  // waits here
+console.log("1: sync read done");
+readFile("notes.txt", "utf8", () =&gt; {
+  console.log("3: callback ran");
+});
+console.log("2: carried on");</code></pre><p>JavaScript in Node runs on one thread. <code>readFileSync</code> makes everything wait; <code>readFile</code> hands the work off and runs your callback later, so the line after it runs first. The logs come out 1, 2, 3. Don't mix the two forms where order matters: a blocking call written after <code>readFile</code> (deleting the file, say) can run before the read has finished.</p><p class="src">Node.js Learn, Overview of Blocking vs Non-Blocking</p></div><div class="formula"><h3>fs/promises with await</h3><pre class="code"><code>import { readFile, writeFile } from "node:fs/promises";
+try {
+  const text = await readFile("notes.txt", "utf8");
+  const lines = text.split("\n").length;
+  await writeFile("count.txt", `lines: ${lines}\n`);
+} catch (err) {
+  console.error("read failed:", err.code);  // ENOENT
+}</code></pre><p>The promise versions of the file functions live in <code>node:fs/promises</code>. Put the <code>await</code> inside <code>try</code> so a missing file (error code <code>ENOENT</code>) is handled instead of crashing. Top-level <code>await</code> works in an ES module.</p><p class="src">Node.js Learn, Reading files with Node.js</p></div><div class="formula"><h3>npm: dependencies, devDependencies, scripts</h3><pre class="code"><code>npm init -y
+npm install express        # "dependencies"
+npm install -D supertest   # "devDependencies"
+npm run lint               # runs scripts.lint</code></pre><p><code>npm install &lt;pkg&gt;</code> adds it to <code>dependencies</code> (needed to run the app); <code>npm install -D &lt;pkg&gt;</code> adds it to <code>devDependencies</code> (tools for development, like a testing library). The <code>scripts</code> field names commands you run with <code>npm run &lt;name&gt;</code>.</p><p class="src">Node.js Learn, An introduction to the npm package manager</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-01.html">‹ Lesson 1</a><a href="lesson-03.html">Lesson 3 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Method cards: MDN Web Docs, Mozilla and individual contributors, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>; the cards are adapted from Introducing asynchronous JavaScript and How to use promises and shared under the same licence. Method cards: Node.js Learn and API documentation, OpenJS Foundation and Node.js contributors (MIT); adapted from Overview of Blocking vs Non-Blocking, Reading files and An introduction to the npm package manager. Video: The Net Ninja, <em>Node.js Crash Course</em>, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

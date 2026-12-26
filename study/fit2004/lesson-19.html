@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 19: Flow applications: bipartite matching and circulations + portfolio checkpoint 3 | Parth</title>
+  <meta name="description" content="Lesson 19 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Flow applications: bipartite matching and circulations + portfolio checkpoint 3.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 19: Flow applications: bipartite matching and circulations + portfolio checkpoint 3 | Parth">
+  <meta property="og:description" content="Lesson 19 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Flow applications: bipartite matching and circulations + portfolio checkpoint 3.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-19.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="c96985c08b0eef9660e88dd29bd58341d77490d7541e5411d7f257c6c3b1f497">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 10</span></p>
+      <h1><span class="study-num" translate="no">Lesson 19</span><span translate="no">Flow applications: bipartite matching and circulations + <strong>portfolio checkpoint 3</strong></span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L19:goal:0"><span>Bipartite matching as max flow; why integer capacities give an integer flow.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L19:goal:1"><span>Circulation with demands; edges with <strong>lower bounds</strong>.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L19:goal:2"><span>Modelling a word problem as a flow network.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L19:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="8C_T4iTzPCU" data-title="14. Incremental Improvement: Matching (MIT OpenCourseWare)"><img src="https://i.ytimg.com/vi/8C_T4iTzPCU/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-14-incremental-improvement-matching/" target="_blank" rel="noopener">6.046 L14: Incremental Improvement: Matching</a></p><p class="study-note">Lecture 14 of MIT 6.046J (Spring 2015). Despite its title it is mostly the max-flow min-cut proof, Edmonds-Karp, flow integrality and baseball elimination; read Erickson ch 11 for matching.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L19:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.046 <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-14a-notes/" target="_blank" rel="noopener">Lecture 14 notes</a> and <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-7-notes/" target="_blank" rel="noopener">Recitation 7: Incremental Improvement: Applications of Network Flow &amp; Matching</a></li><li>Erickson <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/book/11-maxflowapps.pdf" target="_blank" rel="noopener">ch 11 Applications of Flows and Cuts</a>: "Bipartite Matching", "Tuple Selection" (incl. "Exam Scheduling")</li><li>KT slides: <a href="https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/07NetworkFlowII.pdf" target="_blank" rel="noopener">Network Flow II</a>: bipartite matching and "Circulation with supplies, demands, and lower bounds"</li><li><em>Optional:</em> Erickson notes <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/notes/F-pseudoflows.pdf" target="_blank" rel="noopener">Balances and Pseudoflows</a> ("Lower Bounds on Edges")</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L19:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.046 PS7 Problems 7-2 "Disjoint Roads" and 7-3 "Food Truck Orders" (solutions linked in Lesson 18).</li><li>6.046 Quiz 2 Problem 5 "6.046 Carpool" (<a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/quiz-2/" target="_blank" rel="noopener">quiz</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/mit6_046js15_quiz2sols/" target="_blank" rel="noopener">solutions</a>).</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L19:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>assign_crew(workers, gigs)</code>: bipartite matching of crew to gigs by availability and skill via your max-flow (each gig needs k crew, each worker works at most one gig a night). Then <code>circulation(demands, lower_bounds)</code>: every venue needs at least 2 and at most 4 crew. Tests: matching size equals NetworkX <code>bipartite.maximum_matching</code> (or brute force for ≤ 8 workers); an infeasible instance is reported as infeasible.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-19-matching.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: crew assignment as bipartite matching, and circulations with demands, both built on your own max flow. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card"><h2>Portfolio checkpoint 3</h2><div translate="no"><p>dp, paths (Bellman-Ford, Floyd-Warshall) and flow modules tested; proofs for one DP recurrence and the max-flow min-cut argument; <code>REPORT.md</code> updated.</p></div></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L19:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Bipartite matching as a flow</h3><div class="eq">max matching = max flow,   O(VE) with Ford-Fulkerson (|f*| ≤ V)</div><p>Left vertices L, right vertices R, edges only between them; a matching uses each vertex at most once. Build s → each left vertex (capacity 1), each allowed pair left → right (capacity 1), each right vertex → t (capacity 1). A flow of value k picks k pairs, and an integer maximum flow is a maximum matching. e.g. workers X (can do gigs 1 and 2) and Y (only 1): the flow sends X → 2 and Y → 1, a matching of size 2.</p><p class="src">Erickson ch 11, "Bipartite Matching"; KT slides, Network Flow II (cited)</p></div><div class="formula"><h3>Flow integrality</h3><div class="eq">integer capacities  ⇒  an integer maximum flow exists (and FF finds it)</div><p>If every capacity is an integer, Ford-Fulkerson only ever pushes whole units, so it finds a maximum flow that is an integer on every edge. That's why a flow model can stand for yes/no choices: an edge carries 0 or 1.</p><p class="src">6.046 Lecture 14 notes, "Flow Integrality"</p></div><div class="formula"><h3>Capacities as limits: tuple selection</h3><div class="eq">c(s → u) = how many u may take,   c(v → t) = how many v may take</div><p>The capacities on the s and t edges say how many partners each vertex may have. Setting s → u to a and v → t to b lets u be matched up to a times and v up to b times; the middle edges still say who may pair with whom. Erickson's exam-scheduling example builds a longer chain of such layers.</p><p class="src">Erickson ch 11, "Tuple Selection" and "Exam Scheduling"</p></div><div class="formula"><h3>Circulation with demands (my words)</h3><div class="eq">flow in(v) − flow out(v) = d(v),   Σ d(v) = 0 needed</div><div class="eq">feasible  ⇔  max flow = Σ d(v) over the v with d(v) &gt; 0</div><p>No s or t: each vertex v has a demand d(v), positive if it must take in more than it sends out, negative if it supplies. A feasible circulation meets every demand and capacity. Add a super-source with an edge to each supplier (capacity −d(v)) and an edge from each demander to a super-sink (capacity d(v)); it's feasible exactly when the maximum flow fills all the edges into the super-sink.</p><p class="src">KT slides, Network Flow II, "Circulation with supplies and demands" (cited, not adapted)</p></div><div class="formula"><h3>Lower bounds on edges (my words)</h3><div class="eq">c′(u, v) = c − ℓ,   d′(u) = d(u) + ℓ,   d′(v) = d(v) − ℓ</div><p>If edge u → v must carry at least ℓ (and at most c), send ℓ along it first. What's left is an ordinary edge of capacity c − ℓ, and the forced ℓ shifts two demands: v already has ℓ in, u has already sent ℓ out. Solve that circulation, then add ℓ back. e.g. ℓ = 2, c = 5, d(u) = d(v) = 0: capacity 3, d′(u) = 2, d′(v) = −2.</p><p class="src">KT slides, Network Flow II, "Circulation with supplies, demands, and lower bounds" (cited, not adapted); Erickson's notes, "Balances and Pseudoflows", "Lower Bounds on Edges" (optional; a pseudoflow version)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-18.html">‹ Lesson 18</a><a href="lesson-20.html">Lesson 20 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes, recitations and lecture videos: MIT OpenCourseWare, 6.046J Design and Analysis of Algorithms, Spring 2015, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Book: Jeff Erickson, <em>Algorithms</em> (1st ed., 2019), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; the cards adapt its chapters as named and are shared under the same licence. Lecture notes: Jeff Erickson, notes for <em>Algorithms</em>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; adapted as named and shared under the same licence. Slides: Kevin Wayne, lecture slides for Kleinberg &amp; Tardos, <em>Algorithm Design</em> (© Pearson-Addison Wesley), cited, not adapted: the cards that name them are in my own words. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 4: Express: routing, middleware and static files | Parth</title>
+  <meta name="description" content="Lesson 4 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: Express: routing, middleware and static files.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 4: Express: routing, middleware and static files | Parth">
+  <meta property="og:description" content="Lesson 4 of Parth's free self-study of FIT2095 Full Stack Development: Express: routing, middleware and static files.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-04.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="1e10b56249a6d5943dbc83569cb673b230f9cae45ca386785bf5c83349f55584">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 2</span></p>
+      <h1><span class="study-num" translate="no">Lesson 4</span><span translate="no">Express: routing, middleware and static files</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L4:goal:0"><span>Install Express 5; <code>app.get</code>/<code>app.post</code>, route parameters and query strings.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L4:goal:1"><span>Middleware order and <code>next()</code>; <code>express.static</code>, <code>express.json</code>, <code>express.urlencoded</code>.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L4:goal:2"><span>A catch-all 404 handler.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L4:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="Lr9WUkeYSA8" data-title="Node.js Crash Course Tutorial #6 - Express Apps (Net Ninja)"><img src="https://i.ytimg.com/vi/Lr9WUkeYSA8/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=Lr9WUkeYSA8" target="_blank" rel="noopener">NN #6 Express Apps</a>, <a href="https://www.youtube.com/watch?v=_GJKAs7A0_4" target="_blank" rel="noopener">NN #8 Middleware</a></p><p class="study-note">A first Express app: routes, <code>res.send</code> and <code>sendFile</code>, redirects and a 404. NN #8 (middleware) is the lesson's second video.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L4:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Express: <a href="https://expressjs.com/en/5x/starter/hello-world/" target="_blank" rel="noopener">Hello world example</a>, <a href="https://expressjs.com/en/5x/starter/basic-routing/" target="_blank" rel="noopener">Basic routing</a>, <a href="https://expressjs.com/en/5x/starter/static-files/" target="_blank" rel="noopener">Serving static files in Express</a>, <a href="https://expressjs.com/en/5x/guide/routing/" target="_blank" rel="noopener">Routing</a>, <a href="https://expressjs.com/en/5x/guide/using-middleware/" target="_blank" rel="noopener">Using middleware</a>, <a href="https://expressjs.com/en/5x/guide/writing-middleware/" target="_blank" rel="noopener">Writing middleware for use in Express apps</a></li><li>Odin <a href="https://www.theodinproject.com/lessons/node-path-nodejs-introduction-to-express" target="_blank" rel="noopener">Introduction to Express</a>, <a href="https://www.theodinproject.com/lessons/nodejs-routes" target="_blank" rel="noopener">Routes</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L4:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>rebuild your Lesson 3 Basic Informational Site in Express (about 30 lines). Answer check: NN branches <a href="https://github.com/iamshaunjp/node-crash-course/tree/lesson-6" target="_blank" rel="noopener"><code>lesson-6</code></a> and <a href="https://github.com/iamshaunjp/node-crash-course/tree/lesson-8" target="_blank" rel="noopener"><code>lesson-8</code></a>.</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L4:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Move GigBoard to Express: <code>public/</code> for CSS, a logger middleware (method, URL, time taken).</li><li><code>GET /api/gigs</code> and <code>GET /api/gigs/:id</code> (404 JSON if not found); <code>?venue=</code> filters the list.</li></ul></div><p class="step-actions"><a class="btn btn--primary" href="lesson-04-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: GigBoard moved to Express 5: static files, a logger middleware and the routes to finish. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card play-card"><h2>Play</h2><div translate="no"><p class="play-name">Middleware Line</p><p>Four levels: the body parser before the route that reads it, the 404 catch-all after every route, the error handler last, then the whole line together.</p></div><p class="step-actions"><a class="btn btn--primary" href="../../play/middleware-line/" target="_blank" rel="noopener">▶ Play the game</a></p><p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section><section class="card play-card"><h2>Play</h2><div translate="no"><p class="play-name">Route Order</p><p>Three levels: specific routes before dynamic ones, the wildcard last, then the deep-link order of static files, the API, the app's fallback and the 404 page.</p></div><p class="step-actions"><a class="btn btn--primary" href="../../play/route-order/" target="_blank" rel="noopener">▶ Play the game</a></p><p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L4:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>A first Express app</h3><pre class="code"><code>import express from "express";
+const app = express();
+app.get("/", (req, res) =&gt; res.send("Nursery home"));
+app.listen(3000, () =&gt; console.log("listening on 3000"));</code></pre><p><code>express()</code> makes the app; <code>app.get(path, handler)</code> answers GET requests on that path; <code>res.send</code> sets the content type for you and ends the response.</p><p class="src">Express, Hello world example; Basic routing</p></div><div class="formula"><h3>Route parameters and query strings</h3><pre class="code"><code>app.get("/plants/:id", (req, res) =&gt; {
+  res.json({ id: req.params.id, pot: req.query.pot });
+});
+// GET /plants/7?pot=small
+// → {"id":"7","pot":"small"}</code></pre><p><code>:id</code> in the path fills <code>req.params.id</code>; <code>?pot=small</code> fills <code>req.query.pot</code>. Both arrive as strings. Express 5 changed path syntax: a wildcard needs a name (<code>/*splat</code>, or <code>/{*splat}</code> to match <code>/</code> too), and optional parts go in braces.</p><p class="src">Express, Routing (“Route parameters”); Upgrade to Express v5 (“Path route matching syntax”)</p></div><div class="formula"><h3>Middleware and next()</h3><pre class="code"><code>app.use("/admin", (req, res, next) =&gt; {
+  if (req.query.key !== "letmein") {
+    return res.status(403).send("No entry");
+  }
+  next();
+});</code></pre><p>Middleware runs in the order you add it. Each one either ends the response or calls <code>next()</code> to pass the request on; if it does neither, the request hangs. Mounted on a path, it runs only for that path.</p><p class="src">Express, Using middleware; Writing middleware</p></div><div class="formula"><h3>Built-in middleware: static files and bodies</h3><pre class="code"><code>app.use(express.static("public"));
+app.use(express.json());
+app.use(express.urlencoded());</code></pre><p><code>express.static</code> serves files from a folder (<code>public/style.css</code> is at <code>/style.css</code>). <code>express.json()</code> and <code>express.urlencoded()</code> parse request bodies into <code>req.body</code>. In Express 5, <code>urlencoded</code> is <code>extended: false</code> by default, and <code>req.body</code> is <code>undefined</code> unless a parser ran.</p><p class="src">Express, Serving static files; Using middleware (“Built-in middleware”); Upgrade to Express v5</p></div><div class="formula"><h3>A catch-all 404</h3><pre class="code"><code>// after all the routes:
+app.use((req, res) =&gt; {
+  res.status(404).send("Page not found");
+});</code></pre><p>Express tries routes in order, so a handler added after every route only runs when nothing else matched. Order matters: added first, it would answer every request.</p><p class="src">Odin, Routes (“Order matters!”); Express, Routing</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-03.html">‹ Lesson 3</a><a href="lesson-05.html">Lesson 5 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Docs: Express 5.x documentation, Express contributors, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (per the expressjs.com repository; the site's footer says all rights reserved, so the cards cite it and use my own words). Reading: The Odin Project, NodeJS course, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards are adapted from Routes and shared under the same licence. Video: The Net Ninja, <em>Node.js Crash Course</em>, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 13: REST APIs: JSON, status codes, CORS and Ajax | Parth</title>
+  <meta name="description" content="Lesson 13 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: REST APIs: JSON, status codes, CORS and Ajax.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 13: REST APIs: JSON, status codes, CORS and Ajax | Parth">
+  <meta property="og:description" content="Lesson 13 of Parth's free self-study of FIT2095 Full Stack Development: REST APIs: JSON, status codes, CORS and Ajax.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-13.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="60dad10726eb4502f32869d0d14eee4d5bff5c7b7a48c131f84821c79c5a8742">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 7</span></p>
+      <h1><span class="study-num" translate="no">Lesson 13</span><span translate="no">REST APIs: JSON, status codes, CORS and Ajax</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L13:goal:0"><span>Resource-based URLs; <code>GET</code>/<code>POST</code>/<code>PUT</code>/<code>PATCH</code>/<code>DELETE</code>; the right status codes.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L13:goal:1"><span><code>express.json()</code>; validation errors as <code>400</code> JSON.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L13:goal:2"><span>CORS (why a front end on another port is blocked) and <code>fetch</code> from the browser (Ajax).</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L13:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="qwfE7fSVaZM" data-title="Node.js / Express Course - Build 4 Projects (freeCodeCamp.org)"><img src="https://i.ytimg.com/vi/qwfE7fSVaZM/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><em>optional</em> freeCodeCamp <a href="https://www.youtube.com/watch?v=qwfE7fSVaZM" target="_blank" rel="noopener">Node.js / Express Course - Build 4 Projects</a>: "Project 1: Task Manager" (starts 0:02:59; 3 h, so watch the first hour)</p><p class="study-note">Optional, as the plan says: “Project 1: Task Manager” starts at 0:02:59 and runs about 3 hours, so watch the first hour. It uses MongoDB Atlas.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L13:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>FSO 3a <a href="https://fullstackopen.com/en/part3/node_js_and_express" target="_blank" rel="noopener">Node.js and Express</a>: "REST" to "Middleware"</li><li>Odin <a href="https://www.theodinproject.com/lessons/nodejs-api-basics" target="_blank" rel="noopener">API Basics</a></li><li>MDN <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods" target="_blank" rel="noopener">HTTP request methods</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" target="_blank" rel="noopener">HTTP response status codes</a>, <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON" target="_blank" rel="noopener">Working with JSON</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener">Using the Fetch API</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS" target="_blank" rel="noopener">Cross-Origin Resource Sharing (CORS)</a></li><li>Express <a href="https://expressjs.com/en/resources/middleware/cors/" target="_blank" rel="noopener">cors middleware</a></li><li><em>Optional (synopsis item):</em> MDN <a href="https://developer.mozilla.org/en-US/docs/Web/XML/Guides/XML_introduction" target="_blank" rel="noopener">XML introduction</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L13:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>FSO Exercises 3.1–3.6 "Phonebook backend step 1–6". Check each with REST Client or curl (FSO's model solutions not confirmed: see the assessment bank).</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L13:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><code>/api/v1/gigs</code> and <code>/api/v1/venues</code>: full CRUD in JSON, with <code>201</code> + <code>Location</code> header on create, <code>204</code> on delete, <code>400</code> with field errors, <code>404</code> for unknown IDs.</li><li>A tiny <code>public/search.html</code> that calls <code>/api/v1/gigs?q=</code> with <code>fetch</code> and lists the results without reloading.</li></ul></div><p class="step-actions"><a class="btn btn--primary" href="lesson-13-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: a router to finish for the full JSON API (the right status codes for create, delete, bad input and unknown ids), plus a small search page. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card play-card"><h2>Play</h2><div translate="no"><p class="play-name">Status Desk</p><p>Three levels: 200, 201 (with Location) or 204 when it worked, 400, 404, 409 or 500 by whose fault it is, then 303 after a form POST and 307 or 308 when an API moves.</p></div><p class="step-actions"><a class="btn btn--primary" href="../../play/status-desk/" target="_blank" rel="noopener">▶ Play the game</a></p><p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L13:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Resources, URLs and verbs</h3><pre class="code"><code>GET    /api/plants       list them
+GET    /api/plants/7     one plant
+POST   /api/plants       create one
+PUT    /api/plants/7     replace it
+PATCH  /api/plants/7     change some fields
+DELETE /api/plants/7     remove it</code></pre><p>REST names things (resources) in the URL and says what to do with the HTTP method: the same URL takes different methods.</p><p class="src">Full Stack Open 3a (“REST”); Odin, API Basics</p></div><div class="formula"><h3>Status codes</h3><div class="eq">200 OK · 201 Created · 204 No Content</div><div class="eq">400 Bad Request · 404 Not Found · 409 Conflict</div><div class="eq">500 Internal Server Error</div><p>Choose the code that says what happened. 201 Created usually comes with a <code>Location</code> header pointing at the new resource; 204 No Content has no body.</p><p class="src">MDN, HTTP response status codes</p></div><div class="formula"><h3>Safe and idempotent methods</h3><p>Safe methods don't change the server (GET, HEAD, OPTIONS). Idempotent means repeating the request has the same effect as sending it once: GET, PUT and DELETE are, POST and PATCH aren't. PUT replaces the whole resource, which is why a repeat changes nothing more; PATCH changes only part of it.</p><p class="src">MDN, HTTP request methods (“Safe, idempotent, and cacheable request methods”); Full Stack Open 3a (“About HTTP request types”)</p></div><div class="formula"><h3>CORS</h3><pre class="code"><code>import cors from "cors";
+app.use(cors({ origin: "http://localhost:4200" }));</code></pre><p>A browser stops a page from one origin (scheme, host and port) reading a response from another, unless the server allows it with <code>Access-Control-Allow-Origin</code>. Some requests are checked first with an <code>OPTIONS</code> preflight; <code>app.use(cors())</code> answers those for every route. Name the origin you allow rather than allowing all.</p><p class="src">MDN, Cross-Origin Resource Sharing (CORS); Express, cors middleware</p></div><div class="formula"><h3>fetch: sending JSON and checking the reply</h3><pre class="code"><code>const res = await fetch("/api/plants", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ name: "Fern", price: 12 }),
+});
+const data = await res.json();
+if (!res.ok) {
+  console.log("refused:", res.status, data);
+}</code></pre><p><code>fetch</code> rejects only when the request can't be made at all; a 404 or 500 still resolves, so check <code>res.ok</code> (or <code>res.status</code>) before using the body. Send JSON with a method, a content type and a string body.</p><p class="src">MDN, Using the Fetch API; Working with JSON</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-12.html">‹ Lesson 12</a><a href="lesson-14.html">Lesson 14 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Reading: Full Stack Open (University of Helsinki), <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>; the cards are adapted from part 3a and shared under the same licence. Reading: The Odin Project, NodeJS course, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards are adapted from API Basics and shared under the same licence. Method cards: MDN Web Docs, Mozilla and individual contributors, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>; the cards are adapted from HTTP request methods, HTTP response status codes, Using the Fetch API, Working with JSON and CORS and shared under the same licence. Docs: Express 5.x documentation, Express contributors, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (per the expressjs.com repository; the site's footer says all rights reserved, so the cards cite it and use my own words). Video: freeCodeCamp.org, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 3: Comparison sorting: heaps, heapsort, quicksort and the lower bound | Parth</title>
+  <meta name="description" content="Lesson 3 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Comparison sorting: heaps, heapsort, quicksort and the lower bound.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 3: Comparison sorting: heaps, heapsort, quicksort and the lower bound | Parth">
+  <meta property="og:description" content="Lesson 3 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Comparison sorting: heaps, heapsort, quicksort and the lower bound.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-03.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="0ea3194a4680a2334ead77220e9b426e72e243322a90b3fe0c4a110ef23a240d">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 2</span></p>
+      <h1><span class="study-num" translate="no">Lesson 3</span><span translate="no">Comparison sorting: heaps, heapsort, quicksort and the lower bound</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L3:goal:0"><span>Binary heaps in an array; heapify; heapsort (in place, not stable).</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L3:goal:1"><span>Quicksort: partitioning, pivot choice, expected O(n log n) with a random pivot.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L3:goal:2"><span>The Ω(n log n) decision-tree lower bound; stable vs in-place vs adaptive.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L3:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="Xnpo1atN-Iw" data-title="8. Binary Heaps (MIT OpenCourseWare)"><img src="https://i.ytimg.com/vi/Xnpo1atN-Iw/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-8-binary-heaps/" target="_blank" rel="noopener">6.006 L8: Binary Heaps</a>; <a href="https://www.youtube.com/watch?v=ETo1cpLN7kk" target="_blank" rel="noopener">AI: QuickSort: Overview</a>, <a href="https://www.youtube.com/watch?v=LYzdRN5iFdA" target="_blank" rel="noopener">AI: Partitioning Around a Pivot Element</a>, <a href="https://www.youtube.com/watch?v=kqO46FOUTbI" target="_blank" rel="noopener">AI: Choosing a Good Pivot</a>, <a href="https://www.youtube.com/watch?v=aFveIyII5D4" target="_blank" rel="noopener">AI: Sorting Requires Omega(n log n) Comparisons</a></p><p class="study-note">Lecture 8 of MIT 6.006 (Spring 2020). The lecture uses a max-heap; Python's <code>heapq</code> and the plan's <code>MinHeap</code> are min-heaps, so flip every comparison.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L3:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 L8 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec8/" target="_blank" rel="noopener">notes</a> (Binary Heaps, Heap Sort); L5 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec5/" target="_blank" rel="noopener">notes</a> "Comparison Sort Lower Bound"</li><li><a href="https://opendatastructures.org/ods-python/10_Heaps.html" target="_blank" rel="noopener">ODS 10</a> 10.1 BinaryHeap; <a href="https://opendatastructures.org/ods-python/11_Sorting_Algorithms.html" target="_blank" rel="noopener">ODS 11</a> 11.1 Comparison-Based Sorting (Merge-Sort, Quicksort, Heap-sort, the lower bound)</li><li>Erickson ch 1: "Quicksort" (correctness and analysis)</li><li><em>Optional:</em> <a href="https://www.youtube.com/watch?v=Colb_4jAy8A" target="_blank" rel="noopener">AI: Proofs by Induction and the Correctness of QuickSort</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L3:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 PS4 Problem 4-2 "Heap Practice" (<a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps4-questions/" target="_blank" rel="noopener">questions</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps4-solutions/" target="_blank" rel="noopener">solutions</a>).</li><li>6.006 PS2 Problem 2-2 "Sorting Sorts" (solutions linked in Lesson 2).</li><li>AI PP 5.6: count quicksort comparisons with first, last and median-of-3 pivots. Answers on the site (10-element file: 25, 31, 21; 100-element file: 620, 573, 502).</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L3:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>heap.py</code> (<code>MinHeap</code> with <code>push</code>, <code>pop</code>, <code>heapify</code>) and <code>heapsort</code>; <code>quicksort</code> with a random pivot and a comparison counter. Tests: every sort equals <code>sorted()</code> on 1,000 random lists (with duplicates); a stability test on gigs with equal prices; the heap-order property checked after every operation. Bench: heapsort vs quicksort vs <code>sorted()</code>.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-03-heap-quicksort.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: a binary min-heap, heapsort and a random-pivot quicksort that counts its comparisons, with built-in checks. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L3:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>A heap stored in an array</h3><div class="eq">parent(i) = ⌊(i − 1)/2⌋,   left(i) = 2i + 1,   right(i) = 2i + 2   (0-based)</div><div class="eq">height = ⌊log<sub>2</sub> n⌋</div><p>A complete binary tree fits in an array with no pointers: fill it level by level, left to right. Heap order: every parent is no larger than its children (min-heap), so the minimum is at index 0. e.g. index 5's parent is 2 and its children are 11 and 12.</p><p class="src">6.006 Lecture 8 notes, "Implicit Complete Tree"; ODS 10.1</p></div><div class="formula"><h3>Insert and pop: sift up, sift down</h3><pre class="code"><code>import heapq
+h = []
+for x in [15, 4, 11, 8]:
+    heapq.heappush(h, x)
+print(h)
+print(heapq.heappop(h), h)</code></pre><p>Insert: append at the end, then swap with the parent while it is smaller (sift up). Pop the minimum: move the last item to the root, then swap it with its smaller child while it is bigger (sift down). Each touches one root-to-leaf path: O(log n). The snippet uses Python's own heap, a fair oracle for your <code>MinHeap</code>.</p><p class="src">6.006 Lecture 8 notes, "Heap Insert" and "Heap Delete Max"; ODS 10.1</p></div><div class="formula"><h3>Building a heap in O(n)</h3><div class="eq">work ≤ Σ<sub>h ≥ 0</sub> <span class="frac"><span>n</span><span>2<sup>h+1</sup></span></span> · h  =  O(n)</div><pre class="code"><code>import heapq
+a = [9, 5, 7, 1, 3]
+heapq.heapify(a)
+print(a)</code></pre><p>Sift down every parent, from the last one back to the root. Most nodes sit near the bottom and sift only a short way: about n/2 nodes move 0 levels, n/4 at most 1, n/8 at most 2, and the sum is below n. So building is O(n), cheaper than n inserts (O(n log n)).</p><p class="src">6.006 Lecture 8 notes, "Linear Build Heap"</p></div><div class="formula"><h3>Heapsort</h3><div class="eq">O(n) build + n × O(log n) pops = O(n log n)</div><p>Build a heap, then repeatedly swap the root with the last item of the heap and shrink the heap by one, sifting down each time. The sorted output grows at the end of the same array. O(n log n) always, in place, not stable (sift-downs can reorder equal keys).</p><p class="src">6.006 Lecture 8 notes, "Heap Sort" and "In-place Priority Queue Sort"</p></div><div class="formula"><h3>Quicksort</h3><div class="eq">worst:  T(n) = T(n − 1) + Θ(n) = Θ(n<sup>2</sup>)</div><div class="eq">random pivot:  expected Θ(n log n)</div><p>Pick a pivot, partition into smaller and larger items, and sort each side. A random pivot gives expected O(n log n) comparisons. A pivot that is always the smallest or largest item (e.g. the first item of already-sorted input) gives the worst case. If partitioning m items costs m − 1 comparisons, that worst case on 1,000 sorted items is 999 + 998 + … + 0 = 499,500.</p><p class="src">Erickson ch 1, "Quicksort"; ODS 11.1.2</p></div><div class="formula"><h3>The comparison-sort lower bound</h3><div class="eq">height ≥ log<sub>2</sub> n! = Θ(n log n)</div><p>Any comparison sort is a binary decision tree whose leaves must include all n! orders, so some input needs at least log₂ n! comparisons. e.g. n = 5: 5! = 120 and log₂ 120 ≈ 6.91, so at least 7 comparisons for some input.</p><p class="src">6.006 Lecture 5 notes, "Comparison Sort Lower Bound"; ODS 11.1.4</p></div><div class="formula"><h3>Stable, in place</h3><div class="eq">insertion: stable, in place;   selection: in place</div><div class="eq">merge: not in place; stable if a tie takes the left item</div><div class="eq">heap, quick: in place, not stable</div><p>Stable: equal keys keep their input order (needed when you sort by one key after another). In place: O(1) extra space. Insertion sort is also adaptive, fast on nearly sorted input (my addition).</p><p class="src">6.006 Recitation 3, "In-place and Stability" and "Merge Sort"; Lecture 8 notes; ODS 11.1</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-02.html">‹ Lesson 2</a><a href="lesson-04.html">Lesson 4 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes, recitations and lecture videos: MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020 (Erik Demaine, Jason Ku, Justin Solomon), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Book: Pat Morin, <em>Open Data Structures (in pseudocode)</em>, Edition 0.1G, <a href="https://creativecommons.org/licenses/by/2.5/ca/" target="_blank" rel="noopener">CC BY 2.5 CA</a>; the cards adapt its sections as named. Book: Jeff Erickson, <em>Algorithms</em> (1st ed., 2019), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; the cards adapt its chapters as named and are shared under the same licence. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

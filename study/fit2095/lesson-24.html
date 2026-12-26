@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 24: Milestone 3: capstone + final practice | Parth</title>
+  <meta name="description" content="Lesson 24 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: Milestone 3: capstone + final practice.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 24: Milestone 3: capstone + final practice | Parth">
+  <meta property="og:description" content="Lesson 24 of Parth's free self-study of FIT2095 Full Stack Development: Milestone 3: capstone + final practice.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-24.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="a632c7405a4669f7e570b14d0bfec832c09de15d8b1605521f2a9c41f5df4144">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 12</span></p>
+      <h1><span class="study-num" translate="no">Lesson 24</span><span translate="no"><strong>Milestone 3: capstone + final practice</strong></span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="0" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 0 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><ol class="steps"></ol><section class="card"><h2>Section A (45 min, closed book, written)</h2><div translate="no"></div></section><section class="card"><h2>Section B (capstone, about 6 h across the week)</h2><div translate="no"><p>GigBoard Milestone 3 checklist:</p><ul><li>[ ] Angular SPA: at least 5 routes, a reactive form with validation, services + HttpClient, <code>@if</code>/<code>@for</code>, at least one <code>computed</code> signal.</li><li>[ ] Express REST API + Mongoose (2 models, a <code>ref</code> + <code>populate()</code>), from Milestone 2.</li><li>[ ] Socket.IO live updates in the Angular app.</li><li>[ ] At least one external API (LibreTranslate or Ollama), called from the server, with a sensible error when it's down.</li><li>[ ] Tests: backend supertest suite passes; at least 2 front-end tests with <code>ng test</code> (Angular's default runner is Vitest: see <a href="https://angular.dev/guide/testing" target="_blank" rel="noopener">Testing overview</a>).</li><li>[ ] Built Angular app served by Express on one port, deployed on your own machine with PM2 (+ Caddy).</li><li>[ ] <code>README.md</code> with an architecture sketch, how to run, and the API table.</li></ul></div></section><section class="card"><h2>Marking</h2><div translate="no"><ul><li>Section A: check against the readings for Lessons 13–23.</li><li>Section B: every box ticked, all tests green, and a 3-minute screen recording of the full flow (it's what you'd show a marker).</li><li>Log what you'd fix with another week.</li></ul></div></section><section class="card"><h2>Also in the plan</h2><div translate="no"><p>Mirrors Monash <em>Assignment 3: Integration with Frontend and Cloud Services</em> (40%). The unit has no exam, so this lesson ends with a written self-check instead.</p><p>1. Trace one click on "Add gig" from the Angular form to MongoDB and back to every open browser. Name each layer.</p><p>2. Why validate in both the Angular form and the Mongoose schema?</p><p>3. Signals vs Observables in your app: where did you use each, and why?</p><p>4. What breaks if the Express server doesn't fall back to <code>index.html</code>?</p><p>5. Why do the translate and blurb calls go through your server, not straight from Angular?</p><p>6. CORS: why you needed it in development and not in production.</p><p>7. Two security practices from the Express security page that your app follows, and one it doesn't yet.</p><p>8. When would you choose server-rendered EJS pages over an Angular SPA?</p></div></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L24:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>What it covers, by lesson</h3><p><strong>Section A:</strong> Q1 the whole path of one request (Lessons 18, 19, 13, 10 and 21); Q2 validating twice (Lessons 11 and 18); Q3 signals and Observables (Lessons 17 and 19); Q4 the <code>index.html</code> fallback (Lesson 23); Q5 calling services from the server (Lesson 22); Q6 CORS (Lessons 13 and 19); Q7 the Express security checklist (Lesson 8); Q8 EJS pages or an SPA (Lessons 5 and 16). <strong>Section B:</strong> the Angular app (Lessons 16 to 20), the API and models (Lessons 10, 11 and 13), live updates (Lesson 21), an external service (Lesson 22), tests (Lessons 7 and 14) and deployment (Lesson 23).</p><p class="src">the plan's Lesson 24 questions and checklist, and its lesson numbers</p></div><div class="formula"><h3>Technique: the written part and the capstone</h3><p><strong>Section A:</strong> 45 minutes, closed book, written; mark it against the readings for Lessons 13–23. <strong>Section B:</strong> about 6 hours across the week; it's done when <strong>every box is ticked, all tests are green</strong>, and a 3-minute screen recording shows the full flow. Then log what you'd fix with another week.</p><p class="src">the plan's own words for Lesson 24</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-23.html">‹ Lesson 23</a><span></span></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">The topic map is my own, from the plan's Lesson 24 questions and checklist. The starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

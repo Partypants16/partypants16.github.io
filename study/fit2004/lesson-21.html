@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 21: 2-3 trees, red-black trees and B-trees | Parth</title>
+  <meta name="description" content="Lesson 21 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: 2-3 trees, red-black trees and B-trees.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 21: 2-3 trees, red-black trees and B-trees | Parth">
+  <meta property="og:description" content="Lesson 21 of Parth's free self-study of FIT2004 Algorithms and Data Structures: 2-3 trees, red-black trees and B-trees.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-21.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="b6d46aaa0375d02f281e997b1136780147cd1f69f0f8f8ba0670a817e55a5c17">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 11</span></p>
+      <h1><span class="study-num" translate="no">Lesson 21</span><span translate="no">2-3 trees, red-black trees and B-trees</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L21:goal:0"><span>2-3 (and 2-4) trees: splitting nodes keeps every leaf at the same depth.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L21:goal:1"><span>Red-black trees as a binary encoding of 2-3/2-4 trees; AVL vs red-black trade-offs.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L21:goal:2"><span>B-trees for disk: high branching factor, few block reads (the Handbook's "B-trees").</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L21:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="O8sPoUZMolU" data-title="13   4   Red Black Trees 21 min (Stanford Algorithms)"><img src="https://i.ytimg.com/vi/O8sPoUZMolU/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=O8sPoUZMolU" target="_blank" rel="noopener">AI: Red-Black Trees: The Basics</a>, <a href="https://www.youtube.com/watch?v=c0Y-1UQ3DKg" target="_blank" rel="noopener">AI: Insertion in a Red-Black Tree</a></p><p class="study-note">Tim Roughgarden's Algorithms Illuminated video that the plan calls "Red-Black Trees: The Basics". There is no MIT video for this lesson; the reading carries the 2-3 trees and B-trees.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L21:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>algs4 <a href="https://algs4.cs.princeton.edu/33balanced/" target="_blank" rel="noopener">3.3 Balanced Search Trees</a> (2-3 search trees, red-black BSTs)</li><li><a href="https://opendatastructures.org/ods-python/9_Red_Black_Trees.html" target="_blank" rel="noopener">ODS 9 Red-Black Trees</a> (9.1 2-4 Trees, 9.2 RedBlackTree: A Simulated 2-4 Tree)</li><li>6.046 <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-2-notes/" target="_blank" rel="noopener">Recitation 2: 2-3 Trees and B-Trees</a></li><li><a href="https://opendatastructures.org/ods-python/14_External_Memory_Searchin.html" target="_blank" rel="noopener">ODS 14 External Memory Searching</a> (14.2 B-Trees)</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L21:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.046 PS2 Problem 2-2 "Combining B-trees" (<a class="btn" href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/problem-set-2/" target="_blank" rel="noopener">questions</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/solutions-to-problem-set-2/" target="_blank" rel="noopener">solutions</a>).</li><li>By hand: insert 1–10 in order into a 2-3 tree and the matching left-leaning red-black tree. No key: check with your code.</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L21:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>btree.py</code>: a B-tree of minimum degree t (search, insert with node splits), with an invariant checker (key counts, sorted keys, equal leaf depth). Tests: same in-order output as <code>sorted(set(keys))</code> for t = 2, 3, 5. Bench: tree height for 10⁵ keys vs AVL.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-21-btree.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: a B-tree (search, and insert with node splits) to write, with built-in checks. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L21:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>2-3 trees</h3><div class="eq">height ≤ log<sub>2</sub> (n + 1)</div><p>Every node holds one key (two children) or two keys (three children), and every leaf is at the same depth. Insert into the right leaf; if it now holds three keys, split it: the middle key moves up to the parent, which may split in turn. The tree only grows at the root, so it stays perfectly balanced. e.g. a leaf [20, 50] receiving 30 becomes [20, 30, 50]: 30 goes up, and [20] and [50] become two leaves.</p><p class="src">6.046 Recitation 2 (2-3 trees); algs4 3.3 (cited)</p></div><div class="formula"><h3>2-4 trees</h3><div class="eq">height ≤ log<sub>2</sub> n   (n leaves)</div><p>The same idea with up to three keys (four children) per node. ODS stores the values in the leaves and proves that a 2-4 tree with n leaves has height at most log n.</p><p class="src">ODS 9.1, "2-4 Trees" (Lemma 9.1)</p></div><div class="formula"><h3>Red-black trees: 2-4 trees in binary</h3><div class="eq">height ≤ 2 log<sub>2</sub> n</div><p>Colour each node red or black. A black node with its red children is one 2-4 node, so every root-to-leaf path has the same number of black nodes and no red node has a red child. The left-leaning version (algs4) does the same for 2-3 trees: a red link joins the two keys of a 3-node. ODS: height at most 2 log n; add and remove in O(log n) worst case; a constant number of rotations amortised.</p><p class="src">ODS 9.2, "RedBlackTree: A Simulated 2-4 Tree" (Lemma 9.2 and the listed properties); algs4 3.3 (cited)</p></div><div class="formula"><h3>AVL or red-black</h3><div class="eq">both:  find, insert, delete  O(log n)</div><p>AVL trees are more tightly balanced (Lesson 20: h ≤ 2 log₂ n by the lecture's bound, and usually much less), so searches are a little shorter. Red-black trees need only a constant number of rotations per update on average (ODS), so heavy insert and delete traffic suits them. Both are O(log n) for everything.</p><p class="src">ODS 9.2 (the rotation property); 6.006 Lecture 7 notes; the comparison is my own summary</p></div><div class="formula"><h3>B-trees</h3><div class="eq">keys per non-root node:  B − 1 … 2B − 1</div><div class="eq">n ≥ 2B<sup>h</sup> − 1  ⇒  h ≤ log<sub>B</sub> <span class="frac"><span>n + 1</span><span>2</span></span></div><p>A B-tree with branching factor B: every non-root node holds at least B − 1 keys, every node at most 2B − 1, and all leaves are at the same depth. Set B to fit one disk block, and a search reads one block per level: O(log n) block reads, with the log to base B. e.g. B = 50 and 10<sup>9</sup> keys: height at most 5 (my arithmetic), against about 30 for a balanced binary tree.</p><p class="src">6.046 Recitation 2, "Properties" and "Why B-Trees"; ODS 14.2</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-20.html">‹ Lesson 20</a><a href="lesson-22.html">Lesson 22 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes, recitations and lecture videos: MIT OpenCourseWare, 6.046J Design and Analysis of Algorithms, Spring 2015, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Book: Pat Morin, <em>Open Data Structures (in pseudocode)</em>, Edition 0.1G, <a href="https://creativecommons.org/licenses/by/2.5/ca/" target="_blank" rel="noopener">CC BY 2.5 CA</a>; the cards adapt its sections as named. Reading: Robert Sedgewick and Kevin Wayne, <em>Algorithms</em> (4th ed.) booksite (all rights reserved), cited, not adapted. Videos: Tim Roughgarden, <em>Algorithms Illuminated</em> (the Stanford Algorithms channel on YouTube), linked only. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

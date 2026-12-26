@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 6: Hashing, amortised analysis + portfolio checkpoint 1 + short test | Parth</title>
+  <meta name="description" content="Lesson 6 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Hashing, amortised analysis + portfolio checkpoint 1 + short test.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 6: Hashing, amortised analysis + portfolio checkpoint 1 + short test | Parth">
+  <meta property="og:description" content="Lesson 6 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Hashing, amortised analysis + portfolio checkpoint 1 + short test.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-06.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="514d675db7660f4ee6e6b16e59bf00c951e01bb4971956578588bd08ef41d5fa">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 3</span></p>
+      <h1><span class="study-num" translate="no">Lesson 6</span><span translate="no">Hashing, amortised analysis + <strong>portfolio checkpoint 1</strong> + short test</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L6:goal:0"><span>Direct-access arrays; hash functions; chaining vs open addressing (linear probing); load factor.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L6:goal:1"><span>Expected O(1) operations; why resizing (table doubling) is amortised O(1).</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L6:goal:2"><span>Python's <code>dict</code>/<code>set</code> under the hood, at a high level.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L6:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="Nu8YGneFCWE" data-title="4. Hashing (MIT OpenCourseWare)"><img src="https://i.ytimg.com/vi/Nu8YGneFCWE/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-4-hashing/" target="_blank" rel="noopener">6.006 L4: Hashing</a>; <em>optional</em> <a href="https://www.youtube.com/watch?v=j5KkC-wjlK4" target="_blank" rel="noopener">AI: Hash Tables: Implementation (Part 1)</a>, <a href="https://www.youtube.com/watch?v=2MocX5A3pSs" target="_blank" rel="noopener">(Part 2)</a></p><p class="study-note">Lecture 4 of MIT 6.006 (Spring 2020): the comparison lower bound for search, direct access arrays, then hashing with chaining and universal hash functions.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L6:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 L4 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec4/" target="_blank" rel="noopener">notes</a> and <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r04/" target="_blank" rel="noopener">Recitation 4</a> (Chaining, Hash Functions, with code); 6.006 L2 notes "Amortized Analysis"</li><li><a href="https://opendatastructures.org/ods-python/5_Hash_Tables.html" target="_blank" rel="noopener">ODS 5</a> 5.1 Hashing with Chaining, 5.2 Linear Probing, 5.3 Hash Codes</li><li><em>Optional:</em> Erickson notes <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/notes/05-hashing.pdf" target="_blank" rel="noopener">Hashing</a>, <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf" target="_blank" rel="noopener">Amortized Analysis</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L6:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 PS3 Problems 3-1 "Hash Practice" and 3-2 "Dorm Hashing" (solutions linked in Lesson 4).</li><li>PSess 3 Problem 3-1 "Hash It Out" (solutions linked in Lesson 4).</li><li><em>Code practice:</em> PS3 Problem 3-5 "Anagram Archaeology" with its <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps3-template/" target="_blank" rel="noopener">template</a> (the template's <code>tests.py</code> is the check).</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L6:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>hashing.py</code>: a <code>LinearProbingTable</code> (put, get, delete with tombstones, resize at load 0.5). Tests against a <code>dict</code> with 10,000 random operations. Use <code>tracemalloc</code> to compare its memory with <code>dict</code>. Gig use: venue lookup by name.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-06-hashing.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: a hash table with linear probing to write: put, get, delete with tombstones, and resizing, with built-in checks. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card"><h2>Short test (30 min, closed book)</h2><div translate="no"><p>6.006 Quiz 1 Problem 2 "Frequentest" and Problem 6 "Triple Sum" (<a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_q1/" target="_blank" rel="noopener">quiz</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_q1_sol/" target="_blank" rel="noopener">solutions</a>). Mark it; this is in-class-test practice.</p></div></section><section class="card"><h2>Portfolio checkpoint 1</h2><div translate="no"><p><code>search</code>, <code>sorting</code>, <code>heap</code>, <code>select</code>, <code>hashing</code> modules all tested; <code>PROOFS.md</code> has binary search, merge sort and quickselect arguments; a one-page <code>REPORT.md</code> with your timing plots or tables.</p></div></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L6:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Direct access arrays</h3><div class="eq">time O(1),   space Θ(u)</div><p>Store an item with key k in slot k: find, insert and delete are O(1), but the array needs a slot for every possible key. e.g. keys up to 10<sup>9</sup> need 10<sup>9</sup> slots even for 100 items. Hashing shrinks the key space into m slots.</p><p class="src">6.006 Lecture 4 notes, "Direct Access Array"</p></div><div class="formula"><h3>Chaining and the load factor</h3><div class="eq">α = <span class="frac"><span>n</span><span>m</span></span>   (load factor)</div><div class="eq">expected chain length O(1 + α)</div><p>Each slot holds a list of the items hashed there. With a good hash function a chain has expected length 1 + α, so operations are expected O(1 + α), which is O(1) while the table grows with n. e.g. 600 items in 200 slots: α = 3.</p><p class="src">6.006 Lecture 4 notes, "Chaining"; ODS 5.1</p></div><div class="formula"><h3>A universal hash family</h3><div class="eq">h<sub>ab</sub>(k) = ((ak + b) mod p) mod m</div><div class="eq">p prime &gt; u,   a, b ∈ {0, …, p − 1},   a ≠ 0</div><div class="eq">Pr[h(k<sub>i</sub>) = h(k<sub>j</sub>)] ≤ <span class="frac"><span>1</span><span>m</span></span>   for k<sub>i</sub> ≠ k<sub>j</sub></div><p>Pick a and b at random once, when the table is made. Then any two different keys collide with probability at most 1/m, whatever keys an adversary picks, which is what keeps chains short in expectation. e.g. p = 101, a = 7, b = 3, m = 10, k = 42: (294 + 3) mod 101 = 95, and 95 mod 10 = 5.</p><p class="src">6.006 Lecture 4 notes, "Hash Functions" (Universal)</p></div><div class="formula"><h3>Linear probing with del markers</h3><div class="eq">keep  length(t) ≥ 2q,   q = n + (number of del)</div><div class="eq">resize when  2(q + 1) &gt; length(t)</div><p>Store items in the table itself: if slot h(x) is taken, try the next slot, and the next. Deleting can't just empty a slot, or a later search would stop early at the gap; ODS marks it del instead. ODS counts q = live items + del markers and keeps the table at least twice q, rebuilding when it would get fuller. e.g. A and B both hash to 3, so B sits in 4; after deleting A, slot 3 holds del, and a search for B passes it and finds B in 4.</p><p class="src">ODS 5.2, "LinearHashTable: Linear Probing"</p></div><div class="formula"><h3>Table doubling is O(1) amortised</h3><div class="eq">1 + 2 + 4 + … + <span class="frac"><span>n</span><span>2</span></span> &lt; n</div><p>When a full array of size s gets one more item, copy everything into a new array of size 2s. Copies happen at sizes 1, 2, 4, …, so n appends copy fewer than 2n items in total: O(1) amortised per append. e.g. 16 appends from capacity 1 copy 1 + 2 + 4 + 8 = 15 items.</p><p class="src">6.006 Lecture 2 notes, "Amortized Analysis"; Erickson's notes, "Amortized Analysis" (optional)</p></div><div class="formula"><h3>Python's dict and set (written by me)</h3><pre class="code"><code>print(hash(42), hash(42.0))
+venues = {"Fitzroy": 3, "Brunswick": 5}
+print("Fitzroy" in venues, venues.get("Carlton"))</code></pre><p>Both are hash tables, so <code>in</code>, lookup and insert are expected O(1). The Lecture 4 notes say Python's hash uses a version of division hashing with extra mixing. Equal keys must have equal hashes: <code>hash(42) == hash(42.0)</code>. String hashes change from run to run (Python salts them), so never store them. Compare your table with a <code>dict</code>, as the plan's tests do.</p><p class="src">written by me; 6.006 Lecture 4 notes, "Hash Functions" (the remark on Python)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-05.html">‹ Lesson 5</a><a href="lesson-07.html">Lesson 7 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes, recitations and lecture videos: MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020 (Erik Demaine, Jason Ku, Justin Solomon), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Book: Pat Morin, <em>Open Data Structures (in pseudocode)</em>, Edition 0.1G, <a href="https://creativecommons.org/licenses/by/2.5/ca/" target="_blank" rel="noopener">CC BY 2.5 CA</a>; the cards adapt its sections as named. Lecture notes: Jeff Erickson, notes for <em>Algorithms</em>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; adapted as named and shared under the same licence. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

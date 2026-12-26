@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2095 Lesson 1: Modern JavaScript for full stack work | Parth</title>
+  <meta name="description" content="Lesson 1 of Parth&#x27;s free self-study of FIT2095 Full Stack Development: Modern JavaScript for full stack work.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2095 Lesson 1: Modern JavaScript for full stack work | Parth">
+  <meta property="og:description" content="Lesson 1 of Parth's free self-study of FIT2095 Full Stack Development: Modern JavaScript for full stack work.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2095/lesson-01.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="5bb491de80eb1bc676bc7bbf119407b852b23bba5772f6033d3720c4bdc4f7b9">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2095</a> › <span translate="no">Week 1</span></p>
+      <h1><span class="study-num" translate="no">Lesson 1</span><span translate="no">Modern JavaScript for full stack work</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2095:L1:goal:0"><span><code>let</code>/<code>const</code>, arrow functions, destructuring, spread and template literals.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L1:goal:1"><span>Objects and classes (object-oriented JS).</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2095:L1:goal:2"><span><code>map</code>, <code>filter</code>, <code>reduce</code>; ES modules (<code>import</code>/<code>export</code>) vs CommonJS (<code>require</code>).</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L1:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="zb3Qk8SG5Ms" data-title="Node.js Crash Course Tutorial #1 - Introduction &amp; Setup (Net Ninja)"><img src="https://i.ytimg.com/vi/zb3Qk8SG5Ms/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=zb3Qk8SG5Ms" target="_blank" rel="noopener">NN #1 Introduction &amp; Setup</a></p><p class="study-note">The first video of The Net Ninja's crash course: what Node is, installing it, and running a file with <code>node</code>. Its finished code is branch <code>lesson-1</code> of the course files.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L1:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>MDN Guide: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions" target="_blank" rel="noopener">Functions</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects" target="_blank" rel="noopener">Working with objects</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes" target="_blank" rel="noopener">Using classes</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener">JavaScript modules</a></li><li>Node.js Learn: <a href="https://nodejs.org/learn/getting-started/how-much-javascript-do-you-need-to-know-to-use-nodejs" target="_blank" rel="noopener">How much JavaScript do you need to know to use Node.js?</a>, <a href="https://nodejs.org/learn/getting-started/ecmascript-2015-es6-and-beyond" target="_blank" rel="noopener">ECMAScript 2015 (ES6) and beyond</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L1:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>MDN <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections" target="_blank" rel="noopener">Indexed collections</a>: run every array-method example in <code>node</code> and predict the output first (no key: the console is the check).</p></div></li><li class="step card" id="step-build"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Build</h2><label class="step-done"><input type="checkbox" data-key="FIT2095:L1:step:build"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><code>git init gigboard</code>, <code>npm init -y</code>, set <code>&quot;type&quot;: &quot;module&quot;</code>.</li><li><code>models/gig.js</code>: a <code>Gig</code> class (title, venue, date, price) with a <code>isUpcoming()</code> method.</li><li><code>scripts/stats.js</code>: from an array of 10 gigs, print the count, the average price (<code>reduce</code>) and the upcoming titles (<code>filter</code> + <code>map</code>).</li></ul></div><p class="step-actions"><a class="btn btn--primary" href="lesson-01-starter.zip" download>⬇ Download the starter files</a></p><div translate="no"><p class="study-note">Starter: the first files of GigBoard, the gig-listings app this course builds lesson by lesson: a Gig class and a summary script to finish for ten gigs. Unzip it and read its README first: it says what you need installed and how to run the check. Open the check only after you've tried the task, because it shows the expected results.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2095:L1:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Functions: arrow form and default parameters</h3><pre class="code"><code>const total = (qty, price = 5) =&gt; qty * price;
+total(3);      // 15  (price defaults to 5)
+total(3, 8);   // 24</code></pre><p>An arrow function is a short function expression; a default parameter is used when the argument is left out. With one expression after the arrow, its value is returned without writing <code>return</code>.</p><p class="src">MDN Guide, Functions (“Arrow functions”, “Default parameters”)</p></div><div class="formula"><h3>Classes: constructor, private field, getter</h3><pre class="code"><code>class Plant {
+  #stock = 0;
+  constructor(name, price) {
+    this.name = name;
+    this.price = price;
+  }
+  restock(n) { this.#stock += n; return this.#stock; }
+  get label() { return `${this.name} ($${this.price})`; }
+}
+const fern = new Plant("Fern", 12);
+fern.restock(5);  // 5
+fern.label;       // "Fern ($12)"</code></pre><p><code>constructor</code> runs on <code>new</code>; a <code>#field</code> can only be read inside the class; a getter is read like a property, with no brackets.</p><p class="src">MDN Guide, Using classes</p></div><div class="formula"><h3>filter, map and reduce</h3><pre class="code"><code>const prices = [12, 30, 8, 45];
+prices.filter((p) =&gt; p &lt; 20);           // [12, 8]
+prices.map((p) =&gt; p * 2);               // [24, 60, 16, 90]
+prices.reduce((sum, p) =&gt; sum + p, 0);  // 95</code></pre><p><code>filter</code> keeps the items the callback says yes to, <code>map</code> turns each item into a new one, and <code>reduce</code> folds the array into one value, starting from the initial value you pass (here 0). None of them changes the original array.</p><p class="src">MDN Guide, Indexed collections (“Array methods”)</p></div><div class="formula"><h3>ES modules: export and import</h3><pre class="code"><code>// lib/money.js
+export const GST = 0.1;
+export default function cents(dollars) {
+  return Math.round(dollars * 100);
+}
+// app.js
+import cents, { GST } from "./lib/money.js";
+console.log(cents(4.5), GST);  // 450 0.1</code></pre><p>Named exports are imported in braces under the same name; a file has at most one default export, imported under any name. In Node, <code>.js</code> files are treated as ES modules when <code>package.json</code> has <code>&quot;type&quot;: &quot;module&quot;</code>; otherwise Node expects CommonJS (<code>require</code>, <code>module.exports</code>).</p><p class="src">MDN Guide, JavaScript modules; Node.js Learn, Reading files (which shows both the <code>require</code> and <code>import</code> forms)</p></div><div class="formula"><h3>let and const, destructuring, spread, template literals</h3><pre class="code"><code>const plant = { name: "Fern", price: 12, pot: "small" };
+const { name, ...rest } = plant;
+const sale = { ...plant, price: 9 };
+const tag = `${name}: $${sale.price}`;
+const [first, , third] = [4, 5, 6];  // 4 and 6</code></pre><p><code>const</code> can't be reassigned (an object it holds can still change); use <code>let</code> for values that change. Destructuring pulls out named fields (<code>...rest</code> keeps the others), spread copies an object or array (later fields win), and a template literal fills in <code>${...}</code>. Here <code>rest</code> is <code>{ price: 12, pot: &quot;small&quot; }</code>, <code>sale.price</code> is 9 and <code>tag</code> is "Fern: $9".</p><p class="src">my own card: a goal of the plan that none of the lesson's assigned pages teaches (MDN has separate reference pages for each)</p></div></div></aside></div>
+    <div class="study-pager"><span></span><a href="lesson-02.html">Lesson 2 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Method cards: MDN Web Docs, Mozilla and individual contributors, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>; the cards are adapted from the Guide's Functions, Using classes, Modules and Indexed collections pages and shared under the same licence. Method cards: Node.js Learn and API documentation, OpenJS Foundation and Node.js contributors (MIT); adapted from Reading files. Video: The Net Ninja, <em>Node.js Crash Course</em>, embedded from YouTube, not copied. The worked examples and the starter files are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>BFC2751 Lesson 12: Review and mock midterm (futures, forwards, rates, swaps) | Parth</title>
+  <meta name="description" content="Lesson 12 of Parth&#x27;s free self-study of BFC2751 Derivatives: Review and mock midterm (futures, forwards, rates, swaps).">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="BFC2751 Lesson 12: Review and mock midterm (futures, forwards, rates, swaps) | Parth">
+  <meta property="og:description" content="Lesson 12 of Parth's free self-study of BFC2751 Derivatives: Review and mock midterm (futures, forwards, rates, swaps).">
+  <meta property="og:url" content="https://partypants16.github.io/study/bfc2751/lesson-12.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="31c16ceb9ab9dc798d2e507e5a54ea5d0f0ad6837beaad43731cb8ac317a2425">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">BFC2751</a> › <span translate="no">Week 6</span></p>
+      <h1><span class="study-num" translate="no">Lesson 12</span><span translate="no">Review and <strong>mock midterm</strong> (futures, forwards, rates, swaps)</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="2" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 2 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><ol class="steps"><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="BFC2751:L12:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>your Lesson 1–11 sheets, and the <a href="https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/final-exam-review-slides/" target="_blank" rel="noopener">15.401 final exam review slides</a> on forwards and futures.</p></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="BFC2751:L12:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>a 90-minute closed-book paper, then mark it.</p></div></li></ol><section class="card"><h2>Also in the plan</h2><div translate="no"><p>1. 15.401 Sample Final Q1(d), Q3(a)–(b) (spot and forward rates), Q6(a)–(c) (gold and S&amp;P futures). <a href="https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/mit15_401f08_final/" target="_blank" rel="noopener">Paper</a> · <a href="https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/mit15_401f08_final_sol/" target="_blank" rel="noopener">Answers</a>: 3(a) r₁ = 2.59%, r₂ = 5.28%, r₃ = 6.04%; 3(b) f₁₂ = 8.04%, f₁₃ = 7.81%, f₂₃ = 7.58%.</p><p>2. FIN 451 P5 Problem 2 (which wheat/gold/electricity futures spreads are arbitrages). <a href="https://phildybvig.com/teaching/optfut/practice/practice5ans.pdf" target="_blank" rel="noopener">Solutions</a></p><p>3. 15.401 problem collection, Problem 13 (yields on three Treasury notes; (c) the implied forward rate for year 2 to year 3). Solution in the PDF. (Problem 25 looks ideal, but its solution says "Not available".)</p><p>4. Without the guide: value one 90 Day Bank Bill contract at 95.75 and one 3 Year bond contract at 96.000. Check with your Lesson 9–10 sheets.</p><p>- Redo anything you got wrong in Sheets.</p></div></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="BFC2751:L12:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>What the mock covers, by lesson</h3><p><strong>Item 1, the 15.401 Sample Final</strong> (answers in a separate file). Q1(d), 5 points: true, false or uncertain on which way an airline should hedge oil with futures, and the paper gives no marks for true or false without an explanation (Lessons 1 and 4). Q3(a)–(b), 16 points: spot rates from three Treasury bonds with yearly coupons, then forward rates (Lesson 6). Q6(a)–(c), 20 points: the interest rates implied by gold's spot and futures prices, how a gold mine can fix its revenue, and the yield implied by S&amp;P 500 futures (Lessons 4, 7 and 8; 15.401 compounds yearly, as in Lesson 7's card). Its printed Q3 answers cut some rates off at two decimals rather than rounding them, so a difference of 0.01 in the last digit isn't a mistake. <strong>Item 2, FIN 451 P5 Problem 2</strong>: whether a gap between the futures prices of two months can be an arbitrage, for wheat, gold and electricity (Lessons 7 and 8: investment and consumption assets, storage, convenience yield, and a good that can't be stored at all). <strong>Item 3, 15.401 problem collection Problem 13</strong>: note prices from yields, spot rates by bootstrapping and one forward rate (Lesson 6). It uses only the small three-row table of coupons and yields; the big Table 1 printed above it belongs to Problem 14. Its printed solution has slips in the third spot rate in (b) and in the forward rate in (c), found when this page was checked: if you disagree with it there, recompute with your Lesson 6 sheet before marking yourself wrong. <strong>Item 4</strong>: one bank bill contract and one 3 Year bond contract valued from their prices (Lessons 9 and 10). There's no key, so your sheets are the check. <strong>Not in this paper:</strong> margin accounts (Lesson 3), the minimum-variance and index hedges (Lesson 5), FRAs (Lesson 6), duration hedging (Lesson 10) and swaps (Lesson 11): revise those from your sheets.</p><p class="src">the questions in the papers (15.401 Sample Final Q1(d), Q3 and Q6; FIN 451 P5 Problem 2; 15.401 problem collection Problem 13) and the plan's item 4</p></div><div class="formula"><h3>Technique, from the plan itself</h3><p>Read your Lesson 1–11 sheets first, then sit all four items as one 90-minute closed-book paper and mark it, and redo anything you got wrong in Sheets. Item 4 is done without the guide: value the two contracts by hand, then check them with your Lesson 9 and 10 sheets. One caution about the plan's reading: the 15.401 review slides are headed "Sample Final Solutions" and work through this same paper's Q1, Q3 and Q6, so keep them for the marking, not the revision.</p><p class="src">the plan's Lesson 12 (Read and Practice); the review slides' own contents page (cited only)</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-11.html">‹ Lesson 11</a><a href="lesson-13.html">Lesson 13 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Paper, answers and problem collection: MIT OpenCourseWare, 15.401 Finance Theory I, Fall 2008 (Andrew Lo), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; only the questions' topics are described here. The final exam review slides are courtesy of the course TA and used with permission, so they are only cited. Problem set: Philip H. Dybvig, FIN 451, Washington University in St Louis, https://phildybvig.com/teaching/; cited, not adapted. The topic map is my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

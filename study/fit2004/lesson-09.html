@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 9: Dijkstra&#x27;s algorithm (greedy shortest paths) | Parth</title>
+  <meta name="description" content="Lesson 9 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: Dijkstra&#x27;s algorithm (greedy shortest paths).">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 9: Dijkstra's algorithm (greedy shortest paths) | Parth">
+  <meta property="og:description" content="Lesson 9 of Parth's free self-study of FIT2004 Algorithms and Data Structures: Dijkstra's algorithm (greedy shortest paths).">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-09.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="d2e2410fac16374510cc11ffe67ecfabfa52b5e9b7ffbcb5dc1721980e4c8cff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 5</span></p>
+      <h1><span class="study-num" translate="no">Lesson 9</span><span translate="no">Dijkstra's algorithm (greedy shortest paths)</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L9:goal:0"><span>Weighted shortest paths; relaxation; the shortest-path tree.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L9:goal:1"><span>Dijkstra with a binary heap: O((V + E) log V); why negative weights break it.</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L9:goal:2"><span>The correctness proof (the greedy invariant).</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L9:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="5cF5Bgv59Sc" data-title="11. Weighted Shortest Paths (MIT OpenCourseWare)"><img src="https://i.ytimg.com/vi/5cF5Bgv59Sc/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-11-weighted-shortest-paths/" target="_blank" rel="noopener">6.006 L11: Weighted Shortest Paths</a>, <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-13-dijkstra/" target="_blank" rel="noopener">6.006 L13: Dijkstra</a>; <a href="https://www.youtube.com/watch?v=sb7j3EW055M" target="_blank" rel="noopener">AI: Correctness of Dijkstra's Algorithm</a></p><p class="study-note">Lecture 11 of MIT 6.006 (Spring 2020): weighted paths, the shortest-paths tree, relaxation and DAG relaxation. Lecture 13 (Dijkstra) is the plan's second Watch item.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L9:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 L11 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec11/" target="_blank" rel="noopener">notes</a> (incl. DAG Relaxation), L13 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec13/" target="_blank" rel="noopener">notes</a>, <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r13/" target="_blank" rel="noopener">Recitation 13</a> (Priority Queues, with code)</li><li>Erickson <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/book/08-sssp.pdf" target="_blank" rel="noopener">ch 8 Shortest Paths</a>: "Shortest Path Trees", "The Only SSSP Algorithm", "Best-First: Dijkstra's Algorithm"</li><li>KT slides: <a href="https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/04GreedyAlgorithmsII.pdf" target="_blank" rel="noopener">Greedy Algorithms II</a> (Dijkstra's algorithm)</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L9:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 PS6 Problem 6-1 "Dijkstra Practice" (<a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps6_questions/" target="_blank" rel="noopener">questions</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps6_solutions/" target="_blank" rel="noopener">solutions</a>).</li><li>PSess 7 Problem 7-1 "Dijkstra Practice" (<a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob7/" target="_blank" rel="noopener">questions</a>, <a class="btn" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob7sol/" target="_blank" rel="noopener">solutions</a>).</li><li>AI PP 9.8/10.8 (the 8-vertex test answer is 0,1,2,3,4,4,3,2).</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L9:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>paths.py</code>: <code>dijkstra(graph, source)</code> with <code>heapq</code> and lazy deletion, returning distances and parents. Gig use: the quickest made-up drive from your suburb to every venue, and "nearest venue with a gig tonight". Tests: equal to BFS when all weights are 1; equal to NetworkX <code>single_source_dijkstra_path_length</code> on 100 random graphs. Write the correctness proof in <code>PROOFS.md</code>.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-09-dijkstra.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: Dijkstra's algorithm with heapq and lazy deletion to write, returning distances and parent pointers. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L9:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Relaxation</h3><div class="eq">if  d[v] &gt; d[u] + w(u, v):   d[v] = d[u] + w(u, v),   parent[v] = u</div><p>Keep an estimate d[v] ≥ δ(s, v) for every vertex, starting at d[s] = 0 and ∞ elsewhere. Relaxing edge (u, v) tries the route through u. Every shortest-path algorithm in this unit is relaxation in a clever order; estimates only ever go down.</p><p class="src">6.006 Lecture 11 notes; Erickson ch 8, "The Only SSSP Algorithm"</p></div><div class="formula"><h3>Shortest-paths tree and the triangle inequality</h3><div class="eq">δ(s, v) ≤ δ(s, u) + w(u, v)   for every edge (u, v)</div><p>Once every d[v] = δ(s, v), the parent pointers form a tree of shortest paths from s, so V − 1 pointers describe all the paths. The triangle inequality says no edge can improve a true distance.</p><p class="src">6.006 Lecture 11 notes, "Shortest-Paths Tree"; Erickson ch 8, "Shortest Path Trees"</p></div><div class="formula"><h3>DAG relaxation</h3><div class="eq">O(V + E)</div><p>In a DAG, relax every vertex's outgoing edges in topological order (Lesson 8). Each vertex's estimate is final before its edges are used. Negative weights are fine here, because there are no cycles.</p><p class="src">6.006 Lecture 11 notes, "DAG Relaxation"</p></div><div class="formula"><h3>Dijkstra's algorithm</h3><div class="eq">binary heap:  O((V + E) log V)</div><div class="eq">Fibonacci heap:  O(E + V log V)</div><p>Non-negative weights only. Repeatedly take the unfinished vertex with the smallest estimate, mark it finished and relax its outgoing edges. The invariant to prove (in your PROOFS.md): when u is taken, d[u] = δ(s, u).</p><p class="src">6.006 Lecture 13 notes, "Dijkstra's Algorithm" and "Correctness"; Erickson ch 8, "Best-First: Dijkstra's Algorithm"; KT slides, Greedy Algorithms II (cited)</p></div><div class="formula"><h3>Lazy deletion with heapq</h3><pre class="code"><code>import heapq
+pq = [(9, "B")]
+heapq.heappush(pq, (4, "B"))  # B improved
+print(heapq.heappop(pq))  # the fresh pair
+print(heapq.heappop(pq))  # stale: skip it</code></pre><p><code>heapq</code> has no decrease-key. Instead, push a new (distance, vertex) pair whenever an estimate improves, and when an older, larger pair for a finished vertex comes out later, skip it. The heap holds at most one pair per relaxation, so O(E log E) = O(E log V).</p><p class="src">the plan's Code task (heapq with lazy deletion); 6.006 Recitation 13, "Priority Queues"</p></div><div class="formula"><h3>Worked: Dijkstra on my graph</h3><div class="eq">edges:  S→A 4,  S→B 1,  B→A 2,  A→C 1,  B→C 5,  C→D 3</div><div class="eq">take S (0):  A = 4,  B = 1</div><div class="eq">take B (1):  A = 3,  C = 6</div><div class="eq">take A (3):  C = 4;   take C (4):  D = 7;   take D (7)</div><p>The order vertices are finished, with the estimates as each is taken. A's first estimate (4, straight from S) is beaten by S → B → A before A is finished.</p><p class="src">my own graph, using the 6.006 Lecture 13 method</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-08.html">‹ Lesson 8</a><a href="lesson-10.html">Lesson 10 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes, recitations and lecture videos: MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020 (Erik Demaine, Jason Ku, Justin Solomon), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Book: Jeff Erickson, <em>Algorithms</em> (1st ed., 2019), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; the cards adapt its chapters as named and are shared under the same licence. Slides: Kevin Wayne, lecture slides for Kleinberg &amp; Tardos, <em>Algorithm Design</em> (© Pearson-Addison Wesley), cited, not adapted: the cards that name them are in my own words. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

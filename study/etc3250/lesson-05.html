@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ETC3250 Lesson 5: Resampling: cross-validation, bootstrap, permutation and simulation | Parth</title>
+  <meta name="description" content="Lesson 5 of Parth&#x27;s free self-study of ETC3250 Introduction to Machine Learning: Resampling: cross-validation, bootstrap, permutation and simulation.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ETC3250 Lesson 5: Resampling: cross-validation, bootstrap, permutation and simulation | Parth">
+  <meta property="og:description" content="Lesson 5 of Parth's free self-study of ETC3250 Introduction to Machine Learning: Resampling: cross-validation, bootstrap, permutation and simulation.">
+  <meta property="og:url" content="https://partypants16.github.io/study/etc3250/lesson-05.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="16ab247179e0dfc2cc851bafcab81ea0918975390725935767636f744f12073e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=02152e25">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ETC3250</a> › <span translate="no">Week 3</span></p>
+      <h1><span class="study-num" translate="no">Lesson 5</span><span translate="no">Resampling: cross-validation, bootstrap, permutation and simulation</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="ETC3250:L5:goal:0"><span>Validation set, LOOCV and <em>k</em>-fold CV: what each estimates, and their bias/variance.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L5:goal:1"><span>The bootstrap for the variability of an estimate (including PC coefficients).</span></label></li><li><label class="tick"><input type="checkbox" data-key="ETC3250:L5:goal:2"><span>Permutation for "is this association real?"; simulation for "what does no structure look like?"</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L5:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="6eWODQJrMKs" data-title="Statistical Learning: 5.1 Cross Validation (Stanford Online)"><img src="https://i.ytimg.com/vi/6eWODQJrMKs/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://www.youtube.com/watch?v=6eWODQJrMKs" target="_blank" rel="noopener">SL 5.1 Cross Validation</a>, <a href="https://www.youtube.com/watch?v=AMfvd_hLssE" target="_blank" rel="noopener">SL 5.2 K-fold Cross Validation</a>, <a href="https://www.youtube.com/watch?v=jgoa28FR__Y" target="_blank" rel="noopener">SL 5.3 Cross Validation the wrong and right way</a>, <a href="https://www.youtube.com/watch?v=h_LweqiIotE" target="_blank" rel="noopener">SL 5.4 The Bootstrap</a>; SQ <a href="https://www.youtube.com/watch?v=fSytzGwwBVw" target="_blank" rel="noopener">Cross Validation</a></p><p class="study-note">The first of four Stanford videos for ISLR 5. SL 5.2 and 5.3 carry on with k-fold and with cross-validating the right way, SL 5.4 takes the bootstrap, and the StatQuest video in Watch is a gentle recap.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L5:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://iml.numbat.space/week3/slides.html" target="_blank" rel="noopener">W3 slides</a>: "Common re-sampling methods", "Training/test split (1/3)–(3/3)", "Checking the training/test split: predictors" and "…: response", "k-fold cross validation", "LOOCV", "Bootstrap", "Permutation", "Simulation"</li><li>ISLR 5.1 (Cross-Validation), 5.2 (The Bootstrap)</li><li>tidymodels <a href="https://www.tidymodels.org/start/resampling/" target="_blank" rel="noopener">Evaluate your model with resampling</a></li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L5:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>ISLR 5 Ex 2. Built-in check: parts (g)–(h) simulate the formula you derive in (c).</li><li>ISLR 5 Ex 3 (no key: check against ISLR 5.1.3–5.1.4).</li></ul></div></li><li class="step card" id="step-lab"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Lab</h2><label class="step-done"><input type="checkbox" data-key="ETC3250:L5:step:lab"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><a href="https://iml.numbat.space/week4/tutorial.html" target="_blank" rel="noopener">Tut 4</a> Exercises 1–4: bootstrap the PC coefficients of the women's track records, simulate a 7D standard normal sample to see "no structure", lineup plots with <code>nullabor</code>, and listing <em>k</em> folds of the penguins data. Key: <a href="https://iml.numbat.space/week4/tutorialsol.html" target="_blank" rel="noopener">Tut 4 solutions</a>.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ETC3250:L5:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Three ways to hold data out</h3><div class="eq">validation set:  fit on one random part, estimate the test MSE on the rest</div><div class="eq">LOOCV:  CV<sub>n</sub> = <span class="frac"><span>1</span><span>n</span></span> Σ<sub>i=1</sub><sup>n</sup> MSE<sub>i</sub>,   MSE<sub>i</sub> = (y<sub>i</sub> − ŷ<sub>i</sub>)<sup>2</sup>, with ŷ<sub>i</sub> from the fit that left out observation i</div><div class="eq">k-fold:  CV<sub>k</sub> = <span class="frac"><span>1</span><span>k</span></span> Σ<sub>i=1</sub><sup>k</sup> MSE<sub>i</sub>,   MSE<sub>i</sub> on fold i, from the fit to the other k − 1 folds</div><div class="eq">classification:  use Err<sub>i</sub> = I(y<sub>i</sub> ≠ ŷ<sub>i</sub>) in place of MSE<sub>i</sub></div><p>LOOCV is k-fold with k = n: n fits, each scored on the one observation it never saw. All three run on the <strong>training</strong> data only; the test set from Lesson 2 waits until the very end. The slides use the same scheme for tuning (how many branches, which variables), not just for estimating error. Which scheme to prefer, and why, is ISLR 5 Ex 3's job (check it against ISLR 5.1.3–5.1.4), so this card gives only the formulas.</p><p class="src">W3 slides "Cross-validation", "k-fold cross validation (1/4)", "LOOCV" and "Where is cross-validation used?"; ISLR §5.1.1–5.1.3 and §5.1.5, eq. (5.1), (5.3) and (5.4)</p></div><div class="formula"><h3>The LOOCV shortcut for least squares</h3><div class="eq">CV<sub>n</sub> = <span class="frac"><span>1</span><span>n</span></span> Σ<sub>i=1</sub><sup>n</sup> (<span class="frac"><span>y<sub>i</sub> − ŷ<sub>i</sub></span><span>1 − h<sub>i</sub></span></span>)<sup>2</sup>,   ŷ<sub>i</sub> and h<sub>i</sub> from the one fit to all n points</div><div class="eq">h<sub>i</sub> = the leverage of observation i, always between 1/n and 1</div><div class="eq">e.g. x = 1, …, 6,  y = 2.1, 3.9, 6.2, 7.8, 10.1, 12.2:  training MSE 0.021,  LOOCV 0.043</div><pre class="code"><code>d &lt;- data.frame(x = 1:6,
+                y = c(2.1, 3.9, 6.2, 7.8, 10.1, 12.2))
+fit &lt;- lm(y ~ x, data = d)
+h &lt;- hatvalues(fit)          # 0.524 at the ends
+mean((residuals(fit) / (1 - h))^2)     # 0.0428
+cv &lt;- sapply(1:6, function(i) {        # the long way
+  f &lt;- lm(y ~ x, data = d[-i, ])
+  (d$y[i] - predict(f, d[i, ]))^2 })
+mean(cv)                               # 0.0428 again</code></pre><p>One fit instead of n, but only for least squares (linear or polynomial); anything else needs the n refits. Dividing by 1 − h_i blows up the residuals of high-leverage points, here the two end points (h = 0.524) more than the middle two (0.181), by exactly the amount that makes the shortcut equal the long way. This is what the slides mean by statistics that "can be calculated algebraically".</p><p class="src">ISLR §5.1.2 eq. (5.2); W3 slides "LOOCV"</p></div><div class="formula"><h3>The bootstrap: a standard error by resampling</h3><div class="eq">draw n rows with replacement, compute the estimate α̂<sup>*r</sup>;  repeat for r = 1, …, B</div><div class="eq">SE<sub>B</sub>(α̂) = √( <span class="frac"><span>1</span><span>B − 1</span></span> Σ<sub>r=1</sub><sup>B</sup> (α̂<sup>*r</sup> − ᾱ<sup>*</sup>)<sup>2</sup> ),   ᾱ<sup>*</sup> = the mean of the B estimates</div><div class="eq">95% percentile interval:  the 2.5% and 97.5% points of the B estimates</div><pre class="code"><code>x &lt;- c(12, 15, 9, 20, 14, 11, 18, 16)
+median(x)                       # 14.5
+set.seed(2026)
+bm &lt;- replicate(1000,
+                median(sample(x, replace = TRUE)))
+sd(bm)                          # SE about 1.57
+quantile(bm, c(0.025, 0.975))   # 11.5 to 18
+boot::boot(x, function(d, i) median(d[i]), R = 1000)</code></pre><p>There's no handy formula for the standard error of a median, which is exactly when the bootstrap earns its keep; <code>boot::boot()</code> does the same loop and reports the SE (about 1.5 here). The slides use it when the sample is small or the structure complex, and for PCA: resample, redo the PCA, and read off an interval for each loading. Since a loading vector's sign is arbitrary (Lesson 3), they first flip each resample's loadings so one chosen variable is always positive. Lab: Tut 4 Ex 1 does this with PC1.</p><p class="src">W3 slides "Bootstrap (1/5)"–"(3/5)"; ISLR §5.2 eq. (5.8)</p></div><div class="formula"><h3>Permutation: could this difference be chance?</h3><div class="eq">T<sub>obs</sub> = the statistic on the real data, here |median<sub>A</sub> − median<sub>B</sub>|</div><div class="eq">shuffle the group labels, recompute T;  repeat many times</div><div class="eq">p ≈ the share of shuffled T's that are ≥ T<sub>obs</sub></div><div class="eq">e.g. A = 3.1, 4.0, 2.2, 5.3, 3.8 and B = 6.0, 4.9, 7.2, 5.5, 8.1:  T<sub>obs</sub> = 6.0 − 3.8 = 2.2,  p ≈ 0.05</div><pre class="code"><code>a &lt;- c(3.1, 4.0, 2.2, 5.3, 3.8)
+b &lt;- c(6.0, 4.9, 7.2, 5.5, 8.1)
+obs &lt;- abs(median(a) - median(b))      # 2.2
+v &lt;- c(a, b); g &lt;- rep(1:2, each = 5)
+set.seed(2026)
+perm &lt;- replicate(2000, {
+  s &lt;- sample(g)
+  abs(median(v[s == 1]) - median(v[s == 2])) })
+mean(perm &gt;= obs)                      # 0.0485</code></pre><p>Shuffling breaks any link between group and value, so the shuffled statistics show what chance alone produces, with no normality assumption. Mind the slides' caution about small numbers: ten values split into two fives only 252 ways, 12 of which reach 2.2, so the exact p is 12/252 ≈ 0.048 and most of the 2000 shuffles are repeats. Lab: Tut 4 Ex 3 does the same with pictures, hiding the data plot in a lineup of plots of permuted data.</p><p class="src">W3 slides "Common re-sampling methods" and "Permutation (1/3)"–"(3/3)"</p></div><div class="formula"><h3>Simulation: what does no structure look like?</h3><div class="eq">simulate data where the truth is known (here: nothing related), compute the same statistic, repeat</div><div class="eq">e.g. 6 unrelated variables, n = 20:  the largest of the 15 |r|'s has median 0.45 and 95th percentile 0.61</div><pre class="code"><code>set.seed(2026)
+mx &lt;- replicate(500, {
+  z &lt;- matrix(rnorm(20 * 6), 20, 6)
+  r &lt;- cor(z)
+  max(abs(r[upper.tri(r)])) })
+quantile(mx, c(0.5, 0.95))     # 0.45 and 0.61</code></pre><p>So with 20 rows and 6 variables, a correlation of 0.5 for some pair is no surprise even when nothing is related: compare what you see with what pure noise gives before calling it a pattern. The scree plot's grey guide line from Lesson 3 is the same idea applied to PCA variances. Lab: Tut 4 Ex 2 builds that comparison itself.</p><p class="src">W3 slides "Simulation (1/2)" and "(2/2)"</p></div><div class="formula"><h3>tidymodels: folds and resampled fits</h3><div class="eq">analysis set = the rows a resample's model is fitted on;  assessment set = the rows it is scored on</div><pre class="code"><code>library(rsample); library(parsnip); library(tune)
+set.seed(2026)
+d &lt;- data.frame(x = runif(40, 0, 10))
+d$y &lt;- 2 + 0.5 * d$x + rnorm(40)
+folds &lt;- vfold_cv(d, v = 5)    # five splits [32/8]
+res &lt;- fit_resamples(linear_reg(), y ~ x,
+                     resamples = folds)
+collect_metrics(res)   # mean rmse 0.945, rsq 0.728
+boots &lt;- bootstraps(d, times = 100)</code></pre><p>tidymodels says analysis and assessment rather than training and test, to keep those words for the first split. <code>collect_metrics()</code> averages each metric over the five assessment sets and gives its standard error. Add <code>strata = y</code> to <code>vfold_cv()</code> for a class response, as with <code>initial_split()</code> in Lesson 2, and pass <code>boots</code> to <code>resamples</code> to use bootstraps instead. Lab: Tut 4 Ex 4 lists the rows of each fold itself.</p><p class="src">tidymodels "Evaluate your model with resampling", sections "Resampling to the rescue" and "Fit a model with resampling"; W3 slides "Bootstrap (1/5)"</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-04.html">‹ Lesson 4</a><a href="lesson-06.html">Lesson 6 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Slides and tutorials: Prof. Di Cook, Monash ETC3250/5250 <em>Introduction to Machine Learning</em>, <a href="https://iml.numbat.space/" target="_blank" rel="noopener">iml.numbat.space</a> (2025 materials, no licence stated): the Week 3 slides are cited, not adapted. Reading: James, Witten, Hastie &amp; Tibshirani, <em>An Introduction to Statistical Learning with Applications in R</em>, 2nd ed. (Springer, 2021; corrected June 2023), <a href="https://www.statlearning.com/" target="_blank" rel="noopener">statlearning.com</a>, all rights reserved: §5.1 and §5.2 are cited, not adapted. Reading: tidymodels, <em>Get started</em>, <a href="https://www.tidymodels.org/start/resampling/" target="_blank" rel="noopener">Evaluate your model with resampling</a> (no content licence stated): cited for the analysis/assessment terms and <code>fit_resamples()</code>, not adapted. Code uses the boot package and the rsample, parsnip and tune packages (MIT). The worked examples are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

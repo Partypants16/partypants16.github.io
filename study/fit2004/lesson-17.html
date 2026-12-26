@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>FIT2004 Lesson 17: All-pairs shortest paths, transitive closure and the critical path | Parth</title>
+  <meta name="description" content="Lesson 17 of Parth&#x27;s free self-study of FIT2004 Algorithms and Data Structures: All-pairs shortest paths, transitive closure and the critical path.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="FIT2004 Lesson 17: All-pairs shortest paths, transitive closure and the critical path | Parth">
+  <meta property="og:description" content="Lesson 17 of Parth's free self-study of FIT2004 Algorithms and Data Structures: All-pairs shortest paths, transitive closure and the critical path.">
+  <meta property="og:url" content="https://partypants16.github.io/study/fit2004/lesson-17.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="b863b6ec2c690862f53e2904131bc371fd2742b4f7cbda7b814e19ddc9755ec3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=1aaaafda">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">FIT2004</a> › <span translate="no">Week 9</span></p>
+      <h1><span class="study-num" translate="no">Lesson 17</span><span translate="no">All-pairs shortest paths, transitive closure and the critical path</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="FIT2004:L17:goal:0"><span>Floyd-Warshall: O(V³), the DP over "allowed middle vertices".</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L17:goal:1"><span>Transitive closure (who can reach whom).</span></label></li><li><label class="tick"><input type="checkbox" data-key="FIT2004:L17:goal:2"><span>Johnson's reweighting (outline); the critical (longest) path in a DAG.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L17:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="EmSmaW-ud6A" data-title="14. APSP and Johnson (MIT OpenCourseWare)"><img src="https://i.ytimg.com/vi/EmSmaW-ud6A/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-14-apsp-and-johnson/" target="_blank" rel="noopener">6.006 L14: APSP and Johnson</a>; <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-11-dynamic-programming-all-pairs-shortest-paths/" target="_blank" rel="noopener">6.046 L11: Dynamic Programming: All-Pairs Shortest Paths</a></p><p class="study-note">Lecture 14 of MIT 6.006 (Spring 2020): all-pairs shortest paths, reweighting to remove negative edges, and Johnson's algorithm. Floyd-Warshall is in Lecture 17's notes and in the 6.046 Lecture 11 video, the second Watch item.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L17:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 L17 notes: "All-Pairs Shortest Paths: Floyd-Warshall"; L14 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec14/" target="_blank" rel="noopener">notes</a></li><li>Erickson <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/book/09-apsp.pdf" target="_blank" rel="noopener">ch 9 All-Pairs Shortest Paths</a>: "Reweighting", "Johnson's Algorithm", "(Kleene-Roy-)Floyd-Warshall(-Ingerman)"; ch 6 "Dynamic Programming in Dags"</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L17:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>6.006 PS6 Problem 6-6 "Johnson's Algorithm" (code; <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps6-template/" target="_blank" rel="noopener">template</a> with <code>tests.py</code>; solutions linked in Lesson 9).</li><li>AI PP 18.8 (APSP; answers −2 and "contains a negative cycle" on the site).</li></ul></div></li><li class="step card" id="step-code"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Code</h2><label class="step-done"><input type="checkbox" data-key="FIT2004:L17:step:code"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p><code>floyd_warshall(n, edges)</code> with path rebuild; <code>transitive_closure</code>; <code>critical_path(dag, durations)</code> for the gig-night task DAG from Lesson 8 (the earliest the headline act can start). Tests: Floyd-Warshall equals running Dijkstra from every vertex on non-negative graphs; closure equals BFS reachability.</p></div><p class="step-actions"><a class="btn btn--primary" href="lesson-17-apsp.py" download>⬇ Download the starter code</a></p><div translate="no"><p class="study-note">Starter: Floyd-Warshall with path rebuilding, transitive closure and a task graph's critical path, with built-in checks. Read the comments at the top first: they say how to run it and what it checks. Look inside the checks only after you've tried the task.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="FIT2004:L17:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key methods</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Floyd-Warshall</h3><div class="eq">D<sup>k</sup>[i][j] = min(D<sup>k−1</sup>[i][j],  D<sup>k−1</sup>[i][k] + D<sup>k−1</sup>[k][j])</div><div class="eq">O(V<sup>3</sup>) time,  O(V<sup>2</sup>) space</div><p>D<sup>k</sup>[i][j] is the shortest i → j path whose middle vertices all come from {1, …, k}. Adding vertex k as a possible middle either helps or doesn't. Three nested loops with k outermost; one matrix can be updated in place. A negative D[i][i] at the end means a negative cycle through i. e.g. D[1][3] = 9, D[1][2] = 4, D[2][3] = 3: allowing vertex 2 lowers D[1][3] to 7.</p><p class="src">6.006 Lecture 17 notes, "All-Pairs Shortest Paths: Floyd-Warshall"; Erickson ch 9, "(Kleene-Roy-)Floyd-Warshall(-Ingerman)"</p></div><div class="formula"><h3>Rebuilding paths</h3><div class="eq">on an improvement through k:  nxt[i][j] = nxt[i][k]</div><p>Keep a next-hop matrix: nxt[i][j] is the first vertex after i on the best i → j path found so far. Start with nxt[i][j] = j for each edge; when going through k improves D[i][j], set nxt[i][j] = nxt[i][k]. Then walk i, nxt[i][j], nxt[nxt[i][j]][j], … until j.</p><p class="src">Erickson ch 9 (path recovery); 6.006 Lecture 17 notes</p></div><div class="formula"><h3>Transitive closure</h3><div class="eq">R[i][j] = R[i][j]  or  (R[i][k]  and  R[k][j])</div><p>Who can reach whom: the same three loops with OR in place of min and AND in place of +. e.g. edges 1 → 2 and 2 → 3: allowing vertex 2 as a middle adds 1 → 3. O(V<sup>3</sup>), or V searches from every vertex (O(V(V + E))) on a sparse graph.</p><p class="src">Erickson ch 9; the 6.046 Lecture 11 video (transitive closure)</p></div><div class="formula"><h3>Johnson's algorithm</h3><div class="eq">w′(u, v) = w(u, v) + h(u) − h(v) ≥ 0</div><div class="eq">δ(u, v) = δ′(u, v) − h(u) + h(v)</div><div class="eq">O(VE) + V Dijkstras:  O(VE + V<sup>2</sup> log V)  (Lecture 14)</div><p>Add a new vertex with a 0-weight edge to every vertex and run Bellman-Ford from it to get h(v) (and to detect negative cycles). Reweight: every new weight is ≥ 0, and every u → v path changes by the same h(u) − h(v), so shortest paths stay shortest. Run Dijkstra from every vertex, then undo the shift. e.g. w(u, v) = −3, h(u) = 0, h(v) = −3: w′ = −3 + 0 + 3 = 0.</p><p class="src">6.006 Lecture 14 notes, "Making Weights Non-negative" and "Johnson's Algorithm"; Erickson ch 9, "Reweighting" and "Johnson's Algorithm"</p></div><div class="formula"><h3>The critical path (longest path in a DAG)</h3><div class="eq">EF(v) = dur(v) + max<sub>u → v</sub> EF(u)   (0 if v has no prerequisites)</div><div class="eq">O(V + E)</div><p>With task durations and "must finish first" edges, the earliest a task can finish is its duration plus the latest finish among its prerequisites, filled in topological order. The chain that sets the final time is the critical path: shortening any other task doesn't help. e.g. A 3, B 2 (after A), C 4 (after A), D 1 (after B and C): A 3, B 5, C 7, D 8, and the critical path is A → C → D.</p><p class="src">Erickson ch 6, "Dynamic Programming in Dags" (longest paths); the name "critical path" is mine</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-16.html">‹ Lesson 16</a><a href="lesson-18.html">Lesson 18 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes, recitations and lecture videos: MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020 (Erik Demaine, Jason Ku, Justin Solomon), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Notes, recitations and lecture videos: MIT OpenCourseWare, 6.046J Design and Analysis of Algorithms, Spring 2015, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the cards adapt its notes and are shared under the same licence. Book: Jeff Erickson, <em>Algorithms</em> (1st ed., 2019), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; the cards adapt its chapters as named and are shared under the same licence. The worked examples and the starter code are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>
