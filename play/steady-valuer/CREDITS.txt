@@ -1,0 +1,15 @@
+Steady Valuer
+A learning game on appraisal smoothing for a first course in property investment: a valuer who moves only
+part way to the market each quarter, the risk her calm index hides, de-smoothing with the weight a, and
+the link with shares that smoothing hides.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, numbers and text: written for this game. Property sources: MIT OpenCourseWare 11.432J Real
+Estate Capital Markets (Spring 2007), chapter 21-22 slides (CC BY-NC-SA 4.0); MIT OpenCourseWare 11.434J
+Advanced Topics in Real Estate Finance (Spring 2007), lecture notes "Real Estate Indexes" and "Design of
+research indices" (published on OCW with the lecturers' permission; cited only, not adapted).

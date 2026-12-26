@@ -1,0 +1,13 @@
+Gearing Gauge
+A learning game on leverage in property: total return (income plus appreciation), the leverage ratio,
+positive and negative leverage, and loan-to-value as risk against return.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game; the model's numbers are its own. Property investment
+sources: MIT OpenCourseWare 11.431J Real Estate Finance and Investment (Fall 2006), Sessions 7 (leverage)
+and 12 (loan underwriting) (CC BY-NC-SA 4.0).

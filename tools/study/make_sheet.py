@@ -5589,6 +5589,3568 @@ def mgx3771_l23(wb: Workbook, task: list[str]) -> None:
             _om_C_add(ws, ch2, "F41")
 
 
+# --------------------------------------------------------------------------- BFX3355 (26 Dec 2026)
+
+# ----- BFX3355 part_A
+# --------------------------------------------------------------------------- BFX3355 (26 Dec 2026), Lessons 1-8
+# Property investment. Same two-tab layout and blue input cells as MGX3771: any number in a blue cell can be
+# replaced with a Practice problem's data, and the Check tab then gives the answer to compare with. The default
+# numbers are my own, never the Practice's or the readings' worked examples (TRACK5_ANALYSIS §4 "Avoid").
+
+_bfx3355_A_TYPE = "Type the Practice data into the blue cells to check your answers."
+_bfx3355_A_GREY = Font(bold=True, color="868E96")
+
+
+def _bfx3355_A_unknown(cell, text: str = "?") -> None:
+    """The cell a question asks for (shown as ? in an input row): grey, centred, not an input."""
+    cell.value = text
+    cell.font = _bfx3355_A_GREY
+    cell.alignment = Alignment(horizontal="center")
+
+
+def _bfx3355_A_title(ws, ref: str, text: str) -> None:
+    """A bold block title above a table."""
+    ws[ref] = text
+    ws[ref].font = Font(bold=True, size=12)
+
+
+def _bfx3355_A_legend_off_plot(ch) -> None:
+    """Keep the legend and axis titles beside the plot, not on top of it (as _om_C_add does)."""
+    if ch.legend is not None:
+        ch.legend.overlay = False
+    for ax in (ch.x_axis, ch.y_axis):
+        if ax.title is not None:
+            ax.title.overlay = False
+
+
+# --------------------------------------------------------------------------- Lesson 1
+
+def bfx3355_l1(wb: Workbook, task: list[str]) -> None:
+    """The four-quadrant model (11.433J Week 1): D = α1·E·R^(−β1), P = R/i, C/S = α2·P^β2, ΔS = C − δS.
+    The closed-form long-run equilibrium, a 200-year iteration of the stock from a starting stock (Table A),
+    and an employment shock from equilibrium (Table B) with the short- and long-run rent, price and stock."""
+    t0, t1 = 6, 206                     # both tables: years 0 .. 200
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 1: the four-quadrant model, iterated to equilibrium and shocked", task,
+               extra=("  (A Melbourne office market with my own numbers, not the Practice's: rent in $ per m² a "
+                      "year, price in $ per m², stock and construction in million m², employment in million jobs.)"),
+               merge="A2:T2", height=36)
+        _om_A_inputs(ws, [
+            ("α₁: demand scale, in D = α₁·E·R^(−β₁)", 4500),                              # B3
+            ("β₁: how strongly demand falls as rent rises", 1),                            # B4
+            ("α₂: construction scale, in C/S = α₂·P^β₂", 0.000004, "0.000000"),             # B5
+            ("β₂: how strongly building responds to price", 1),                            # B6
+            ("δ: share of the stock lost each year", 0.04, "0.0%"),                        # B7
+            ("E: employment before the shock (million jobs)", 0.8, "0.000"),               # B8
+            ("i: cap rate before the shock", 0.06, "0.00%"),                               # B9
+            ("Employment change at the shock (the plan's +10%)", 0.10, "0%"),               # B10
+            ("i: cap rate after the shock (same = no change)", 0.06, "0.00%"),             # B11
+            ("Table A: the stock it starts from (million m²)", 4.8, "0.000"),              # B12
+        ])
+        header(ws, 14, ["Long-run equilibrium before the shock (closed form)", ""])
+        _om_A_rows(ws, tab, [
+            ("P* = (δ ÷ α₂)^(1/β₂): the price at which building just replaces losses", "=(B7/B5)^(1/B6)", "#,##0.00"),
+            ("R* = i × P*", "=B9*B15", "#,##0.00"),
+            ("S* = α₁·E·R*^(−β₁): the stock that rent clears", "=B3*B8*B16^(-B4)", "0.0000"),
+            ("C* = δ × S*", "=B7*B17", "0.0000"),
+            ("All four equations hold? (D = S, P = R/i, C/S = α₂·P^β₂, C/S = δ)",
+             '=IF(AND(ROUND(B3*B8*B16^(-B4)-B17,9)=0,ROUND(B15-B16/B9,6)=0,ROUND(B18/B17-B5*B15^B6,9)=0,'
+             'ROUND(B18/B17-B7,9)=0),"Yes","No")', None),
+        ], 15)
+        header(ws, 21, ["After the shock", ""])
+        _om_A_rows(ws, tab, [
+            ("E after the shock = E × (1 + change)", "=B8*(1+B10)", "0.000"),
+            ("Short run (stock still S*): rent R = (α₁·E ÷ S*)^(1/β₁)", "=(B3*B22/B17)^(1/B4)", "#,##0.00"),
+            ("Short run: price = R ÷ i", "=B23/B11", "#,##0.00"),
+            ("Short run: construction rate C/S = α₂·P^β₂ (compare with δ)", "=B5*B24^B6", "0.00%"),
+            ("Long run: P*' = (δ ÷ α₂)^(1/β₂)", "=(B7/B5)^(1/B6)", "#,##0.00"),
+            ("Long run: R*' = i × P*'", "=B11*B26", "#,##0.00"),
+            ("Long run: S*' = α₁·E·R*'^(−β₁)", "=B3*B22*B27^(-B4)", "0.0000"),
+            ("Long-run change in rent", "=B27/B16-1", "0.0%"),
+            ("Long-run change in price", "=B26/B15-1", "0.0%"),
+            ("Long-run change in stock", "=B28/B17-1", "0.0%"),
+        ], 22)
+        header(ws, 33, ["Read from Table B (the path after the shock)", ""])
+        _om_A_rows(ws, tab, [
+            ("Rent in year 10", f"=INDEX(P{t0}:P{t1},11)", "#,##0.00"),
+            ("Stock in year 10", f"=INDEX(O{t0}:O{t1},11)", "0.0000"),
+            ("Rent in year 200 (the table's last year)", f"=P{t1}", "#,##0.00"),
+            ("Stock in year 200", f"=O{t1}", "0.0000"),
+            ("Table A's last year: construction − losses (≈ 0 means it has converged)", f"=J{t1}", "0.000000"),
+        ], 34)
+
+        _bfx3355_A_title(ws, "D4", "Table A: iterate the stock (E and i before the shock)")
+        _om_A_head(ws, 5, 4, ["Year", "Stock S", "Rent R = (α₁·E ÷ S)^(1/β₁)", "Price P = R ÷ i",
+                              "Construction C = α₂·P^β₂·S", "Losses δ·S", "C − δS (0 at equilibrium)"])
+        _bfx3355_A_title(ws, "L4", "Table B: start at S*, employment (and i) change from year 1")
+        _om_A_head(ws, 5, 12, ["Year", "E (million jobs)", "Cap rate i", "Stock S", "Rent R", "Price P",
+                               "Construction C", "Losses δ·S", "C − δS"])
+        for k in range(t1 - t0 + 1):
+            r = t0 + k
+            ws.cell(row=r, column=4, value=k).alignment = Alignment(horizontal="center")
+            ws.cell(row=r, column=12, value=k).alignment = Alignment(horizontal="center")
+            fa = [("=$B$12" if k == 0 else f"=E{r - 1}+J{r - 1}", "0.0000"),
+                  (f"=($B$3*$B$8/E{r})^(1/$B$4)", "#,##0.00"), (f"=F{r}/$B$9", "#,##0.00"),
+                  (f"=$B$5*G{r}^$B$6*E{r}", "0.00000"), (f"=$B$7*E{r}", "0.00000"), (f"=H{r}-I{r}", "0.000000")]
+            for c, (f, fmt) in enumerate(fa, start=5):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+            fb = [(f"=IF(L{r}=0,$B$8,$B$22)", "0.000"), (f"=IF(L{r}=0,$B$9,$B$11)", "0.00%"),
+                  ("=$B$17" if k == 0 else f"=O{r - 1}+T{r - 1}", "0.0000"),
+                  (f"=($B$3*M{r}/O{r})^(1/$B$4)", "#,##0.00"), (f"=P{r}/N{r}", "#,##0.00"),
+                  (f"=$B$5*Q{r}^$B$6*O{r}", "0.00000"), (f"=$B$7*O{r}", "0.00000"), (f"=R{r}-S{r}", "0.000000")]
+            for c, (f, fmt) in enumerate(fb, start=13):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        ws.row_dimensions[5].height = 45
+        _om_A_widths(ws, [("A", 66), ("B", 13), ("C", 3), ("D", 7), ("E", 11), ("F", 14), ("G", 12), ("H", 14),
+                          ("I", 11), ("J", 14), ("K", 3), ("L", 7), ("M", 11), ("N", 10), ("O", 11), ("P", 11),
+                          ("Q", 11), ("R", 13), ("S", 11), ("T", 12)])
+        ws.freeze_panes = "A6"
+        if tab == "Build":
+            note = ("Fill the yellow cells. Closed form first: start from the stock-flow quadrant (in the long run "
+                    "C/S = δ, which fixes the price), the cap rate turns that price into a rent, and the demand curve "
+                    "says how much stock that rent clears. Then the short-run jump after the shock (the stock can't "
+                    "move yet) and the new long run. In both tables each year: rent clears the stock, R = (α₁·E ÷ "
+                    "S)^(1/β₁); price P = R ÷ i; construction C = α₂·P^β₂·S; losses δ·S; next year's stock = S + C − "
+                    "δS. Table A should creep up to S* until construction = losses. Check that all four equations "
+                    "hold (row 19). " + _bfx3355_A_TYPE + " (The Practice writes the stock equation as S = C/δ: that "
+                    "is the long run, C/S = δ.)")
+        else:
+            note = ("Expected with these inputs: P* = 10,000, R* = 600, S* = 6.0 million m², C* = 0.24. Table A "
+                    "climbs from 4.8 towards 6.0 and construction meets losses (the gap shrinks by 4% a year, so it "
+                    "takes decades: the stock is the slow part). The +10% employment shock lifts rent to 660 and "
+                    "price to 11,000 at once; construction (4.4% of the stock) then runs above losses (4%), the "
+                    "stock grows towards 6.6 and rent and price drift back to 600 and 10,000. In this model a demand "
+                    "shock ends up in the stock, not the rent, because the price that keeps C/S = δ doesn't depend on "
+                    "employment. A lower cap rate (try i = 5.5% after) raises the price at once and the stock later. "
+                    + _bfx3355_A_TYPE)
+            ch = _om_A_scatter(ws, "Table A: construction meets losses", "year", "million m² a year",
+                               [(t0, t1, 4, 8, "Construction C"), (t0, t1, 4, 9, "Losses δ·S", "dash")], "V4",
+                               xmin=0, xmax=200)
+            ch.y_axis.number_format = "0.00"
+            _bfx3355_A_legend_off_plot(ch)
+            ch = _om_A_scatter(ws, "Table B: rent jumps, then falls back", "year", "rent ($ per m² a year)",
+                               [(t0, t1, 12, 16, "Rent R")], "V22", xmin=0, xmax=200, legend=False)
+            ch.y_axis.number_format = "#,##0"
+            _bfx3355_A_legend_off_plot(ch)
+            ch = _om_A_scatter(ws, "Table B: the stock grows to the new equilibrium", "year", "million m²",
+                               [(t0, t1, 12, 15, "Stock S")], "V40", xmin=0, xmax=200, legend=False)
+            ch.y_axis.number_format = "0.0"
+            _bfx3355_A_legend_off_plot(ch)
+        _om_A_note(ws, "A40", note, "A40:B56")
+
+
+# --------------------------------------------------------------------------- Lesson 2
+
+_bfx3355_A_DRILL = (  # block, rows of (question, APR, m, years, today, each period, at the end, type); None = the unknown
+    ("FV", "FV: what money grows to", "FV() answer", (
+        ("A $8,000 term deposit at 5.4% a year, compounded monthly, left for 7 years", 0.054, 12, 7, 8000, 0, None, 0),
+        ("$250 saved at the end of every month for 10 years at 4.8% a year (monthly)", 0.048, 12, 10, 0, 250, None, 0),
+        ("$3,000 put in at the start of every year for 15 years at 6.3% a year", 0.063, 1, 15, 0, 3000, None, 1))),
+    ("PV", "PV: what future money is worth today", "PV() answer", (
+        ("What to set aside today to have $250,000 in 12 years at 5.8% a year, compounded quarterly", 0.058, 4, 12,
+         None, 0, 250000, 0),
+        ("A lease paying $2,350 at the end of each month for 5 years, valued at 7.2% a year", 0.072, 12, 5, None,
+         2350, 0, 0),
+        ("The same lease paid in advance (at the start of each month)", 0.072, 12, 5, None, 2350, 0, 1))),
+    ("PMT", "PMT: the payment on a loan", "PMT() answer", (
+        ("A $620,000 investor loan at 6.2% a year, monthly payments over 30 years", 0.062, 12, 30, 620000, None, 0, 0),
+        ("The same loan paid off over 25 years", 0.062, 12, 25, 620000, None, 0, 0),
+        ("$480,000 at 6.2% over 10 years with $300,000 still owing at the end (a balloon)", 0.062, 12, 10, 480000,
+         None, 300000, 0))),
+    ("RATE", "RATE: the return that links the cash flows", "RATE() per period", (
+        ("A unit bought for $520,000 sells 9 years later for $780,000: its growth a year", None, 1, 9, 520000, 0,
+         780000, 0),
+        ("A lender advances $400,000 for $2,600 a month over 30 years: the rate it earns", None, 12, 30, 400000, 2600,
+         0, 0),
+        ("Pay $95,000 now for $1,050 at the end of each month for 10 years", None, 12, 10, 95000, 1050, 0, 0))),
+)
+
+
+def bfx3355_l2(wb: Workbook, task: list[str]) -> None:
+    """A PV / FV / PMT / RATE drill (each answer by the Excel function and by the formula), a growing perpetuity
+    showing cap rate = r − g, and an APR → EAR converter for the F5 investor rate with a compounding table."""
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 2: a PV / FV / PMT / RATE drill and the effective annual rate", task,
+               extra="  (Every question and number is my own, not 15.401's or OpenStax's.)", merge="A2:N2",
+               height=36)
+        row = 8
+        for key, title, kname, rows in _bfx3355_A_DRILL:
+            _bfx3355_A_title(ws, f"A{row}", title)
+            cols = ["Question (blue cells: type a Practice problem in any row)", "Rate a year (APR)",
+                    "Periods a year m", "Years", "Today ($)", "Each period ($)", "At the end ($)",
+                    "Type: 0 = end of period, 1 = start", "Rate per period i = APR ÷ m", "Periods n = years × m", kname]
+            cols += (["APR = rate per period × m", "EAR = (1 + rate)^m − 1", "Check: PV() at that rate = today?"]
+                     if key == "RATE" else ["Same by the formula", "Match?"])
+            header(ws, row + 1, cols)
+            for k, (q, apr, m, yrs, today, each, end, typ) in enumerate(rows):
+                r = row + 2 + k
+                ws.cell(row=r, column=1, value=q).alignment = Alignment(wrap_text=True)
+                for c, v, fmt in ((2, apr, "0.00%"), (3, m, "0"), (4, yrs, "0"), (5, today, "#,##0.00"),
+                                  (6, each, "#,##0.00"), (7, end, "#,##0.00"), (8, typ, "0")):
+                    if v is None:
+                        _bfx3355_A_unknown(ws.cell(row=r, column=c))
+                    else:
+                        _om_A_in(ws.cell(row=r, column=c), v, fmt)
+                if key == "RATE":
+                    _bfx3355_A_unknown(ws.cell(row=r, column=9), "—")
+                else:
+                    _d_fill(ws.cell(row=r, column=9), tab, f"=B{r}/C{r}", fmt="0.0000%")
+                _d_fill(ws.cell(row=r, column=10), tab, f"=D{r}*C{r}", fmt="0")
+                if key == "FV":
+                    fs = [(f"=FV(I{r},J{r},-F{r},-E{r},H{r})", "#,##0.00"),
+                          (f"=E{r}*(1+I{r})^J{r}+F{r}*((1+I{r})^J{r}-1)/I{r}*(1+I{r}*H{r})", "#,##0.00"),
+                          (f'=IF(ROUND(K{r}-L{r},6)=0,"Yes","No")', None)]
+                elif key == "PV":
+                    fs = [(f"=PV(I{r},J{r},-F{r},-G{r},H{r})", "#,##0.00"),
+                          (f"=F{r}*(1-(1+I{r})^(-J{r}))/I{r}*(1+I{r}*H{r})+G{r}/(1+I{r})^J{r}", "#,##0.00"),
+                          (f'=IF(ROUND(K{r}-L{r},6)=0,"Yes","No")', None)]
+                elif key == "PMT":
+                    fs = [(f"=PMT(I{r},J{r},-E{r},G{r},H{r})", "#,##0.00"),
+                          (f"=(E{r}-G{r}/(1+I{r})^J{r})*I{r}/(1-(1+I{r})^(-J{r}))/(1+I{r}*H{r})", "#,##0.00"),
+                          (f'=IF(ROUND(K{r}-L{r},6)=0,"Yes","No")', None)]
+                else:
+                    fs = [(f"=RATE(J{r},F{r},-E{r},G{r},H{r})", "0.0000%"), (f"=K{r}*C{r}", "0.000%"),
+                          (f"=(1+K{r})^C{r}-1", "0.000%"),
+                          (f'=IF(ROUND(PV(K{r},J{r},-F{r},-G{r},H{r})-E{r},4)=0,"Yes","No")', None)]
+                for c, (f, fmt) in enumerate(fs, start=11):
+                    _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 11, fmt=fmt)
+            row += 6
+
+        # row = 32: perpetuities
+        _bfx3355_A_title(ws, "A32", "Perpetuities, and why cap rate = r − g")
+        _om_A_inputs(ws, [("C₁: next year's net income ($)", 41000, "#,##0"), ("r: required return", 0.074, "0.00%"),
+                          ("g: growth a year, forever", 0.026, "0.00%")], start=33)
+        _om_A_rows(ws, tab, [
+            ("PV of a growing perpetuity = C₁ ÷ (r − g)", "=B33/(B34-B35)", "#,##0.00"),
+            ("Cap rate = C₁ ÷ PV", "=B33/B36", "0.000%"),
+            ("r − g", "=B34-B35", "0.000%"),
+            ("Same?", '=IF(ROUND(B37-B38,9)=0,"Yes","No")', None),
+            ("PV with no growth: a level perpetuity C ÷ r", "=B33/B34", "#,##0.00"),
+        ], 36)
+        # EAR block
+        _bfx3355_A_title(ws, "A43", "Stated vs effective rate: the RBA F5 investor rate")
+        _om_A_inputs(ws, [
+            ("APR: EXAMPLE rate, not F5's figure (paste the latest F5 investor rate)", 0.075, "0.00%"),   # B44
+            ("m: compounding periods a year (monthly)", 12),                                              # B45
+        ], start=44)
+        _om_A_rows(ws, tab, [
+            ("Monthly rate = APR ÷ m", "=B44/B45", "0.0000%"),
+            ("EAR = (1 + APR ÷ m)^m − 1", "=(1+B44/B45)^B45-1", "0.000%"),
+            ("EAR with EFFECT(APR, m)", "=EFFECT(B44,B45)", "0.000%"),
+            ("Same?", '=IF(ROUND(B47-B48,9)=0,"Yes","No")', None),
+            ("Back again: NOMINAL(EAR, m) = the APR", "=NOMINAL(B47,B45)", "0.000%"),
+        ], 46)
+        header(ws, 52, ["Compounding (same APR)", "m", "EAR"])
+        for k, (name, m) in enumerate((("Once a year", 1), ("Half-yearly", 2), ("Quarterly", 4), ("Monthly", 12),
+                                       ("Fortnightly", 26), ("Weekly", 52), ("Daily", 365))):
+            r = 53 + k
+            ws.cell(row=r, column=1, value=name).alignment = Alignment(horizontal="right")
+            ws.cell(row=r, column=2, value=m).alignment = Alignment(horizontal="center")
+            _d_fill(ws.cell(row=r, column=3), tab, f"=(1+$B$44/B{r})^B{r}-1", fmt="0.0000%")
+        ws.cell(row=60, column=1, value="Continuously: e^APR − 1").alignment = Alignment(horizontal="right")
+        _bfx3355_A_unknown(ws.cell(row=60, column=2), "∞")
+        _d_fill(ws.cell(row=60, column=3), tab, "=EXP(B44)-1", fmt="0.0000%")
+
+        ws.row_dimensions[9].height = ws.row_dimensions[15].height = 45
+        ws.row_dimensions[21].height = ws.row_dimensions[27].height = 45
+        _om_A_widths(ws, [("A", 74), ("B", 12), ("C", 10), ("D", 8), ("E", 13), ("F", 12), ("G", 13), ("H", 12),
+                          ("I", 13), ("J", 11), ("K", 14), ("L", 14), ("M", 13), ("N", 14)])
+        if tab == "Build":
+            note = ("Fill the yellow cells. Each drill row: the rate per period and the number of periods, the answer "
+                    "with the Excel function, then the same answer from the formula (the formula card's PV, FV, annuity "
+                    "and loan-payment formulas, with × (1 + i) when payments come at the start), and a Match? check. "
+                    "Excel's sign rule: money paid out is negative, so put a minus in front of what you pay (the blue "
+                    "cells are all positive amounts). For RATE there's no formula, so check it by putting the rate back "
+                    "into PV(). Then the growing perpetuity (cap rate = r − g) and the EAR of the F5 rate. "
+                    + _bfx3355_A_TYPE)
+        else:
+            note = ("Expected with these inputs: FV $11,665.01, $38,407.99, $75,945.75; PV $125,268.40, $118,116.01, "
+                    "$118,824.70 (paying in advance is worth (1 + i) more); PMT $3,797.31 (30 years), $4,070.81 (25 "
+                    "years), $3,566.50 (with the balloon); RATE 4.61% a year, 0.5643% a month (6.77% APR, 6.99% EAR), "
+                    "0.4918% a month (5.90% APR). The growing perpetuity is worth "
+                    "$854,166.67, and 41,000 ÷ 854,166.67 = 4.8% = r − g. The example 7.50% APR compounded monthly is "
+                    "an EAR of 7.763% (daily: 7.788%). " + _bfx3355_A_TYPE + " For the F5 row, paste the latest "
+                    "investor rate from RBA table F5 (Housing loans; Banks; Variable; Standard; Investor, series "
+                    "FILRHLBVSI, or the discounted one, FILRHLBVDI) into B44: F5's lending rates are CANSTAR data, so "
+                    "the sheet carries an example instead of republishing them.")
+        _om_A_note(ws, "A3", note, "A3:N6")
+        for r in (3, 4, 5, 6):
+            ws.row_dimensions[r].height = 22
+
+
+# --------------------------------------------------------------------------- Lesson 3
+
+_bfx3355_A_DCF = (  # ten years of cash flow ($ millions), the last including the resale; my own numbers
+    ("Presented (the seller's broker)", (0.5200, 0.5369, 0.5543, 0.5724, 0.5910, 0.6102, 0.6300, 0.6505, 0.6716,
+                                         12.6265)),
+    ("Realistic", (0.5200, 0.5252, 0.5305, 0.5358, 0.5411, 0.5465, 0.5520, 0.5575, 0.5631, 8.1687)),
+)
+
+
+def bfx3355_l3(wb: Workbook, task: list[str]) -> None:
+    """Two 10-year projections for the same property (a broker's and a realistic one), IRR() on both rows at the
+    observable price, the 'disappointment', NPV at a required return, and each row's yield + growth."""
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 3: going-in IRR of a presented and a realistic projection", task,
+               extra=("  (The table is my own, not PS1's: its Q1 data is the Practice, so type that table and its price "
+                      "into the blue cells to check your answers.)"),
+               merge="A2:S2", height=36)
+        _om_A_inputs(ws, [("Price today: the market value both rows are priced at ($ millions)", 8.0, "0.0000"),
+                          ("r: required return, to value each row", 0.075, "0.00%")])
+        header(ws, 7, ["Cash flows ($ millions; year 10 includes the resale)"] + [f"Year {t}" for t in range(11)]
+               + ["Going-in IRR = IRR(year 0 … 10)", "Value at r = NPV(r, years 1–10)", "NPV at r = value − price",
+                  "IRR ≥ r?", "Year-1 cash yield = CF₁ ÷ price", "Growth a year, years 1–9 = (CF₉ ÷ CF₁)^(1/8) − 1",
+                  "Yield + growth"])
+        ws.row_dimensions[7].height = 60
+        for k, (name, cfs) in enumerate(_bfx3355_A_DCF):
+            r = 8 + k
+            ws.cell(row=r, column=1, value=name).font = Font(bold=True)
+            _d_fill(ws.cell(row=r, column=2), tab, "=-$B$3", fmt="0.0000")
+            for t, v in enumerate(cfs, start=1):
+                _om_A_in(ws.cell(row=r, column=2 + t), v, "0.0000")
+            fs = [(f"=IRR(B{r}:L{r})", "0.00%"), (f"=NPV($B$4,C{r}:L{r})", "0.0000"), (f"=N{r}+B{r}", "0.0000"),
+                  (f'=IF(M{r}>=$B$4,"Yes","No")', None), (f"=C{r}/$B$3", "0.00%"), (f"=(K{r}/C{r})^(1/8)-1", "0.00%"),
+                  (f"=Q{r}+R{r}", "0.00%")]
+            for c, (f, fmt) in enumerate(fs, start=13):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 13, fmt=fmt)
+        _om_A_rows(ws, tab, [
+            ("Disappointment = presented IRR − realistic IRR (percentage points)", "=M8-M9", "0.00%"),
+            ("Price at which the realistic row earns exactly r (its value at r)", "=N9", "0.0000"),
+            ("Overpayment if you believe the broker = price − realistic value", "=B3-N9", "0.0000"),
+        ], 11)
+        _om_A_widths(ws, [("A", 66), ("B", 10)] + [(chr(67 + i), 9) for i in range(10)]
+                     + [("M", 13), ("N", 13), ("O", 13), ("P", 8), ("Q", 12), ("R", 15), ("S", 11)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: year 0 is minus the price (you pay it), then IRR() on each row (the going-in "
+                    "IRR, or blended rate, that equates the projection to the price), the value at r with NPV() (NPV() "
+                    "starts discounting at its first cell, so give it years 1–10 only), NPV = value − price, and the "
+                    "summary. The yield + growth columns are a cross-check: when the cash yield stays constant, IRR "
+                    "= y + g. " + _bfx3355_A_TYPE)
+        else:
+            note = ("Expected with these inputs: the broker's row gives 10.38% and the realistic row 6.39%, so the "
+                    "likely disappointment is 3.98 percentage points. At r = 7.5% the broker's row is worth 9.85 "
+                    "(NPV +1.85) but the realistic row only 7.40 (NPV −0.60): a positive NPV usually means an error in "
+                    "the projection, here rent growth too high and a resale cap rate below today's. "
+                    + _bfx3355_A_TYPE)
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "The two projections, years 1–9 (year 10 includes the resale)"
+            ch.style = 10
+            ch.x_axis.title, ch.y_axis.title = "year", "$ millions"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            for k in range(2):
+                s = Series(Reference(ws, min_col=3, max_col=11, min_row=8 + k), title=_bfx3355_A_DCF[k][0])
+                _om_A_look(s, k, "bar")
+                ch.series.append(s)
+            ch.set_categories(Reference(ws, min_col=3, max_col=11, min_row=7))
+            ch.y_axis.scaling.min = 0
+            ch.y_axis.number_format = "0.00"
+            ch.height, ch.width = 8, 20
+            _om_C_add(ws, ch, "C16")
+        _om_A_note(ws, "A15", note, "A15:A30")
+
+
+# --------------------------------------------------------------------------- Lesson 4
+
+def bfx3355_l4(wb: Workbook, task: list[str]) -> None:
+    """A 10-year proforma for a Melbourne two-bedroom unit (PGI → EGI → NOI → PBTCF, reversion at a going-out
+    cap rate), direct capitalisation, the GIM, IRR and NPV, and a sanity check of rent/price against the plan's
+    Cotality gross yield."""
+    p0 = 44                             # proforma header row; years 0..11 in B..M
+    yrs = list(range(0, 12))
+    vac = [None] + [0.03] * 11
+    capex = [None] + [500] * 5 + [12500] + [500] * 4 + [None]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 4: a 10-year proforma for a Melbourne two-bedroom unit", task,
+               extra=("  (A hypothetical unit, my own numbers. Expenses are the landlord's, in year-1 dollars; "
+                      "Lesson 11 works out Victorian duty and land tax properly.)"),
+               merge="A2:M2", height=36)
+        _om_A_inputs(ws, [
+            ("Purchase price ($)", 660000, "#,##0"),                                          # B3
+            ("Purchase costs: stamp duty, legal, inspections ($)", 36000, "#,##0"),            # B4
+            ("Rent per week in year 1 ($)", 520, "#,##0"),                                     # B5
+            ("Rent growth a year", 0.03, "0.0%"),                                              # B6
+            ("Other income a year (parking, storage) ($)", 0, "#,##0"),                        # B7
+            ("Agent's management fee (% of rent collected, incl. GST)", 0.066, "0.0%"),        # B8
+            ("Expense growth a year", 0.03, "0.0%"),                                           # B9
+            ("Council rates, year 1 ($)", 1650, "#,##0"),                                      # B10
+            ("Water service charges, year 1 ($)", 750, "#,##0"),                               # B11
+            ("Owners corporation fees, year 1 ($)", 3400, "#,##0"),                            # B12
+            ("Landlord insurance, year 1 ($)", 480, "#,##0"),                                  # B13
+            ("Repairs and maintenance, year 1 ($)", 1100, "#,##0"),                            # B14
+            ("Land tax, year 1 ($)", 900, "#,##0"),                                            # B15
+            ("Going-out cap rate (on next year's NOI, for the resale)", 0.026, "0.00%"),       # B16
+            ("Selling costs (agent, legal) as a share of the sale price", 0.025, "0.0%"),      # B17
+            ("Market cap rate on NOI, for direct capitalisation", 0.025, "0.00%"),             # B18
+            ("Required return (to discount the proforma)", 0.065, "0.00%"),                    # B19
+            ("Market gross yield: the plan's Cotality figure", 0.039, "0.0%"),                 # B20
+            ("How close counts as 'in line' (± percentage points)", 0.005, "0.0%"),             # B21
+        ])
+        header(ws, 23, ["Sanity check and valuation", ""])
+        _om_A_rows(ws, tab, [
+            ("Gross yield = rent a year ÷ price", f"=C{p0 + 2}/B3", "0.00%"),
+            ("Market gross yield − this unit's (percentage points)", "=B24-B20", "0.00%"),
+            ("Rent/price in line with the market?",
+             '=IF(ABS(B25)<=B21,"In line",IF(B25>0,"Higher yield than the market: is the rent too optimistic?",'
+             '"Lower yield than the market: is the price too high?"))', None),
+            ("Weekly rent the market yield implies at this price", "=B3*B20/52", "#,##0.00"),
+            ("Price the market yield implies for this rent", f"=C{p0 + 2}/B20", "#,##0"),
+            ("Gross income multiplier GIM = price ÷ rent a year", f"=B3/C{p0 + 2}", "0.00"),
+            ("Going-in cap rate = NOI in year 1 ÷ price", f"=C{p0 + 14}/B3", "0.00%"),
+            ("Operating expense ratio = expenses ÷ EGI (year 1)", f"=C{p0 + 13}/C{p0 + 5}", "0.0%"),
+            ("Value by direct capitalisation = NOI in year 1 ÷ market cap rate", f"=C{p0 + 14}/B18", "#,##0"),
+            ("Resale value in year 10 (from the proforma)", f"=L{p0 + 17}", "#,##0"),
+            ("Value growth a year implied by the resale = (resale ÷ price)^(1/10) − 1",
+             f"=(L{p0 + 17}/(1-B17)/B3)^(1/10)-1", "0.00%"),
+            ("IRR of the unit (no loan, before tax) = IRR(year 0 … 10)", f"=IRR(B{p0 + 19}:L{p0 + 19})", "0.00%"),
+            ("NPV at the required return", f"=NPV(B19,C{p0 + 19}:L{p0 + 19})+B{p0 + 19}", "#,##0"),
+        ], 24)
+
+        cols = ["Proforma ($)"] + [f"Year {t}" for t in yrs[:-1]] + ["Year 11 (for the resale only)"]
+        header(ws, p0, cols)
+        ws.row_dimensions[p0].height = 30
+        lines = [  # (row offset, label, kind): kind = blue row / formula builder
+            (1, "Vacancy allowance (% of potential rent)", "vac"),
+            (2, "PGI: potential gross income = rent per week × 52 × (1 + growth)^(year − 1)", "pgi"),
+            (3, "− Vacancy allowance = PGI × vacancy %", "vacd"),
+            (4, "+ Other income", "oth"),
+            (5, "EGI: effective gross income = PGI − vacancy + other income", "egi"),
+            (6, "Management fee = EGI × fee %", "mgmt"),
+            (7, "Council rates", "B10"), (8, "Water service charges", "B11"), (9, "Owners corporation fees", "B12"),
+            (10, "Landlord insurance", "B13"), (11, "Repairs and maintenance", "B14"), (12, "Land tax", "B15"),
+            (13, "Total operating expenses", "opex"),
+            (14, "NOI: net operating income = EGI − expenses", "noi"),
+            (15, "− Capital improvements (the capital reserve, plus a refit in year 6)", "capex"),
+            (16, "PBTCF: property before-tax cash flow = NOI − capital improvements", "pbtcf"),
+            (17, "Reversion (year 10) = NOI in year 11 ÷ going-out cap rate × (1 − selling costs)", "rev"),
+            (18, "Purchase (year 0) = −(price + purchase costs)", "buy"),
+            (19, "Total cash flow (no loan, before tax)", "total"),
+        ]
+        for off, label, kind in lines:
+            r = p0 + off
+            ws.cell(row=r, column=1, value=label)
+            if kind in ("egi", "noi", "pbtcf", "total"):
+                ws.cell(row=r, column=1).font = Font(bold=True)
+            for t in yrs:
+                c = 2 + t
+                cl = ws.cell(row=r, column=c).column_letter
+                cell = ws.cell(row=r, column=c)
+                f = None
+                if kind == "vac":
+                    if t >= 1:
+                        _om_A_in(cell, vac[t], "0.0%")
+                    continue
+                if kind == "capex":
+                    if 1 <= t <= 10:
+                        _om_A_in(cell, capex[t], "#,##0")
+                    continue
+                if kind == "buy":
+                    if t == 0:
+                        f = "=-($B$3+$B$4)"
+                elif kind == "total":
+                    if t <= 10:
+                        f = f"=SUM({cl}{p0 + 16}:{cl}{p0 + 18})"
+                elif kind == "rev":
+                    if t == 10:
+                        f = f"=M{p0 + 14}/$B$16*(1-$B$17)"
+                elif t >= 1:
+                    f = {
+                        "pgi": f"=$B$5*52*(1+$B$6)^{t - 1}",
+                        "vacd": f"={cl}{p0 + 2}*{cl}{p0 + 1}",
+                        "oth": f"=$B$7*(1+$B$6)^{t - 1}",
+                        "egi": f"={cl}{p0 + 2}-{cl}{p0 + 3}+{cl}{p0 + 4}",
+                        "mgmt": f"={cl}{p0 + 5}*$B$8",
+                        "opex": f"=SUM({cl}{p0 + 6}:{cl}{p0 + 12})",
+                        "noi": f"={cl}{p0 + 5}-{cl}{p0 + 13}",
+                        "pbtcf": f"={cl}{p0 + 14}-{cl}{p0 + 15}" if t <= 10 else None,
+                    }.get(kind, f"=${kind[0]}${kind[1:]}*(1+$B$9)^{t - 1}" if kind.startswith("B") else None)
+                if f:
+                    _d_fill(cell, tab, f, bold=kind in ("egi", "noi", "pbtcf", "total"), fmt="#,##0")
+        _om_A_widths(ws, [("A", 74), ("B", 12)] + [(chr(67 + i), 10) for i in range(11)])
+        if tab == "Build":
+            note = ("Fill the yellow cells. The proforma first, top to bottom, one column per year: PGI grows with rent, "
+                    "the vacancy allowance comes off, other income goes on (EGI); the management fee is a share of "
+                    "EGI and the other expenses grow at the expense growth rate (year-1 amount × (1 + growth)^(year − "
+                    "1)); NOI = EGI − expenses; PBTCF = NOI − capital improvements. The resale in year 10 capitalises "
+                    "year 11's NOI (what the buyer gets) at the going-out cap rate, less selling costs. Then the "
+                    "sanity check against the market's gross yield, direct capitalisation, the GIM, and the IRR and "
+                    "NPV of the total row. " + _bfx3355_A_TYPE + " (Change any year's vacancy or capital "
+                    "improvement in its blue cell.)")
+        else:
+            note = ("Expected with these inputs: rent $27,040 a year, a gross yield of 4.10% against the market's 3.9% "
+                    "(in line), NOI $16,218 in year 1, so a going-in cap rate of only 2.46%: operating expenses (owners "
+                    "corporation fees the biggest) take 38% of the rent collected. Direct capitalisation at 2.5% gives $648,708. The resale "
+                    "in year 10 is $817,321 (2.4% a year), and the IRR before tax and with no loan is 3.87%, below the "
+                    "6.5% required (NPV −$140,787): the price only works if you expect more growth or accept a lower "
+                    "return. " + _bfx3355_A_TYPE)
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Rent collected, NOI and cash flow each year"
+            ch.style = 10
+            ch.x_axis.title, ch.y_axis.title = "year", "$ a year"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            for k, (off, name) in enumerate(((5, "EGI"), (14, "NOI"), (16, "PBTCF"))):
+                s = Series(Reference(ws, min_col=3, max_col=12, min_row=p0 + off), title=name)
+                _om_A_look(s, k, "bar")
+                ch.series.append(s)
+            ch.set_categories(Reference(ws, min_col=3, max_col=12, min_row=p0))
+            ch.height, ch.width = 8.5, 17
+            _om_C_add(ws, ch, "D12")
+        _om_A_note(ws, "D3", note, "D3:M10")
+
+
+# --------------------------------------------------------------------------- Lesson 5
+
+_bfx3355_A_SURVEY = (  # expected total returns by property type, my own numbers (not Korpacz's)
+    ("Office", 0.084, 0.106), ("Retail", 0.089, 0.113), ("Industrial", 0.081, 0.099), ("Apartments", 0.076, 0.091),
+    ("Hotels", 0.098, 0.124), ("Self-storage", 0.092, 0.110),
+)
+
+
+def bfx3355_l5(wb: Workbook, task: list[str]) -> None:
+    """Required return = 10-year bond (RBA F2) + a 2-4% premium, against yield + growth (net of costs, with
+    g = inflation + real rent growth − real depreciation); the growth each premium needs; and the risk premium
+    implied by survey returns for prime and secondary property."""
+    prem = [0.02, 0.025, 0.03, 0.035, 0.04]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 5: required return, from the bond yield and from yield + growth", task,
+               extra=("  (The bond yield is RBA table F2's; the yields, growth and survey returns are my own "
+                      "numbers, not PS2's.)"),
+               merge="A2:I2", height=36)
+        _om_A_inputs(ws, [
+            ("10-year bond yield: RBA F2 (FCMYGBAG10), November 2026 average", 0.0499, "0.00%"),       # B3
+            ("Less a term premium (11.431J: 1–1.5%; 0 = the plan's simple version)", 0, "0.00%"),       # B4
+            ("Gross rental yield (the plan's Cotality figure from Lesson 4)", 0.039, "0.00%"),          # B5
+            ("Costs as a share of value: expenses + capital reserve", 0.014, "0.00%"),                  # B6
+            ("Expected inflation", 0.025, "0.00%"),                                                     # B7
+            ("Real rent growth (above inflation)", 0.01, "0.00%"),                                      # B8
+            ("Real depreciation of the building", 0.01, "0.00%"),                                       # B9
+        ])
+        header(ws, 11, ["Yield + growth", ""])
+        _om_A_rows(ws, tab, [
+            ("Risk-free rate r_f = bond yield − term premium", "=B3-B4", "0.00%"),
+            ("Net cash yield y = gross yield − costs", "=B5-B6", "0.00%"),
+            ("Expected growth g = inflation + real rent growth − real depreciation", "=B7+B8-B9", "0.00%"),
+            ("Gross yield + growth", "=B5+B14", "0.00%"),
+            ("Net yield + growth: E[r] = y + g (use the cash yield)", "=B13+B14", "0.00%"),
+            ("Risk premium today's prices imply = (y + g) − r_f", "=B16-B12", "0.00%"),
+            ("Inside the plan's 2–4% band?",
+             '=IF(B17<0.02,"Below 2%: prices add up only with more growth, or a thin premium",'
+             'IF(B17>0.04,"Above 4%: cheap, or riskier than it looks","Inside the 2–4% band"))', None),
+        ], 12)
+        _om_A_head(ws, 20, 1, ["Required return = r_f + property premium", "Premium (2–4%)", "Required return r",
+                               "Gap: r − (net yield + growth)", "Growth needed so y + g = r (net yield)",
+                               "Growth needed with the gross yield"])
+        for k, p in enumerate(prem):
+            r = 21 + k
+            ws.cell(row=r, column=1, value=f"Premium {k + 1}").alignment = Alignment(horizontal="right")
+            _om_A_in(ws.cell(row=r, column=2), p, "0.00%")
+            fs = [(f"=$B$12+B{r}", "0.00%"), (f"=C{r}-$B$16", "0.00%"), (f"=C{r}-$B$13", "0.00%"),
+                  (f"=C{r}-$B$5", "0.00%")]
+            for c, (f, fmt) in enumerate(fs, start=3):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 3, fmt=fmt)
+
+        _om_A_head(ws, 28, 1, ["Survey returns → risk premium (E[r] = r_f + RP)"]
+                   + [t[0] for t in _bfx3355_A_SURVEY] + ["Average", "Risk premium = average − r_f"])
+        _om_A_inputs(ws, [("r_f at the time of the survey", 0.045, "0.00%")], start=27)
+        for k, grade in enumerate(("Prime", "Secondary")):
+            r = 29 + k
+            ws.cell(row=r, column=1, value=f"{grade}: expected total return").alignment = Alignment(horizontal="right")
+            for j, row in enumerate(_bfx3355_A_SURVEY):
+                _om_A_in(ws.cell(row=r, column=2 + j), row[1 + k], "0.00%")
+            _d_fill(ws.cell(row=r, column=8), tab, f"=AVERAGE(B{r}:G{r})", fmt="0.00%")
+            _d_fill(ws.cell(row=r, column=9), tab, f"=H{r}-$B$27", bold=True, fmt="0.00%")
+        _om_A_rows(ws, tab, [
+            ("How much more risk the secondary market prices in = its premium ÷ prime's", "=I30/I29", "0.00"),
+            ("Extra return asked for secondary property (percentage points)", "=H30-H29", "0.00%"),
+        ], 32)
+        ws.row_dimensions[20].height = ws.row_dimensions[28].height = 45
+        _om_A_widths(ws, [("A", 70), ("B", 13), ("C", 13), ("D", 14), ("E", 14), ("F", 14), ("G", 13), ("H", 11),
+                          ("I", 15)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: the risk-free rate (the bond yield, less a term premium if you follow "
+                    "11.431J), the net cash yield and expected growth (Sessions 5–6 p 24: growth is rent growth less "
+                    "the building's real depreciation), y + g, and the premium today's prices imply. Then the "
+                    "required return for each premium in the plan's 2–4% band and the growth each one needs. "
+                    "Last, the survey block: average each grade's expected returns, take off r_f, and compare the "
+                    "premiums. " + _bfx3355_A_TYPE + " Paste a newer F2 figure into B3 when the RBA updates it.")
+        else:
+            note = ("Expected with these inputs: r_f = 4.99%, so the required return is 6.99% to 8.99%. The net "
+                    "yield is 2.50% and growth 2.50%, so y + g = 5.00%: an implied premium of just 0.01%, far "
+                    "below the 2–4% band. To earn 7.99% (a 3% premium) at this yield, growth would have to be 5.49% "
+                    "a year. Survey block: prime averages 8.67% (premium 4.17%), secondary 10.72% (6.22%), so "
+                    "secondary property is priced as about 1.49 times as risky. " + _bfx3355_A_TYPE)
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Required return at each premium vs net yield + growth"
+            ch.style = 10
+            ch.x_axis.title, ch.y_axis.title = "property premium", "return a year"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.y_axis.number_format = "0%"
+            ch.y_axis.scaling.min = 0
+            for k in range(5):
+                ws.cell(row=21 + k, column=11, value="=$B$16").number_format = "0.00%"
+            ws.cell(row=20, column=11, value="(for the chart) y + g")
+            for k, (col, name) in enumerate(((3, "Required return r"), (11, "Net yield + growth"))):
+                s = Series(Reference(ws, min_col=col, min_row=21, max_row=25), title=name)
+                _om_A_look(s, k, "bar")
+                ch.series.append(s)
+            ch.set_categories(Reference(ws, min_col=2, min_row=21, max_row=25))
+            ch.height, ch.width = 8, 15
+            _om_C_add(ws, ch, "D3")
+        _om_A_note(ws, "A36", note, "A36:F44")
+
+
+# --------------------------------------------------------------------------- Lesson 6
+
+_bfx3355_A_PRICE = (  # EXAMPLE mean dwelling prices ($'000) by quarter: placeholders, NOT ABS data
+    ("2022 Q3", 905.2), ("2022 Q4", 898.1), ("2023 Q1", 889.4), ("2023 Q2", 893.0), ("2023 Q3", 901.7),
+    ("2023 Q4", 904.9), ("2024 Q1", 902.3), ("2024 Q2", 899.8), ("2024 Q3", 903.6), ("2024 Q4", 911.2),
+    ("2025 Q1", 918.4), ("2025 Q2", 922.0), ("2025 Q3", 929.5), ("2025 Q4", 937.8), ("2026 Q1", 944.1),
+    ("2026 Q2", 951.6),
+)
+_bfx3355_A_MARKET = (  # my own rental market: quarter, rent index, employment ('000), vacancy rate
+    ("2016 Q3", 100.0, 2550, 0.068), ("2016 Q4", 100.12, 2569, 0.064), ("2017 Q1", 100.41, 2590, 0.059),
+    ("2017 Q2", 100.69, 2615, 0.056), ("2017 Q3", 101.36, 2640, 0.048), ("2017 Q4", 102.24, 2669, 0.044),
+    ("2018 Q1", 103.06, 2700, 0.043), ("2018 Q2", 103.81, 2723, 0.038), ("2018 Q3", 104.38, 2742, 0.038),
+    ("2018 Q4", 104.88, 2756, 0.04), ("2019 Q1", 105.39, 2771, 0.042), ("2019 Q2", 105.61, 2778, 0.046),
+    ("2019 Q3", 105.75, 2779, 0.052), ("2019 Q4", 105.6, 2780, 0.056), ("2020 Q1", 105.16, 2775, 0.059),
+    ("2020 Q2", 104.92, 2773, 0.064), ("2020 Q3", 104.53, 2769, 0.07), ("2020 Q4", 104.17, 2765, 0.069),
+    ("2021 Q1", 103.72, 2767, 0.073), ("2021 Q2", 103.47, 2771, 0.071), ("2021 Q3", 103.3, 2782, 0.066),
+    ("2021 Q4", 103.29, 2803, 0.065), ("2022 Q1", 103.4, 2824, 0.058), ("2022 Q2", 103.92, 2852, 0.054),
+    ("2022 Q3", 104.59, 2881, 0.049), ("2022 Q4", 105.1, 2909, 0.046), ("2023 Q1", 105.8, 2938, 0.041),
+    ("2023 Q2", 106.54, 2969, 0.041), ("2023 Q3", 107.29, 2995, 0.038), ("2023 Q4", 107.79, 3017, 0.04),
+    ("2024 Q1", 108.24, 3034, 0.041), ("2024 Q2", 108.48, 3044, 0.045), ("2024 Q3", 108.54, 3044, 0.048),
+    ("2024 Q4", 108.33, 3041, 0.055), ("2025 Q1", 107.99, 3037, 0.062), ("2025 Q2", 107.46, 3033, 0.066),
+    ("2025 Q3", 107.02, 3027, 0.07), ("2025 Q4", 106.64, 3024, 0.069), ("2026 Q1", 106.48, 3030, 0.07),
+    ("2026 Q2", 106.22, 3041, 0.071),
+)
+
+
+def bfx3355_l6(wb: Workbook, task: list[str]) -> None:
+    """(1) Quarterly % changes in a mean dwelling price series (example figures until the ABS series is pasted in):
+    q/q, year on year, annualised, arithmetic and geometric means. (2) LINEST of rent change on vacancy and
+    employment growth for a rental market (my own 40 quarters), with the structural vacancy −a/b and fitted values.
+    Both tables take up to 100 quarters; LINEST's ranges grow with the data (OFFSET + COUNT)."""
+    d0, d1 = 24, 123                    # data rows (100 quarters)
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 6: dwelling price changes, and a LINEST rent model", task,
+               extra=("  (Left: EXAMPLE prices, not ABS data: paste the ABS series in. Right: my own rental market, "
+                      "not the Practice's Atlanta data.)"),
+               merge="A2:N2", height=36)
+        # ----- left: price changes
+        _bfx3355_A_title(ws, "A9", "Quarterly % change in the mean dwelling price")
+        _om_A_rows(ws, tab, [
+            ("Quarters with a price", f"=COUNT(B{d0}:B{d1})", "0"),
+            ("Latest quarter's change", f"=LOOKUP(9.99E+307,C{d0 + 1}:C{d1})", "0.00%"),
+            ("Average quarterly change (arithmetic mean)", f"=AVERAGE(C{d0 + 1}:C{d1})", "0.000%"),
+            ("Geometric mean quarterly change = (last ÷ first)^(1/(n − 1)) − 1",
+             f"=(LOOKUP(9.99E+307,B{d0}:B{d1})/B{d0})^(1/(B10-1))-1", "0.000%"),
+            ("… annualised = (1 + geometric mean)^4 − 1", "=(1+B13)^4-1", "0.00%"),
+            ("Total change, first quarter to last", f"=LOOKUP(9.99E+307,B{d0}:B{d1})/B{d0}-1", "0.00%"),
+            ("Largest quarterly rise", f"=MAX(C{d0 + 1}:C{d1})", "0.00%"),
+            ("Largest quarterly fall", f"=MIN(C{d0 + 1}:C{d1})", "0.00%"),
+        ], 10)
+        _om_A_head(ws, d0 - 1, 1, ["Quarter", "Mean price ($'000), EXAMPLE figures", "Change on the quarter",
+                                   "Change on a year earlier", "Quarterly change, annualised = (1 + q)^4 − 1"])
+        for k in range(d1 - d0 + 1):
+            r = d0 + k
+            if k < len(_bfx3355_A_PRICE):
+                _om_A_in(ws.cell(row=r, column=1), _bfx3355_A_PRICE[k][0])
+                _om_A_in(ws.cell(row=r, column=2), _bfx3355_A_PRICE[k][1], "#,##0.0")
+            else:
+                for c in (1, 2):
+                    _om_A_in(ws.cell(row=r, column=c), None)
+            if k == 0:
+                for c in (3, 4, 5):
+                    _bfx3355_A_unknown(ws.cell(row=r, column=c), "—")
+                continue
+            _d_fill(ws.cell(row=r, column=3), tab, f'=IF(OR(B{r}="",B{r - 1}=""),"",B{r}/B{r - 1}-1)', fmt="0.00%")
+            if k >= 4:
+                _d_fill(ws.cell(row=r, column=4), tab, f'=IF(OR(B{r}="",B{r - 4}=""),"",B{r}/B{r - 4}-1)',
+                        fmt="0.00%")
+            else:
+                _bfx3355_A_unknown(ws.cell(row=r, column=4), "—")
+            _d_fill(ws.cell(row=r, column=5), tab, f'=IF(C{r}="","",(1+C{r})^4-1)', fmt="0.00%")
+
+        # ----- right: LINEST
+        _bfx3355_A_title(ws, "G9", "LINEST: rent change = a + b·vacancy + c·employment growth")
+        n = f"COUNT($L${d0 + 1}:$L${d1})"
+        ls = f"LINEST(OFFSET($L${d0 + 1},0,0,{n},1),OFFSET($J${d0 + 1},0,0,{n},2),TRUE,TRUE)"
+        rows = [
+            ("Quarters in the regression (n)", f"={n}", "0"),
+            ("a: intercept", f"=INDEX({ls},1,3)", "0.00000"),
+            ("b: on the vacancy rate", f"=INDEX({ls},1,2)", "0.0000"),
+            ("c: on employment growth", f"=INDEX({ls},1,1)", "0.0000"),
+            ("t-statistic of b = b ÷ its standard error", f"=L12/INDEX({ls},2,2)", "0.00"),
+            ("t-statistic of c", f"=L13/INDEX({ls},2,1)", "0.00"),
+            ("R²", f"=INDEX({ls},3,1)", "0.000"),
+            ("Structural vacancy (rent steady with no job growth) = −a ÷ b", "=-L11/L12", "0.00%"),
+        ]
+        for i, (label, f, fmt) in enumerate(rows):
+            r = 10 + i
+            ws.merge_cells(start_row=r, start_column=7, end_row=r, end_column=11)
+            ws.cell(row=r, column=7, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=r, column=12), tab, f, bold=True, fmt=fmt)
+        for r, label, val, fmt in ((18, "Forecast: a vacancy rate (type one)", 0.05, "0.0%"),
+                                   (19, "Forecast: employment growth on the quarter (type one)", 0.005, "0.00%")):
+            ws.merge_cells(start_row=r, start_column=7, end_row=r, end_column=11)
+            ws.cell(row=r, column=7, value=label).alignment = Alignment(horizontal="right")
+            _om_A_in(ws.cell(row=r, column=12), val, fmt)
+        ws.merge_cells("G20:K20")
+        ws["G20"] = "Rent change the model predicts = a + b·vacancy + c·growth"
+        ws["G20"].alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=20, column=12), tab, "=L11+L12*L18+L13*L19", bold=True, fmt="0.00%")
+        _om_A_head(ws, d0 - 1, 7, ["Quarter", "Rent index", "Employment ('000)", "Vacancy rate",
+                                   "Employment growth on the quarter", "Rent change on the quarter",
+                                   "Fitted rent change = a + b·vacancy + c·growth"])
+        for k in range(d1 - d0 + 1):
+            r = d0 + k
+            if k < len(_bfx3355_A_MARKET):
+                q, rent, emp, v = _bfx3355_A_MARKET[k]
+                for c, val, fmt in ((7, q, None), (8, rent, "0.00"), (9, emp, "#,##0"), (10, v, "0.0%")):
+                    _om_A_in(ws.cell(row=r, column=c), val, fmt)
+            else:
+                for c in (7, 8, 9, 10):
+                    _om_A_in(ws.cell(row=r, column=c), None)
+            if k == 0:
+                for c in (11, 12, 13):
+                    _bfx3355_A_unknown(ws.cell(row=r, column=c), "—")
+                continue
+            _d_fill(ws.cell(row=r, column=11), tab, f'=IF(OR(I{r}="",I{r - 1}=""),"",I{r}/I{r - 1}-1)', fmt="0.00%")
+            _d_fill(ws.cell(row=r, column=12), tab, f'=IF(OR(H{r}="",H{r - 1}=""),"",H{r}/H{r - 1}-1)', fmt="0.00%")
+            _d_fill(ws.cell(row=r, column=13), tab, f'=IF(L{r}="","",$L$11+$L$12*J{r}+$L$13*K{r})', fmt="0.00%")
+        ws.row_dimensions[d0 - 1].height = 60
+        _om_A_widths(ws, [("A", 62), ("B", 13), ("C", 12), ("D", 12), ("E", 14), ("F", 3), ("G", 10), ("H", 10),
+                          ("I", 12), ("J", 10), ("K", 13), ("L", 13), ("M", 15), ("N", 10)])
+        if tab == "Build":
+            note = ("Fill the yellow cells. Left: each quarter's change (this quarter ÷ last − 1), the change on a year "
+                    "earlier, and the summary (the geometric mean is the steady rate that gets from the first price to "
+                    "the last). Right: employment growth and rent change each quarter, then LINEST(rent change, the "
+                    "vacancy and employment-growth columns together, TRUE, TRUE): its first row is c, b, a (in reverse "
+                    "order), its second row their standard errors, R² is row 3. Pick each with INDEX(LINEST(…), row, "
+                    "column). Structural vacancy = −a ÷ b (Rosen's rent-adjustment equation, 11.433J Week 11). "
+                    + _bfx3355_A_TYPE)
+        else:
+            note = ("Expected with these inputs: the example prices rise 5.13% over 15 quarters, 0.334% a quarter "
+                    "geometric (1.34% a year). LINEST on my 39 quarters finds a = 0.0094, b = −0.188 (t = −12.4) "
+                    "and c = 0.525 (t = 13.5), R² = 0.960, near the 0.010, −0.20 and 0.55 I built the data from "
+                    "(plus noise); rent is steady with no job growth at 5.01% vacancy, and at 5% vacancy with 0.5% "
+                    "job growth the model predicts +0.27% a quarter. LINEST's ranges grow with your data: "
+                    "keep it in one block from the top, no gaps. " + _bfx3355_A_TYPE + " Prices: paste the ABS's "
+                    "'Mean price of residential dwellings' (Total Value of Dwellings, Victoria or Australia, $'000) "
+                    "over the example figures; the ABS site was offline when this sheet was made.")
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Quarterly change in the mean price (example figures)"
+            ch.style = 10
+            ch.y_axis.title = "change on the quarter"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.y_axis.number_format = "0.0%"
+            s = Series(Reference(ws, min_col=3, min_row=d0 + 1, max_row=d0 + len(_bfx3355_A_PRICE) - 1),
+                       title="Change on the quarter")
+            _om_A_look(s, 0, "bar")
+            s.invertIfNegative = False
+            ch.series.append(s)
+            ch.set_categories(Reference(ws, min_col=1, min_row=d0 + 1, max_row=d0 + len(_bfx3355_A_PRICE) - 1))
+            ch.x_axis.tickLblPos = "low"
+            ch.legend = None
+            ch.height, ch.width = 8, 15
+            _om_C_add(ws, ch, "P3")
+            last = d0 + len(_bfx3355_A_MARKET) - 1
+            ch2 = LineChart()
+            ch2.title = "Rent change: actual and fitted by LINEST"
+            ch2.style = 12
+            ch2.y_axis.title = "rent change on the quarter"
+            ch2.x_axis.delete = ch2.y_axis.delete = False
+            ch2.y_axis.number_format = "0.0%"
+            for k, (col, name) in enumerate(((12, "Actual"), (13, "Fitted"))):
+                s = Series(Reference(ws, min_col=col, min_row=d0 + 1, max_row=last), title=name)
+                s.marker.symbol = "none"
+                _om_A_look(s, k, "line" if k == 0 else "dash")
+                ch2.series.append(s)
+            ch2.set_categories(Reference(ws, min_col=7, min_row=d0 + 1, max_row=last))
+            ch2.x_axis.tickLblPos = "low"
+            ch2.height, ch2.width = 8, 15
+            _om_C_add(ws, ch2, "P21")
+            ch3 = _om_A_scatter(ws, "Rent change against vacancy", "vacancy rate", "rent change on the quarter",
+                                [(d0 + 1, last, 10, 12, "Quarters", "marker")], "P39", legend=False)
+            ch3.series[0].graphicalProperties.line.solidFill = None
+            ch3.series[0].graphicalProperties.line.noFill = True
+            ch3.x_axis.number_format = ch3.y_axis.number_format = "0.0%"
+            ch3.x_axis.tickLblPos = ch3.y_axis.tickLblPos = "low"
+            _bfx3355_A_legend_off_plot(ch3)
+        _om_A_note(ws, "A3", note, "A3:N7")
+
+
+# --------------------------------------------------------------------------- Lesson 7
+
+def bfx3355_l7(wb: Workbook, task: list[str]) -> None:
+    """A 30-year P&I loan against 5 years interest-only then P&I, month by month with PMT / IPMT / PPMT (up to
+    40 years), totals and balances; and the yield of a loan with points (Session 13)."""
+    s0, s1 = 5, 484                     # schedule rows: months 1 .. 480
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 7: principal and interest vs interest-only first, month by month", task,
+               extra=("  (My own loan. The rate is an EXAMPLE, not F5's figure: paste the current F5 investor "
+                      "rate into the blue cells.)"),
+               merge="A2:P2", height=36)
+        _om_A_inputs(ws, [
+            ("Loan amount ($)", 600000, "#,##0"),                                                       # B3
+            ("Rate a year, P&I (EXAMPLE: paste F5's investor variable rate)", 0.075, "0.00%"),          # B4
+            ("Rate a year during the interest-only years (F5 has an investor IO column)", 0.075, "0.00%"),  # B5
+            ("Term (years, up to 40)", 30),                                                             # B6
+            ("Interest-only years at the start (loan B)", 5),                                           # B7
+            ("Payments a year", 12),                                                                    # B8
+        ])
+        header(ws, 10, ["Loan A: principal and interest for the whole term", ""])
+        _om_A_rows(ws, tab, [
+            ("Rate per month = rate ÷ payments a year", "=B4/B8", "0.0000%"),                         # B11
+            ("Number of payments n = years × payments a year", "=B6*B8", "0"),                        # B12
+            ("Payment = PMT(rate per month, n, −loan)", "=PMT(B11,B12,-B3)", "#,##0.00"),             # B13
+            ("Month 1 interest = IPMT(rate, 1, n, −loan)", "=IPMT(B11,1,B12,-B3)", "#,##0.00"),       # B14
+            ("Same by the four rules: loan × rate per month", "=B3*B11", "#,##0.00"),                 # B15
+            ("Month 1 principal = PPMT(rate, 1, n, −loan)", "=PPMT(B11,1,B12,-B3)", "#,##0.00"),      # B16
+            ("Total interest over the loan (sum of the schedule)", f"=SUM(G{s0}:G{s1})", "#,##0"),    # B17
+            ("Same with CUMIPMT", "=-CUMIPMT(B11,B12,B3,1,B12,0)", "#,##0"),                          # B18
+            ("Balance when the interest-only years end", f"=IF(B7=0,B3,INDEX(I{s0}:I{s1},B7*B8))", "#,##0"),  # B19
+            ("Balance after 10 years", f"=INDEX(I{s0}:I{s1},10*B8)", "#,##0"),                        # B20
+        ], 11)
+        header(ws, 22, ["Loan B: interest-only first, then principal and interest", ""])
+        _om_A_rows(ws, tab, [
+            ("Interest-only payment = loan × IO rate ÷ payments a year", "=B3*B5/B8", "#,##0.00"),    # B23
+            ("Payments left after the interest-only years", "=(B6-B7)*B8", "0"),                      # B24
+            ("P&I payment after that = PMT(rate per month, payments left, −loan)", "=PMT(B11,B24,-B3)",
+             "#,##0.00"),                                                                             # B25
+            ("Payment jump when the interest-only years end", "=B25/B23-1", "0.0%"),                  # B26
+            ("Total interest over the loan", f"=SUM(N{s0}:N{s1})", "#,##0"),                          # B27
+            ("Extra interest compared with loan A", "=B27-B17", "#,##0"),                             # B28
+            ("Balance when the interest-only years end (still the whole loan)",
+             f"=IF(B7=0,B3,INDEX(P{s0}:P{s1},B7*B8))", "#,##0"),                                      # B29
+            ("Balance after 10 years", f"=INDEX(P{s0}:P{s1},10*B8)", "#,##0"),                        # B30
+            ("Effective annual rate of the P&I rate (Lesson 2) = (1 + rate ÷ 12)^12 − 1",
+             "=(1+B4/B8)^B8-1", "0.000%"),                                                           # B31
+        ], 23)
+        header(ws, 33, ["Yield with points (Session 13)", ""])
+        _om_A_inputs(ws, [
+            ("Loan face value ($)", 450000, "#,##0"),                                                   # B34
+            ("Contract rate a year", 0.069, "0.00%"),                                                   # B35
+            ("Term (years)", 25),                                                                        # B36
+            ("Points: % of the loan kept back up front", 0.0125, "0.00%"),                              # B37
+            ("Repaid after (years; = the term for the yield to maturity)", 7),                          # B38
+            ("Payments a year", 12),                                                                    # B39
+        ], start=34)
+        _om_A_rows(ws, tab, [
+            ("Cash the borrower gets = loan × (1 − points)", "=B34*(1-B37)", "#,##0.00"),              # B40
+            ("Payment = PMT(rate ÷ 12, term × 12, −loan)", "=PMT(B35/B39,B36*B39,-B34)", "#,##0.00"),   # B41
+            ("Balance when repaid = PV of the payments left", "=PV(B35/B39,(B36-B38)*B39,-B41)", "#,##0.00"),  # B42
+            ("Yield per month = RATE(months held, −payment, cash received, −balance)",
+             "=RATE(B38*B39,-B41,B40,-B42)", "0.0000%"),                                              # B43
+            ("Yield a year (× 12, comparable with the contract rate)", "=B43*B39", "0.000%"),          # B44
+            ("Effective annual yield = (1 + monthly)^12 − 1", "=(1+B43)^B39-1", "0.000%"),              # B45
+            ("Points add this much to the yield", "=B44-B35", "0.000%"),                                # B46
+        ], 40)
+
+        _bfx3355_A_title(ws, "D3", "Loan A: P&I for the whole term")
+        _om_A_head(ws, 4, 4, ["Month", "Opening balance", "Payment = PMT", "Interest = IPMT", "Principal = PPMT",
+                              "Closing balance"])
+        _bfx3355_A_title(ws, "K3", "Loan B: interest-only, then P&I")
+        _om_A_head(ws, 4, 11, ["Month", "Opening balance", "Payment", "Interest", "Principal", "Closing balance"])
+        io = "$B$7*$B$8"
+        for k in range(s1 - s0 + 1):
+            r, mth = s0 + k, k + 1
+            ws.cell(row=r, column=4, value=mth).alignment = Alignment(horizontal="center")
+            ws.cell(row=r, column=11, value=mth).alignment = Alignment(horizontal="center")
+            done = f"D{r}>$B$12"
+            fa = [("=$B$3" if k == 0 else f'=IF({done},"",I{r - 1})'),
+                  f'=IF({done},"",PMT($B$11,$B$12,-$B$3))',
+                  f'=IF({done},"",IPMT($B$11,D{r},$B$12,-$B$3))',
+                  f'=IF({done},"",PPMT($B$11,D{r},$B$12,-$B$3))',
+                  f'=IF({done},"",E{r}-H{r})']
+            for c, f in enumerate(fa, start=5):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt="#,##0.00")
+            done = f"K{r}>$B$12"
+            fb = [("=$B$3" if k == 0 else f'=IF({done},"",P{r - 1})'),
+                  f'=IF({done},"",IF(K{r}<={io},L{r}*$B$5/$B$8,PMT($B$11,$B$24,-$B$3)))',
+                  f'=IF({done},"",IF(K{r}<={io},L{r}*$B$5/$B$8,IPMT($B$11,K{r}-{io},$B$24,-$B$3)))',
+                  f'=IF({done},"",M{r}-N{r})',
+                  f'=IF({done},"",L{r}-O{r})']
+            for c, f in enumerate(fb, start=12):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt="#,##0.00")
+        ws.row_dimensions[4].height = 30
+        _om_A_widths(ws, [("A", 70), ("B", 13), ("C", 3), ("D", 7), ("E", 13), ("F", 11), ("G", 11), ("H", 11),
+                          ("I", 13), ("J", 3), ("K", 7), ("L", 13), ("M", 11), ("N", 11), ("O", 11), ("P", 13)])
+        ws.freeze_panes = "A5"
+        if tab == "Build":
+            note = ("Fill the yellow cells. Loan A: the payment with PMT, each month's interest and principal with IPMT "
+                    "and PPMT (period = the month), closing balance = opening − principal (it should reach 0 in the last "
+                    "month). Loan B: while the month is within the interest-only years, payment = interest = balance × "
+                    "IO rate ÷ 12 and the balance doesn't move; after that, PMT over the payments left, and IPMT/PPMT "
+                    "with the period counted from the end of the interest-only years. Then the totals, and the yield "
+                    "with points: points cut the cash you get, so the yield is the RATE of what you actually receive "
+                    "and repay. Leave months after the term blank (the formulas use IF). " + _bfx3355_A_TYPE)
+        else:
+            note = ("Expected with these inputs: loan A pays $4,195.29 a month (month 1: $3,750.00 interest, $445.29 "
+                    "principal) and $910,303 of interest in all. Loan B pays $3,750.00 a month for 5 years, then "
+                    "$4,433.95: an 18.2% jump, and $955,184 of interest, $44,881 more. After 5 years loan A owes "
+                    "$567,705 and loan B still owes $600,000. Points: 1.25 points on $450,000 at 6.9% over 25 years, "
+                    "repaid after 7 years, yield 7.141% a year (7.379% effective). " + _bfx3355_A_TYPE + " For the "
+                    "rates, paste RBA table F5's investor columns (FILRHLBVSI, or FILRHLBVDO for interest-only): F5's "
+                    "lending rates are CANSTAR data, so the sheet carries an example instead of republishing them.")
+            c1 = s0 + 359                   # charts show the first 30 years (blank months would plot as 0)
+            ch = _om_A_scatter(ws, "Balance owing, month by month (first 30 years)", "month", "$", [
+                (s0, c1, 4, 9, "Loan A: P&I"), (s0, c1, 11, 16, "Loan B: interest-only first", "dash")], "R4",
+                xmin=0, xmax=360, ymin=0)
+            _bfx3355_A_legend_off_plot(ch)
+            ch.y_axis.number_format = "#,##0"
+            ch = _om_A_scatter(ws, "Monthly payment (first 30 years)", "month", "$ a month", [
+                (s0, c1, 4, 6, "Loan A: P&I"), (s0, c1, 11, 13, "Loan B: interest-only first")], "R22",
+                xmin=0, xmax=360, ymin=0)
+            _bfx3355_A_legend_off_plot(ch)
+            ch.y_axis.number_format = "#,##0"
+        _om_A_note(ws, "A48", note, "A48:B62")
+
+
+# --------------------------------------------------------------------------- Lesson 8
+
+_bfx3355_A_SCEN = (  # one year ahead: scenario, probability, net cash flow, value at the end of the year (my own)
+    ("Bust", 0.20, 60000, 1395000), ("Soft", 0.30, 64000, 1500000), ("Steady", 0.35, 66000, 1560000),
+    ("Boom", 0.15, 70000, 1710000),
+)
+
+
+def bfx3355_l8(wb: Workbook, task: list[str]) -> None:
+    """Equity IRR as LTV goes 0-80% at two loan rates (interest-only loan, cash flow and value growing at g), the
+    WACC identity alongside; and across four one-year scenarios the expected equity return and its standard
+    deviation at each LTV (SD = LR × the property's SD)."""
+    ltvs = [round(0.1 * i, 1) for i in range(9)]
+    a0, b0 = 5, 17                      # the two IRR tables' first rows (headers one row above)
+    sc0 = 30                            # scenario rows 30..33
+    e0 = 39                             # scenario-by-LTV rows 39..47
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 8: leverage, equity IRR and the risk it adds", task,
+               extra=("  (My own property. The loan is interest-only and repaid when the property is sold.)"),
+               merge="A2:T2", height=36)
+        _om_A_inputs(ws, [
+            ("Property price = value today V₀ ($)", 1500000, "#,##0"),                            # B3
+            ("Net cash flow in year 1, after the capital reserve ($)", 66000, "#,##0"),           # B4
+            ("Growth a year in cash flow and value", 0.03, "0.0%"),                               # B5
+            ("Years held (sold at the end; up to 10)", 10),                                       # B6
+            ("Loan rate 1", 0.059, "0.00%"),                                                      # B7
+            ("Loan rate 2", 0.086, "0.00%"),                                                      # B8
+        ])
+        header(ws, 10, ["The property with no loan", ""])
+        _om_A_rows(ws, tab, [
+            ("Year-1 cash yield y = cash flow ÷ price", "=B4/B3", "0.00%"),                       # B11
+            ("Property IRR r_P (the LTV 0% row)", f"=S{a0}", "0.00%"),                            # B12
+            ("Same by y + g (exact when the yield stays constant)", "=B11+B5", "0.00%"),          # B13
+            ("Leverage at loan rate 1", '=IF(B12>B7,"Positive: r_P is above the loan rate",'
+                                        'IF(B12<B7,"Negative: r_P is below the loan rate","Neutral"))', None),
+            ("Leverage at loan rate 2", '=IF(B12>B8,"Positive: r_P is above the loan rate",'
+                                        'IF(B12<B8,"Negative: r_P is below the loan rate","Neutral"))', None),
+        ], 11)
+        yh = ["Year 0"] + [f"Year {t}" for t in range(1, 11)]
+        for top, rate, label in ((a0, "$B$7", "loan rate 1"), (b0, "$B$8", "loan rate 2")):
+            _bfx3355_A_title(ws, f"D{top - 2}", f"Equity cash flows at {label}")
+            _om_A_head(ws, top - 1, 4, ["LTV", "Loan = LTV × V₀", "Equity = V₀ − loan", "Leverage ratio LR = V/E"]
+                       + yh + ["Equity IRR", "WACC identity: r_D + LR(r_P − r_D)"])
+            for k, ltv in enumerate(ltvs):
+                r = top + k
+                _om_A_in(ws.cell(row=r, column=4), ltv, "0%")
+                fs = [(f"=D{r}*$B$3", "#,##0"), (f"=$B$3-E{r}", "#,##0"), (f"=$B$3/F{r}", "0.00"),
+                      (f"=-F{r}", "#,##0")]
+                for t in range(1, 11):
+                    fs.append((f'=IF({t}>$B$6,"",$B$4*(1+$B$5)^({t}-1)-{rate}*E{r}'
+                               f'+IF({t}=$B$6,$B$3*(1+$B$5)^{t}-E{r},0))', "#,##0"))
+                fs += [(f"=IRR(H{r}:R{r})", "0.00%"), (f"={rate}+G{r}*($B$12-{rate})", "0.00%")]
+                for c, (f, fmt) in enumerate(fs, start=5):
+                    _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 19, fmt=fmt)
+            ws.row_dimensions[top - 1].height = 45
+
+        # scenarios
+        _bfx3355_A_title(ws, f"D{sc0 - 2}", "One year ahead: four scenarios (the price above is V₀)")
+        _om_A_head(ws, sc0 - 1, 4, ["Scenario", "Probability", "Net cash flow next year", "Value next year V₁",
+                                    "Property return r_P = (CF + V₁ − V₀) ÷ V₀"])
+        for k, (name, p, cf, v1) in enumerate(_bfx3355_A_SCEN):
+            r = sc0 + k
+            _om_A_in(ws.cell(row=r, column=4), name)
+            _om_A_in(ws.cell(row=r, column=5), p, "0%")
+            _om_A_in(ws.cell(row=r, column=6), cf, "#,##0")
+            _om_A_in(ws.cell(row=r, column=7), v1, "#,##0")
+            _d_fill(ws.cell(row=r, column=8), tab, f"=(F{r}+G{r}-$B$3)/$B$3", fmt="0.00%")
+        sl = sc0 + len(_bfx3355_A_SCEN) - 1                      # 33
+        ws.cell(row=sl + 1, column=4, value="Sum (must be 100%)").alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=sl + 1, column=5), tab, f"=SUM(E{sc0}:E{sl})", fmt="0%")
+        ws.cell(row=sl + 1, column=7, value="Expected r_P").alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=sl + 1, column=8), tab, f"=SUMPRODUCT(E{sc0}:E{sl},H{sc0}:H{sl})", bold=True, fmt="0.00%")
+        ws.cell(row=sl + 2, column=7, value="SD of r_P").alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=sl + 2, column=8), tab,
+                f"=SQRT(SUMPRODUCT(E{sc0}:E{sl},(H{sc0}:H{sl}-H{sl + 1})^2))", bold=True, fmt="0.00%")
+        hdr = (["LTV", "LR = 1 ÷ (1 − LTV)"] + [f"r_E: {s[0]}" for s in _bfx3355_A_SCEN]
+               + ["E[r_E] at loan rate 1", "SD of r_E", "LR × SD of r_P", "E[r_E] at loan rate 2 = r_D + LR(E[r_P] − r_D)"])
+        _bfx3355_A_title(ws, f"D{e0 - 2}", "Equity return in each scenario at loan rate 1: r_E = (CF + V₁ − V₀ − r_D·loan) ÷ equity")
+        _om_A_head(ws, e0 - 1, 4, hdr)
+        ws.row_dimensions[e0 - 1].height = 45
+        cols = "FGHI"
+        for k, ltv in enumerate(ltvs):
+            r = e0 + k
+            _om_A_in(ws.cell(row=r, column=4), ltv, "0%")
+            _d_fill(ws.cell(row=r, column=5), tab, f"=1/(1-D{r})", fmt="0.00")
+            for j in range(len(_bfx3355_A_SCEN)):
+                s = sc0 + j
+                _d_fill(ws.cell(row=r, column=6 + j), tab,
+                        f"=($F${s}+$G${s}-$B$3-$B$7*D{r}*$B$3)/((1-D{r})*$B$3)", fmt="0.00%")
+            mean = "+".join(f"$E${sc0 + j}*{c}{r}" for j, c in enumerate(cols))
+            var = "+".join(f"$E${sc0 + j}*({c}{r}-J{r})^2" for j, c in enumerate(cols))
+            _d_fill(ws.cell(row=r, column=10), tab, f"={mean}", fmt="0.00%")
+            _d_fill(ws.cell(row=r, column=11), tab, f"=SQRT({var})", bold=True, fmt="0.00%")
+            _d_fill(ws.cell(row=r, column=12), tab, f"=E{r}*$H${sl + 2}", fmt="0.00%")
+            _d_fill(ws.cell(row=r, column=13), tab, f"=$B$8+E{r}*($H${sl + 1}-$B$8)", fmt="0.00%")
+        _om_A_widths(ws, [("A", 58), ("B", 13), ("C", 3), ("D", 9), ("E", 11), ("F", 11), ("G", 11), ("H", 11),
+                          ("I", 11), ("J", 11), ("K", 11), ("L", 11), ("M", 13), ("N", 10), ("O", 10), ("P", 10),
+                          ("Q", 10), ("R", 10), ("S", 10), ("T", 13)])
+        if tab == "Build":
+            note = ("Fill the yellow cells. The two tables: for each LTV the loan, the equity and LR = V/E; year 0 is "
+                    "minus the equity; each later year is the cash flow (year-1 amount × (1 + g)^(year − 1)) less the "
+                    "interest (loan rate × loan), and in the year you sell add the value then (V₀ × (1 + g)^year) less "
+                    "the loan. IRR() of each row is the equity IRR; compare it with the WACC identity r_E = r_D + "
+                    "LR(r_P − r_D). Then the scenarios: each one's property return, the expected return and SD "
+                    "(SQRT(SUMPRODUCT(probability, (return − mean)²))), and the equity return in each scenario at each "
+                    "LTV. " + _bfx3355_A_TYPE)
+        else:
+            note = ("Expected with these inputs: r_P = 7.40% (= 4.4% + 3%). At loan rate 1 (5.9%, positive leverage) "
+                    "the equity IRR climbs from 7.40% to 11.18% at 80% LTV; at loan rate 2 (8.6%, negative leverage) "
+                    "it falls to 4.53%. The identity gives 13.40% and 2.60% at 80%: more extreme, because it assumes "
+                    "the LTV stays put, while here the loan is fixed and the value grows, so the LTV drifts down. "
+                    "Scenarios: E[r_P] = 6.42%, SD 6.56%; at 80% LTV the equity return ranges from −38.6% to 69.7%, "
+                    "E[r_E] = 8.50% and SD 32.79% = 5 × 6.56%: leverage scales risk with LR. " + _bfx3355_A_TYPE)
+            ch = _om_A_scatter(ws, "Equity IRR as the loan grows", "loan-to-value ratio", "equity IRR", [
+                (a0, a0 + 8, 4, 19, "Loan rate 1", "marker"), (b0, b0 + 8, 4, 19, "Loan rate 2", "marker")], "V3",
+                xmin=0, xmax=0.8)
+            ch.x_axis.number_format = ch.y_axis.number_format = "0%"
+            _bfx3355_A_legend_off_plot(ch)
+            ch = _om_A_scatter(ws, "More debt: higher expected return, much more risk", "loan-to-value ratio",
+                               "return a year", [(e0, e0 + 8, 4, 10, "E[r_E] at loan rate 1", "marker"),
+                                                 (e0, e0 + 8, 4, 11, "SD of r_E", "marker")], "V21", xmin=0, xmax=0.8)
+            ch.x_axis.number_format = ch.y_axis.number_format = "0%"
+            _bfx3355_A_legend_off_plot(ch)
+        _om_A_note(ws, "A18", note, "A18:B34")
+
+
+# ----- BFX3355 part_B
+# --------------------------------------------------------------------------- BFX3355 (26 Dec 2026), Lessons 9-16
+# Property investment. Same two-tab layout as MGX3771, with light-blue input cells: type a Practice problem's data
+# there and the Check tab gives the answer to compare with. The default numbers are my own, never the Practice's.
+# Lessons 10, 11 and 13 use Australian tax rates: each rate sits in a blue cell with its source and "as at" date,
+# and the sheet says it's a study model, not tax advice. Lessons 14-16 share one set of example return series
+# (the ABS site was offline when they were made, and no stock index data was downloaded).
+
+_bfx3355_B_BLUE = PatternFill("solid", fgColor="D0EBFF")
+_bfx3355_B_TYPE = "Type the Practice data into the blue cells to check your answers."
+_bfx3355_B_TAX = ("A study model, not tax advice: rates and rules change, so check the ATO and the SRO for the "
+                  "current ones before relying on any figure.")
+_bfx3355_B_COLOURS = ("3B5BDB", "E8590C", "2F9E44", "AE3EC9", "868E96")
+
+# Example quarterly series (my own numbers), shared by Lessons 14-16. Prices: mean dwelling price, quarter 0 to 24.
+_bfx3355_B_PRICES = (905000, 921300, 943400, 972600, 1000800, 1012800, 1004700, 985600, 970800, 974700, 985400,
+                     1001200, 1023200, 1042600, 1053000, 1059300, 1068800, 1083800, 1102200, 1115400, 1121000,
+                     1117600, 1126500, 1143400, 1166300)
+# Lesson 14's total return each quarter with its default 4.0% gross yield and 1.2% costs, to 4 decimals.
+_bfx3355_B_DWELL = (0.025, 0.031, 0.038, 0.036, 0.019, -0.001, -0.012, -0.008, 0.011, 0.018, 0.023, 0.029,
+                    0.026, 0.017, 0.013, 0.016, 0.021, 0.024, 0.019, 0.012, 0.004, 0.015, 0.022, 0.027)
+_bfx3355_B_STOCKS = (0.128, -0.059, 0.005, 0.045, -0.025, 0.056, -0.035, 0.024, 0.100, 0.012, -0.137, 0.119,
+                     0.064, 0.034, -0.040, 0.077, 0.048, -0.084, 0.140, 0.018, 0.016, -0.001, 0.092, 0.031)
+_bfx3355_B_AREIT = (0.110, -0.029, -0.005, 0.073, -0.079, 0.025, -0.034, -0.045, 0.147, 0.055, -0.101, 0.065,
+                    0.105, -0.026, 0.015, 0.046, 0.091, -0.137, 0.111, 0.070, -0.031, 0.039, 0.059, 0.009)
+_bfx3355_B_F2 = 0.04993   # RBA F2, Australian Government 10-year bond, 30 Nov 2026 (published 4 Dec 2026)
+
+
+def _bfx3355_B_blue(cell, value, fmt: str | None = None) -> None:
+    """A blue input cell: a number (or a label) to overwrite with your own data."""
+    cell.value = value
+    cell.font = Font(bold=True)
+    cell.fill = _bfx3355_B_BLUE
+    if fmt:
+        cell.number_format = fmt
+
+
+def _bfx3355_B_inputs(ws, rows, start: int = 3, col: int = 1) -> None:
+    """(label, value[, number format]) rows: label right-aligned, value bold on blue."""
+    for i, row in enumerate(rows):
+        ws.cell(row=start + i, column=col, value=row[0]).alignment = Alignment(horizontal="right", wrap_text=True)
+        _bfx3355_B_blue(ws.cell(row=start + i, column=col + 1), row[1], row[2] if len(row) > 2 else None)
+
+
+def _bfx3355_B_rows(ws, tab: str, rows, start: int, col: int = 1) -> None:
+    """(label, formula, number format) rows: the label in col, the yellow/formula cell in col + 1."""
+    for i, (label, f, fmt) in enumerate(rows):
+        ws.cell(row=start + i, column=col, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+        _d_fill(ws.cell(row=start + i, column=col + 1), tab, f, bold=True, fmt=fmt)
+
+
+def _bfx3355_B_head(ws, row: int, col: int, names) -> None:
+    """Header cells (white on blue) from a given column."""
+    for k, name in enumerate(names):
+        cell = ws.cell(row=row, column=col + k, value=name)
+        cell.font, cell.fill = HEAD, HEAD_FILL
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+
+
+def _bfx3355_B_note(ws, ref: str, text: str, merge: str) -> None:
+    ws[ref] = text
+    ws[ref].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(merge)
+
+
+def _bfx3355_B_widths(ws, widths) -> None:
+    for col, width in widths:
+        ws.column_dimensions[col].width = width
+
+
+def _bfx3355_B_scatter(ws, title: str, xt: str, yt: str, series, xfmt: str | None = None,
+                       yfmt: str | None = None, h: float = 9, w: float = 16, legend: bool = True):
+    """A line-style scatter chart. series: (x Reference, y Reference, name, kind) with kind "line", "dash",
+    "marker" (markers only) or "point" (one big marker)."""
+    ch = ScatterChart()
+    ch.title = title
+    ch.style = 13
+    ch.x_axis.title, ch.y_axis.title = xt, yt
+    ch.x_axis.delete = ch.y_axis.delete = False
+    for k, (xref, yref, name, kind) in enumerate(series):
+        s = Series(yref, xref, title=name)
+        colour = _bfx3355_B_COLOURS[k % len(_bfx3355_B_COLOURS)]
+        s.smooth = False
+        if kind in ("marker", "point"):
+            s.marker.symbol = "circle" if kind == "marker" else "diamond"
+            s.marker.size = 5 if kind == "marker" else 10
+            s.marker.graphicalProperties.solidFill = colour
+            s.marker.graphicalProperties.line.solidFill = colour
+            s.graphicalProperties.line.noFill = True
+        else:
+            s.marker.symbol = "none"
+            s.graphicalProperties.line.solidFill = colour
+            s.graphicalProperties.line.width = 22225
+            if kind == "dash":
+                s.graphicalProperties.line.dashStyle = "dash"
+        ch.series.append(s)
+    if xfmt:
+        ch.x_axis.number_format = xfmt
+    if yfmt:
+        ch.y_axis.number_format = yfmt
+    if not legend:
+        ch.legend = None
+    ch.height, ch.width = h, w
+    return ch
+
+
+def _bfx3355_B_add(ws, ch, anchor: str) -> None:
+    """Add a chart with its legend and axis titles set not to overlay the plot."""
+    if ch.legend is not None:
+        ch.legend.overlay = False
+    for ax in (ch.x_axis, ch.y_axis):
+        if ax.title is not None:
+            ax.title.overlay = False
+    ws.add_chart(ch, anchor)
+
+
+# --------------------------------------------------------------------------- Lesson 9
+
+def bfx3355_l9(wb: Workbook, task: list[str]) -> None:
+    """Loan sizing: the DCR limit (PV of the largest payment NOI/DCR allows), the LTV limit (LTV × NOI/cap rate),
+    max loan = MIN of the two, the ratios at that loan, a cap-rate table showing which test binds, WACC, and the
+    expected return on a loan after yield degradation (E[r] = YTM − Σ Pr(default) × YDEGR)."""
+    caps = [round(0.04 + 0.0025 * i, 4) for i in range(21)]        # 4.00% .. 9.00%
+    c0, c1 = 14, 14 + len(caps) - 1
+    ydr = 43                                                        # yield-degradation matrix: no default + 5 years
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 9: loan underwriting, maximum loan = MIN(DCR limit, LTV limit)", task,
+               extra=("  (A small office building; all numbers are my own, not PS2's or the Practice Final's.)"),
+               merge="A2:K2", height=36)
+        # B3 NOI, B4 DCR, B5 rate, B6 years, B7 payments a year, B8 cap rate, B9 LTV, B10 PGI, B11 OE, B12 max BER
+        _bfx3355_B_inputs(ws, [("NOI: net operating income ($ a year)", 185000, "#,##0"),
+                               ("Minimum debt service coverage ratio (DCR)", 1.35, "0.00"),
+                               ("Loan interest rate (a year)", 0.064, "0.00%"),
+                               ("Amortisation term (years)", 30), ("Payments a year", 12),
+                               ("Cap rate used to value the property (direct capitalisation)", 0.055, "0.00%"),
+                               ("Maximum loan-to-value ratio (LTV)", 0.65, "0%"),
+                               ("PGI: potential gross income ($ a year, for the break-even ratio)", 255000, "#,##0"),
+                               ("Operating expenses ($ a year, for the break-even ratio)", 57250, "#,##0"),
+                               ("Maximum break-even ratio (Session 12: typically 85% or less)", 0.85, "0%")])
+        header(ws, 13, ["Loan sizing", ""])
+        _bfx3355_B_rows(ws, tab, [
+            ("Largest annual debt service the DCR allows = NOI ÷ DCR", "=B3/B4", "#,##0.00"),
+            ("Largest payment each period = that ÷ payments a year", "=B14/B7", "#,##0.00"),
+            ("DCR limit = PV(rate ÷ m, years × m, −payment)", "=PV(B5/B7,B6*B7,-B15)", "#,##0.00"),
+            ("Value by direct capitalisation = NOI ÷ cap rate", "=B3/B8", "#,##0.00"),
+            ("LTV limit = LTV × value", "=B9*B17", "#,##0.00"),
+            ("Maximum loan = MIN(DCR limit, LTV limit)", "=MIN(B16,B18)", "#,##0.00"),
+            ("Which test binds?", '=IF(B16<B18,"DCR",IF(B16>B18,"LTV","both"))', None),
+            ("Payment each period at the maximum loan = PMT(rate ÷ m, years × m, −loan)", "=PMT(B5/B7,B6*B7,-B19)",
+             "#,##0.00"),
+            ("Annual debt service at the maximum loan", "=B21*B7", "#,##0.00"),
+            ("DCR at the maximum loan = NOI ÷ debt service", "=B3/B22", "0.000"),
+            ("LTV at the maximum loan = loan ÷ value", "=B19/B17", "0.00%"),
+            ("Mortgage constant = annual debt service ÷ loan", "=B22/B19", "0.000%"),
+            ("Break-even ratio = (debt service + operating expenses) ÷ PGI", "=(B22+B11)/B10", "0.00%"),
+            ("Break-even ratio within the limit?", '=IF(B26<=B12,"Yes","No")', None),
+            ("Cap rate at which the two limits are equal = LTV × NOI ÷ DCR limit", "=B9*B3/B16", "0.00%"),
+        ], start=14)
+
+        header(ws, 30, ["WACC (firm level, Session 7 p 12)", ""])
+        _bfx3355_B_inputs(ws, [("Debt ÷ total value (D/V)", 0.35, "0%"), ("r_D: return on debt (a year)", 0.06, "0.00%"),
+                               ("r_E: expected return on equity (a year)", 0.11, "0.00%")], start=31)
+        _bfx3355_B_rows(ws, tab, [("WACC = (D/V)·r_D + (1 − D/V)·r_E", "=B31*B32+(1-B31)*B33", "0.00%")], start=34)
+
+        # Yield degradation: an interest-only loan of 5 years with annual payments
+        header(ws, 36, ["Expected return with default risk (Session 12 pp 5–15): a 5-year interest-only loan", ""])
+        _bfx3355_B_inputs(ws, [("Loan amount ($)", 1000, "#,##0"), ("Contract interest rate (a year)", 0.066, "0.00%"),
+                               ("Recovery rate if it defaults (share of the balance owed then)", 0.65, "0%")],
+                          start=37)
+        _bfx3355_B_head(ws, ydr - 1, 1, ["Scenario", "Chance (blue for each default year)", "Year 0", "Year 1",
+                                         "Year 2", "Year 3", "Year 4", "Year 5", "Realised yield = IRR",
+                                         "YDEGR = YTM − IRR", "Chance × YDEGR"])
+        for k in range(6):                                        # k = 0: no default; k = t: default in year t
+            r = ydr + k
+            ws.cell(row=r, column=1, value="No default (contract yield = YTM)" if k == 0 else
+                    f"Default in year {k}: lender gets the recovery share of the balance plus that year's interest")
+            ws.cell(row=r, column=1).alignment = Alignment(wrap_text=True)
+            if k == 0:
+                _d_fill(ws.cell(row=r, column=2), tab, f"=1-SUM(B{ydr + 1}:B{ydr + 5})", fmt="0.0%")
+            else:
+                _bfx3355_B_blue(ws.cell(row=r, column=2), (0.01, 0.015, 0.02, 0.02, 0.015)[k - 1], "0.0%")
+            _d_fill(ws.cell(row=r, column=3), tab, "=-$B$37", fmt="#,##0.00")
+            for yr in range(1, 6):
+                col = 3 + yr
+                if k == 0:
+                    f = "=$B$37*$B$38" if yr < 5 else "=$B$37*(1+$B$38)"
+                elif yr < k:
+                    f = "=$B$37*$B$38"
+                elif yr == k:
+                    f = "=$B$39*$B$37*(1+$B$38)"
+                else:
+                    f = "=0"
+                _d_fill(ws.cell(row=r, column=col), tab, f, fmt="#,##0.00")
+            _d_fill(ws.cell(row=r, column=9), tab, f"=IRR(C{r}:H{r})", fmt="0.00%")
+            _d_fill(ws.cell(row=r, column=10), tab, f"=$I${ydr}-I{r}", fmt="0.00%")
+            _d_fill(ws.cell(row=r, column=11), tab, f"=B{r}*J{r}", fmt="0.000%")
+        _bfx3355_B_rows(ws, tab, [
+            ("E[r] = YTM − Σ chance × YDEGR", f"=I{ydr}-SUM(K{ydr + 1}:K{ydr + 5})", "0.00%"),
+            ("Check: Σ chance × realised yield (all six rows)", f"=SUMPRODUCT(B{ydr}:B{ydr + 5},I{ydr}:I{ydr + 5})",
+             "0.00%"),
+            ("Same?", f'=IF(ROUND(B{ydr + 7}-B{ydr + 8},9)=0,"Yes","No")', None),
+        ], start=ydr + 7)
+
+        # Cap-rate table: which limit binds
+        _bfx3355_B_head(ws, c0 - 1, 4, ["Cap rate", "Value = NOI ÷ cap rate", "LTV limit", "DCR limit",
+                                        "Maximum loan", "Binds"])
+        for k, cr in enumerate(caps):
+            r = c0 + k
+            ws.cell(row=r, column=4, value=cr).number_format = "0.00%"
+            fs = [(f"=$B$3/D{r}", "#,##0"), (f"=$B$9*E{r}", "#,##0"), ("=$B$16", "#,##0"),
+                  (f"=MIN(F{r},G{r})", "#,##0"), (f'=IF(G{r}<F{r},"DCR","LTV")', None)]
+            for c, (f, fmt) in enumerate(fs, start=5):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        ws.row_dimensions[c0 - 1].height = 30
+        ws.row_dimensions[ydr - 1].height = 45
+        _bfx3355_B_widths(ws, [("A", 66), ("B", 15), ("C", 11), ("D", 11), ("E", 13), ("F", 13), ("G", 13),
+                               ("H", 13), ("I", 13), ("J", 13), ("K", 13)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: the largest debt service the DCR allows and the loan it supports (PV), the "
+                    "value and the LTV limit, the smaller of the two, then the ratios at that loan. Then the cap-rate "
+                    "table (which test binds as cap rates move), the WACC, and the default matrix (each row's cash "
+                    "flows, its IRR and the yield lost). " + _bfx3355_B_TYPE)
+        else:
+            note = ("Expected with these inputs: the DCR allows $137,037 of debt service a year, which supports a "
+                    "$1,825,683 loan; the LTV limit is $2,186,364 (65% of $3,363,636), so the DCR test binds and the "
+                    "loan is 54.3% of value. It binds at every cap rate below 6.59%. Break-even ratio 76.2%. WACC "
+                    "9.25%. The 6.60% loan expects only 5.35% after defaults. " + _bfx3355_B_TYPE)
+            ch = _bfx3355_B_scatter(ws, "Which limit binds as the cap rate moves", "cap rate", "loan ($)",
+                                    [(Reference(ws, min_col=4, min_row=c0, max_row=c1),
+                                      Reference(ws, min_col=6, min_row=c0, max_row=c1), "LTV limit", "line"),
+                                     (Reference(ws, min_col=4, min_row=c0, max_row=c1),
+                                      Reference(ws, min_col=7, min_row=c0, max_row=c1), "DCR limit", "dash"),
+                                     (Reference(ws, min_col=4, min_row=c0, max_row=c1),
+                                      Reference(ws, min_col=8, min_row=c0, max_row=c1), "Maximum loan", "marker")],
+                                    xfmt="0.0%", yfmt="#,##0", h=9, w=16)
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0.04, 0.09
+            _bfx3355_B_add(ws, ch, "M3")
+        _bfx3355_B_note(ws, "D3", note, "D3:K11")
+
+
+# --------------------------------------------------------------------------- Lesson 10
+
+def bfx3355_l10(wb: Workbook, task: list[str]) -> None:
+    """A 10-year after-tax template in the plan's order: income → deductions → taxable income → tax → after-tax
+    cash flow → IRR, unlevered and levered, with the sale taxed as τ_G·(net sale − price) + τ_R·(depreciation
+    taken) (Sessions 10–11 p 6), the four IRRs, the AT/BT ratios, and the PV of the depreciation tax shields."""
+    yc = list(range(3, 13))                 # columns C..L = years 1..10; column B = year 0
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 10: an after-tax template, before and after tax, with and without debt", task,
+               extra=("  (My own numbers, not PS2 Q2's. The default tax rates are Australia's as at 26 December "
+                      "2026, mapped onto the course's formula; Lesson 11 has the full Australian rules and "
+                      "Lesson 13 the 2027 changes.)"),
+               merge="A2:L2", height=48)
+        # B3 price .. B16 discount rate for the tax shields
+        _bfx3355_B_inputs(ws, [("Purchase price ($, year 0)", 850000, "#,##0"),
+                               ("Initial yield: NOI in year 1 ÷ price", 0.055, "0.00%"),
+                               ("Growth in NOI (and value) a year", 0.025, "0.00%"),
+                               ("Exit cap rate: sale price = NOI in year T + 1 ÷ exit cap", 0.055, "0.00%"),
+                               ("Selling costs (share of the sale price)", 0.02, "0.0%"),
+                               ("Holding period T (years, 1 to 10)", 10),
+                               ("Loan: share of the price, interest-only", 0.60, "0%"),
+                               ("Loan interest rate (a year)", 0.062, "0.00%"),
+                               ("Land share of the price (land isn't depreciable)", 0.40, "0%"),
+                               ("Depreciable life of the building (years)", 40),
+                               ("τ: tax rate on ordinary income", 0.32, "0%"),
+                               ("τ_G: tax rate on the capital gain", 0.16, "0%"),
+                               ("τ_R: tax rate on the depreciation clawed back at the sale", 0.16, "0%"),
+                               ("After-tax discount rate for the PV of the depreciation tax shields", 0.042, "0.00%")])
+        hr = 18
+        ws.cell(row=hr, column=1, value="Year").font = Font(bold=True)
+        for t in range(0, 11):
+            c = ws.cell(row=hr, column=2 + t, value=t)
+            c.font, c.fill = HEAD, HEAD_FILL
+            c.alignment = Alignment(horizontal="center")
+        rows = [  # (row, label, formula for year column L (letter), section heading or None)
+            (19, "Income", None),
+            (20, "NOI: net rental income", "=IF({c}$18<=$B$8,$B$3*$B$4*(1+$B$5)^({c}$18-1),0)"),
+            (21, "Deductions", None),
+            (22, "Depreciation of the building = price × (1 − land share) ÷ life", "=IF({c}$18<=$B$8,$B$3*(1-$B$11)/$B$12,0)"),
+            (23, "Interest (levered only) = loan × rate", "=IF({c}$18<=$B$8,$B$3*$B$9*$B$10,0)"),
+            (24, "Taxable income", None),
+            (25, "Unlevered: NOI − depreciation", "={c}20-{c}22"),
+            (26, "Levered: NOI − depreciation − interest", "={c}20-{c}22-{c}23"),
+            (27, "Tax at τ (negative = tax saved on other income)", None),
+            (28, "Unlevered", "=$B$13*{c}25"),
+            (29, "Levered", "=$B$13*{c}26"),
+            (30, "Sale at the end of year T", None),
+            (31, "Sale price = NOI in year T + 1 ÷ exit cap", "=IF({c}$18=$B$8,$B$3*$B$4*(1+$B$5)^{c}$18/$B$6,0)"),
+            (32, "Selling costs", "={c}31*$B$7"),
+            (33, "Depreciation taken over the T years", "=IF({c}$18=$B$8,$B$3*(1-$B$11)/$B$12*$B$8,0)"),
+            (34, "Tax on the sale = τ_G × (sale − selling costs − price) + τ_R × depreciation taken",
+             "=IF({c}$18=$B$8,$B$14*({c}31-{c}32-$B$3)+$B$15*{c}33,0)"),
+            (35, "Loan repaid", "=IF({c}$18=$B$8,$B$3*$B$9,0)"),
+            (36, "Cash flows", None),
+            (37, "Before tax, unlevered (PBTCF)", "={c}20+{c}31-{c}32"),
+            (38, "After tax, unlevered", "={c}20-{c}28+{c}31-{c}32-{c}34"),
+            (39, "Before tax, levered (EBTCF)", "={c}20-{c}23+{c}31-{c}32-{c}35"),
+            (40, "After tax, levered (EATCF)", "={c}20-{c}23-{c}29+{c}31-{c}32-{c}35-{c}34"),
+        ]
+        year0 = {37: "=-$B$3", 38: "=-$B$3", 39: "=-$B$3*(1-$B$9)", 40: "=-$B$3*(1-$B$9)"}
+        for r, label, f in rows:
+            cell = ws.cell(row=r, column=1, value=label)
+            if f is None:
+                cell.font = Font(bold=True, italic=True)
+                continue
+            cell.alignment = Alignment(horizontal="right", wrap_text=True)
+            if r in year0:
+                _d_fill(ws.cell(row=r, column=2), tab, year0[r], bold=True, fmt="#,##0")
+            for col in yc:
+                letter = ws.cell(row=hr, column=col).column_letter
+                _d_fill(ws.cell(row=r, column=col), tab, f.format(c=letter), bold=r >= 37, fmt="#,##0")
+        header(ws, 42, ["Results", ""])
+        _bfx3355_B_rows(ws, tab, [
+            ("Before-tax IRR, unlevered", "=IRR(B37:L37)", "0.00%"),
+            ("After-tax IRR, unlevered", "=IRR(B38:L38)", "0.00%"),
+            ("Before-tax IRR, levered", "=IRR(B39:L39)", "0.00%"),
+            ("After-tax IRR, levered", "=IRR(B40:L40)", "0.00%"),
+            ("AT/BT ratio, unlevered", "=B44/B43", "0.000"),
+            ("AT/BT ratio, levered", "=B46/B45", "0.000"),
+            ("Levered ratio minus unlevered ratio", "=B48-B47", "0.000"),
+            ("Depreciation a year", "=$B$3*(1-$B$11)/$B$12", "#,##0.00"),
+            ("Loan", "=$B$3*$B$9", "#,##0.00"),
+            ("PV of the depreciation tax shields, net of the claw-back at the sale = τ × NPV(r, depreciation) "
+             "− τ_R × depreciation taken ÷ (1 + r)^T", "=$B$13*NPV($B$16,C22:L22)-$B$15*B50*$B$8/(1+$B$16)^$B$8",
+             "#,##0.00"),
+        ], start=43)
+        _bfx3355_B_widths(ws, [("A", 70)] + [(ws.cell(row=1, column=c).column_letter, 12) for c in range(2, 13)])
+        if tab == "Build":
+            note = ("Fill the yellow cells, top to bottom in each year: income, deductions, taxable income, tax (a "
+                    "negative tax is a saving on other income), the sale in year T, then the four cash-flow rows and "
+                    "the results (IRR). The default τ is 30% + the 2% Medicare levy; τ_G and τ_R are half of it, "
+                    "because Australia's 50% discount halves the gain and capital works deductions come back as gain "
+                    "(Lesson 11). For PS2 Q2 (no selling costs, value grows with income): set the selling costs to "
+                    "0, the exit cap equal to the initial yield, and the life and τ_R the reading uses. "
+                    + _bfx3355_B_TYPE)
+        else:
+            note = ("Expected with these inputs: depreciation $12,750 and interest $31,620 a year; sale $1,088,072. "
+                    "Unlevered IRR 7.84% before tax and 6.06% after (ratio 0.773); levered 9.84% and 8.40% (ratio "
+                    "0.853): debt keeps more of the return after tax because interest is deductible. PV of the "
+                    "depreciation tax shields $19,246. " + _bfx3355_B_TYPE)
+            ws.cell(row=42, column=4, value="(for the chart)")
+            for i, (name, ref) in enumerate((("Unlevered, before tax", "=B43"), ("Unlevered, after tax", "=B44"),
+                                             ("Levered, before tax", "=B45"), ("Levered, after tax", "=B46"))):
+                ws.cell(row=43 + i, column=4, value=name)
+                ws.cell(row=43 + i, column=5, value=ref).number_format = "0.00%"
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "IRR before and after tax, with and without debt"
+            ch.style = 10
+            ch.y_axis.title = "IRR"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.y_axis.number_format = "0%"
+            ch.y_axis.scaling.min = 0
+            ch.add_data(Reference(ws, min_col=5, min_row=43, max_row=46), titles_from_data=False)
+            ch.set_categories(Reference(ws, min_col=4, min_row=43, max_row=46))
+            ch.legend = None
+            ch.height, ch.width = 8, 14
+            _bfx3355_B_add(ws, ch, "G42")
+        ws.cell(row=17, column=1, value=_bfx3355_B_TAX).font = Font(italic=True)
+        _bfx3355_B_note(ws, "D3", note + ("  Sources for the default rates (as at 26 Dec 2026): ATO resident tax rates "
+                                          "2026–27 (updated 13 Aug 2026) and the 2% Medicare levy; ATO CGT discount "
+                                          "page (updated 29 Jun 2026); ATO capital works page (2.5% = 40 years, "
+                                          "updated 22 Jun 2026)."), "D3:L16")
+
+
+# --------------------------------------------------------------------------- Lesson 11
+
+_bfx3355_B_DUTY = (  # SRO non-PPR general rates, contracts from 1 July 2021 (over, base, rate, on the value over)
+    (0, 0, 0.014, 0), (25000, 350, 0.024, 25000), (130000, 2870, 0.06, 130000), (960000, 0, 0.055, 0),
+    (2000000, 110000, 0.065, 2000000))
+_bfx3355_B_LANDTAX = (  # SRO general rates, 2024-2033 land tax years (from, base, rate on the amount over "from")
+    (0, 0, 0), (50000, 500, 0), (100000, 975, 0), (300000, 1350, 0.003), (600000, 2250, 0.006),
+    (1000000, 4650, 0.009), (1800000, 11850, 0.0165), (3000000, 31650, 0.0265))
+_bfx3355_B_TAXRATES = (  # ATO resident rates 2026-27 (over, base, rate on each $ over)
+    (0, 0, 0), (18200, 0, 0.15), (45000, 4020, 0.30), (135000, 31020, 0.37), (190000, 51370, 0.45))
+
+
+def _bfx3355_B_itax(x: str) -> str:
+    """Resident income tax on taxable income x (an Excel expression), from the blue table in J34:L38."""
+    m = f"MATCH({x},$J$34:$J$38,1)"
+    return f"IF({x}<=0,0,INDEX($K$34:$K$38,{m})+INDEX($L$34:$L$38,{m})*({x}-INDEX($J$34:$J$38,{m})))"
+
+
+def bfx3355_l11(wb: Workbook, task: list[str]) -> None:
+    """A Victorian investor's first year: stamp duty (SRO non-PPR bands), rent, interest and land tax (SRO general
+    rates), Div 43 at 2.5% and Div 40 on new assets only (second-hand: nil), the tax change worked out as tax
+    with the property minus tax without it (ATO 2026–27 rates + 2% Medicare levy), and the net after-tax cash flow."""
+    assets = [("New carpet you install (Table 3: 8 years)", 3600, 8, "Yes"),
+              ("New electric hot-water system (Table 3: 12 years)", 1850, 12, "Yes"),
+              ("Freestanding furniture left by the seller (13⅓ years)", 2400, 40 / 3, "No"),
+              ("New freestanding lamps (Table 3: 5 years)", 260, 5, "Yes")]
+    a0 = 18
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 11: a Victorian investor's first year (current law)", task,
+               extra=("  (A Melbourne unit, my own numbers. The rates are in the blue tables on the right with their "
+                      "sources; the plan's $750k duty example and the guide's Example 30 are left for you.)"),
+               merge="A2:L2", height=48)
+        # B3 price .. B13 salary
+        _bfx3355_B_inputs(ws, [("Purchase price = dutiable value ($)", 640000, "#,##0"),
+                               ("Site value for land tax ($, the Valuer-General's)", 420000, "#,##0"),
+                               ("Loan ($, interest-only)", 470000, "#,##0"),
+                               ("Interest rate (a year)", 0.063, "0.00%"),
+                               ("Rent ($ a week)", 520, "#,##0"), ("Weeks rented in the year", 50),
+                               ("Other deductible running costs ($: agent, council rates, insurance, repairs)", 6800,
+                                "#,##0"),
+                               ("Days owned in the income year (365 for a full year)", 365),
+                               ("Construction cost of the building ($, a quantity surveyor's figure, not the price)",
+                                260000, "#,##0"),
+                               ("Construction started after 15 September 1987? (Yes/No)", "Yes"),
+                               ("Salary: taxable income before the property ($)", 98000, "#,##0")])
+        _bfx3355_B_head(ws, a0 - 1, 1, ["Div 40 asset (first year)", "Cost ($)", "Effective life (years)",
+                                        "New? (No = second-hand)", "Deduction this year"])
+        for i, (name, cost, life, new) in enumerate(assets):
+            r = a0 + i
+            _bfx3355_B_blue(ws.cell(row=r, column=1), name)
+            _bfx3355_B_blue(ws.cell(row=r, column=2), cost, "#,##0")
+            _bfx3355_B_blue(ws.cell(row=r, column=3), life, "0.00")
+            _bfx3355_B_blue(ws.cell(row=r, column=4), new)
+            _d_fill(ws.cell(row=r, column=5), tab,
+                    f'=IF(D{r}="Yes",IF(B{r}<=$K$43,B{r},B{r}*$B$10/365*$K$42/C{r}),0)', fmt="#,##0.00")
+        header(ws, 23, ["Year 1", ""])
+        _bfx3355_B_rows(ws, tab, [
+            ("Purchase costs", None, None),
+            ("Stamp duty (SRO non-principal-place-of-residence bands)",
+             "=INDEX($K$27:$K$31,MAX(1,COUNTIF($J$27:$J$31,\"<\"&B3)))+INDEX($L$27:$L$31,MAX(1,COUNTIF($J$27:$J$31,"
+             "\"<\"&B3)))*(B3-INDEX($M$27:$M$31,MAX(1,COUNTIF($J$27:$J$31,\"<\"&B3))))", "#,##0.00"),
+            ("Deposit = price − loan", "=B3-B5", "#,##0.00"),
+            ("Cash needed at purchase = deposit + duty (duty isn't deductible: it goes into the cost base)",
+             "=B26+B25", "#,##0.00"),
+            ("Income and costs (cash)", None, None),
+            ("Rent = weekly rent × weeks rented", "=B7*B8", "#,##0.00"),
+            ("Interest = loan × rate × days ÷ 365", "=B5*B6*B10/365", "#,##0.00"),
+            ("Land tax (SRO general rates on the site value)",
+             "=INDEX($K$46:$K$53,MATCH(B4,$J$46:$J$53,1))+INDEX($L$46:$L$53,MATCH(B4,$J$46:$J$53,1))*(B4-INDEX("
+             "$J$46:$J$53,MATCH(B4,$J$46:$J$53,1)))", "#,##0.00"),
+            ("Other running costs", "=B9", "#,##0.00"),
+            ("Net rent before tax (cash) = rent − interest − land tax − other costs", "=B29-B30-B31-B32", "#,##0.00"),
+            ("Deductions that aren't cash", None, None),
+            ("Div 43 capital works = construction cost × 2.5% × days ÷ 365", '=IF(B12="Yes",B11*$K$41*B10/365,0)',
+             "#,##0.00"),
+            ("Div 40 decline in value, new assets only (the table above)", f"=SUM(E{a0}:E{a0 + 3})", "#,##0.00"),
+            ("Tax", None, None),
+            ("Taxable rental result = net rent − Div 43 − Div 40 (negative = a loss)", "=B33-B35-B36", "#,##0.00"),
+            ("Tax without the property = income tax + Medicare levy on the salary",
+             "=" + _bfx3355_B_itax("B13") + "+$K$39*B13", "#,##0.00"),
+            ("Tax with it = the same on salary + rental result",
+             "=" + _bfx3355_B_itax("MAX(0,B13+B38)") + "+$K$39*MAX(0,B13+B38)", "#,##0.00"),
+            ("Tax change from the property (negative = tax saved)", "=B40-B39", "#,##0.00"),
+            ("Marginal rate on the last dollar of salary (bracket rate + Medicare levy)",
+             "=INDEX($L$34:$L$38,MATCH(B13,$J$34:$J$38,1))+$K$39", "0%"),
+            ("Net after-tax cash flow = net rent − the tax change", "=B33-B41", "#,##0.00"),
+            ("Cost base so far = price + duty − Div 43 claimed (the guide's Example 30 rule)", "=B3+B25-B35",
+             "#,##0.00"),
+            ("Gross yield = rent ÷ price", "=B29/B3", "0.00%"),
+        ], start=24)
+        for r in (24, 28, 34, 37):                       # section headings: no formula
+            ws.cell(row=r, column=1).font = Font(bold=True, italic=True)
+            ws.cell(row=r, column=2).fill = PatternFill(fill_type=None)
+            ws.cell(row=r, column=2).value = None
+
+        # Rate tables (blue), with sources
+        _bfx3355_B_head(ws, 26, 10, ["Duty: over ($)", "Base ($)", "Rate", "On the value over ($)"])
+        for i, (o, b, rt, ov) in enumerate(_bfx3355_B_DUTY):
+            r = 27 + i
+            for c, (v, fmt) in enumerate(((o, "#,##0"), (b, "#,##0"), (rt, "0.0%"), (ov, "#,##0")), start=10):
+                _bfx3355_B_blue(ws.cell(row=r, column=c), v, fmt)
+        _bfx3355_B_note(ws, "N26", ("SRO, Land transfer duty: non-principal place of residence (current rates), for "
+                                    "contracts from 1 July 2021; page updated 29 Sep 2026. The $960,000 to $2M band "
+                                    "is 5.5% of the whole value. Concessions (first home, some new homes) not "
+                                    "modelled."), "N26:Q31")
+        _bfx3355_B_head(ws, 33, 10, ["Income tax: over ($)", "Base ($)", "Rate on each $ over"])
+        for i, (o, b, rt) in enumerate(_bfx3355_B_TAXRATES):
+            r = 34 + i
+            for c, (v, fmt) in enumerate(((o, "#,##0"), (b, "#,##0"), (rt, "0%")), start=10):
+                _bfx3355_B_blue(ws.cell(row=r, column=c), v, fmt)
+        ws.cell(row=39, column=10, value="Medicare levy").alignment = Alignment(horizontal="right")
+        _bfx3355_B_blue(ws.cell(row=39, column=11), 0.02, "0%")
+        _bfx3355_B_note(ws, "N33", ("ATO, Tax rates: Australian residents, 2026–27 (updated 13 Aug 2026), plus the 2% "
+                                    "Medicare levy that page names. Not modelled: offsets, the levy's low-income "
+                                    "reduction, the Medicare levy surcharge."), "N33:Q39")
+        ws.cell(row=41, column=10, value="Div 43 rate").alignment = Alignment(horizontal="right")
+        _bfx3355_B_blue(ws.cell(row=41, column=11), 0.025, "0.0%")
+        ws.cell(row=42, column=10, value="Div 40 diminishing value rate (÷ life)").alignment = Alignment(horizontal="right")
+        _bfx3355_B_blue(ws.cell(row=42, column=11), 2.0, "0%")
+        ws.cell(row=43, column=10, value="Immediate deduction up to ($)").alignment = Alignment(horizontal="right")
+        _bfx3355_B_blue(ws.cell(row=43, column=11), 300, "#,##0")
+        _bfx3355_B_note(ws, "N41", ("ATO capital works page (2.5% for residential construction started after "
+                                    "15 Sep 1987, updated 22 Jun 2026); ATO depreciating assets page (diminishing "
+                                    "value = cost × days ÷ 365 × 200% ÷ life; $300 or less: immediate; updated 21 May "
+                                    "2026); second-hand rule: Rental properties guide 2026 (current at 1 Jun 2026) "
+                                    "p 46; lives from its Table 3 (assets from 1 Jul 2019). Low-value pool not "
+                                    "modelled."), "N41:Q44")
+        _bfx3355_B_head(ws, 45, 10, ["Land tax: from ($)", "Base ($)", "Rate on the amount over"])
+        for i, (o, b, rt) in enumerate(_bfx3355_B_LANDTAX):
+            r = 46 + i
+            for c, (v, fmt) in enumerate(((o, "#,##0"), (b, "#,##0"), (rt, "0.00%")), start=10):
+                _bfx3355_B_blue(ws.cell(row=r, column=c), v, fmt)
+        _bfx3355_B_note(ws, "N45", ("SRO, Land tax (current rates): general rates for the 2024–2033 land tax years, "
+                                    "on the total site value of all your taxable land at midnight on 31 December; "
+                                    "updated 29 Sep 2026. Trust surcharge and absentee owner rates not modelled."),
+                        "N45:Q50")
+        ws.row_dimensions[a0 - 1].height = 30
+        _bfx3355_B_widths(ws, [("A", 74), ("B", 14), ("C", 12), ("D", 13), ("E", 13), ("F", 3), ("G", 3), ("H", 3),
+                               ("I", 3), ("J", 16), ("K", 12), ("L", 12), ("M", 14), ("N", 14), ("O", 14), ("P", 14),
+                               ("Q", 14)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: duty from the SRO bands (find the band the price falls in), the year's rent, "
+                    "interest and land tax, Div 43 at 2.5% and Div 40 on new assets only (a second-hand asset gets "
+                    "nothing), then the tax with and without the property and the net after-tax cash flow. "
+                    + _bfx3355_B_TYPE)
+        else:
+            note = ("Expected with these inputs: duty $33,470 (2,870 + 6% of $510,000), cash at purchase $203,470; "
+                    "land tax $1,710; net rent before tax −$12,120. Div 43 $6,500; Div 40 $1,468.33 (the seller's "
+                    "furniture is second-hand: nil; the $260 lamps are deducted at once). Taxable result −$20,088.33 "
+                    "cuts tax by $6,428.27 (32c in the dollar), so the year costs $5,691.73 after tax. "
+                    + _bfx3355_B_TYPE)
+        _bfx3355_B_note(ws, "D3", note, "D3:L15")
+        ws["A16"] = _bfx3355_B_TAX
+        ws["A16"].font = Font(italic=True)
+
+
+# --------------------------------------------------------------------------- Lesson 13
+
+_bfx3355_B_CPI = (143.0, 146.7, 150.5, 154.4, 158.4, 162.5, 166.7, 171.0, 175.4, 180.0)   # example, +2.6% a year
+
+
+def bfx3355_l13(wb: Workbook, task: list[str]) -> None:
+    """Three cases under the 2026 reform (A: established, grandfathered; B: established, quarantined from 2027-28;
+    C: new build): a yearly table each with Case B's loss register, the deemed sale at 30 June 2027 (deferred gain,
+    50% discount), the gain after 1 July 2027 on a CPI-indexed cost base, quarantined losses applied in the Act's
+    order (s 102-5(1) steps 3-5), the minimum-tax top-up MAX(0, 30% × gain − tax already on it), Case C's choice
+    of the 50% discount or indexation, and after-tax IRR and NPV for each case."""
+    cols = {"A": "B", "B": "C", "C": "D"}
+    starts = {"A": 68, "B": 83, "C": 98}               # title row of each case's yearly table
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 13: the 2026 reform, three cases side by side", task,
+               extra=("  (My own numbers, not the plan's $750k, 80% LVR, 37% and 10 years: type those in. Bought 1 July "
+                      "2026, sold 30 June at the end of year T; interest-only loan; a flat marginal rate.)"),
+               merge="A2:L2", height=48)
+        # Shared inputs B3..B15
+        _bfx3355_B_inputs(ws, [("LVR: loan ÷ price (interest-only)", 0.70, "0%"),
+                               ("Interest rate (a year; type the current RBA F5 investor rate)", 0.069, "0.00%"),
+                               ("Rent growth a year", 0.03, "0.0%"), ("Running-cost growth a year", 0.03, "0.0%"),
+                               ("Value growth a year", 0.06, "0.0%"),
+                               ("τ: marginal tax rate, incl. the 2% Medicare levy (ATO 2026–27: 30% + 2%)", 0.32, "0%"),
+                               ("Minimum tax rate on capital gains (the Act, Division 119)", 0.30, "0%"),
+                               ("CGT discount (gain to 30 June 2027; new builds, s 115-102)", 0.50, "0%"),
+                               ("Div 43 rate (ATO capital works page)", 0.025, "0.0%"),
+                               ("Div 40 diminishing value rate (200% ÷ effective life)", 2.0, "0%"),
+                               ("Selling costs (share of the sale price)", 0.02, "0.0%"),
+                               ("Discount rate for NPV (a year)", 0.07, "0.0%"),
+                               ("T: years held (2 to 10; year 1 = 2026–27)", 8)])
+        header(ws, 17, ["Case", "A", "B", "C"])
+        fixed = [("What it is", "Established; contract before 7:30 pm 12 May 2026", "Established; contract after then",
+                  "Qualifying new build"),
+                 ("Losses quarantined from 2027–28? (s 26-155)", "No", "Yes", "No"),
+                 ("New build: 50% discount or indexation, no minimum tax? (s 115-102)", "No", "No", "Yes")]
+        for i, row in enumerate(fixed):
+            r = 18 + i
+            ws.cell(row=r, column=1, value=row[0]).alignment = Alignment(horizontal="right", wrap_text=True)
+            for j in range(3):
+                c = ws.cell(row=r, column=2 + j, value=row[1 + j])
+                c.font = Font(bold=True)
+                c.alignment = Alignment(horizontal="center", wrap_text=True)
+        ws.row_dimensions[18].height = 45
+        case_in = [("Price ($)", (690000, 690000, 720000), "#,##0"),
+                   ("Stamp duty ($; Lesson 11's SRO bands, no concession)", (36470, 36470, 38270), "#,##0"),
+                   ("Rent in year 1 ($ a week)", (560, 560, 600), "#,##0"),
+                   ("Running costs in year 1 ($: rates, insurance, agent, land tax)", (7500, 7500, 6500), "#,##0"),
+                   ("Div 43 construction cost ($; 0 if none)", (0, 0, 330000), "#,##0"),
+                   ("New plant for Div 40 ($; 0 if second-hand)", (0, 0, 18000), "#,##0"),
+                   ("Effective life of that plant (years)", (10, 10, 10), "0")]
+        for i, (label, vals, fmt) in enumerate(case_in):
+            r = 21 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+            for j, v in enumerate(vals):
+                _bfx3355_B_blue(ws.cell(row=r, column=2 + j), v, fmt)
+
+        # CPI block F17:G27
+        _bfx3355_B_head(ws, 17, 6, ["Year end", "CPI, June quarter (example figures)"])
+        for t in range(1, 11):
+            ws.cell(row=17 + t, column=6, value=f"30 Jun {2026 + t}").alignment = Alignment(horizontal="center")
+            _bfx3355_B_blue(ws.cell(row=17 + t, column=7), _bfx3355_B_CPI[t - 1], "0.0")
+        ws.row_dimensions[17].height = 45
+
+        header(ws, 29, ["Results", "A", "B", "C"])
+        tr = {k: (s + 2, s + 3, s + 12) for k, s in starts.items()}   # (year-0 row, year-1 row, year-10 row)
+
+        results = [
+            ("Loan = price × LVR", lambda x, k: f"={x}21*$B$3", "#,##0"),
+            ("Cash in at the start = price − loan + duty", lambda x, k: f"={x}21-{x}30+{x}22", "#,##0"),
+            ("Cost base at purchase = price + duty", lambda x, k: f"={x}21+{x}22", "#,##0"),
+            ("Market value at 30 June 2027 (end of year 1): the deemed sale and reacquisition",
+             lambda x, k: f"={x}21*(1+$B$7)", "#,##0"),
+            ("Sale price at the end of year T", lambda x, k: f"={x}21*(1+$B$7)^$B$15", "#,##0"),
+            ("Selling costs", lambda x, k: f"={x}34*$B$13", "#,##0"),
+            ("Div 43 claimed to 30 June 2027", lambda x, k: f"=H{tr[k][1]}", "#,##0"),
+            ("Div 43 claimed from 1 July 2027 to the sale", lambda x, k: f"=SUM(H{tr[k][1] + 1}:H{tr[k][2]})", "#,##0"),
+            ("Deferred gain to 30 June 2027 = value then − (cost base − Div 43 to then)",
+             lambda x, k: f"={x}33-({x}32-{x}36)", "#,##0"),
+            ("Indexation factor = ROUND(CPI at the sale ÷ CPI at 30 June 2027, 3)",
+             lambda x, k: "=ROUND(INDEX($G$18:$G$27,$B$15)/$G$18,3)", "0.000"),
+            ("Indexed cost base from 1 July 2027 = value at 30 June 2027 × factor − Div 43 since",
+             lambda x, k: f"={x}33*{x}39-{x}37", "#,##0"),
+            ("Gain after 1 July 2027 = sale − selling costs − indexed cost base", lambda x, k: f"={x}34-{x}35-{x}40",
+             "#,##0"),
+            ("Quarantined losses carried to the sale (the register's closing balance in year T)",
+             lambda x, k: f"=INDEX(N{tr[k][1]}:N{tr[k][2]},$B$15)", "#,##0"),
+            ("Capital losses, if either part is a loss", lambda x, k: f"=MAX(0,-{x}38)+MAX(0,-{x}41)", "#,##0"),
+            ("Deferred gain after capital losses (s 102-5(1) step 1)", lambda x, k: f"=MAX(0,MAX(0,{x}38)-{x}43)",
+             "#,##0"),
+            ("Later gain after capital losses (step 1)",
+             lambda x, k: f"=MAX(0,MAX(0,{x}41)-MAX(0,{x}43-MAX(0,{x}38)))", "#,##0"),
+            ("Deferred gain after quarantined losses (step 3)", lambda x, k: f"=MAX(0,{x}44-{x}42)", "#,##0"),
+            ("Later gain after quarantined losses (step 4)", lambda x, k: f"=MAX(0,{x}45-MAX(0,{x}42-{x}44))",
+             "#,##0"),
+            ("Quarantined losses still unused after the sale", lambda x, k: f"=MAX(0,{x}42-{x}44-{x}45)", "#,##0"),
+            ("Deferred gain after the 50% discount (step 5)", lambda x, k: f"={x}46*(1-$B$10)", "#,##0"),
+            ("Net capital gain on the split route", lambda x, k: f"={x}49+{x}47", "#,##0"),
+            ("Tax on it at τ", lambda x, k: f"=$B$8*{x}50", "#,##0"),
+            ("Minimum-tax top-up = MAX(0, 30% × later gain − tax already on it)",
+             lambda x, k: f'=IF({x}20="No",MAX(0,$B$9*{x}47-$B$8*{x}47),0)', "#,##0"),
+            ("New build only: tax with the 50% discount on the whole gain",
+             lambda x, k: f'=IF({x}20="Yes",$B$8*(1-$B$10)*MAX(0,{x}34-{x}35-({x}32-{x}36-{x}37)),"—")', "#,##0"),
+            ("Tax on the sale", lambda x, k: f'=IF({x}20="Yes",MIN({x}51,{x}53),{x}51+{x}52)', "#,##0"),
+            ("Route used", lambda x, k: f'=IF({x}20="Yes",IF({x}53<={x}51,"50% discount","Indexation"),'
+                                        f'"Discount, then indexed")', None),
+            ("Sale proceeds after tax and the loan", lambda x, k: f"={x}34-{x}35-{x}30-{x}54", "#,##0"),
+            ("Tax saved while renting, all years (the tables' column O)", lambda x, k: f"=SUM(O{tr[k][1]}:O{tr[k][2]})",
+             "#,##0"),
+            ("After-tax IRR", lambda x, k: f"=IRR(Q{tr[k][0]}:Q{tr[k][2]})", "0.00%"),
+            ("After-tax NPV at the discount rate", lambda x, k: f"=Q{tr[k][0]}+NPV($B$14,Q{tr[k][1]}:Q{tr[k][2]})",
+             "#,##0"),
+            ("Highest after-tax IRR?", lambda x, k: f'=IF({x}58=MAX($B$58:$D$58),"Yes","No")', None),
+        ]
+        for i, (label, fn, fmt) in enumerate(results):
+            r = 30 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+            for k, x in cols.items():
+                _d_fill(ws.cell(row=r, column=ord(x) - 64), tab, fn(x, k), bold=r in (54, 58, 59), fmt=fmt)
+
+        # Minimum-tax table F29:I38
+        _bfx3355_B_head(ws, 29, 6, ["Marginal rate τ", "Tax already on Case A's later gain", "30% of that gain",
+                                    "Top-up"])
+        for i, rate in enumerate((0, 0.15, 0.17, 0.30, 0.32, 0.37, 0.39, 0.45, 0.47)):
+            r = 30 + i
+            ws.cell(row=r, column=6, value=rate).number_format = "0%"
+            _d_fill(ws.cell(row=r, column=7), tab, f"=F{r}*$B$47", fmt="#,##0")
+            _d_fill(ws.cell(row=r, column=8), tab, f"=$B$9*$B$47", fmt="#,##0")
+            _d_fill(ws.cell(row=r, column=9), tab, f"=MAX(0,H{r}-G{r})", fmt="#,##0")
+        ws.row_dimensions[29].height = 45
+
+        # Caveats and conclusion
+        ws["A62"] = ("Caveats (as at 26 Dec 2026): the \"new residential dwelling\" meaning is now law (Tax Reform No. 3 "
+                     "Act, No. 112, 2026, s 960-590, from 1 Jan 2027). The value at 1 July 2027 is market value or an "
+                     "apportioning method (s 112-185); more detail on that method is unconfirmed. The exact CPI "
+                     "quarters are set by s 960-275(1B): this model uses the June-quarter figure at the end of year 1 "
+                     "as the 1 July 2027 base. " + _bfx3355_B_TAX)
+        ws["A62"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws["A62"].font = Font(italic=True)
+        ws.merge_cells("A62:L63")
+        ws.row_dimensions[62].height = 30
+        ws.row_dimensions[63].height = 30
+        ws["A64"] = "Conclusion (one paragraph):"
+        ws["A64"].font = Font(bold=True)
+        if tab == "Build":
+            ws["A65"].fill = TODO_FILL
+        else:
+            ws["A65"] = (
+                '="With these inputs Case "&CHOOSE(MATCH(MAX(B58:D58),B58:D58,0),"A","B","C")&" has the highest '
+                'after-tax IRR ("&TEXT(MAX(B58:D58),"0.00%")&"); the NPVs at "&TEXT(B14,"0.0%")&" are "&'
+                'TEXT(B59,"$#,##0")&" (A), "&TEXT(C59,"$#,##0")&" (B) and "&TEXT(D59,"$#,##0")&" (C). The '
+                'quarantine "&IF(C58<B58,"costs B "&TEXT(B58-C58,"0.00%")&" of IRR against A: its "&'
+                'TEXT(C42,"$#,##0")&" of losses come back only at the sale, against the gain","costs B nothing '
+                'against A here: its losses cut the gain the minimum tax applies to")&". C saves "&TEXT(D57,"$#,##0")&'
+                '" of tax while it is held (its Div 43 and Div 40 deductions help), and sells on the "&D55&" route."')
+        ws["A65"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("A65:L66")
+        ws.row_dimensions[65].height = 30
+        ws.row_dimensions[66].height = 30
+
+        # Yearly tables, one per case (same columns; the register stays at 0 unless the case is quarantined)
+        names = ["Year (income year)", "t", "Held? (1 = yes)", "Quarantined this year? (1 = yes)", "Rent",
+                 "Interest", "Running costs", "Div 43", "Div 40 (diminishing value)",
+                 "Net rental result = rent − interest − costs − Div 43 − Div 40", "Register: opening balance",
+                 "Loss added", "Used against rental income", "Closing balance",
+                 "Tax effect (+ = tax saved, − = tax paid)", "After-tax cash from renting = rent − interest − costs "
+                 "+ tax effect", "Equity cash flow (sale proceeds in year T)", "Value at the year end"]
+        for k, s in starts.items():
+            x = cols[k]
+            ws.cell(row=s, column=1, value=f"Case {k}: yearly table").font = Font(bold=True, size=12)
+            _bfx3355_B_head(ws, s + 1, 1, names)
+            ws.row_dimensions[s + 1].height = 60
+            r0 = s + 2
+            ws.cell(row=r0, column=1, value="Purchase, 1 July 2026").alignment = Alignment(horizontal="right")
+            ws.cell(row=r0, column=2, value=0)
+            _d_fill(ws.cell(row=r0, column=17), tab, f"=-{x}31", bold=True, fmt="#,##0")
+            for t in range(1, 11):
+                r = r0 + t
+                ws.cell(row=r, column=1, value=f"Year {t} ({2025 + t}–{str(2026 + t)[2:]})").alignment = \
+                    Alignment(horizontal="right")
+                ws.cell(row=r, column=2, value=t)
+                fs = [f"=IF(B{r}<=$B$15,1,0)",
+                      f'=IF(AND({x}$19="Yes",B{r}>=2,C{r}=1),1,0)',
+                      f"={x}$23*52*(1+$B$5)^(B{r}-1)*C{r}",
+                      f"={x}$30*$B$4*C{r}",
+                      f"={x}$24*(1+$B$6)^(B{r}-1)*C{r}",
+                      f"={x}$25*$B$11*C{r}",
+                      f"={x}$26*(1-$B$12/{x}$27)^(B{r}-1)*$B$12/{x}$27*C{r}",
+                      f"=E{r}-F{r}-G{r}-H{r}-I{r}",
+                      "=0" if t == 1 else f"=N{r - 1}",
+                      f"=IF(D{r}=1,MAX(0,-J{r}),0)",
+                      f"=IF(D{r}=1,MIN(MAX(0,J{r}),K{r}),0)",
+                      f"=K{r}+L{r}-M{r}",
+                      f"=IF(D{r}=1,-$B$8*(MAX(0,J{r})-M{r}),-$B$8*J{r})",
+                      f"=E{r}-F{r}-G{r}+O{r}",
+                      f"=P{r}+IF(B{r}=$B$15,{x}$56,0)",
+                      f'=IF(C{r}=1,{x}$21*(1+$B$7)^B{r},0)']
+                for c, f in enumerate(fs, start=3):
+                    _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 17, fmt="0" if c in (3, 4) else "#,##0")
+
+        _bfx3355_B_widths(ws, [("A", 70), ("B", 17), ("C", 17), ("D", 17), ("E", 11), ("F", 12), ("G", 14),
+                               ("H", 11), ("I", 12), ("J", 16), ("K", 13), ("L", 11), ("M", 13), ("N", 12),
+                               ("O", 14), ("P", 16), ("Q", 15), ("R", 13)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: each case's yearly table first (Case B's register: a loss year adds to the "
+                    "balance, a profit year uses it; nothing is quarantined in 2026–27), then the results: the deemed "
+                    "sale at 30 June 2027, the indexed cost base, the losses applied in the Act's order, the top-up, "
+                    "Case C's better route, and IRR and NPV. Then write your conclusion and state the caveats. "
+                    + _bfx3355_B_TYPE)
+        else:
+            note = ("Expected with these inputs: after-tax IRR A 8.25%, B 8.06%, C 9.60%; NPV $25,658, $22,129, "
+                    "$55,402. B carries $62,657 of losses to the sale (taxed back at 32% then, not saved each year). "
+                    "Indexation factor 1.196; A's later gain $203,006. At 32% the top-up is nil; the table shows it "
+                    "bites below 30% (set τ to 17% and B beats A). C takes the 50% discount. " + _bfx3355_B_TYPE)
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "After-tax NPV by case"
+            ch.style = 10
+            ch.y_axis.title = "NPV ($)"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.y_axis.number_format = "#,##0"
+            ch.add_data(Reference(ws, min_col=2, max_col=4, min_row=59), from_rows=True, titles_from_data=False)
+            ch.set_categories(Reference(ws, min_col=2, max_col=4, min_row=29))
+            ch.legend = None
+            ch.height, ch.width = 8, 12
+            _bfx3355_B_add(ws, ch, "T3")
+            b0 = tr["B"][1]
+            ch2 = _bfx3355_B_scatter(ws, "Case B: quarantined losses carried forward", "year", "closing balance ($)",
+                                     [(Reference(ws, min_col=2, min_row=b0, max_row=b0 + 9),
+                                       Reference(ws, min_col=14, min_row=b0, max_row=b0 + 9), "Closing balance",
+                                       "line")], yfmt="#,##0", h=8, w=12, legend=False)
+            ch2.series[0].marker.symbol = "circle"
+            ch2.series[0].marker.size = 6
+            ch2.x_axis.scaling.min, ch2.x_axis.scaling.max = 1, 10
+            _bfx3355_B_add(ws, ch2, "T20")
+        _bfx3355_B_note(ws, "D3", note, "D3:L15")
+
+
+# --------------------------------------------------------------------------- Lesson 14
+
+def bfx3355_l14(wb: Workbook, task: list[str]) -> None:
+    """Quarterly appreciation from a mean dwelling price series, an income return (gross yield ÷ 4 − costs ÷ 4),
+    total return, then arithmetic mean, geometric mean (EXP(SUMPRODUCT(LN(1 + r)) ÷ N) − 1) and standard deviation,
+    annualised; plus a holding-period-return calculator and a returns-list calculator for checking answers."""
+    first, last = 12, 35                     # quarters 1..24; quarter 0 in row 11
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 14: total return = income + appreciation, mean, geometric mean and volatility",
+               task, extra=("  (The prices are example figures, not ABS data: the ABS site was offline when this was "
+                            "made. Paste the ABS Total Value of Dwellings mean dwelling price series into column B.)"),
+               merge="A2:K2", height=48)
+        _bfx3355_B_inputs(ws, [("Gross rental yield (a year)", 0.04, "0.00%"),
+                               ("Costs: rates, insurance, management, upkeep (share of value a year)", 0.012, "0.00%"),
+                               ("Periods a year (4 = quarterly)", 4)])
+        header(ws, 10, ["Quarter", "Mean dwelling price ($): example figures", "Appreciation = P_t ÷ P_(t−1) − 1",
+                        "Income = (yield − costs) ÷ periods", "Total = appreciation + income",
+                        "Growth of $1 (total return index)"])
+        ws.row_dimensions[10].height = 45
+        _bfx3355_B_blue(ws.cell(row=11, column=1), "Quarter 0 (start)")
+        _bfx3355_B_blue(ws.cell(row=11, column=2), _bfx3355_B_PRICES[0], "#,##0")
+        ws.cell(row=11, column=6, value=1).number_format = "0.0000"
+        for q in range(1, 25):
+            r = 11 + q
+            _bfx3355_B_blue(ws.cell(row=r, column=1), f"Quarter {q}")
+            _bfx3355_B_blue(ws.cell(row=r, column=2), _bfx3355_B_PRICES[q], "#,##0")
+            _d_fill(ws.cell(row=r, column=3), tab, f"=B{r}/B{r - 1}-1", fmt="0.00%")
+            _d_fill(ws.cell(row=r, column=4), tab, "=($B$3-$B$4)/$B$5", fmt="0.00%")
+            _d_fill(ws.cell(row=r, column=5), tab, f"=C{r}+D{r}", fmt="0.00%")
+            _d_fill(ws.cell(row=r, column=6), tab, f"=F{r - 1}*(1+E{r})", fmt="0.0000")
+
+        _bfx3355_B_head(ws, 10, 8, ["Statistic", "Appreciation", "Income", "Total"])
+        stats = [("Quarters (COUNT)", "=COUNT({c}{a}:{c}{b})", "0"),
+                 ("Arithmetic mean a quarter (AVERAGE)", "=AVERAGE({c}{a}:{c}{b})", "0.000%"),
+                 ("Geometric mean a quarter = EXP(SUMPRODUCT(LN(1 + r)) ÷ N) − 1",
+                  "=EXP(SUMPRODUCT(LN(1+{c}{a}:{c}{b}))/COUNT({c}{a}:{c}{b}))-1", "0.000%"),
+                 ("Standard deviation a quarter (STDEV.S)", "=_xlfn.STDEV.S({c}{a}:{c}{b})", "0.000%"),
+                 ("Arithmetic mean a year = quarterly × periods", "={x}12*$B$5", "0.00%"),
+                 ("Geometric mean a year = (1 + quarterly)^periods − 1", "=(1+{x}13)^$B$5-1", "0.00%"),
+                 ("Standard deviation a year = quarterly × √periods", "={x}14*SQRT($B$5)", "0.00%"),
+                 ("Geometric ≤ arithmetic?", '=IF({x}13<={x}12+1E-12,"Yes","No")', None),
+                 ("Approximation: arithmetic − SD² ÷ 2 (a quarter)", "={x}12-{x}14^2/2", "0.000%")]
+        for i, (label, f, fmt) in enumerate(stats):
+            r = 11 + i
+            ws.cell(row=r, column=8, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+            for j, c in enumerate("CDE"):
+                x = "IJK"[j]
+                _d_fill(ws.cell(row=r, column=9 + j), tab, f.format(c=c, a=first, b=last, x=x), bold=True, fmt=fmt)
+        _bfx3355_B_rows(ws, tab, [
+            ("Check: total geometric mean from the index = (last value)^(1 ÷ N) − 1", f"=F{last}^(1/K11)-1", "0.000%"),
+            ("Same as the geometric mean above?", '=IF(ROUND(I20-K13,9)=0,"Yes","No")', None)], start=20, col=8)
+
+        # Holding-period return calculator
+        header_row = 23
+        _bfx3355_B_head(ws, header_row, 8, ["Holding-period return calculator", ""])
+        _bfx3355_B_inputs(ws, [("Units bought", 40), ("Buy price per unit ($)", 52.00, "0.00"),
+                               ("Sell price per unit ($)", 54.10, "0.00"), ("Income received per unit ($)", 0.85, "0.00"),
+                               ("Months held", 6)], start=header_row + 1, col=8)
+        _bfx3355_B_rows(ws, tab, [
+            ("Total dollar return = units × (sell − buy + income)", "=I24*(I26-I25+I27)", "#,##0.00"),
+            ("Income yield = income ÷ buy price", "=I27/I25", "0.00%"),
+            ("Capital gain yield = (sell − buy) ÷ buy price", "=(I26-I25)/I25", "0.00%"),
+            ("Total return = income yield + capital gain yield", "=I30+I31", "0.00%"),
+            ("Effective annual rate = (1 + total return)^(12 ÷ months) − 1", "=(1+I32)^(12/I28)-1", "0.00%"),
+        ], start=29, col=8)
+        # Returns-list calculator
+        _bfx3355_B_head(ws, 35, 8, ["Returns list (up to 10; leave the rest blank)", ""])
+        for i, v in enumerate((0.12, -0.06, 0.09, 0.03, -0.02, None, None, None, None, None)):
+            r = 36 + i
+            ws.cell(row=r, column=8, value=f"Return {i + 1}").alignment = Alignment(horizontal="right")
+            _bfx3355_B_blue(ws.cell(row=r, column=9), v, "0.00%")
+        _bfx3355_B_rows(ws, tab, [
+            ("Arithmetic mean", "=AVERAGE(I36:I45)", "0.00%"),
+            ("Geometric mean = EXP(SUMPRODUCT(LN(1 + r)) ÷ N) − 1", "=EXP(SUMPRODUCT(LN(1+I36:I45))/COUNT(I36:I45))-1",
+             "0.00%"),
+            ("Standard deviation (STDEV.S)", "=_xlfn.STDEV.S(I36:I45)", "0.00%"),
+        ], start=46, col=8)
+        _bfx3355_B_widths(ws, [("A", 22), ("B", 16), ("C", 14), ("D", 14), ("E", 14), ("F", 14), ("G", 3),
+                               ("H", 64), ("I", 14), ("J", 14), ("K", 14)])
+        ws.freeze_panes = "A11"
+        if tab == "Build":
+            note = ("Fill the yellow cells: each quarter's appreciation, income and total return and the $1 index, then "
+                    "the statistics (AVERAGE, the geometric mean, STDEV.S) and their yearly versions. The two "
+                    "calculators below them check answers. " + _bfx3355_B_TYPE)
+        else:
+            note = ("Expected with these example prices: income 0.70% a quarter; total return 1.770% a quarter on "
+                    "average, geometric 1.763%, SD 1.243%; a year: 7.08% arithmetic, 7.24% geometric, SD 2.48% (this "
+                    "smooth series understates real risk: Lesson 17). Calculators: $118.00, 1.63% + 4.04% = 5.67%, "
+                    "EAR 11.67%; the list's means 3.20% and 2.98%. " + _bfx3355_B_TYPE)
+            for q in range(25):                    # x = quarter number, for the charts
+                ws.cell(row=11 + q, column=13, value=q)
+            ws.cell(row=10, column=13, value="(quarter no., for the charts)")
+            ch = _bfx3355_B_scatter(ws, "Mean dwelling price (example figures)", "quarter", "$",
+                                    [(Reference(ws, min_col=13, min_row=11, max_row=last),
+                                      Reference(ws, min_col=2, min_row=11, max_row=last), "price", "line")],
+                                    yfmt="#,##0", h=8, w=15, legend=False)
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 24
+            _bfx3355_B_add(ws, ch, "O3")
+            ch2 = BarChart()
+            ch2.type = "col"
+            ch2.title = "Total return each quarter"
+            ch2.style = 10
+            ch2.y_axis.title = "return"
+            ch2.x_axis.title = "quarter"
+            ch2.x_axis.delete = ch2.y_axis.delete = False
+            ch2.y_axis.number_format = "0.0%"
+            ch2.add_data(Reference(ws, min_col=5, min_row=first, max_row=last), titles_from_data=False)
+            ch2.set_categories(Reference(ws, min_col=13, min_row=first, max_row=last))
+            ch2.legend = None
+            ch2.height, ch2.width = 8, 15
+            _bfx3355_B_add(ws, ch2, "O20")
+        _bfx3355_B_note(ws, "D3", note, "D3:K8")
+
+
+# --------------------------------------------------------------------------- Lesson 15
+
+def bfx3355_l15(wb: Workbook, task: list[str]) -> None:
+    """Two-asset frontier, stocks vs dwellings: each series' mean, SD and their correlation from a return table
+    (up to 40 rows), the frontier for w = 0 .. 1 in stocks, the no-diversification line, Sharpe ratios, the
+    minimum-variance weight, the best-Sharpe mix and the capital market line, charted as σ against mean."""
+    d0, d1 = 9, 48                            # return table: 40 rows
+    f0, f1 = 27, 47                           # frontier: w = 0 .. 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 15: a two-asset frontier, stocks against Australian dwellings", task,
+               extra=("  (Dwellings: Lesson 14's example total returns. Stocks: example figures, my own; paste an "
+                      "ASX 200 accumulation series if you have one.)"),
+               merge="A2:J2", height=48)
+        _bfx3355_B_inputs(ws, [("Periods a year (4 = quarterly, 12 = monthly)", 4),
+                               ("Risk-free rate a year (RBA F2 10-year bond yield, 30 Nov 2026)", _bfx3355_B_F2,
+                                "0.000%")])
+        header(ws, d0 - 1, ["Period", "Stocks: return (example figures)", "Dwellings: total return (Lesson 14)",
+                            "Optional third series (mean and SD only)"])
+        ws.row_dimensions[d0 - 1].height = 45
+        for i in range(d1 - d0 + 1):
+            r = d0 + i
+            _bfx3355_B_blue(ws.cell(row=r, column=1), f"Quarter {i + 1}" if i < 24 else None)
+            _bfx3355_B_blue(ws.cell(row=r, column=2), _bfx3355_B_STOCKS[i] if i < 24 else None, "0.00%")
+            _bfx3355_B_blue(ws.cell(row=r, column=3), _bfx3355_B_DWELL[i] if i < 24 else None, "0.00%")
+            _bfx3355_B_blue(ws.cell(row=r, column=4), None, "0.00%")
+        _bfx3355_B_head(ws, d0 - 1, 5, ["Statistic", "Stocks", "Dwellings", "Third series"])
+        stats = [("Periods (COUNT)", f"=COUNT(B{d0}:B{d1})", f"=COUNT(C{d0}:C{d1})", "0"),
+                 ("Mean a period (AVERAGE)", f"=AVERAGE(B{d0}:B{d1})", f"=AVERAGE(C{d0}:C{d1})", "0.000%"),
+                 ("Standard deviation a period (STDEV.S)", f"=_xlfn.STDEV.S(B{d0}:B{d1})",
+                  f"=_xlfn.STDEV.S(C{d0}:C{d1})", "0.000%"),
+                 ("Mean a year = a period × periods", "=F10*$B$3", "=G10*$B$3", "0.00%"),
+                 ("Standard deviation a year = a period × √periods", "=F11*SQRT($B$3)", "=G11*SQRT($B$3)", "0.00%"),
+                 ("Sharpe ratio a year = (mean − risk-free) ÷ σ", "=(F12-$B$4)/F13", "=(G12-$B$4)/G13", "0.000")]
+        for i, (label, fs, fd, fmt) in enumerate(stats):
+            r = d0 + i
+            ws.cell(row=r, column=5, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+            _d_fill(ws.cell(row=r, column=6), tab, fs, bold=True, fmt=fmt)
+            _d_fill(ws.cell(row=r, column=7), tab, fd, bold=True, fmt=fmt)
+            ft = (f"COUNT(D{d0}:D{d1})", f"AVERAGE(D{d0}:D{d1})", f"_xlfn.STDEV.S(D{d0}:D{d1})", "H10*$B$3",
+                  "H11*SQRT($B$3)", "(H12-$B$4)/H13")[i]           # column D's version: blank until it's filled
+            _d_fill(ws.cell(row=r, column=8), tab, "=" + ft if i == 0 else f'=IF($H$9<2,"",{ft})', bold=True, fmt=fmt)
+        _bfx3355_B_rows(ws, tab, [
+            ("Correlation ρ (CORREL)", f"=CORREL(B{d0}:B{d1},C{d0}:C{d1})", "0.000"),
+            ("Covariance a period (COVARIANCE.S)", f"=_xlfn.COVARIANCE.S(B{d0}:B{d1},C{d0}:C{d1})", "0.000000"),
+            ("Check: ρ × σ_s × σ_d (a period)", "=F15*F11*G11", "0.000000"),
+            ("Minimum-variance weight in stocks w* = (σ_d² − ρσ_sσ_d) ÷ (σ_s² + σ_d² − 2ρσ_sσ_d)",
+             "=(G13^2-F15*F13*G13)/(F13^2+G13^2-2*F15*F13*G13)", "0.00%"),
+            ("Its mean a year", "=F18*F12+(1-F18)*G12", "0.00%"),
+            ("Its σ a year (below both assets' σ?)",
+             "=SQRT(F18^2*F13^2+(1-F18)^2*G13^2+2*F18*(1-F18)*F15*F13*G13)", "0.00%"),
+            ("Best Sharpe ratio in the frontier table (MAX)", f"=MAX(I{f0}:I{f1})", "0.000"),
+            ("Weight in stocks at the best Sharpe ratio (INDEX/MATCH)",
+             f"=INDEX(E{f0}:E{f1},MATCH(F21,I{f0}:I{f1},0))", "0%"),
+            ("Exact tangency weight in stocks, with excess returns e = mean − r_f: (e_s·σ_d² − e_d·ρσ_sσ_d) ÷ "
+             "(e_s·σ_d² + e_d·σ_s² − (e_s + e_d)·ρσ_sσ_d)",
+             "=((F12-$B$4)*G13^2-(G12-$B$4)*F15*F13*G13)/((F12-$B$4)*G13^2+(G12-$B$4)*F13^2"
+             "-((F12-$B$4)+(G12-$B$4))*F15*F13*G13)", "0.00%"),
+        ], start=15, col=5)
+        _bfx3355_B_head(ws, f0 - 1, 5, ["w: weight in stocks", "Mean a year = w·m_s + (1 − w)·m_d",
+                                        "σ a year = √(w²σ_s² + (1 − w)²σ_d² + 2w(1 − w)ρσ_sσ_d)",
+                                        "Weighted-average σ (no diversification)", "Sharpe ratio",
+                                        "Capital market line at this σ = r_f + best Sharpe × σ"])
+        ws.row_dimensions[f0 - 1].height = 60
+        for k in range(21):
+            r = f0 + k
+            ws.cell(row=r, column=5, value=round(0.05 * k, 2)).number_format = "0%"
+            fs = [(f"=E{r}*$F$12+(1-E{r})*$G$12", "0.00%"),
+                  (f"=SQRT(E{r}^2*$F$13^2+(1-E{r})^2*$G$13^2+2*E{r}*(1-E{r})*$F$15*$F$13*$G$13)", "0.00%"),
+                  (f"=E{r}*$F$13+(1-E{r})*$G$13", "0.00%"), (f"=(F{r}-$B$4)/G{r}", "0.000"),
+                  (f"=$B$4+$F$21*G{r}", "0.00%")]
+            for c, (f, fmt) in enumerate(fs, start=6):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        _bfx3355_B_widths(ws, [("A", 14), ("B", 16), ("C", 16), ("D", 16), ("E", 62), ("F", 16), ("G", 22),
+                               ("H", 16), ("I", 12), ("J", 18)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: each column's mean and SD (a period, then a year), the correlation, the "
+                    "frontier table (w from 0 to 1), then the minimum-variance weight and the best Sharpe ratio. "
+                    "Chart σ (x) against mean (y). A third series (column D) gets its own mean and SD, for a "
+                    "Practice table with three (set periods a year to 12 for monthly data). " + _bfx3355_B_TYPE)
+        else:
+            note = ("Expected with these example figures: stocks 10.47% a year, σ 13.57%; dwellings 7.08%, σ 2.49%; "
+                    "ρ = 0.057. The minimum-variance mix holds 2.3% stocks (σ 2.47%, just below dwellings alone). The "
+                    "best Sharpe ratio in the table is 0.906 at 5% stocks (exact tangency 7.4%), against 0.841 for "
+                    "dwellings alone and 0.403 for stocks: the smoothed dwelling series looks so safe that very little "
+                    "stock is worth adding, which is why Lesson 17 de-smooths it. Column D is empty: paste a third "
+                    "series there for its mean and SD. " + _bfx3355_B_TYPE)
+            ch = _bfx3355_B_scatter(ws, "Stocks and dwellings: σ against mean return", "σ a year", "mean return a year",
+                                    [(Reference(ws, min_col=7, min_row=f0, max_row=f1),
+                                      Reference(ws, min_col=6, min_row=f0, max_row=f1), "Frontier", "line"),
+                                     (Reference(ws, min_col=8, min_row=f0, max_row=f1),
+                                      Reference(ws, min_col=6, min_row=f0, max_row=f1), "No diversification", "dash"),
+                                     (Reference(ws, min_col=7, min_row=f0, max_row=f1),
+                                      Reference(ws, min_col=10, min_row=f0, max_row=f1), "Capital market line",
+                                      "line")],
+                                    xfmt="0%", yfmt="0.0%", h=10, w=17)
+            ch.x_axis.scaling.min = 0
+            _bfx3355_B_add(ws, ch, "L3")
+        _bfx3355_B_note(ws, "D3", note, "D3:J6")
+
+
+# --------------------------------------------------------------------------- Lesson 16
+
+def bfx3355_l16(wb: Workbook, task: list[str]) -> None:
+    """Betas by SLOPE() for dwellings and an A-REIT index against stocks (checked by COVARIANCE.S ÷ VAR.S), the
+    CAPM required return against Lesson 5's bond yield + property premium, Jensen's alpha, Treynor and Sharpe,
+    a CAPM calculator for checking answers, the security market line, and a scatter with a trend line."""
+    from openpyxl.chart.trendline import Trendline
+    d0, d1 = 10, 49
+    s0, s1 = 40, 60                           # SML table: β = 0 .. 2
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "BFX3355 Lesson 16: CAPM, dwelling beta by SLOPE() and the Lesson 5 rate", task,
+               extra=("  (Same example series as Lesson 15, plus an example A-REIT index: my own figures, not market "
+                      "data.)"), merge="A2:J2", height=36)
+        _bfx3355_B_inputs(ws, [("Periods a year (4 = quarterly, 12 = monthly)", 4),
+                               ("Risk-free rate: RBA F2 10-year bond yield, 30 Nov 2026 (a year)", _bfx3355_B_F2,
+                                "0.000%"),
+                               ("Lesson 5's property risk premium (the plan's 2–4%)", 0.03, "0.0%"),
+                               ("Market risk premium E[r_M] − r_f (a year, your pick)", 0.06, "0.0%")])
+        header(ws, d0 - 1, ["Period", "Market: stocks (example)", "Dwellings (Lesson 14)", "A-REIT index (example)"])
+        ws.row_dimensions[d0 - 1].height = 45
+        for i in range(d1 - d0 + 1):
+            r = d0 + i
+            _bfx3355_B_blue(ws.cell(row=r, column=1), f"Quarter {i + 1}" if i < 24 else None)
+            for c, series in ((2, _bfx3355_B_STOCKS), (3, _bfx3355_B_DWELL), (4, _bfx3355_B_AREIT)):
+                _bfx3355_B_blue(ws.cell(row=r, column=c), series[i] if i < 24 else None, "0.00%")
+        _bfx3355_B_head(ws, d0 - 1, 6, ["Statistic", "Dwellings", "A-REIT"])
+        mk = f"$B${d0}:$B${d1}"
+        rows = [("β = SLOPE(asset, market)", "=SLOPE({a},{m})", "0.000"),
+                ("Check: COVARIANCE.S ÷ VAR.S", "=_xlfn.COVARIANCE.S({a},{m})/_xlfn.VAR.S({m})", "0.000"),
+                ("Same?", '=IF(ROUND({x}10-{x}11,9)=0,"Yes","No")', None),
+                ("Correlation with the market (CORREL)", "=CORREL({a},{m})", "0.000"),
+                ("R² (RSQ): share of the variance the market explains", "=RSQ({a},{m})", "0.000"),
+                ("Mean return a year = AVERAGE × periods", "=AVERAGE({a})*$B$3", "0.00%"),
+                ("σ a year = STDEV.S × √periods", "=_xlfn.STDEV.S({a})*SQRT($B$3)", "0.00%"),
+                ("CAPM required return = r_f + β × market premium", "=$B$4+{x}10*$B$6", "0.00%"),
+                ("Lesson 5 rate = 10-year bond yield + property premium", "=$B$4+$B$5", "0.00%"),
+                ("CAPM minus the Lesson 5 rate", "={x}17-{x}18", "0.00%"),
+                ("Jensen's alpha = mean return − CAPM return", "={x}15-{x}17", "0.00%"),
+                ("Treynor ratio = (mean − r_f) ÷ β", "=({x}15-$B$4)/{x}10", "0.000"),
+                ("Sharpe ratio = (mean − r_f) ÷ σ", "=({x}15-$B$4)/{x}16", "0.000")]
+        for i, (label, f, fmt) in enumerate(rows):
+            r = d0 + i
+            ws.cell(row=r, column=6, value=label).alignment = Alignment(horizontal="right", wrap_text=True)
+            for j, (col, x) in enumerate((("C", "G"), ("D", "H"))):
+                a = f"${col}${d0}:${col}${d1}"
+                _d_fill(ws.cell(row=r, column=7 + j), tab, f.format(a=a, m=mk, x=x), bold=True, fmt=fmt)
+        _bfx3355_B_rows(ws, tab, [
+            ("Market: mean return a year in the data", f"=AVERAGE({mk})*$B$3", "0.00%"),
+            ("… minus r_f: the premium these example data show", "=G23-$B$4", "0.00%")], start=23, col=6)
+
+        _bfx3355_B_head(ws, 26, 6, ["CAPM calculator", ""])
+        _bfx3355_B_inputs(ws, [("β of the asset or portfolio", 1.25, "0.00"), ("Market return (a year)", 0.095, "0.00%"),
+                               ("Risk-free rate (a year)", 0.035, "0.00%"),
+                               ("The portfolio's actual return (a year)", 0.12, "0.00%"),
+                               ("The portfolio's σ (a year)", 0.20, "0.00%")], start=27, col=6)
+        _bfx3355_B_rows(ws, tab, [
+            ("CAPM expected return = r_f + β × (market − r_f)", "=G29+G27*(G28-G29)", "0.00%"),
+            ("Sharpe ratio = (return − r_f) ÷ σ", "=(G30-G29)/G31", "0.000"),
+            ("Treynor ratio = (return − r_f) ÷ β", "=(G30-G29)/G27", "0.000"),
+            ("Jensen's alpha = return − CAPM return", "=G30-G32", "0.00%"),
+        ], start=32, col=6)
+        _bfx3355_B_head(ws, s0 - 1, 6, ["β", "Security market line: r_f + β × market premium"])
+        for k in range(21):
+            r = s0 + k
+            ws.cell(row=r, column=6, value=round(0.1 * k, 1)).number_format = "0.0"
+            _d_fill(ws.cell(row=r, column=7), tab, f"=$B$4+F{r}*$B$6", fmt="0.00%")
+        ws.row_dimensions[s0 - 1].height = 30
+        _bfx3355_B_widths(ws, [("A", 14), ("B", 16), ("C", 16), ("D", 16), ("E", 3), ("F", 60), ("G", 16),
+                               ("H", 16)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: each beta with SLOPE (and check it), the CAPM return against your Lesson 5 "
+                    "rate (bond yield + premium), alpha, Treynor and Sharpe, then the calculator and the SML. For a "
+                    "Practice table: the index goes in the market column, the two stocks in the other two, periods a "
+                    "year 12 for monthly data. "
+                    + _bfx3355_B_TYPE)
+        else:
+            note = ("Expected with these example figures: dwellings β = 0.010 (R² 0.003), so the CAPM asks only 5.06% "
+                    "against the Lesson 5 rate of 7.99%; the A-REIT index has β = 0.870 and asks 10.22%. A smoothed "
+                    "index hides most of property's market risk: the low beta is the measurement, not the asset "
+                    "(Lessons 17 and 19). Calculator: 11.00%, Sharpe 0.425, Treynor 0.068, alpha 1.00%. "
+                    + _bfx3355_B_TYPE)
+            ch = _bfx3355_B_scatter(ws, "Returns against the market (trend line slope = β)", "market return",
+                                    "asset return",
+                                    [(Reference(ws, min_col=2, min_row=d0, max_row=d1),
+                                      Reference(ws, min_col=3, min_row=d0, max_row=d1), "Dwellings", "marker"),
+                                     (Reference(ws, min_col=2, min_row=d0, max_row=d1),
+                                      Reference(ws, min_col=4, min_row=d0, max_row=d1), "A-REIT", "marker")],
+                                    xfmt="0%", yfmt="0%", h=9, w=15)
+            for s in ch.series:
+                s.trendline = Trendline(trendlineType="linear")
+            ch.x_axis.tickLblPos = ch.y_axis.tickLblPos = "low"
+            _bfx3355_B_add(ws, ch, "K3")
+            p0 = s1 + 3                            # chart points: (β, actual mean) for each asset
+            ws.cell(row=p0 - 1, column=6, value="(points for the SML chart: β, actual mean a year)")
+            for i, (name, bx, my) in enumerate((("Dwellings", "=G10", "=G15"), ("A-REIT", "=H10", "=H15"))):
+                ws.cell(row=p0 + i, column=6, value=name).alignment = Alignment(horizontal="right")
+                ws.cell(row=p0 + i, column=7, value=bx).number_format = "0.000"
+                ws.cell(row=p0 + i, column=8, value=my).number_format = "0.00%"
+            ch2 = _bfx3355_B_scatter(ws, "Security market line and each asset's actual mean", "β",
+                                     "return a year",
+                                     [(Reference(ws, min_col=6, min_row=s0, max_row=s1),
+                                       Reference(ws, min_col=7, min_row=s0, max_row=s1), "SML", "line"),
+                                      (Reference(ws, min_col=7, min_row=p0, max_row=p0),
+                                       Reference(ws, min_col=8, min_row=p0, max_row=p0), "Dwellings", "point"),
+                                      (Reference(ws, min_col=7, min_row=p0 + 1, max_row=p0 + 1),
+                                       Reference(ws, min_col=8, min_row=p0 + 1, max_row=p0 + 1), "A-REIT", "point")],
+                                     yfmt="0%", h=9, w=15)
+            ch2.x_axis.scaling.min, ch2.x_axis.scaling.max = 0, 2
+            _bfx3355_B_add(ws, ch2, "K22")
+        _bfx3355_B_note(ws, "D3", note, "D3:I7")
+
+
+# ----- BFX3355 part_C
+# =========================================================================== BFX3355 (26 Dec 2026)
+# BFX3355's sheets, Lessons 17-23 (part C). Blue cells are inputs on both tabs: type your own data there (or
+# a Practice problem's) and the Check tab recalculates. All numbers are my own unless a note says otherwise.
+# Tax and Victorian rates sit in labelled blue cells with their source and date: a study model, not advice.
+
+_bfx3355_C_STUDY = "Study model, not tax or financial advice."
+
+
+def _bfx3355_C_hdr_formula(ws, ref: str, formula: str) -> None:
+    """A header cell (white on blue) that holds a formula, e.g. ="r_t, a = "&TEXT($B$3,"0.0")."""
+    cell = ws[ref]
+    cell.value = formula
+    cell.font, cell.fill = HEAD, HEAD_FILL
+    cell.alignment = Alignment(horizontal="center", wrap_text=True)
+
+
+def _bfx3355_C_strref_title(s, ref: str) -> None:
+    """Point a chart series' name at a cell (so the legend follows the blue inputs)."""
+    from openpyxl.chart.series import SeriesLabel
+    from openpyxl.chart.data_source import StrRef
+    s.tx = SeriesLabel(strRef=StrRef(ref))
+
+
+# --------------------------------------------------------------------------- Lesson 17
+
+def bfx3355_l17(wb: Workbook, task: list[str]) -> None:
+    """De-smoothing an appraisal-style quarterly return series with r_t = (r*_t − a·r*_(t−1))/(1 − a) for
+    three values of a, then the standard deviations (and autocorrelations) compared with the smoothed series."""
+    data = [0.0002, 0.0056, 0.0192, 0.0195, 0.0237, 0.0116, 0.0159, 0.017, 0.0293, 0.0288, 0.0259, 0.0165,
+            0.0086, 0.0102, 0.0222, -0.0011, -0.0242, 0.0056, 0.0198, 0.0198, 0.0177, 0.0101, 0.0069, -0.0015,
+            0.0113, 0.0127, -0.0012, 0.0046, 0.0084, 0.0103, 0.0355, 0.0426, 0.0071, 0.0188, 0.0302, 0.0383,
+            0.037, 0.0091, 0.0179, 0.0147, 0.025, 0.0215, 0.0009, 0.0199, 0.0035, 0.0158, 0.0179, 0.0111,
+            -0.0077, -0.0047, -0.0022, 0.0071, 0.0131, 0.0343, 0.036, 0.0438, 0.0264, 0.0218, 0.0307, 0.0355]
+    first, last = 21, 80                            # 60 quarters of data in B21:B80
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "BFX3355 Lesson 17: de-smoothing a property index", task,
+                  extra=("  (The 60 quarterly returns in column B are made up: an appraisal-style series, smoothed "
+                         "on purpose. ABS's dwelling series was offline when this was made, so paste your Lesson 14 "
+                         "series over them. The formula is the plan's own; no assigned reading sets it out.)"),
+                  merge="A2:J2", height=62)
+        # B3..B5 the three a values, B6 periods a year
+        _om_C_inputs(ws, [("a for column C (weight on last quarter's smoothed return)", 0.4, "0.00"),
+                          ("a for column D", 0.6, "0.00"), ("a for column E", 0.8, "0.00"),
+                          ("Periods a year (4 for quarterly returns)", 4)])
+        header(ws, 8, ["Statistic", "Smoothed r* (the published series)", "", "", ""])
+        for col, a in (("C", "$B$3"), ("D", "$B$4"), ("E", "$B$5")):
+            _bfx3355_C_hdr_formula(ws, f"{col}8", f'="De-smoothed, a = "&TEXT({a},"0.0")')
+        rng = {"B": f"B{first}:B{last}", "C": f"C{first + 1}:C{last}", "D": f"D{first + 1}:D{last}",
+               "E": f"E{first + 1}:E{last}"}
+        lag = {"B": f"B{first + 1}:B{last},B{first}:B{last - 1}"}
+        for col in "CDE":
+            lag[col] = f"{col}{first + 2}:{col}{last},{col}{first + 1}:{col}{last - 1}"
+        stats = [("Number of returns (COUNT)", "=COUNT({r})", "0"),
+                 ("Mean return a quarter (AVERAGE)", "=AVERAGE({r})", "0.00%"),
+                 ("Standard deviation a quarter (STDEV.S)", "=_xlfn.STDEV.S({r})", "0.00%"),
+                 ("Annualised standard deviation = SD × √(periods a year)", "={c}11*SQRT($B$6)", "0.00%"),
+                 ("SD ÷ the smoothed series' SD", "={c}11/$B$11", "0.00"),
+                 ("Theory if the true returns are uncorrelated: √((1 + a)/(1 − a))", "=SQRT((1+{a})/(1-{a}))", "0.00"),
+                 ("Lag-1 autocorrelation: CORREL(this quarter, last quarter)", "=CORREL({lag})", "0.00"),
+                 ("Lowest quarter (MIN)", "=MIN({r})", "0.00%"),
+                 ("Highest quarter (MAX)", "=MAX({r})", "0.00%")]
+        avals = {"C": "$B$3", "D": "$B$4", "E": "$B$5"}
+        for i, (label, f, fmt) in enumerate(stats):
+            r = 9 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            for col in "BCDE":
+                cell = ws[f"{col}{r}"]
+                if col == "B" and "{a}" in f:
+                    cell.value = "—"
+                    cell.alignment = Alignment(horizontal="center")
+                    continue
+                _d_fill(cell, tab, f.format(r=rng[col], c=col, a=avals.get(col, ""), lag=lag[col]),
+                        bold=(r in (11, 12)), fmt=fmt)
+
+        header(ws, first - 1, ["Quarter", "Smoothed return r*_t (blue: paste yours)", "", "", ""])
+        for col, a in (("C", "$B$3"), ("D", "$B$4"), ("E", "$B$5")):
+            _bfx3355_C_hdr_formula(ws, f"{col}{first - 1}", f'="r_t with a = "&TEXT({a},"0.0")')
+        for k, v in enumerate(data):
+            r = first + k
+            ws.cell(row=r, column=1, value=k + 1)
+            _om_C_blue(ws.cell(row=r, column=2), v, "0.00%")
+            for col, a in (("C", "$B$3"), ("D", "$B$4"), ("E", "$B$5")):
+                cell = ws[f"{col}{r}"]
+                if k == 0:
+                    cell.value = "—"
+                    cell.alignment = Alignment(horizontal="center")
+                else:
+                    _d_fill(cell, tab, f'=IF(OR($B{r}="",$B{r - 1}=""),"",($B{r}-{a}*$B{r - 1})/(1-{a}))',
+                            fmt="0.00%")
+        ws.row_dimensions[8].height = 32
+        ws.row_dimensions[first - 1].height = 32
+        _om_C_widths(ws, (("A", 62), ("B", 18), ("C", 15), ("D", 15), ("E", 15)))
+        ws.freeze_panes = f"A{first}"
+        if tab == "Build":
+            _om_C_note(ws, "G3", (
+                "Fill the yellow cells: each de-smoothed return from the formula in the task (the a for each "
+                "column is in B3:B5; the first quarter has no 'last quarter', so start in row 22), then the "
+                "statistics. Compare the standard deviations: the smoothed series hides how much the market "
+                "really moved, and the bigger a, the bigger the correction. Paste your Lesson 14 quarterly returns "
+                "into column B (clear any rows you don't use) to de-smooth your own series. The Practice is an "
+                "essay, so nothing here answers it."), "G3:N10")
+        else:
+            _om_C_note(ws, "G3", (
+                "Expected with the example returns: the smoothed series has a mean of 1.59% and an SD of 1.34% a "
+                "quarter (2.68% a year). De-smoothed, the SD is 1.90% with a = 0.4, 2.82% with a = 0.6 (5.65% a "
+                "year, about twice the smoothed one) and 5.89% with a = 0.8; the mean barely moves (1.66% to "
+                "1.86%). The smoothed series' lag-1 autocorrelation is 0.54: if the true returns are uncorrelated, "
+                "that estimates a. With a = 0.8 the de-smoothed series over-corrects (its autocorrelation turns "
+                "negative, −0.08). Paste your Lesson 14 returns into column B to de-smooth your own series."),
+                "G3:N10")
+            x = Reference(ws, min_col=1, min_row=first, max_row=last)
+            ch = _om_C_scatter("Smoothed and de-smoothed quarterly returns", "quarter", "return a quarter", ws, x,
+                               [(Reference(ws, min_col=c, min_row=first, max_row=last), n) for c, n in
+                                ((2, "Smoothed r*"), (3, "De-smoothed, a in B3"), (4, "De-smoothed, a in B4"),
+                                 (5, "De-smoothed, a in B5"))], height=9, width=18)
+            for s, colour, w in zip(ch.series, ("000000", "4DABF7", "F59F00", "E03131"),
+                                    (28575, 15875, 15875, 12700)):
+                _om_C_colour(s, colour, width=w)
+            ch.y_axis.number_format = "0%"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 1, last - first + 1
+            ch.x_axis.tickLblPos = "low"
+            _om_C_add(ws, ch, "G12")
+            bc = BarChart()
+            bc.type = "col"
+            bc.title = "Annualised standard deviation"
+            bc.style = 10
+            bc.y_axis.title = "SD a year"
+            bc.y_axis.number_format = "0%"
+            bc.x_axis.delete = bc.y_axis.delete = False
+            bc.add_data(Reference(ws, min_col=2, max_col=5, min_row=12), from_rows=True, titles_from_data=False)
+            bc.set_categories(Reference(ws, min_col=2, max_col=5, min_row=8))
+            bc.legend = None
+            bc.height, bc.width = 8, 14
+            _om_C_add(ws, bc, "G31")
+
+
+# --------------------------------------------------------------------------- Lesson 18
+
+def bfx3355_l18(wb: Workbook, task: list[str]) -> None:
+    """Six asset classes' annual returns (my own made-up 20 years): means, the covariance matrix with COVAR,
+    portfolio variance with MMULT, and the minimum-variance (no short sales) weights at each target return,
+    found with Solver (Check holds the optimum I found by solving the quadratic programme exactly)."""
+    from openpyxl.chart import AreaChart
+    from openpyxl.utils import get_column_letter
+    from openpyxl.worksheet.formula import ArrayFormula
+    names = ["Aus large shares", "Aus small companies", "Overseas shares", "Long bonds", "Short bonds",
+             "Property (de-smoothed)"]
+    data = [[0.027, 0.054, -0.032, 0.001, 0.033, 0.017], [0.493, 0.274, 0.314, 0.027, 0.089, 0.034],
+            [0.14, 0.199, 0.101, 0.044, 0.017, 0.206], [0.099, 0.015, 0.084, -0.064, 0.002, 0.136],
+            [0.192, 0.303, 0.449, 0.041, 0.091, 0.158], [-0.016, -0.25, 0.093, 0.134, 0.079, 0.107],
+            [-0.063, -0.032, -0.047, 0.09, 0.04, 0.096], [0.174, 0.092, 0.098, 0.149, 0.13, 0.07],
+            [-0.146, -0.11, 0.16, 0.033, 0.005, 0.003], [0.058, 0.226, 0.013, 0.105, 0.006, -0.052],
+            [0.195, 0.35, 0.394, 0.206, 0.108, 0.01], [-0.081, -0.231, -0.172, -0.048, 0.024, -0.09],
+            [-0.035, 0.17, -0.026, 0.026, 0.051, 0.151], [0.439, 0.352, 0.211, 0.106, 0.054, 0.367],
+            [0.042, 0.14, 0.066, -0.02, 0.031, 0.095], [0.38, 0.372, 0.1, -0.047, -0.038, 0.075],
+            [0.098, 0.306, 0.355, 0.164, -0.006, -0.128], [-0.146, -0.261, -0.319, 0.127, 0.048, -0.024],
+            [0.021, 0.162, 0.223, -0.099, -0.028, 0.191], [0.184, 0.103, 0.214, 0.085, 0.071, 0.132]]
+    targets = [0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11]
+    # Minimum-variance weights (no short sales) for the example data: an exact active-set solution in Python
+    opt = [[0.0, 0.033414, 0.0, 0.000295, 0.880208, 0.086083],          # lowest risk, no target
+           [0.0, 0.05111, 0.0, 0.072508, 0.74021, 0.136172],
+           [0.0, 0.066033, 0.037556, 0.23046, 0.41805, 0.247901],
+           [0.01649, 0.051598, 0.098208, 0.376302, 0.110651, 0.346751],
+           [0.050514, 0.053128, 0.193157, 0.314723, 0.0, 0.388478],
+           [0.079181, 0.072227, 0.309667, 0.13622, 0.0, 0.402705],
+           [0.111164, 0.105559, 0.439347, 0.0, 0.0, 0.34393],
+           [0.153829, 0.184745, 0.611455, 0.0, 0.0, 0.049971]]
+    n = len(names)
+    L = [get_column_letter(2 + j) for j in range(n)]               # B..G
+    d0, d1 = 5, 29                                                 # data rows (25: room for 22 years of data)
+    mean_r, sd_r, cnt_r = 32, 33, 34
+    cov0 = 37                                                      # Σ in B37:G42
+    cor0 = 46                                                      # correlations in B46:G51
+    wr = 54                                                        # the "try a portfolio" weights row
+    fr0 = 63                                                       # frontier rows 63 (no target) .. 70
+    fr1 = fr0 + len(targets)
+    S = f"$B${cov0}:$G${cov0 + n - 1}"
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "BFX3355 Lesson 18: the covariance matrix, MMULT and the minimum-variance frontier", task,
+                  extra=("  (Twenty years of returns for six asset classes, all made up by me: not Fairweather's "
+                         "data. There's room for 25 years, so you can paste the case's data and your de-smoothed "
+                         "dwelling series over them.)"),
+                  merge="A2:H2", height=48)
+        header(ws, 4, ["Year"] + names)
+        for i in range(d1 - d0 + 1):
+            r = d0 + i
+            ws.cell(row=r, column=1, value=i + 1)
+            for j in range(n):
+                _om_C_blue(ws.cell(row=r, column=2 + j), data[i][j] if i < len(data) else None, "0.0%")
+
+        header(ws, 31, ["Statistics"] + names)
+        rows = [(mean_r, "Mean return (AVERAGE)", "=AVERAGE({c}{a}:{c}{b})", "0.00%"),
+                (sd_r, "Standard deviation (STDEV.P, the population version, to match COVAR)",
+                 "=_xlfn.STDEV.P({c}{a}:{c}{b})", "0.00%"),
+                (cnt_r, "Years of data (COUNT)", "=COUNT({c}{a}:{c}{b})", "0")]
+        for r, label, f, fmt in rows:
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            for j in range(n):
+                _d_fill(ws.cell(row=r, column=2 + j), tab, f.format(c=L[j], a=d0, b=d1), fmt=fmt)
+
+        header(ws, cov0 - 1, ["Covariance matrix Σ: COVAR(row asset, column asset)"] + names)
+        header(ws, cor0 - 1, ["Correlation: CORREL(row asset, column asset), to read Σ"] + names)
+        for i in range(n):
+            ws.cell(row=cov0 + i, column=1, value=names[i]).alignment = Alignment(horizontal="right")
+            ws.cell(row=cor0 + i, column=1, value=names[i]).alignment = Alignment(horizontal="right")
+            for j in range(n):
+                ri, cj = f"{L[i]}${d0}:{L[i]}${d1}", f"{L[j]}${d0}:{L[j]}${d1}"
+                _d_fill(ws.cell(row=cov0 + i, column=2 + j), tab, f"=COVAR({ri},{cj})", fmt="0.00000")
+                _d_fill(ws.cell(row=cor0 + i, column=2 + j), tab, f"=CORREL({ri},{cj})", fmt="0.00")
+        ws.cell(row=cov0 + n, column=1, value="Diagonal = SD²?").alignment = Alignment(horizontal="right")
+        for j in range(n):
+            _d_fill(ws.cell(row=cov0 + n, column=2 + j), tab,
+                    f'=IF(ABS({L[j]}{cov0 + j}-{L[j]}{sd_r}^2)<1E-12,"Yes","No")')
+
+        header(ws, wr - 1, ["Try a portfolio"] + names + ["Sum"])
+        ws.cell(row=wr, column=1, value="Weights (blue: try your own mix)").alignment = Alignment(horizontal="right")
+        for j, w in enumerate((0.25, 0.05, 0.15, 0.15, 0.15, 0.25)):
+            _om_C_blue(ws.cell(row=wr, column=2 + j), w, "0.0%")
+        _d_fill(ws.cell(row=wr, column=2 + n), tab, f"=SUM(B{wr}:G{wr})", bold=True, fmt="0.0%")
+        w = f"B{wr}:G{wr}"
+        port = [("Portfolio mean = SUMPRODUCT(weights, means)", f"=SUMPRODUCT({w},B{mean_r}:G{mean_r})", "0.00%"),
+                ("Portfolio variance = MMULT(w, MMULT(Σ, TRANSPOSE(w))): an array formula", None, "0.00000"),
+                ("Portfolio SD = SQRT(variance)", f"=SQRT(B{wr + 2})", "0.00%"),
+                ("The long way: SUMPRODUCT(Σ, MMULT(TRANSPOSE(w), w)) = Σ_i Σ_j w_i·w_j·Cov_ij", None, "0.00000"),
+                ("Same?", f'=IF(ABS(B{wr + 2}-B{wr + 4})<1E-12,"Yes","No")', None)]
+        for i, (label, f, fmt) in enumerate(port):
+            r = wr + 1 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            cell = ws.cell(row=r, column=2)
+            if f is None:                         # MMULT needs an array formula (Ctrl+Shift+Enter in older Excel)
+                f = (f"=MMULT({w},MMULT({S},TRANSPOSE({w})))" if i == 1
+                     else f"=SUMPRODUCT({S},MMULT(TRANSPOSE({w}),{w}))")
+                if tab == "Check":
+                    cell.value = ArrayFormula(f"B{r}", f)
+                    cell.font = Font(bold=True)
+                else:
+                    cell.fill = TODO_FILL
+                cell.number_format = fmt
+            else:
+                _d_fill(cell, tab, f, bold=True, fmt=fmt)
+
+        header(ws, fr0 - 1, ["Target return (blue)"] + names + ["Sum of weights (must be 1)", "Portfolio mean (must = target)",
+                                                               "Portfolio SD (Solver: minimise)", "Mean − target"])
+        for k in range(len(targets) + 1):
+            r = fr0 + k
+            if k == 0:
+                ws.cell(row=r, column=1, value="none: the lowest-risk mix").alignment = Alignment(horizontal="right")
+            else:
+                _om_C_blue(ws.cell(row=r, column=1), targets[k - 1], "0.0%")
+            for j in range(n):
+                cell = ws.cell(row=r, column=2 + j)
+                if tab == "Check":
+                    cell.value = opt[k][j]
+                    cell.font = Font(bold=True)
+                else:
+                    cell.fill = TODO_FILL
+                cell.number_format = "0.0%"
+            wk = f"B{r}:G{r}"
+            _d_fill(ws.cell(row=r, column=8), tab, f"=SUM({wk})", fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=9), tab, f"=SUMPRODUCT({wk},$B${mean_r}:$G${mean_r})", fmt="0.00%")
+            cell = ws.cell(row=r, column=10)
+            if tab == "Check":
+                cell.value = ArrayFormula(f"J{r}", f"=SQRT(MMULT({wk},MMULT({S},TRANSPOSE({wk}))))")
+                cell.font = Font(bold=True)
+            else:
+                cell.fill = TODO_FILL
+            cell.number_format = "0.00%"
+            if k == 0:
+                ws.cell(row=r, column=11, value="—").alignment = Alignment(horizontal="center")
+            else:
+                _d_fill(ws.cell(row=r, column=11), tab, f"=I{r}-A{r}", fmt="0.0000%")
+        ws.cell(row=fr1 + 1, column=1, value="Every row meets its constraints (sum 1, mean = target, no weight below 0)?"
+                ).alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=fr1 + 1, column=2), tab,
+                (f'=IF(AND(SUMPRODUCT(ABS(H{fr0}:H{fr1}-1))<0.0001,SUMPRODUCT(ABS(K{fr0 + 1}:K{fr1}))<0.0001,'
+                 f'MIN(B{fr0}:G{fr1})>=-0.00001),"Yes","No")'), bold=True)
+
+        ws.row_dimensions[4].height = 32
+        ws.row_dimensions[fr0 - 1].height = 45
+        _om_C_widths(ws, [("A", 66)] + [(c, 13) for c in L] + [("H", 13), ("I", 14), ("J", 15), ("K", 12)])
+        ws.freeze_panes = "B5"
+        solver = ("Solver, once per frontier row (Excel: Data ▸ Solver; LibreOffice: Tools ▸ Solver): objective the "
+                  "row's SD in column J, minimise; changing cells B:G of that row; constraints H = 1 and I = the "
+                  "target in A (no target in row 63); tick 'make unconstrained variables non-negative' (no short "
+                  "sales). It's not linear: use GRG Nonlinear in Excel, or a non-linear solver in LibreOffice's "
+                  "Options. No Solver? Grid-search instead: try weights in steps of 5% and keep the lowest SD that "
+                  "hits the target.")
+        if tab == "Build":
+            _om_C_note(ws, "I4", (
+                "Fill the yellow cells: the means, SDs and counts, Σ with COVAR (row asset, column asset), the "
+                "correlations, then the portfolio: mean with SUMPRODUCT, variance with MMULT (an array formula: "
+                "press Ctrl+Shift+Enter in older Excel), and the long-way check. Then the frontier: write the "
+                "sum, mean and SD formulas, and let Solver fill each row's weights. " + solver +
+                " Paste the Fairweather data and your de-smoothed dwelling series into the blue cells to check "
+                "your frontier."), "I4:P20")
+        else:
+            _om_C_note(ws, "I4", (
+                "Expected with my example data: means from 4.04% (short bonds) to 11.40% (overseas shares). The "
+                "mix in row 54 has a mean of 8.18% and an SD of 8.92%. The weights in rows 63-70 are the optimum "
+                "I found: the lowest-risk mix (SD 4.15%) is 88% short bonds, 9% property and 3% small companies; "
+                "property's share climbs to about 40% for targets of 8-9%, then falls as shares take over. Solver "
+                "should reach the same weights (to about 0.1%). " + solver + " These weights are for my data: "
+                "re-run Solver after pasting yours."), "I4:P20")
+            fr = ScatterChart()
+            fr.title = "The minimum-variance frontier (no short sales)"
+            fr.style = 13
+            fr.x_axis.title, fr.y_axis.title = "standard deviation", "mean return"
+            fr.x_axis.delete = fr.y_axis.delete = False
+            s = Series(Reference(ws, min_col=9, min_row=fr0, max_row=fr1),
+                       Reference(ws, min_col=10, min_row=fr0, max_row=fr1), title="Frontier")
+            s.marker.symbol = "circle"
+            s.marker.size = 5
+            _om_C_colour(s, "3B5BDB", marker=True)
+            fr.series.append(s)
+            s2 = Series(Reference(ws, min_col=2, max_col=1 + n, min_row=mean_r),
+                        Reference(ws, min_col=2, max_col=1 + n, min_row=sd_r), title="Asset classes")
+            s2.marker.symbol = "diamond"
+            s2.marker.size = 8
+            _om_C_colour(s2, "E03131", marker=True, line=False)
+            fr.series.append(s2)
+            fr.x_axis.number_format = fr.y_axis.number_format = "0%"
+            fr.x_axis.scaling.min = fr.y_axis.scaling.min = 0
+            fr.height, fr.width = 9, 15
+            _om_C_add(ws, fr, "I22")
+            ar = AreaChart()
+            ar.grouping = "stacked"
+            ar.title = "What the frontier holds at each target return"
+            ar.style = 10
+            ar.x_axis.title, ar.y_axis.title = "target return", "share of the portfolio"
+            ar.x_axis.delete = ar.y_axis.delete = False
+            ar.add_data(Reference(ws, min_col=2, max_col=1 + n, min_row=fr0 - 1, max_row=fr1), titles_from_data=True)
+            ar.set_categories(Reference(ws, min_col=1, min_row=fr0 + 1, max_row=fr1))
+            # the header row is the series names; drop the no-target row from the values
+            for s in ar.series:
+                ref = s.val.numRef.f
+                s.val.numRef.f = ref.replace(f"${fr0}:", f"${fr0 + 1}:")
+            ar.y_axis.number_format = "0%"
+            ar.y_axis.scaling.min, ar.y_axis.scaling.max = 0, 1
+            ar.x_axis.number_format = "0%"
+            ar.height, ar.width = 9, 15
+            _om_C_add(ws, ar, "I41")
+
+
+# --------------------------------------------------------------------------- Lesson 19
+
+def bfx3355_l19(wb: Workbook, task: list[str]) -> None:
+    """A hypothetical A-REIT (my own numbers): FFO, AFFO and the distribution, its Gordon value against NAV
+    from a private-market cap rate, the premium or discount, and tables for cap rate ±50 bp and gearing."""
+    shifts = [-0.005, -0.0025, 0.0, 0.0025, 0.005]
+    gears = [0.10, 0.20, 0.30, 0.40, 0.50]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "BFX3355 Lesson 19: an A-REIT's Gordon value against its NAV", task,
+                  extra=("  (A made-up trust with my own numbers, not the 11.432J slides' REITs. $m = millions of "
+                         "dollars; per-unit values in dollars.)"), merge="A2:J2", height=48)
+        # B3 units, B4 price, B5 NOI, B6 cap, B7 gearing, B8 rate, B9 overheads, B10 capex, B11 payout, B12 r,
+        # B13 g, B14 other net assets
+        _om_C_inputs(ws, [("Units on issue (millions)", 250), ("Unit price on the ASX ($)", 4.05, "0.00"),
+                          ("Portfolio NOI next year ($m)", 95, "0.0"),
+                          ("Private-market cap rate for these properties", 0.0625, "0.00%"),
+                          ("Gearing: debt ÷ property value", 0.30, "0%"), ("Interest rate on the debt", 0.052, "0.00%"),
+                          ("Overheads: management and trust costs ($m a year)", 6, "0.0"),
+                          ("Recurring capital spending to keep the buildings competitive ($m)", 5, "0.0"),
+                          ("Payout ratio: share of AFFO paid out", 0.90, "0%"),
+                          ("r: the return investors require on the units", 0.078, "0.00%"),
+                          ("g: growth in distributions, a year", 0.023, "0.00%"),
+                          ("Other net assets: cash less other liabilities ($m)", 15, "0.0")])
+        header(ws, 16, ["Base case", ""])
+        _om_C_results(ws, tab, [
+            ("Property value = NOI ÷ cap rate ($m)", "=B5/B6", "#,##0.0"),
+            ("Debt = gearing × property value ($m)", "=B7*B17", "#,##0.0"),
+            ("Interest = debt × rate ($m)", "=B18*B8", "0.00"),
+            ("FFO = NOI − interest − overheads ($m; no depreciation in this simple trust)", "=B5-B19-B9", "0.00"),
+            ("AFFO = FFO − recurring capital spending ($m)", "=B20-B10", "0.00"),
+            ("DIV₁: distribution per unit next year = payout × AFFO ÷ units ($)", "=B11*B21/B3", "0.0000"),
+            ("Gordon value per unit: E₀ = DIV₁ ÷ (r − g) ($)", "=B22/(B12-B13)", "0.000"),
+            ("NAV = property value − debt + other net assets ($m)", "=B17-B18+B14", "#,##0.0"),
+            ("NAV per unit ($)", "=B24/B3", "0.000"),
+            ("Gordon value ÷ NAV − 1 (what the cash flows say against the assets)", "=B23/B25-1", "0.0%"),
+            ("Unit price ÷ NAV − 1: a premium (+) or discount (−) to NAV", "=B4/B25-1", "0.0%"),
+            ("Unit price ÷ Gordon value − 1", "=B4/B23-1", "0.0%"),
+            ("Distribution yield at the unit price = DIV₁ ÷ price", "=B22/B4", "0.00%"),
+            ("Growth the unit price implies: g = r − DIV₁ ÷ price", "=B12-B22/B4", "0.00%"),
+            ("Cap rate the unit price implies: NOI ÷ (units × price + debt − other net assets)",
+             "=B5/(B3*B4+B18-B14)", "0.00%"),
+            ("Cap rate 50 bp higher: change in the property value", "=(B5/(B6+0.005))/B17-1", "0.0%"),
+            ("… and in NAV per unit (gearing makes it bigger)", "=((B5/(B6+0.005)-B18+B14)/B3)/B25-1", "0.0%"),
+        ], start=17)
+
+        # Table A: NAV per unit by gearing (rows) and cap-rate change (columns)
+        header(ws, 36, ["NAV per unit ($): gearing down the side, cap-rate change across", "", "", "", "", ""])
+        ws["A37"] = "Cap-rate change (blue) →"
+        ws["A38"] = "Cap rate used = base + change"
+        for c, s in enumerate(shifts, start=2):
+            _om_C_blue(ws.cell(row=37, column=c), s, "+0.00%;-0.00%;0.00%")
+            _d_fill(ws.cell(row=38, column=c), tab, f"=$B$6+{ws.cell(row=37, column=c).column_letter}37", fmt="0.00%")
+        for i, gl in enumerate(gears):
+            r = 39 + i
+            _om_C_blue(ws.cell(row=r, column=1), gl, "0%")
+            for c in range(2, 7):
+                col = ws.cell(row=38, column=c).column_letter
+                # debt is set at the base valuation: gearing × NOI ÷ base cap rate
+                _d_fill(ws.cell(row=r, column=c), tab, f"=($B$5/{col}$38-$A{r}*$B$5/$B$6+$B$14)/$B$3", fmt="0.000")
+        for r in (37, 38):
+            ws[f"A{r}"].alignment = Alignment(horizontal="right")
+
+        # Table B: Gordon value by gearing, and Gordon ÷ NAV − 1 by gearing and cap-rate change
+        header(ws, 45, ["Gearing", "Debt ($m)", "DIV₁ ($)", "Gordon value ($)", "Gordon ÷ NAV − 1 at the cap-rate "
+                        "changes in row 37 →", "", "", "", ""])
+        for i in range(len(gears)):
+            r = 46 + i
+            ws.cell(row=r, column=1, value=f"=A{39 + i}").number_format = "0%"
+            _d_fill(ws.cell(row=r, column=2), tab, f"=A{r}*$B$5/$B$6", fmt="#,##0.0")
+            _d_fill(ws.cell(row=r, column=3), tab, f"=$B$11*($B$5-B{r}*$B$8-$B$9-$B$10)/$B$3", fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=4), tab, f"=C{r}/($B$12-$B$13)", bold=True, fmt="0.000")
+            for c in range(5, 10):
+                navc = ws.cell(row=39 + i, column=c - 3).coordinate
+                _d_fill(ws.cell(row=r, column=c), tab, f"=$D{r}/{navc}-1", fmt="0.0%")
+        ws["A52"] = "Unit price ÷ NAV − 1 at the actual gearing, as the cap rate moves"
+        ws["A52"].alignment = Alignment(horizontal="right")
+        for c in range(2, 7):
+            col = ws.cell(row=38, column=c).column_letter
+            _d_fill(ws.cell(row=52, column=c), tab, f"=$B$4/(($B$5/{col}$38-$B$18+$B$14)/$B$3)-1", bold=True,
+                    fmt="0.0%")
+        ws.row_dimensions[45].height = 32
+        _om_C_widths(ws, (("A", 74), ("B", 12), ("C", 12), ("D", 14), ("E", 12), ("F", 12), ("G", 12), ("H", 12),
+                          ("I", 12), ("J", 12)))
+        if tab == "Build":
+            _om_C_note(ws, "D3", (
+                "Fill the yellow cells: the base case from the formulas in its labels, then the tables. Table "
+                "rows 39-43: debt stays at gearing × the base valuation while the cap rate moves, so NAV per unit = "
+                "(NOI ÷ cap rate used − gearing × NOI ÷ base cap rate + other net assets) ÷ units. Rows 46-50: more "
+                "debt means more interest, so a smaller distribution and Gordon value (r is held at B12: in "
+                "practice a more geared trust's required return is higher too, Lesson 8). " +
+                "Type your own hypothetical A-REIT (the Practice) into the blue cells to check your answers."),
+                "D3:J14")
+        else:
+            _om_C_note(ws, "D3", (
+                "Expected with these inputs: property $1,520.0m, debt $456.0m, AFFO $60.29m, DIV₁ $0.2170, so the "
+                "Gordon value is $3.946 against a NAV of $4.316 (8.6% below NAV). At $4.05 the units trade at a "
+                "6.2% discount to NAV but 2.6% above the Gordon value; the price implies a 6.54% cap rate. A "
+                "cap rate 50 bp higher cuts the property value 7.4% but NAV 10.4%. NAV per unit runs from $6.061 "
+                "(10% gearing, −50 bp) to $2.650 (50%, +50 bp). " +
+                "Type your own hypothetical A-REIT (the Practice) into the blue cells to check your answers."),
+                "D3:J14")
+            for i in range(len(gears)):
+                ws.cell(row=39 + i, column=8, value=f'="Gearing "&TEXT(A{39 + i},"0%")')
+            ws["H38"] = "(for the chart)"
+            ws["A54"] = "Unit price and Gordon value at the actual gearing (for the chart)"
+            for c in range(2, 7):
+                ws.cell(row=54, column=c, value="=$B$4").number_format = "0.00"
+                ws.cell(row=55, column=c, value="=$B$23").number_format = "0.000"
+            ch = ScatterChart()
+            ch.title = "NAV per unit as the cap rate moves, by gearing"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "cap rate used", "$ per unit"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            x = Reference(ws, min_col=2, max_col=6, min_row=38)
+            for i, colour in enumerate(("74C0FC", "4DABF7", "1C7ED6", "1864AB", "0B3D6E")):
+                s = Series(Reference(ws, min_col=2, max_col=6, min_row=39 + i), x)
+                _bfx3355_C_strref_title(s, f"'{ws.title}'!$H${39 + i}")
+                s.marker.symbol = "none"
+                _om_C_colour(s, colour)
+                ch.series.append(s)
+            for row, name, colour, dash in ((54, "Unit price", "E03131", "dash"),
+                                            (55, "Gordon value (actual gearing)", "2F9E44", "sysDot")):
+                s = Series(Reference(ws, min_col=2, max_col=6, min_row=row), x, title=name)
+                s.marker.symbol = "none"
+                _om_C_colour(s, colour, dash=dash)
+                ch.series.append(s)
+            ch.x_axis.number_format = "0.00%"
+            ch.height, ch.width = 9, 16
+            _om_C_add(ws, ch, "D16")
+
+
+# --------------------------------------------------------------------------- Lesson 20
+
+def bfx3355_l20(wb: Workbook, task: list[str]) -> None:
+    """An annual management budget for a Melbourne rental (my own example numbers) with land tax from the SRO's
+    general rates table, a 4-weeks-vacant stress test beside the base budget, and net cash flow against weeks
+    vacant."""
+    lt = [(0, 0, 0), (50000, 500, 0), (100000, 975, 0), (300000, 1350, 0.003), (600000, 2250, 0.006),
+          (1000000, 4650, 0.009), (1800000, 11850, 0.0165), (3000000, 31650, 0.0265)]
+    t0, t1 = 11, 18                                    # the SRO table rows
+    tbl = f"$D${t0}:$F${t1}"
+    landtax = f"(VLOOKUP($B$14,{tbl},2,TRUE)+($B$14-VLOOKUP($B$14,{tbl},1,TRUE))*VLOOKUP($B$14,{tbl},3,TRUE))"
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "BFX3355 Lesson 20: an annual management budget and a vacancy stress test", task,
+                  extra=("  (A two-bedroom townhouse with my own example numbers: replace them with your agent's, "
+                         "council's and insurer's figures. Costs are negative.)"), merge="A2:J2", height=48)
+        # B3 rent, B4 weeks, B5 fee, B6 letting weeks, B7 advertising, B8 maint, B9 insurance, B10 rates,
+        # B11 water, B12 OC, B13 safety, B14 site value, B15 interest
+        _om_C_inputs(ws, [("Weekly rent ($)", 585), ("Weeks in the year", 52),
+                          ("Agent's management fee (% of rent collected; use your agent's quote)", 0.066, "0.0%"),
+                          ("Letting fee for each new tenant (weeks of rent)", 1.5, "0.0"),
+                          ("Advertising for each new letting ($)", 330, "#,##0"),
+                          ("Maintenance and repairs ($ a year)", 2400, "#,##0"),
+                          ("Landlord insurance ($ a year)", 1650, "#,##0"),
+                          ("Council rates ($ a year)", 1950, "#,##0"), ("Water service charges ($ a year)", 780, "#,##0"),
+                          ("Owners corporation fees ($ a year)", 2200, "#,##0"),
+                          ("Safety checks: smoke alarms, gas, electrical ($ a year; see CAV's minimum standards)", 350,
+                           "#,##0"),
+                          ("Site value for land tax ($, the Valuer-General's)", 520000, "#,##0"),
+                          ("Loan interest for the year ($; 0 if there's no loan)", 9750, "#,##0")])
+        _om_B_head(ws, t0 - 1, ["Land tax: total taxable value from ($)", "Tax at that value ($)",
+                                "Rate on the amount above it"], start=4)
+        for i, (frm, base, rate) in enumerate(lt):
+            r = t0 + i
+            _om_C_blue(ws.cell(row=r, column=4), frm, "#,##0")
+            _om_C_blue(ws.cell(row=r, column=5), base, "#,##0")
+            _om_C_blue(ws.cell(row=r, column=6), rate, "0.00%")
+        _om_C_note(ws, f"D{t1 + 1}", (
+            "Source: State Revenue Office Victoria, Land tax general rates (from the 2024 land tax year; they apply "
+            "for the 2024–2033 land tax years), page updated 29 September 2026. Assumes this is your only taxable "
+            "land and you hold it yourself (no trust or absentee surcharge). " + _bfx3355_C_STUDY),
+            f"D{t1 + 1}:J{t1 + 3}")
+
+        header(ws, 23, ["Budget line", "Base budget", "Stress test", "Change"])
+        ws["A24"], ws["A25"] = "Weeks vacant (blue)", "New lettings in the year (blue)"
+        for r, (b, s) in ((24, (1, 4)), (25, (0, 1))):
+            _om_C_blue(ws.cell(row=r, column=2), b)
+            _om_C_blue(ws.cell(row=r, column=3), s)
+            _d_fill(ws.cell(row=r, column=4), tab, f"=C{r}-B{r}")
+        lines = [(26, "Potential rent = weekly rent × weeks", "=$B$3*$B$4"),
+                 (27, "Vacancy = − weekly rent × weeks vacant", "=-$B$3*{c}24"),
+                 (28, "Rent collected", "={c}26+{c}27"),
+                 (29, "Agent's management fee = − fee × rent collected", "=-$B$5*{c}28"),
+                 (30, "Letting fees = − weeks of rent × weekly rent × new lettings", "=-$B$6*$B$3*{c}25"),
+                 (31, "Advertising = − cost × new lettings", "=-$B$7*{c}25"),
+                 (32, "Maintenance and repairs", "=-$B$8"), (33, "Landlord insurance", "=-$B$9"),
+                 (34, "Council rates", "=-$B$10"), (35, "Water service charges", "=-$B$11"),
+                 (36, "Owners corporation fees", "=-$B$12"), (37, "Safety checks", "=-$B$13"),
+                 (38, "Land tax: the SRO table at the site value (VLOOKUP)", "=-" + landtax),
+                 (39, "Total operating costs (rows 29-38)", "=SUM({c}29:{c}38)"),
+                 (40, "Net operating income (NOI) = rent collected + costs", "={c}28+{c}39"),
+                 (41, "Loan interest", "=-$B$15"),
+                 (42, "Net cash flow after interest", "={c}40+{c}41")]
+        for r, label, f in lines:
+            ws.cell(row=r, column=1, value=label)
+            for c in ("B", "C"):
+                _d_fill(ws[f"{c}{r}"], tab, f.format(c=c), bold=r in (40, 42), fmt="#,##0;-#,##0")
+            _d_fill(ws[f"D{r}"], tab, f"=C{r}-B{r}", fmt="#,##0;-#,##0")
+        ws["A43"] = "Costs as a share of rent collected"
+        for c in ("B", "C"):
+            _d_fill(ws[f"{c}43"], tab, f"=-{c}39/{c}28", fmt="0.0%")
+        ws["A44"] = "Change in NOI in the stress test"
+        _d_fill(ws["C44"], tab, "=C40/B40-1", bold=True, fmt="0.0%")
+        ws["A45"] = ("Weeks vacant the budget can absorb before cash flow after interest turns negative "
+                     "(with the stress test's new lettings)")
+        _d_fill(ws["B45"], tab, "=(B42-B27*(1-$B$5)+C30+C31-B30-B31)/($B$3*(1-$B$5))", bold=True, fmt="0.0")
+        ws["A45"].alignment = Alignment(wrap_text=True)
+        ws.row_dimensions[45].height = 30
+
+        header(ws, 48, ["Weeks vacant", "Rent collected", "Net cash flow after interest"])
+        for w in range(13):
+            r = 49 + w
+            ws.cell(row=r, column=1, value=w)
+            _d_fill(ws.cell(row=r, column=2), tab, f"=$B$3*($B$4-A{r})", fmt="#,##0")
+            _d_fill(ws.cell(row=r, column=3), tab,
+                    (f"=B{r}*(1-$B$5)-IF(A{r}>0,$C$25*($B$6*$B$3+$B$7),0)-SUM($B$8:$B$13)-{landtax}-$B$15"),
+                    fmt="#,##0;-#,##0")
+        _om_C_widths(ws, (("A", 74), ("B", 14), ("C", 14), ("D", 18), ("E", 14), ("F", 14)))
+        if tab == "Build":
+            _om_C_note(ws, "D3", (
+                "Fill the yellow cells: each budget line for the base budget and the stress test (4 weeks vacant "
+                "and one new letting), land tax with VLOOKUP on the SRO table, the totals and changes, then the "
+                "table at the bottom and a column chart of net cash flow against weeks vacant. Victorian rules to "
+                "remember: rent can rise at most once every 12 months, with 90 days' notice (CAV, as at 26 Dec "
+                "2026). Type your own property's numbers into the blue cells to check your budget."), "D3:J8")
+        else:
+            _om_C_note(ws, "D3", (
+                "Expected with these inputs: land tax $2,010; rent collected $29,835 in the base budget (1 week "
+                "vacant), costs $13,309, NOI $16,526 and $6,776 after interest. Four weeks vacant plus a new letting "
+                "costs $2,847: NOI falls 17.2% to $13,679 ($3,929 after interest). The budget can absorb about "
+                "11.2 weeks vacant before cash flow after interest turns negative. Victorian rules to remember: "
+                "rent can rise at most once every 12 months, with 90 days' notice (CAV, as at 26 Dec 2026). "
+                "Type your own property's numbers into the blue cells to check your budget."), "D3:J8")
+            bc = BarChart()
+            bc.type = "col"
+            bc.title = "Net cash flow after interest against weeks vacant"
+            bc.style = 10
+            bc.x_axis.title, bc.y_axis.title = "weeks vacant", "$ a year"
+            bc.x_axis.delete = bc.y_axis.delete = False
+            bc.add_data(Reference(ws, min_col=3, min_row=49, max_row=61), titles_from_data=False)
+            bc.set_categories(Reference(ws, min_col=1, min_row=49, max_row=61))
+            bc.legend = None
+            bc.height, bc.width = 8.5, 15
+            _om_C_add(ws, bc, "E24")
+
+
+# --------------------------------------------------------------------------- Lesson 21
+
+def bfx3355_l21(wb: Workbook, task: list[str]) -> None:
+    """Residual land value for six Melbourne townhouses (my own numbers): gross realisation − construction −
+    fees − finance − margin, with finance from S-curve draws (interest capitalised monthly); then what that
+    means for the land price today after carrying costs and SRO stamp duty."""
+    duty = [(0, 0, 0.014, 0), (25000, 350, 0.024, 25000), (130000, 2870, 0.06, 130000), (960000, 0, 0.055, 0),
+            (2000000, 110000, 0.065, 2000000)]
+    d0, d1 = 12, 16
+    tbl = f"$D${d0}:$G${d1}"
+
+    def dut(x: str) -> str:
+        return f"(VLOOKUP({x},{tbl},2,TRUE)+VLOOKUP({x},{tbl},3,TRUE)*({x}-VLOOKUP({x},{tbl},4,TRUE)))"
+    m0, m1 = 47, 77                                    # draw table: month 0 (row 47) .. month 30 (row 77)
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "BFX3355 Lesson 21: residual land value and S-curve construction draws", task,
+                  extra=("  (Six townhouses with my own example numbers, not One Lincoln Street's or the Session 15 "
+                         "slides'. Costs are drawn on an S-curve; the loan's interest is added to the balance each "
+                         "month, so nothing is paid until the sales settle.)"), merge="A2:K2", height=48)
+        # B3 units, B4 price, B5 selling %, B6 GST, B7 build cost, B8 contingency, B9 prof fees, B10 permits,
+        # B11 rate, B12 establishment fee, B13 build months, B14 selling months, B15 margin
+        _om_C_inputs(ws, [("Townhouses", 6), ("Expected sale price each ($)", 1250000, "#,##0"),
+                          ("Selling costs: agent and marketing (% of gross realisation)", 0.025, "0.0%"),
+                          ("GST and other taxes on the sales ($; 0 = not modelled, as in the plan's formula)", 0,
+                           "#,##0"),
+                          ("Construction cost per townhouse ($)", 560000, "#,##0"),
+                          ("Contingency (% of construction)", 0.05, "0.0%"),
+                          ("Professional fees: design, engineering, management (% of construction)", 0.08, "0.0%"),
+                          ("Permits, council contributions and connections ($)", 135000, "#,##0"),
+                          ("Construction loan rate (a year, interest added monthly)", 0.0825, "0.00%"),
+                          ("Loan establishment fee (% of the total drawn)", 0.01, "0.0%"),
+                          ("Build time (months)", 15), ("Selling period after completion (months to settlement)", 3),
+                          ("Developer's margin (% of gross realisation)", 0.16, "0.0%")])
+        _om_B_head(ws, d0 - 1, ["Stamp duty: dutiable value from ($)", "Base duty ($)", "Rate",
+                                "… on the value above ($)"], start=4)
+        for i, row in enumerate(duty):
+            for c, (v, fmt) in enumerate(zip(row, ("#,##0", "#,##0", "0.0%", "#,##0")), start=4):
+                _om_C_blue(ws.cell(row=d0 + i, column=c), v, fmt)
+        _om_C_note(ws, f"D{d1 + 1}", (
+            "Source: State Revenue Office Victoria, Land transfer duty – non-principal place of residence (current "
+            "rates, for contracts from 1 July 2021), page updated 29 September 2026. The $960,000–$2m band is 5.5% "
+            "of the whole value. " + _bfx3355_C_STUDY), f"D{d1 + 1}:K{d1 + 2}")
+
+        header(ws, 20, ["Residual land value", ""])
+        _om_C_results(ws, tab, [
+            ("Gross realisation = townhouses × price", "=B3*B4", "#,##0"),
+            ("Less selling costs", "=-B5*B21", "#,##0;-#,##0"),
+            ("Less GST and other taxes on the sales", "=-B6", "#,##0;-#,##0"),
+            ("Net realisation", "=B21+B22+B23", "#,##0"),
+            ("Construction = townhouses × cost × (1 + contingency)", "=B3*B7*(1+B8)", "#,##0"),
+            ("Fees = professional % × townhouses × cost + permits", "=B9*B3*B7+B10", "#,##0"),
+            ("Total cost drawn on the loan = construction + fees", "=B25+B26", "#,##0"),
+            ("Interest capitalised (the draw table's interest column)", f"=SUM(F{m0 + 1}:F{m1})", "#,##0"),
+            ("Loan establishment fee", "=B12*B27", "#,##0"),
+            ("Finance = interest + establishment fee", "=B28+B29", "#,##0"),
+            ("Developer's margin = % × gross realisation", "=B15*B21", "#,##0"),
+            ("Residual land value at the sale date = net realisation − construction − fees − finance − margin",
+             "=B24-B25-B26-B30-B31", "#,##0"),
+            ("Months from buying the land to settling the sales = build + selling", "=B13+B14", "0"),
+            ("Land budget today, carrying the land at the loan rate = residual ÷ (1 + r/12)^months",
+             "=B32/(1+B11/12)^B33", "#,##0"),
+            ("Interest on the land over that time = residual − land budget", "=B32-B34", "#,##0"),
+            ("Land price, pass 1: budget − duty(budget)", "=B34-" + dut("B34"), "#,##0"),
+            ("Pass 2: budget − duty(pass 1)", "=B34-" + dut("B36"), "#,##0"),
+            ("Pass 3: budget − duty(pass 2)", "=B34-" + dut("B37"), "#,##0"),
+            ("Pass 4: the most you can offer for the land", "=B34-" + dut("B38"), "#,##0"),
+            ("Stamp duty at that price", "=" + dut("B39"), "#,##0"),
+            ("Check: price + duty − budget (should be about 0)", "=B39+B40-B34", "#,##0.00"),
+            ("Land price per townhouse", "=B39/B3", "#,##0"),
+            ("Profit on cost = margin ÷ (construction + fees + finance + residual)", "=B31/(B25+B26+B30+B32)", "0.0%"),
+            ("Check: the draws add up to the total cost?", f'=IF(ABS(SUM(D{m0 + 1}:D{m1})-B27)<0.01,"Yes","No")', None),
+        ], start=21)
+        header(ws, m0 - 1, ["Month", "Cumulative S-curve share (1 − cos(π·t/build))/2", "Share drawn this month",
+                            "Draw ($)", "Opening balance ($)", "Interest this month ($)", "Closing balance ($)",
+                            "Cumulative drawn ($)"])
+        for c, v in ((1, 0), (2, 0), (7, 0), (8, 0)):
+            ws.cell(row=m0, column=c, value=v).number_format = "#,##0" if c > 2 else "0"
+        ws.cell(row=m0, column=2).number_format = "0.0%"
+        for t in range(1, m1 - m0 + 1):
+            r = m0 + t
+            ws.cell(row=r, column=1, value=t)
+            fs = [(f'=IF(A{r}>$B$13+$B$14,"",IF(A{r}<=$B$13,(1-COS(PI()*A{r}/$B$13))/2,1))', "0.0%"),
+                  (f'=IF(B{r}="","",B{r}-B{r - 1})', "0.0%"),
+                  (f'=IF(B{r}="","",C{r}*$B$27)', "#,##0"),
+                  (f'=IF(B{r}="","",G{r - 1})', "#,##0"),
+                  (f'=IF(B{r}="","",(E{r}+D{r})*$B$11/12)', "#,##0"),
+                  (f'=IF(B{r}="","",E{r}+D{r}+F{r})', "#,##0"),
+                  (f'=IF(B{r}="","",B{r}*$B$27)', "#,##0")]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        ws.row_dimensions[m0 - 1].height = 45
+        _om_C_widths(ws, (("A", 84), ("B", 16), ("C", 14), ("D", 16), ("E", 15), ("F", 14), ("G", 15), ("H", 15),
+                          ("I", 4), ("J", 14), ("K", 14)))
+        if tab == "Build":
+            _om_C_note(ws, "D3", (
+                "Fill the yellow cells: the draw table first (the S-curve's cumulative share for each month of the "
+                "build, then 100% while the townhouses sell; each month's draw; interest on the opening balance plus "
+                "that month's draw, added to the loan), then the residual from the formulas in the labels. The last "
+                "block is an extra: what you can pay for the site today once it's carried to the sale date and "
+                "stamp duty is paid (four passes of price = budget − duty(price)). Type your own project into the "
+                "blue cells to check it (One Lincoln Street is far bigger; use this for the method)."), "D3:K9")
+        else:
+            _om_C_note(ws, "D3", (
+                "Expected with these inputs: gross realisation $7.5m, net $7,312,500; construction $3,528,000 and "
+                "fees $403,800 drawn over 15 months; $308,846 of interest capitalised plus a $39,318 fee; margin "
+                "$1.2m. Residual at the sale date $1,832,536. Carried back 18 months at 8.25% that's a land budget "
+                "of $1,619,916 ($212,620 of it is interest), so after duty the most you can offer is about "
+                "$1,535,466 (duty $84,451), or $255,911 a townhouse. Profit on cost 19.6%. Type your own project into the blue cells to check it."),
+                "D3:K9")
+            for c, h in ((10, "Cumulative drawn (for the chart)"), (11, "Loan balance (for the chart)")):
+                cell = ws.cell(row=m0 - 1, column=c, value=h)
+                cell.font, cell.fill = HEAD, HEAD_FILL
+                cell.alignment = Alignment(horizontal="center", wrap_text=True)
+            for t in range(0, m1 - m0 + 1):
+                r = m0 + t
+                ws.cell(row=r, column=10, value=f'=IF(B{r}="",NA(),H{r})').number_format = "#,##0"
+                ws.cell(row=r, column=11, value=f'=IF(B{r}="",NA(),G{r})').number_format = "#,##0"
+                for c in (10, 11):
+                    ws.cell(row=r, column=c).font = Font(color="868E96")
+            x = Reference(ws, min_col=1, min_row=m0, max_row=m1)
+            ch = _om_C_scatter("S-curve draws and the loan balance (interest capitalised)", "month", "$", ws, x,
+                               [(Reference(ws, min_col=10, min_row=m0, max_row=m1), "Cumulative drawn"),
+                                (Reference(ws, min_col=11, min_row=m0, max_row=m1), "Loan balance")],
+                               height=9, width=16)
+            _om_C_colour(ch.series[0], "1C7ED6", width=22225)
+            _om_C_colour(ch.series[1], "E03131", width=22225, dash="dash")
+            ch.y_axis.number_format = "#,##0"
+            ch.x_axis.scaling.min = 0
+            _om_C_add(ws, ch, "D21")
+
+
+# --------------------------------------------------------------------------- Lesson 22
+
+def bfx3355_l22(wb: Workbook, task: list[str]) -> None:
+    """Land as a call option: a one-period binomial valuation (replicating portfolio, with the decision-tree
+    and certainty-equivalent versions beside it), then a two-period tree where you can build now, next year or
+    the year after (my own numbers: not the Session 23 example, which is the Practice)."""
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "BFX3355 Lesson 22: land as an option, build now or wait (binomial)", task,
+                  extra=("  (Values in $ thousand for one site, my own numbers. V is what the finished building "
+                         "would be worth, K what it costs to build; the tree's up and down moves come from Vu ÷ V0 "
+                         "and Vd ÷ V0, so it recombines.)"), merge="A2:K2", height=48)
+        # B3 V0, B4 Vu, B5 Vd, B6 p, B7 K0, B8 K1, B9 K2, B10 rf, B11 E[rV], B12 tree rate
+        _om_C_inputs(ws, [("V0: the built property's value today", 250, "0.00"),
+                          ("Vu: its value next year if the market rises", 290, "0.00"),
+                          ("Vd: its value next year if the market falls", 215, "0.00"),
+                          ("p: probability of the rise", 0.6, "0%"),
+                          ("K0: construction cost if you build today", 220, "0.00"),
+                          ("K1: construction cost next year", 226, "0.00"),
+                          ("K2: construction cost in two years (the two-period tree)", 232, "0.00"),
+                          ("rf: riskless interest rate", 0.04, "0.00%"),
+                          ("E[r_V]: expected total return on the built property", 0.08, "0.00%"),
+                          ("Risk-adjusted rate for the decision tree (to compare)", 0.15, "0.00%")])
+        header(ws, 14, ["One period: build now or wait a year", ""])
+        _om_C_results(ws, tab, [
+            ("u = Vu ÷ V0", "=B4/B3", "0.0000"),
+            ("d = Vd ÷ V0", "=B5/B3", "0.0000"),
+            ("Build now: V0 − K0", "=B3-B7", "0.00"),
+            ("The option next year if up: Cu = MAX(0, Vu − K1)", "=MAX(0,B4-B8)", "0.00"),
+            ("… if down: Cd = MAX(0, Vd − K1)", "=MAX(0,B5-B8)", "0.00"),
+            ("Decision tree: (p·Cu + (1 − p)·Cd) ÷ (1 + risk-adjusted rate)", "=(B6*B18+(1-B6)*B19)/(1+B12)", "0.00"),
+            ("N = (Cu − Cd) ÷ (Vu − Vd): built property to hold", "=(B18-B19)/(B4-B5)", "0.0000"),
+            ("B = (N·Vd − Cd) ÷ (1 + rf): what to borrow", "=(B21*B5-B19)/(1+B10)", "0.00"),
+            ("PV today of next year's built value = (p·Vu + (1 − p)·Vd) ÷ (1 + E[r_V])", "=(B6*B4+(1-B6)*B5)/(1+B11)",
+             "0.00"),
+            ("Option value C0 = N × PV − B", "=B21*B23-B22", "0.00"),
+            ("Check: the portfolio pays N·Vu − (1 + rf)·B if up (= Cu)", "=B21*B4-(1+B10)*B22", "0.00"),
+            ("… and N·Vd − (1 + rf)·B if down (= Cd)", "=B21*B5-(1+B10)*B22", "0.00"),
+            ("Risk-neutral probability q = ((1 + rf)·PV − Vd) ÷ (Vu − Vd)", "=((1+B10)*B23-B5)/(B4-B5)", "0.0000"),
+            ("C0 the certainty-equivalent way: (q·Cu + (1 − q)·Cd) ÷ (1 + rf)", "=(B27*B18+(1-B27)*B19)/(1+B10)",
+             "0.00"),
+            ("Expected return on the option = (p·Cu + (1 − p)·Cd) ÷ C0 − 1", "=(B6*B18+(1-B6)*B19)/B24-1", "0.0%"),
+            ("Land value = MAX(build now, C0)", "=MAX(B17,B24)", "0.00"),
+            ("Decision", '=IF(B17>=B24,"Build now","Wait")', None),
+        ], start=15)
+
+        header(ws, 33, ["Two periods: node", "Built value V", "Cost K", "Build now: V − K", "V next year if up",
+                        "V next year if down", "Option next year if up", "Option next year if down", "N", "B",
+                        "PV of next year's V", "Wait: N × PV − B", "Option value: MAX(build, wait)", "Decision"])
+        nodes = [  # row, name, V formula, K ref, child up row, child down row (None at t = 2)
+            (34, "Today (t = 0)", "=B3", "=$B$7", 35, 36),
+            (35, "Next year, after a rise", "=B34*$B$15", "=$B$8", 37, 38),
+            (36, "Next year, after a fall", "=B34*$B$16", "=$B$8", 38, 39),
+            (37, "Year 2, two rises", "=B35*$B$15", "=$B$9", None, None),
+            (38, "Year 2, one rise and one fall", "=B35*$B$16", "=$B$9", None, None),
+            (39, "Year 2, two falls", "=B36*$B$16", "=$B$9", None, None)]
+        for r, name, vf, kf, cu, cd in nodes:
+            ws.cell(row=r, column=1, value=name).alignment = Alignment(horizontal="right")
+            ws.cell(row=r, column=3, value=kf).number_format = "0.00"
+            if r == 34:
+                ws.cell(row=r, column=2, value=vf).number_format = "0.00"
+            else:
+                _d_fill(ws.cell(row=r, column=2), tab, vf, fmt="0.00")
+            _d_fill(ws.cell(row=r, column=4), tab, f"=B{r}-C{r}", fmt="0.00")
+            if cu is None:
+                for c in range(5, 13):
+                    ws.cell(row=r, column=c, value="—").alignment = Alignment(horizontal="center")
+                _d_fill(ws.cell(row=r, column=13), tab, f"=MAX(0,D{r})", bold=True, fmt="0.00")
+                _d_fill(ws.cell(row=r, column=14), tab, f'=IF(D{r}>0,"Build","Leave it")')
+            else:
+                fs = [(f"=B{r}*$B$15", "0.00"), (f"=B{r}*$B$16", "0.00"), (f"=M{cu}", "0.00"), (f"=M{cd}", "0.00"),
+                      (f"=(G{r}-H{r})/(E{r}-F{r})", "0.0000"), (f"=(I{r}*F{r}-H{r})/(1+$B$10)", "0.00"),
+                      (f"=($B$6*E{r}+(1-$B$6)*F{r})/(1+$B$11)", "0.00"), (f"=I{r}*K{r}-J{r}", "0.00"),
+                      (f"=MAX(D{r},L{r})", "0.00")]
+                for c, (f, fmt) in enumerate(fs, start=5):
+                    _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 13, fmt=fmt)
+                _d_fill(ws.cell(row=r, column=14), tab, f'=IF(D{r}>=L{r},"Build","Wait")')
+        _om_C_results(ws, tab, [
+            ("Land value with two years to wait", "=M34", "0.00"),
+            ("What the second year of waiting adds (against the one-period land value)", "=B41-B30", "0.00"),
+        ], start=41)
+        ws.row_dimensions[33].height = 45
+        _om_C_widths(ws, (("A", 74), ("B", 12), ("C", 10), ("D", 12), ("E", 12), ("F", 12), ("G", 12), ("H", 12),
+                          ("I", 10), ("J", 10), ("K", 12), ("L", 12), ("M", 14), ("N", 10)))
+        if tab == "Build":
+            _om_C_note(ws, "D3", (
+                "Fill the yellow cells: the one-period block from the formulas in its labels (the replicating "
+                "portfolio, its check in both states, and the same value via the risk-neutral q), then the "
+                "two-period tree from the end backwards: in year 2 the option is MAX(0, V − K2); a year earlier it's "
+                "the larger of building then and waiting (a one-period valuation of the year-2 options); today the "
+                "same again. Type the Session 23 example's numbers (the Practice) into the blue cells to check your "
+                "answers."), "D3:K12")
+        else:
+            _om_C_note(ws, "D3", (
+                "Expected with these inputs: build now 30.00. Next year the option pays 64.00 or 0. The decision tree "
+                "at 15% says 33.39 (wait), but the replicating portfolio (N = 0.8533, B = 176.41, PV = 240.74) says "
+                "29.02, so with one year to wait you should build now (land = 30.00); the option's own expected "
+                "return is 32.3%, not 15%. With two years the tree gives 33.03 today (wait): after a rise, build "
+                "(64.00 against 56.18 for waiting); after a fall, wait (7.89). The second year adds 3.03. Type the "
+                "Session 23 example's numbers (the Practice) into the blue cells to check your answers."), "D3:K12")
+            ws["P14"], ws["Q14"] = "Value (for the chart)", ""
+            for i, (name, ref) in enumerate((("Build now", "=B17"), ("Decision tree (1 period)", "=B20"),
+                                             ("Option (1 period)", "=B24"), ("Option (2 periods)", "=B41"))):
+                ws.cell(row=15 + i, column=16, value=name)
+                ws.cell(row=15 + i, column=17, value=ref).number_format = "0.00"
+            bc = BarChart()
+            bc.type = "col"
+            bc.title = "What the site is worth, four ways"
+            bc.style = 10
+            bc.y_axis.title = "$ thousand"
+            bc.x_axis.delete = bc.y_axis.delete = False
+            bc.add_data(Reference(ws, min_col=17, min_row=15, max_row=18), titles_from_data=False)
+            bc.set_categories(Reference(ws, min_col=16, min_row=15, max_row=18))
+            bc.legend = None
+            bc.y_axis.scaling.min = 0
+            bc.height, bc.width = 8, 13
+            _om_C_add(ws, bc, "D14")
+
+
+# --------------------------------------------------------------------------- Lesson 23 (the capstone workbook)
+
+def _bfx3355_C_l23_inputs(wb: Workbook, task: list[str]) -> None:
+    """The shared Inputs tab: every assumption once, in blue, with its source; the rate tables; the case list."""
+    ws = wb.create_sheet("Inputs")
+    _om_C_top(ws, "BFX3355 Lesson 23: capstone acquisition model, Inputs (shared by the Build and Check tabs)", task,
+              extra=("  How it works: every number lives here once; the Build tabs (Proforma, Debt, Tax, Returns, "
+                     "Sensitivity) are yours to fill, and each has a Check twin with working formulas. Assumptions: "
+                     "you buy on 1 July 2027, so year 1 is the 2027–28 income year and every year (and the sale at the "
+                     "end of year 10) falls under the 2027 rules; 2026–27 tax rates every year; a flat 2% Medicare "
+                     "levy; land tax on this property alone; quarantined losses offset only this property; Div 40 "
+                     "balancing adjustments ignored; the indexed cost base indexes the acquisition cost, then takes "
+                     "off the Div 43 claimed."), merge="A2:D2", height=92)
+    ws["A3"] = ("Study model, not tax or financial advice. Every number below is an example: replace it with your own "
+                "evidence and note its source and date.")
+    ws["A3"].font = Font(bold=True)
+    ws.merge_cells("A3:D3")
+
+    def block(row: int, title: str, rows, cols=("Value", "", "Source and date")) -> None:
+        header(ws, row, [title, *cols])
+        for i, r in enumerate(rows):
+            label, vb, vc, fmt, note = r
+            ws.cell(row=row + 1 + i, column=1, value=label)
+            if vb is not None:
+                _om_C_blue(ws.cell(row=row + 1 + i, column=2), vb, fmt)
+            if vc is not None:
+                _om_C_blue(ws.cell(row=row + 1 + i, column=3), vc, fmt)
+            if note:
+                ws.cell(row=row + 1 + i, column=4, value=note).alignment = Alignment(wrap_text=True, vertical="top")
+
+    block(5, "Market evidence (example figures: replace each with the latest)", [
+        ("Gross rental yield, Melbourne", 0.038, None, "0.0%",
+         "Example, not Cotality's figure: Cotality's monthly chart pack, gross rental yield. Type the month."),
+        ("Growth in rents and values, a year (both properties)", 0.04, None, "0.0%",
+         "Example: Cotality HVI and ABS Total Value of Dwellings (ABS was offline until 4 Jan 2027 when this was made)."),
+        ("RBA F5 investor variable rate (both loans)", 0.075, None, "0.00%",
+         "Example, not the F5 figure (F5's lending rates are third-party data, so they aren't copied here): RBA "
+         "table F5, investor variable rate. Type the month."),
+        ("Cost growth: CPI, a year (it also indexes the cost base)", 0.028, None, "0.0%", "Example: ABS CPI."),
+    ])
+    block(11, "Property", [
+        ("Purchase price ($)", 850000, 920000, "#,##0",
+         "Examples: an established Melbourne unit and a new townhouse."),
+        ("Site value for land tax ($)", 520000, 380000, "#,##0", "The council rates notice's site value."),
+        ("Weekly rent ($)", 620, 680, "#,##0", "Compare rent ÷ price with the market's gross yield (Proforma row 11)."),
+        ("Vacancy (weeks a year)", 2, 1, "0", ""),
+        ("Agent's management fee (% of rent collected)", 0.066, 0.066, "0.0%", "Your agent's quote."),
+        ("Maintenance, year 1 ($)", 2600, 900, "#,##0", "Rows 17-20 grow with CPI."),
+        ("Landlord insurance, year 1 ($)", 1700, 1500, "#,##0", ""),
+        ("Council rates and water, year 1 ($)", 2700, 2300, "#,##0", ""),
+        ("Owners corporation fees, year 1 ($)", 0, 2400, "#,##0", ""),
+        ("Other purchase costs: legal, inspections, loan set-up ($)", 3500, 3000, "#,##0", ""),
+        ("Stamp duty concession ($; 0 unless the SRO confirms one applies)", 0, 0, "#,##0",
+         "Off-the-plan and other concessions have conditions: check the SRO's pages."),
+        ("Div 43: construction cost that qualifies ($)", 180000, 470000, "#,##0",
+         "A quantity surveyor's estimate; for an established home, the original construction cost."),
+        ("Div 43: years of deductions left (40 years from completion)", 18, 40, "0",
+         "Established: 40 less the building's age."),
+        ("Div 40: new plant and equipment ($; 0 for an established home)", 0, 20000, "#,##0",
+         "Second-hand assets in a home bought after 9 May 2017 can't be depreciated (ATO rental properties guide)."),
+        ("Div 40: effective life (years, diminishing value)", 10, 10, "0", ""),
+        ("Losses quarantined under the 2027 rules? (1 = yes, 0 = no)", 1, 0, "0",
+         "Act No. 49, 2026 (s 26-155): established homes bought after 7:30 pm AEST 12 May 2026, from 2027–28; "
+         "new dwellings are exempt."),
+        ("CGT at sale: 1 = indexed cost base, no discount, 30% minimum tax; 2 = the better of the 50% discount or "
+         "indexation", 1, 2, "0",
+         "Act No. 49, 2026: CGT events from 1 July 2027; s 115-102 lets a new dwelling keep the 50% discount or "
+         "choose indexation."),
+        ("Exit cap rate: the net yield a buyer pays at the end of year 10", 0.024, 0.026, "0.00%",
+         "Around today's net yield (Proforma row 13)."),
+        ("Selling costs at the end (% of the sale price)", 0.02, 0.02, "0.0%", ""),
+    ], cols=("Established", "New build", "Note"))
+    block(32, "Finance and you", [
+        ("Loan-to-value ratio (LVR)", 0.8, None, "0%", ""),
+        ("Loan term (years)", 30, None, "0", ""),
+        ("Interest-only years at the start", 5, None, "0", "Then principal and interest over the rest of the term."),
+        ("Your other taxable income: salary ($)", 150000, None, "#,##0", "Sets your tax rate."),
+        ("Discount rate for unlevered NPVs", 0.065, None, "0.0%", "Your required return (Lessons 5 and 16): say why."),
+        ("Discount rate for levered NPVs", 0.085, None, "0.0%", "Higher: geared equity is riskier (Lesson 8)."),
+    ], cols=("Value", "", "Note"))
+    block(40, "Sensitivity steps (the plan's)", [
+        ("Interest rate ±", 0.01, None, "0.0%", ""), ("Growth ±", 0.02, None, "0.0%", ""),
+        ("Exit cap rate ±", 0.005, None, "0.00%", "50 basis points."),
+    ], cols=("Value", "", ""))
+    block(45, "Tax rates (blue: check them before you rely on them)", [
+        ("Medicare levy (share of taxable income)", 0.02, None, "0.0%",
+         "ATO, Tax rates – Australian residents (last updated 13 August 2026): the rates exclude the 2% Medicare levy."),
+        ("Div 43 rate (residential construction started after 15 September 1987)", 0.025, None, "0.0%",
+         "ATO, Work out your capital works deductions (last updated 22 June 2026)."),
+        ("Div 40 diminishing value: this % ÷ effective life", 2.0, None, "0%",
+         "ATO, Depreciating assets in rental properties (last updated 21 May 2026)."),
+        ("CGT discount for a new residential dwelling", 0.5, None, "0%",
+         "Treasury Laws Amendment (Tax Reform No. 1) Act 2026 (No. 49, 2026), s 115-102; ATO CGT discount page "
+         "(last updated 29 June 2026)."),
+        ("Minimum tax on capital gains", 0.3, None, "0%",
+         "Same Act, Division 119 (s 119-10): extra tax = 30% × the gain − the basic tax already on it, if positive."),
+    ])
+    header(ws, 52, ["Resident tax rates 2026–27: taxable income from ($)", "Tax at that income ($)",
+                    "Rate on each $ above it", "Source"])
+    for i, (frm, base, rate) in enumerate(((0, 0, 0), (18200, 0, 0.15), (45000, 4020, 0.30), (135000, 31020, 0.37),
+                                           (190000, 51370, 0.45))):
+        _om_C_blue(ws.cell(row=53 + i, column=1), frm, "#,##0")
+        _om_C_blue(ws.cell(row=53 + i, column=2), base, "#,##0")
+        _om_C_blue(ws.cell(row=53 + i, column=3), rate, "0%")
+    ws["D53"] = ("ATO, Tax rates – Australian residents, 2026–27 (last updated 13 August 2026). The model uses them "
+                 "for every year.")
+    header(ws, 59, ["Stamp duty (not your home): dutiable value from ($)", "Base duty ($)", "Rate",
+                    "… applied to the value above ($)"])
+    for i, row in enumerate(((0, 0, 0.014, 0), (25000, 350, 0.024, 25000), (130000, 2870, 0.06, 130000),
+                             (960000, 0, 0.055, 0), (2000000, 110000, 0.065, 2000000))):
+        for c, (v, fmt) in enumerate(zip(row, ("#,##0", "#,##0", "0.0%", "#,##0")), start=1):
+            _om_C_blue(ws.cell(row=60 + i, column=c), v, fmt)
+    ws["A65"] = ("Source: SRO Victoria, Land transfer duty – non-principal place of residence (current rates, contracts "
+                 "from 1 July 2021), updated 29 September 2026. The $960,000–$2m band is 5.5% of the whole value.")
+    ws.merge_cells("A65:D65")
+    header(ws, 67, ["Land tax general rates: total taxable value from ($)", "Tax at that value ($)",
+                    "Rate on the amount above it", "Source"])
+    for i, (frm, base, rate) in enumerate(((0, 0, 0), (50000, 500, 0), (100000, 975, 0), (300000, 1350, 0.003),
+                                           (600000, 2250, 0.006), (1000000, 4650, 0.009), (1800000, 11850, 0.0165),
+                                           (3000000, 31650, 0.0265))):
+        _om_C_blue(ws.cell(row=68 + i, column=1), frm, "#,##0")
+        _om_C_blue(ws.cell(row=68 + i, column=2), base, "#,##0")
+        _om_C_blue(ws.cell(row=68 + i, column=3), rate, "0.00%")
+    ws["D68"] = ("SRO Victoria, Land tax general rates (from the 2024 land tax year; for the 2024–2033 land tax years), "
+                 "updated 29 September 2026. Assumes no other taxable land, no trust or absentee surcharge.")
+    for ref in ("D53", "D68"):
+        ws[ref].alignment = Alignment(wrap_text=True, vertical="top")
+
+    header(ws, 78, ["Case: the rows every model tab uses, in this order", "Property (1 = established, 2 = new build)",
+                    "Levered (1 = with the loan)", "Rate shift", "Growth shift", "Exit cap shift"])
+    scen = [("Base", "0", "0", "0"), ("Rate +", "$B$41", "0", "0"), ("Rate −", "-$B$41", "0", "0"),
+            ("Growth +", "0", "$B$42", "0"), ("Growth −", "0", "-$B$42", "0"),
+            ("Exit cap +", "0", "0", "$B$43"), ("Exit cap −", "0", "0", "-$B$43")]
+    r = 79
+    for prop, pname in ((1, "Established"), (2, "New build")):
+        for name, dr, dg, dc in scen:
+            step = {"Rate": "$B$41", "Growth": "$B$42", "Exit cap": "$B$43"}.get(name[:-2], "")
+            fmt = "0.00%" if name.startswith("Exit") else "0.0%"
+            ws.cell(row=r, column=1, value=(f"{pname} · Base" if name == "Base"
+                                            else f'="{pname} · {name}"&TEXT({step},"{fmt}")'))
+            ws.cell(row=r, column=2, value=prop)
+            ws.cell(row=r, column=3, value=1)
+            for c, v in ((4, dr), (5, dg), (6, dc)):
+                ws.cell(row=r, column=c, value=f"={v}" if v != "0" else 0).number_format = "+0.00%;-0.00%;0.00%"
+            r += 1
+    for prop, pname in ((1, "Established"), (2, "New build")):
+        ws.cell(row=r, column=1, value=f"{pname} · Base, no loan (unlevered)")
+        ws.cell(row=r, column=2, value=prop)
+        ws.cell(row=r, column=3, value=0)
+        for c in (4, 5, 6):
+            ws.cell(row=r, column=c, value=0).number_format = "+0.00%;-0.00%;0.00%"
+        r += 1
+    for rr in (52, 59, 67, 78):
+        ws.row_dimensions[rr].height = 45
+    _om_C_widths(ws, (("A", 80), ("B", 15), ("C", 15), ("D", 92), ("E", 11), ("F", 11)))
+    ws.freeze_panes = "B5"
+
+
+def bfx3355_l23(wb: Workbook, task: list[str]) -> None:
+    """The capstone acquisition model: an established Melbourne property against a new build. One shared Inputs
+    tab (blue, with sources), then Proforma / Debt / Tax / Returns / Sensitivity to build, each with a Check twin
+    ("Check Proforma", ...). Every model table has one row per case (property × scenario, plus the two unlevered
+    base cases), so one row's formulas fill down, and the sensitivity stays live."""
+    from openpyxl.utils import get_column_letter as gcl
+    _bfx3355_C_l23_inputs(wb, task)
+    I = "Inputs!"
+    TT, DU, LTX = f"{I}$A$53:$C$57", f"{I}$A$60:$D$64", f"{I}$A$68:$C$75"
+
+    def ltax(v: str) -> str:
+        return f"(VLOOKUP({v},{LTX},2,TRUE)+({v}-VLOOKUP({v},{LTX},1,TRUE))*VLOOKUP({v},{LTX},3,TRUE))"
+
+    def basic(v: str) -> str:
+        return f"(VLOOKUP({v},{TT},2,TRUE)+({v}-VLOOKUP({v},{TT},1,TRUE))*VLOOKUP({v},{TT},3,TRUE))"
+
+    def tax(v: str) -> str:
+        return f"({basic(v)[1:-1]}+{I}$B$46*{v})"
+
+    def duty(v: str) -> str:
+        return f"(VLOOKUP({v},{DU},2,TRUE)+VLOOKUP({v},{DU},3,TRUE)*({v}-VLOOKUP({v},{DU},4,TRUE)))"
+
+    def idx(row: int, prop: str) -> str:              # a property input: INDEX(Inputs!$B$r:$C$r, property)
+        return f"INDEX({I}$B${row}:$C${row},{prop})"
+    NC = 16                                           # cases: Inputs rows 79..94
+    money, pct = "#,##0;-#,##0", "0.00%"
+
+    def top(ws, title: str, note: str) -> None:
+        ws["A1"] = title
+        ws["A1"].font = TITLE
+        ws["A2"] = note
+        ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("A2:N2")
+        ws.row_dimensions[2].height = 92
+
+    def case_cols(ws, r: int, k: int, cols: int) -> None:
+        """Plain links to the case list: label, then the first `cols` - 1 parameters."""
+        for c in range(1, cols + 1):
+            ws.cell(row=r, column=c, value=f"={I}{gcl(c)}{79 + k}")
+        ws.cell(row=r, column=1).alignment = Alignment(horizontal="left")
+
+    for tab in ("Build", "Check"):
+        P = {n: (n if tab == "Build" else f"Check {n}") for n in ("Proforma", "Debt", "Tax", "Returns", "Sensitivity")}
+        q = {n: f"'{v}'!" for n, v in P.items()}
+
+        # ------------------------------------------------------------------ Proforma
+        ws = wb.create_sheet(P["Proforma"])
+        if tab == "Build":
+            note = ("Fill the yellow cells. Purchase: stamp duty with VLOOKUP on the SRO table on Inputs, the total "
+                    "cost and the yields. Operating statement: each line from its label (growth factor for rents and "
+                    "land values, cost factor for the rest; land tax is the SRO table at the grown site value). NOI by "
+                    "case: write row 43's formulas (growth used, the three year-1 amounts with INDEX by property, then "
+                    "each year's NOI), fill them down to row 58, and check that the base cases match the statement. "
+                    "Year 11's NOI sets the sale price (Tax tab).")
+        else:
+            note = ("Expected with the example inputs: duty $46,070 (established) and $50,270 (new build), so the "
+                    "acquisition costs are $899,570 and $973,270. Gross yields 3.79% and 3.84% (market 3.8%); net "
+                    "yields 2.35% and 2.58%. NOI in year 1: $19,944 and $23,701; in year 11 $30,364 and $36,451. "
+                    "Rows 43-58 repeat NOI for every case (growth ±2% moves it).")
+        top(ws, "BFX3355 Lesson 23: Proforma (purchase and the 10-year operating statement)" +
+            ("" if tab == "Build" else ", Check"), note)
+        header(ws, 5, ["Purchase (year 0)", "Established", "New build"])
+        for c, col in ((2, "B"), (3, "C")):
+            ws.cell(row=6, column=c, value=f"={I}{col}12").number_format = money
+            _d_fill(ws.cell(row=7, column=c), tab, "=" + duty(f"{col}6"), fmt=money)
+            ws.cell(row=8, column=c, value=f"=-{I}{col}22").number_format = money
+            ws.cell(row=9, column=c, value=f"={I}{col}21").number_format = money
+            _d_fill(ws.cell(row=10, column=c), tab, f"=SUM({col}6:{col}9)", bold=True, fmt=money)
+            _d_fill(ws.cell(row=11, column=c), tab, f"={I}{col}14*52/{col}6", fmt=pct)
+            ws.cell(row=12, column=c, value=f"={I}$B$6").number_format = pct
+            _d_fill(ws.cell(row=13, column=c), tab, f"={'B28' if c == 2 else 'B39'}/{col}6", fmt=pct)
+        for r, label in ((6, "Purchase price"), (7, "Stamp duty: the SRO table (VLOOKUP)"), (8, "Less duty concession"),
+                         (9, "Other purchase costs"), (10, "Total acquisition cost"),
+                         (11, "Gross yield = weekly rent × 52 ÷ price"), (12, "Market evidence: gross yield (Inputs)"),
+                         (13, "Going-in net yield = NOI year 1 ÷ price")):
+            ws.cell(row=r, column=1, value=label)
+        header(ws, 15, ["Operating statement, base case: year →"] + list(range(1, 12)))
+        ws["A16"], ws["A17"] = "Growth factor = (1 + growth)^(year − 1)", "Cost factor = (1 + CPI)^(year − 1)"
+        lines = [("Potential rent = weekly rent × 52 × growth factor", "={I}{p}14*52*{x}$16"),
+                 ("Vacancy = − weekly rent × weeks vacant × growth factor", "=-{I}{p}14*{I}{p}15*{x}$16"),
+                 ("Rent collected", "={x}{r0}+{x}{r1}"),
+                 ("Agent's fee = − fee × rent collected", "=-{I}{p}16*{x}{r2}"),
+                 ("Maintenance = − year-1 cost × cost factor", "=-{I}{p}17*{x}$17"),
+                 ("Landlord insurance", "=-{I}{p}18*{x}$17"),
+                 ("Council rates and water", "=-{I}{p}19*{x}$17"),
+                 ("Owners corporation fees", "=-{I}{p}20*{x}$17"),
+                 ("Land tax = − SRO table at site value × growth factor", None),
+                 ("Net operating income (NOI)", "={x}{r2}+SUM({x}{r3}:{x}{r8})")]
+        for blk, (name, p) in enumerate((("Established", "$B$"), ("New build", "$C$"))):
+            base = 18 + 11 * blk
+            ws.cell(row=base, column=1, value=name).font = Font(bold=True)
+            for i, (label, f) in enumerate(lines):
+                r = base + 1 + i
+                ws.cell(row=r, column=1, value=label)
+                for t in range(1, 12):
+                    x = gcl(1 + t)
+                    if f is None:
+                        ff = "=-" + ltax(f"{I}{p}13*{x}$16")
+                    else:
+                        ff = f.format(I=I, p=p, x=x, r0=base + 1, r1=base + 2, r2=base + 3, r3=base + 4, r8=base + 9)
+                    _d_fill(ws.cell(row=r, column=1 + t), tab, ff, bold=i == 9, fmt=money)
+        for t in range(1, 12):
+            x = gcl(1 + t)
+            _d_fill(ws.cell(row=16, column=1 + t), tab, f"=(1+{I}$B$7)^({x}$15-1)", fmt="0.0000")
+            _d_fill(ws.cell(row=17, column=1 + t), tab, f"=(1+{I}$B$9)^({x}$15-1)", fmt="0.0000")
+        header(ws, 42, ["NOI by case (write row 43, fill down)", "Property", "Levered", "Rate shift", "Growth shift",
+                        "Exit cap shift", "Growth used", "Rent after vacancy and fee, year 1", "Fixed costs, year 1",
+                        "Site value, year 1"] + list(range(1, 12)))
+        for k in range(NC):
+            r = 43 + k
+            case_cols(ws, r, k, 6)
+            for c in (4, 5, 6):
+                ws.cell(row=r, column=c).number_format = "+0.00%;-0.00%;0.00%"
+            _d_fill(ws.cell(row=r, column=7), tab, f"={I}$B$7+E{r}", fmt=pct)
+            _d_fill(ws.cell(row=r, column=8), tab,
+                    f"={idx(14, f'$B{r}')}*(52-{idx(15, f'$B{r}')})*(1-{idx(16, f'$B{r}')})", fmt=money)
+            _d_fill(ws.cell(row=r, column=9), tab, f"=SUM(INDEX({I}$B$17:$C$20,0,$B{r}))", fmt=money)
+            _d_fill(ws.cell(row=r, column=10), tab, f"={idx(13, f'$B{r}')}", fmt=money)
+            for t in range(1, 12):
+                x = gcl(10 + t)
+                g = f"(1+$G{r})^({x}$42-1)"
+                _d_fill(ws.cell(row=r, column=10 + t), tab,
+                        f"=$H{r}*{g}-$I{r}*(1+{I}$B$9)^({x}$42-1)-{ltax(f'$J{r}*{g}')}", fmt=money)
+        ws["A60"] = "Check: the base cases (rows 43 and 50) match the operating statement?"
+        _d_fill(ws["J60"], tab, '=IF(SUMPRODUCT(ABS(K43:U43-B28:L28))+SUMPRODUCT(ABS(K50:U50-B39:L39))<0.01,"Yes","No")',
+                bold=True)
+        ws.row_dimensions[42].height = 45
+        _om_C_widths(ws, [("A", 58)] + [(gcl(c), 11) for c in range(2, 22)])
+        ws.column_dimensions["B"].width = 13
+        ws.column_dimensions["C"].width = 13
+        ws.freeze_panes = "B6"
+
+        # ------------------------------------------------------------------ Debt
+        ws = wb.create_sheet(P["Debt"])
+        if tab == "Build":
+            note = ("Fill the yellow cells. Loan = LVR × price; the monthly repayment once principal and interest "
+                    "start (PMT over the term left after the interest-only years); year 1's debt service and DSCR "
+                    "(Lesson 9). Then the case tables: loan and rate for row 15 (unlevered cases have no loan), "
+                    "each year's interest (loan × rate while interest-only, then CUMIPMT over that year's 12 months), "
+                    "principal (CUMPRINC) and the closing balance; fill down. Lesson 7's PMT/IPMT/PPMT schedule gives "
+                    "the same numbers month by month.")
+        else:
+            note = ("Expected with the example inputs: loans $680,000 and $736,000 at 7.50%, interest only for 5 "
+                    "years ($51,000 and $55,200 a year), then $5,025 and $5,439 a month. Year 1 DSCR 0.39 and 0.43: "
+                    "your salary covers most of the interest. Balances after 10 years: $623,781 and $675,152.")
+        top(ws, "BFX3355 Lesson 23: Debt (loan size, interest and principal by case)" +
+            ("" if tab == "Build" else ", Check"), note)
+        header(ws, 5, ["Loan", "Established", "New build"])
+        labels = ["Loan = LVR × price", "Interest rate (base: the F5 rate)", "Interest-only years",
+                  "Monthly repayment once P&I starts = PMT(rate/12, (term − IO years) × 12, −loan)",
+                  "Year 1 debt service (interest only) = loan × rate",
+                  "Year 1 DSCR = NOI year 1 ÷ debt service (below 1: your salary tops it up)",
+                  "Loan balance at the end of year 10 (base case)"]
+        for i, lab in enumerate(labels):
+            ws.cell(row=6 + i, column=1, value=lab)
+        for c, col in ((2, "B"), (3, "C")):
+            _d_fill(ws.cell(row=6, column=c), tab, f"={I}$B$33*{I}{col}12", bold=True, fmt=money)
+            ws.cell(row=7, column=c, value=f"={I}$B$8").number_format = pct
+            ws.cell(row=8, column=c, value=f"={I}$B$35").number_format = "0"
+            _d_fill(ws.cell(row=9, column=c), tab, f"=PMT({col}7/12,({I}$B$34-{I}$B$35)*12,-{col}6)", fmt=money)
+            _d_fill(ws.cell(row=10, column=c), tab, f"={col}6*{col}7", fmt=money)
+            _d_fill(ws.cell(row=11, column=c), tab, f"={q['Proforma']}{'B28' if c == 2 else 'B39'}/{col}10", fmt="0.00")
+            _d_fill(ws.cell(row=12, column=c), tab, f"={'P53' if c == 2 else 'P60'}", bold=True, fmt=money)
+        n_io = f"({I}$B$34-{I}$B$35)*12"
+        tables = [(14, "Interest by case (write row 15, fill down and across)"), (33, "Principal repaid by case"),
+                  (52, "Loan balance at the end of the year")]
+        for hr, title in tables:
+            header(ws, hr, [title, "Property", "Levered", "Rate shift", "Loan", "Rate used"] + list(range(1, 11)))
+            ws.row_dimensions[hr].height = 32
+            for k in range(NC):
+                r = hr + 1 + k
+                if hr == 14:
+                    case_cols(ws, r, k, 4)
+                    ws.cell(row=r, column=4).number_format = "+0.00%;-0.00%;0.00%"
+                    _d_fill(ws.cell(row=r, column=5), tab, f"=C{r}*INDEX($B$6:$C$6,B{r})", fmt=money)
+                    _d_fill(ws.cell(row=r, column=6), tab, f"={I}$B$8+D{r}", fmt=pct)
+                else:
+                    src = 15 + k
+                    for c in range(1, 7):
+                        cell = ws.cell(row=r, column=c, value=f"={gcl(c)}{src}")
+                        cell.number_format = {4: "+0.00%;-0.00%;0.00%", 5: money, 6: pct}.get(c, "General")
+                for t in range(1, 11):
+                    x = gcl(6 + t)
+                    if hr == 14:
+                        f = (f"=IF($E{r}=0,0,IF({x}$14<={I}$B$35,$E{r}*$F{r},-CUMIPMT($F{r}/12,{n_io},$E{r},"
+                             f"({x}$14-{I}$B$35-1)*12+1,({x}$14-{I}$B$35)*12,0)))")
+                    elif hr == 33:
+                        f = (f"=IF($E{r}=0,0,IF({x}$33<={I}$B$35,0,-CUMPRINC($F{r}/12,{n_io},$E{r},"
+                             f"({x}$33-{I}$B$35-1)*12+1,({x}$33-{I}$B$35)*12,0)))")
+                    else:
+                        f = f"=$E{r}-SUM($G{r - 19}:{x}{r - 19})"
+                    _d_fill(ws.cell(row=r, column=6 + t), tab, f, fmt=money)
+        _om_C_widths(ws, [("A", 76), ("B", 13), ("C", 13), ("D", 11), ("E", 12), ("F", 10)] +
+                     [(gcl(c), 11) for c in range(7, 17)])
+        ws.freeze_panes = "B6"
+
+        # ------------------------------------------------------------------ Tax
+        ws = wb.create_sheet(P["Tax"])
+        if tab == "Build":
+            note = ("Fill the yellow cells: Div 43 and Div 40 by year; your tax on the salary alone; then six case "
+                    "tables, each written once in its first row and filled down: (1) rental result = NOI − interest − "
+                    "Div 43 − Div 40; (2) losses carried forward = MAX(0, last year's − this year's result) when "
+                    "quarantined; (3) the rental amount in your taxable income (a quarantined loss counts as 0; a "
+                    "profit first uses up carried losses); (4) the sale: price = year-11 NOI ÷ exit cap, the cost base "
+                    "and indexed cost base, the gain by the property's CGT method, carried losses against it, and the "
+                    "minimum-tax top-up; (5) taxable income; (6) the extra tax the property causes. "
+                    + _bfx3355_C_STUDY)
+        else:
+            note = ("Expected with the example inputs. Established (quarantined): every year is a loss, so no refunds; "
+                    "$301,711 of losses pile up, the indexed gain at sale is $99,199 and the losses wipe it out, so it "
+                    "never pays tax (but $202,512 of losses are wasted). New build: refunds of $16,170 in year 1 "
+                    "falling to $11,029 in year 9; at the sale indexation ($208,612) beats the 50% discount "
+                    "($259,079), so year 10's extra tax is $81,418. The 30% minimum tax never bites at this salary "
+                    "(the gain is already taxed at 37-45%): set the salary on Inputs to 0 and the established "
+                    "no-loan row of the sale table (row 87) shows a top-up of $3,053. " + _bfx3355_C_STUDY)
+        top(ws, "BFX3355 Lesson 23: Tax (after-tax cash flows under the 2027 rules)" +
+            ("" if tab == "Build" else ", Check"), note)
+        header(ws, 5, ["Deductions by year →", "", ""] + list(range(1, 11)))
+        dlab = ["Established: Div 43 = rate × cost while years are left", "Established: Div 40 = cost × (1 − DV%/life)^(year − 1) × DV%/life",
+                "New build: Div 43", "New build: Div 40"]
+        for i, lab in enumerate(dlab):
+            ws.cell(row=6 + i, column=1, value=lab)
+            p = "$B$" if i < 2 else "$C$"
+            for t in range(1, 11):
+                x = gcl(3 + t)
+                if i % 2 == 0:
+                    f = f"=IF({x}$5<={I}{p}24,{I}$B$47*{I}{p}23,0)"
+                else:
+                    f = f"=IF({I}{p}25=0,0,{I}{p}25*(1-{I}$B$48/{I}{p}26)^({x}$5-1)*{I}$B$48/{I}{p}26)"
+                _d_fill(ws.cell(row=6 + i, column=3 + t), tab, f, fmt=money)
+        ws["A10"] = "Tax on your salary alone, with the Medicare levy (the tax table on Inputs)"
+        _d_fill(ws["B10"], tab, "=" + tax(f"{I}$B$36"), bold=True, fmt=money)
+        ws["A11"], ws["A12"] = "Established: Div 43 claimed over the 10 years", "New build: Div 43 claimed over the 10 years"
+        _d_fill(ws["B11"], tab, "=SUM(D6:M6)", fmt=money)
+        _d_fill(ws["B12"], tab, "=SUM(D8:M8)", fmt=money)
+        Q = f"{I}$B$27:$C$27"
+        T = {1: 15, 2: 34, 3: 53, 5: 91, 6: 110}         # header rows of the year tables
+        titles = {1: "(1) Rental result = NOI − interest − Div 43 − Div 40", 2: "(2) Losses carried forward at the end of the year",
+                  3: "(3) Rental amount in your taxable income", 5: "(5) Your taxable income with the property",
+                  6: "(6) Extra tax because of the property (negative = a refund)"}
+        S0 = 72                                          # (4) the sale table's header row
+        for tn, hr in T.items():
+            header(ws, hr, [titles[tn], "Property", "Levered"] + list(range(1, 11)))
+            ws.row_dimensions[hr].height = 32
+            for k in range(NC):
+                r = hr + 1 + k
+                case_cols(ws, r, k, 3)
+                pr, dr, sr = 43 + k, 15 + k, S0 + 1 + k        # Proforma, Debt interest, sale rows of this case
+                for t in range(1, 11):
+                    x, prev = gcl(3 + t), gcl(2 + t)
+                    if tn == 1:
+                        f = (f"={q['Proforma']}{gcl(10 + t)}{pr}-{q['Debt']}{gcl(6 + t)}{dr}"
+                             f"-CHOOSE($B{r},{x}$6,{x}$8)-CHOOSE($B{r},{x}$7,{x}$9)")
+                    elif tn == 2:
+                        last = "0" if t == 1 else f"{prev}{r}"
+                        f = f"=IF(INDEX({Q},$B{r})=1,MAX(0,{last}-{x}{T[1] + 1 + k}),0)"
+                    elif tn == 3:
+                        last = "0" if t == 1 else f"{prev}{T[2] + 1 + k}"
+                        f = f"=IF(INDEX({Q},$B{r})=1,MAX(0,{x}{T[1] + 1 + k}-{last}),{x}{T[1] + 1 + k})"
+                    elif tn == 5:
+                        f = f"=MAX(0,{I}$B$36+{x}{T[3] + 1 + k}+IF({x}${hr}=10,$N{sr},0))"
+                    else:
+                        tv = f"{x}{T[5] + 1 + k}"
+                        f = f"={tax(tv)}-$B$10+IF({x}${hr}=10,$O{sr},0)"
+                    _d_fill(ws.cell(row=r, column=3 + t), tab, f, fmt=money)
+        header(ws, S0, ["(4) Sale at the end of year 10", "Property", "Levered", "Sale price = NOI year 11 ÷ exit cap",
+                        "Net proceeds after selling costs", "Acquisition cost", "Div 43 claimed",
+                        "Cost base = acquisition − Div 43", "Indexed cost base = acquisition × (1 + CPI)^10 − Div 43",
+                        "Gain, indexed (no discount)", "Gain with the 50% discount", "Gain used (method 1: indexed; 2: "
+                        "the smaller)", "Carried losses used against it", "Taxable capital gain",
+                        "Minimum-tax top-up (method 1)"])
+        ws.row_dimensions[S0].height = 60
+        for k in range(NC):
+            r = S0 + 1 + k
+            case_cols(ws, r, k, 3)
+            pr = 43 + k
+            cgt = f"INDEX({I}$B$28:$C$28,$B{r})"
+            ti10 = f"M{T[5] + 1 + k}"
+            fs = [f"={q['Proforma']}U{pr}/({idx(29, f'$B{r}')}+{q['Proforma']}F{pr})",
+                  f"=D{r}*(1-{idx(30, f'$B{r}')})",
+                  f"=INDEX({q['Proforma']}$B$10:$C$10,$B{r})",
+                  f"=INDEX($B$11:$B$12,$B{r})",
+                  f"=F{r}-G{r}",
+                  f"=F{r}*(1+{I}$B$9)^10-G{r}",
+                  f"=MAX(0,E{r}-I{r})",
+                  f"={I}$B$49*MAX(0,E{r}-H{r})",
+                  f"=IF({cgt}=1,J{r},MIN(J{r},K{r}))",
+                  f"=MIN(L{r},M{T[2] + 1 + k})",
+                  f"=L{r}-M{r}",
+                  f"=IF({cgt}=1,MAX(0,{I}$B$50*N{r}-({basic(ti10)}-{basic(f'MAX(0,{ti10}-N{r})')})),0)"]
+            for c, f in enumerate(fs, start=4):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=money)
+        _om_C_widths(ws, [("A", 74), ("B", 10), ("C", 9)] + [(gcl(c), 13) for c in range(4, 16)])
+        ws.column_dimensions["B"].width = 13
+        ws.freeze_panes = "B6"
+
+        # ------------------------------------------------------------------ Returns
+        ws = wb.create_sheet(P["Returns"])
+        if tab == "Build":
+            note = ("Fill the yellow cells: before-tax cash flows by case (year 0: your equity = acquisition cost − "
+                    "loan; each year NOI − interest − principal; year 10 also the net sale proceeds less the loan "
+                    "balance), then after tax (take off the Tax tab's extra tax), each with IRR and NPV (the levered "
+                    "or unlevered rate from Inputs). The summary is the Practice's table: type your own inputs on the "
+                    "Inputs tab and it fills with your answers.")
+        else:
+            note = ("Expected with the example inputs (IRR, NPV). Established: unlevered 5.58%, −$67,721 before tax "
+                    "and 4.49%, −$146,109 after; levered 2.16%, −$150,699 before and after (with the loan it never "
+                    "pays tax: the quarantined losses cover the gain). New build: unlevered 6.04%, −$37,427 before tax "
+                    "and 4.84%, −$129,954 after; levered 3.47%, −$131,876 before tax and 5.03%, −$81,466 after (the "
+                    "refunds help). Every NPV is negative at these discount rates, and the new build has the higher "
+                    "levered after-tax IRR.")
+        top(ws, "BFX3355 Lesson 23: Returns (levered and unlevered, before and after tax)" +
+            ("" if tab == "Build" else ", Check"), note)
+        for hr, title in ((5, "Before-tax cash flows by case"), (24, "After-tax cash flows by case")):
+            header(ws, hr, [title, "Property", "Levered", "Year 0"] + list(range(1, 11)) + ["IRR", "NPV"])
+            for k in range(NC):
+                r = hr + 1 + k
+                case_cols(ws, r, k, 3)
+                pr, dr = 43 + k, 15 + k
+                if hr == 5:
+                    _d_fill(ws.cell(row=r, column=4), tab,
+                            f"=-(INDEX({q['Proforma']}$B$10:$C$10,$B{r})-$C{r}*INDEX({q['Debt']}$B$6:$C$6,$B{r}))",
+                            fmt=money)
+                else:
+                    _d_fill(ws.cell(row=r, column=4), tab, f"=D{r - 19}", fmt=money)
+                for t in range(1, 11):
+                    x = gcl(4 + t)
+                    if hr == 5:
+                        f = (f"={q['Proforma']}{gcl(10 + t)}{pr}-{q['Debt']}{gcl(6 + t)}{dr}-{q['Debt']}{gcl(6 + t)}{dr + 19}"
+                             f"+IF({x}$5=10,{q['Tax']}$E{73 + k}-{q['Debt']}$P{dr + 38},0)")
+                    else:
+                        f = f"={x}{r - 19}-{q['Tax']}{gcl(3 + t)}{111 + k}"
+                    _d_fill(ws.cell(row=r, column=4 + t), tab, f, fmt=money)
+                _d_fill(ws.cell(row=r, column=15), tab, f"=IRR(D{r}:N{r})", bold=True, fmt=pct)
+                _d_fill(ws.cell(row=r, column=16), tab, f"=D{r}+NPV(IF($C{r}=1,{I}$B$38,{I}$B$37),E{r}:N{r})",
+                        fmt=money)
+        header(ws, 43, ["Summary (the Practice's table)", "Established: IRR", "Established: NPV", "New build: IRR",
+                        "New build: NPV"])
+        summ = [("Unlevered, before tax", 20, 21), ("Unlevered, after tax", 39, 40),
+                ("Levered, before tax", 6, 13), ("Levered, after tax", 25, 32)]
+        for i, (lab, re_, rn) in enumerate(summ):
+            r = 44 + i
+            ws.cell(row=r, column=1, value=lab)
+            for c, f, fmt in ((2, f"=O{re_}", pct), (3, f"=P{re_}", money), (4, f"=O{rn}", pct), (5, f"=P{rn}", money)):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=True, fmt=fmt)
+        ws["A48"] = "What tax does to the levered IRR (after − before)"
+        _d_fill(ws["B48"], tab, "=B47-B46", fmt="+0.00%;-0.00%")
+        _d_fill(ws["D48"], tab, "=D47-D46", fmt="+0.00%;-0.00%")
+        ws["A49"] = "Higher levered after-tax IRR"
+        _d_fill(ws["B49"], tab, '=IF(B47>=D47,"Established","New build")', bold=True)
+        _om_C_widths(ws, [("A", 52), ("B", 13), ("C", 13), ("D", 13), ("E", 13)] +
+                     [(gcl(c), 11) for c in range(6, 15)] + [("O", 10), ("P", 12)])
+        ws.freeze_panes = "B6"
+
+        # ------------------------------------------------------------------ Sensitivity
+        ws = wb.create_sheet(P["Sensitivity"])
+        if tab == "Build":
+            note = ("Fill the yellow cells from the Returns tab's after-tax table (cases 1-7 are the established "
+                    "property, 8-14 the new build), the changes from base, and which input moves each IRR most. "
+                    "Then chart the changes. Change the steps on Inputs (rows 41-43) to test other sizes.")
+        else:
+            note = ("Expected with the example inputs (levered after-tax IRR). Established: base 2.16%; rate ±1% "
+                    "moves it −1.76 / +1.80 points, growth ±2% +5.65 / −10.19, exit cap ±0.5% −6.42 / +5.27. New "
+                    "build: base 5.03%; rate −1.31 / +1.33, growth +4.96 / −6.61, exit cap −3.18 / +4.15. Growth "
+                    "matters most for both (its fall hurts most), and the new build is the more robust: its worst "
+                    "fall is smaller.")
+        top(ws, "BFX3355 Lesson 23: Sensitivity (levered after-tax returns)" + ("" if tab == "Build" else ", Check"),
+            note)
+        header(ws, 5, ["Scenario", "Established: levered after-tax IRR", "Change from base (points)",
+                       "New build: levered after-tax IRR", "Change from base (points)",
+                       "Established: levered after-tax NPV", "New build: levered after-tax NPV", "|Change|, established",
+                       "|Change|, new build"])
+        ws.row_dimensions[5].height = 45
+        names = ['="Base"', f'="Rate +"&TEXT({I}$B$41,"0.0%")', f'="Rate −"&TEXT({I}$B$41,"0.0%")',
+                 f'="Growth +"&TEXT({I}$B$42,"0.0%")', f'="Growth −"&TEXT({I}$B$42,"0.0%")',
+                 f'="Exit cap +"&TEXT({I}$B$43,"0.00%")', f'="Exit cap −"&TEXT({I}$B$43,"0.00%")']
+        for i, nm in enumerate(names):
+            r = 6 + i
+            ws.cell(row=r, column=1, value=nm)
+            fs = [(f"={q['Returns']}O{25 + i}", pct), (f"=B{r}-$B$6", "+0.00%;-0.00%;0.00%"),
+                  (f"={q['Returns']}O{32 + i}", pct), (f"=D{r}-$D$6", "+0.00%;-0.00%;0.00%"),
+                  (f"={q['Returns']}P{25 + i}", money), (f"={q['Returns']}P{32 + i}", money),
+                  (f"=ABS(C{r})", "0.00%"), (f"=ABS(E{r})", "0.00%")]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c in (2, 4), fmt=fmt)
+        res = [("The input that moves the established property's IRR most", "=INDEX(A7:A12,MATCH(MAX(H7:H12),H7:H12,0))"),
+               ("… and the new build's", "=INDEX(A7:A12,MATCH(MAX(I7:I12),I7:I12,0))"),
+               ("More robust (the smaller worst fall in IRR)", '=IF(MIN(C7:C12)>=MIN(E7:E12),"Established","New build")')]
+        for i, (lab, f) in enumerate(res):
+            ws.cell(row=14 + i, column=1, value=lab)
+            _d_fill(ws.cell(row=14 + i, column=2), tab, f, bold=True)
+        _om_C_widths(ws, (("A", 56), ("B", 16), ("C", 14), ("D", 16), ("E", 14), ("F", 16), ("G", 16), ("H", 13),
+                          ("I", 13)))
+        if tab == "Check":
+            bc = BarChart()
+            bc.type = "bar"
+            bc.title = "Levered after-tax IRR: change from base"
+            bc.style = 10
+            bc.x_axis.title, bc.y_axis.title = "scenario", "change (percentage points)"
+            bc.x_axis.delete = bc.y_axis.delete = False
+            for col, name, colour in ((3, "Established", "1C7ED6"), (5, "New build", "F59F00")):
+                s = Series(Reference(ws, min_col=col, min_row=7, max_row=12), title=name)
+                s.graphicalProperties.solidFill = colour
+                s.graphicalProperties.line.solidFill = colour
+                bc.series.append(s)
+            bc.set_categories(Reference(ws, min_col=1, min_row=7, max_row=12))
+            bc.y_axis.number_format = "0%"
+            bc.x_axis.tickLblPos = "low"
+            bc.height, bc.width = 9, 16
+            _om_C_add(ws, bc, "A19")
+
+
 LESSONS = {
     ("ECC2000", 1): ecc2000_l1,
     ("ECC2000", 2): ecc2000_l2,
@@ -5639,6 +9201,28 @@ LESSONS = {
     ("MGX3771", 21): mgx3771_l21,
     ("MGX3771", 22): mgx3771_l22,
     ("MGX3771", 23): mgx3771_l23,
+    ("BFX3355", 1): bfx3355_l1,
+    ("BFX3355", 2): bfx3355_l2,
+    ("BFX3355", 3): bfx3355_l3,
+    ("BFX3355", 4): bfx3355_l4,
+    ("BFX3355", 5): bfx3355_l5,
+    ("BFX3355", 6): bfx3355_l6,
+    ("BFX3355", 7): bfx3355_l7,
+    ("BFX3355", 8): bfx3355_l8,
+    ("BFX3355", 9): bfx3355_l9,
+    ("BFX3355", 10): bfx3355_l10,
+    ("BFX3355", 11): bfx3355_l11,
+    ("BFX3355", 13): bfx3355_l13,
+    ("BFX3355", 14): bfx3355_l14,
+    ("BFX3355", 15): bfx3355_l15,
+    ("BFX3355", 16): bfx3355_l16,
+    ("BFX3355", 17): bfx3355_l17,
+    ("BFX3355", 18): bfx3355_l18,
+    ("BFX3355", 19): bfx3355_l19,
+    ("BFX3355", 20): bfx3355_l20,
+    ("BFX3355", 21): bfx3355_l21,
+    ("BFX3355", 22): bfx3355_l22,
+    ("BFX3355", 23): bfx3355_l23,
 }
 
 

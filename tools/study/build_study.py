@@ -398,17 +398,18 @@ def build_lesson(tr: Track, les: Lesson, extras: dict, built: list[int], pace: s
                      f'<span class="video-play">▶ Play the lecture</span></button>')
             if video.get("note"):
                 body += f'<p class="study-note">{inline(video["note"])}</p>'
+        after = ""  # the download button sits outside translate="no", so the Hinglish switch translates it
         if (name in ("Sheets", "Build", "ERP", "Code", "Lab", "Practice (Sheets)") or name.startswith("Sheets (")) and sheet:
-            body += (f'<p class="step-actions"><a class="btn btn--primary" href="{html.escape(sheet["file"], quote=True)}" download>'
+            after = (f'<p class="step-actions"><a class="btn btn--primary" href="{html.escape(sheet["file"], quote=True)}" download>'
                      f'⬇ {starter_label(sheet["file"])}</a></p>')
             if sheet.get("note"):
-                body += f'<p class="study-note">{inline(sheet["note"])}</p>'
+                after += f'<div translate="no"><p class="study-note">{inline(sheet["note"])}</p></div>'
         main.append(
             f'<li class="step card" id="step-{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}"><div class="step-head">'
             f'<span class="step-num" aria-hidden="true"><span>{i}</span></span><h2>{html.escape(name)}</h2>'
             f'<label class="step-done"><input type="checkbox" data-key="{key}step:{name.lower()}">'
             f'<span class="step-done-word">Mark as done</span></label></div>'
-            f'{extra}<div translate="no">{body}</div></li>')
+            f'{extra}<div translate="no">{body}</div>{after}</li>')
     main.append("</ol>")
     for name, text, items in others:
         main.append(f'<section class="card"><h2>{html.escape(name)}</h2><div translate="no">'

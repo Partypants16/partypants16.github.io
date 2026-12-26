@@ -1,0 +1,13 @@
+Lender's Desk
+A learning game on commercial loan underwriting (a first course in property investment): sizing a loan by
+loan-to-value and by debt service cover, pricing default risk, and the loss of the biggest tenant.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, numbers and text: written for this game. Property finance sources: MIT OpenCourseWare
+11.431J Real Estate Finance and Investment (Fall 2006), Session 12 (commercial mortgage analysis and
+underwriting) and Session 13 (mortgage maths), CC BY-NC-SA 4.0.

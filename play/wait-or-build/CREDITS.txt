@@ -1,0 +1,15 @@
+Wait or Build
+A learning game on real options in property: land as a call option on a building, building now or
+waiting a year, why a wider swing makes waiting worth more, and copying the option with a share of a
+building and a loan.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game; the model's numbers are its own. Property investment
+sources: MIT OpenCourseWare 11.431J Real Estate Finance and Investment (Fall 2006), Session 23 (real
+options and land value) and Session 21 (capital structure), CC BY-NC-SA 4.0; Investment Valuation,
+2nd edition, Chapter 28 (the option to delay), cited only.

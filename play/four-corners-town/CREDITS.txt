@@ -1,0 +1,16 @@
+Four Corners Town
+A learning game on the four-quadrant model of a property market: how more jobs raise office rents while
+the stock is fixed, how rents set prices at the cap rate, how prices above the cost of building bring
+the cranes, and how the new floors pull rents back until building only replaces what is lost.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Property economics sources: MIT OpenCourseWare 11.433J
+Real Estate Economics (Fall 2008), Week 1 (the four-quadrant model) and Weeks 9 and 11 (market
+analysis), and 11.431J Real Estate Finance and Investment (Fall 2006), Session 1 (the real estate system
+and the cap rate), CC BY-NC-SA 4.0. The four-quadrant model is DiPasquale and Wheaton's (Urban Economics
+and Real Estate Markets, 1996). The town and every number in the game are the game's own.
