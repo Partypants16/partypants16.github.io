@@ -2,6 +2,21 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
+   "date": "2026-12-26T14:10:00+11:00",
+   "source": "claude",
+   "message": "Study: a third unit, behavioural economics, with all 24 lessons and their lectures"
+  },
+  {
+   "date": "2026-12-26T14:10:00+11:00",
+   "source": "claude",
+   "message": "Field Book: a photo book of 96 plants and animals from our family photos, one per page, with a printable PDF"
+  },
+  {
+   "date": "2026-12-26T14:10:00+11:00",
+   "source": "claude",
+   "message": "Games: seven new behavioural-economics games, from a small-town clinic to a super fund's enrolment desk"
+  },
+  {
    "date": "2026-12-18T21:25:00+11:00",
    "source": "claude",
    "message": "Study: a second unit, game theory, with all 24 lessons, each with its lecture and a formula card"
@@ -185,21 +200,6 @@
    "date": "2026-11-25T00:45:00+11:00",
    "source": "claude",
    "message": "Avatar Lab: better arms and shoulders, and every move redone"
-  },
-  {
-   "date": "2026-11-24T23:50:00+11:00",
-   "source": "claude",
-   "message": "Avatar Lab: try a rigged 3D avatar in your browser, with moves, face sliders and webcam tracking"
-  },
-  {
-   "date": "2026-11-24T23:45:00+11:00",
-   "source": "claude",
-   "message": "Music: friends' listening charts too, not just mine"
-  },
-  {
-   "date": "2026-11-21T20:42:00+11:00",
-   "source": "claude",
-   "message": "Home page: a new map-style home with Melbourne's live clock and weather"
   }
  ]
 }
