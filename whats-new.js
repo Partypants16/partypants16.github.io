@@ -37,6 +37,7 @@
     [/^study/i, "study.html"],
     [/^home( page)?$/i, null],
     [/^(games?( page| rebuilt)?|apex dash|pixel-art)/i, "gaming.html"],
+    [/^(the )?(family )?field book/i, "nature-book.html"],
     [/^loveless theme/i, "settings"],
     [/^settings/i, "settings"],
     [/^loveless/i, "loveless-book.html"],

@@ -9,6 +9,11 @@
   {
    "date": "2026-12-26T14:10:00+11:00",
    "source": "claude",
+   "message": "Field Book: a photo book of 96 plants and animals from our family photos, one per page, with a printable PDF"
+  },
+  {
+   "date": "2026-12-26T14:10:00+11:00",
+   "source": "claude",
    "message": "Games: seven new behavioural-economics games, from a small-town clinic to a super fund's enrolment desk"
   },
   {
@@ -195,11 +200,6 @@
    "date": "2026-11-25T00:45:00+11:00",
    "source": "claude",
    "message": "Avatar Lab: better arms and shoulders, and every move redone"
-  },
-  {
-   "date": "2026-11-24T23:50:00+11:00",
-   "source": "claude",
-   "message": "Avatar Lab: try a rigged 3D avatar in your browser, with moves, face sliders and webcam tracking"
   }
  ]
 }
