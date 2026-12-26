@@ -1,0 +1,14 @@
+Live Room
+A learning game on real-time messaging with Socket.IO 4: socket.emit, io.emit, broadcasting, rooms,
+sending to two rooms at once and to everyone outside a room.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, app and text: written for this game. Sources the model follows: Socket.IO v4
+documentation (tutorial "Broadcasting", "Overview of the API" and "Handling disconnections"; "Emitting
+events"; "Rooms"), (c) Socket.IO, cited, not copied; MDN Web Docs, "The WebSocket API (WebSockets)",
+Mozilla and individual contributors (CC BY-SA 2.5).

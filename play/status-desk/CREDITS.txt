@@ -1,0 +1,16 @@
+Status Desk
+A learning game on HTTP status codes: 200, 201 and 204 when a request works, 400, 404, 409 and 500
+for whose fault a failure is, and 303, 307 and 308 for sending a client on after a POST.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, station API, requests and text: written for this game. Web development sources:
+RFC 9110, HTTP Semantics (IETF, June 2022), sections 9.3 and 15; MDN Web Docs (the HTTP response
+status code pages and the Redirections in HTTP guide), Mozilla contributors, prose CC BY-SA 2.5;
+Full Stack Open part 3a (Node.js and Express), University of Helsinki, CC BY-NC-SA 3.0; Express 5.x
+API reference (res.redirect), Express contributors, CC BY 4.0. Every answer in the game was checked
+against independent clients built from those rules.

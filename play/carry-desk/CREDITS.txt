@@ -1,0 +1,17 @@
+Carry Desk
+A learning game on pricing forwards by the cost of carry: carrying spot to delivery, income and
+storage, cash-and-carry and reverse cash-and-carry arbitrage, goods held for use (convenience yield)
+and covered interest parity.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game, with its own numbers. Derivatives sources: NPTEL
+Financial Derivatives & Risk Management (IIT Roorkee), Lectures 2-4 (CC BY-NC-SA); MIT OpenCourseWare
+15.401 Finance Theory I (Fall 2008), Forward and Futures Contracts II and Recitation 4 (CC BY-NC-SA 4.0);
+Open Yale Courses ECON 252 Financial Markets (2011), Lecture 15 (CC BY-NC-SA 3.0); Columbia University,
+Foundations of Financial Engineering notes, "Forwards, Swaps, Futures and Options" (cited only, all
+rights reserved).

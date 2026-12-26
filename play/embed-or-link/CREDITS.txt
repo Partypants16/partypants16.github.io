@@ -1,0 +1,14 @@
+Embed or Link
+A learning game on MongoDB document design: embedding against referencing, what populate() costs,
+copies of shared data, and the 16 MB document limit.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, app data and text: written for this game. Sources the model follows: MongoDB Database
+Manual, "Data Modeling in MongoDB" and "Documents" (document size limit), (c) MongoDB, Inc., cited, not
+copied; Mongoose documentation, "Query Population" (MIT); MDN Web Docs, Express tutorial part 3 "Using a
+Database (with Mongoose)", Mozilla and individual contributors (CC BY-SA 2.5).

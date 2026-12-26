@@ -1,0 +1,15 @@
+Parity Patrol
+A learning game on the properties of options: put-call parity and the arbitrage when it breaks, the
+four-leg trade, the no-arbitrage bounds on calls and puts, and how American options widen parity
+into a band.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game; the model's numbers are its own. Derivatives sources:
+NPTEL Financial Derivatives & Risk Management (IIT Roorkee), Lectures 31-33, CC BY-NC-SA; Derivative
+Securities lecture slides, Lecture 3: Distribution-Free Results (Washington University in St Louis),
+cited only; Options Industry Council, Put/Call Parity, cited only.

@@ -1,0 +1,16 @@
+Delta Desk
+A learning game on delta and gamma hedging: position delta and the equivalent share position,
+hedging an options book to delta-neutral with shares and rebalancing it, making a book gamma-neutral
+with a second option, and rebalancing by gamma times the move.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game, with its own numbers. Derivatives sources: NPTEL
+Financial Derivatives & Risk Management (IIT Roorkee), Lectures 51-54 (CC BY-NC-SA); Columbia
+University, Foundations of Financial Engineering notes, "The Black-Scholes Model", sections 3-4 (cited
+only, all rights reserved); Australian Securities Exchange (ASX), Advancing in Options, Module 2 (used
+for reference only); Options Industry Council, optionseducation.org, the Greeks (cited only).

@@ -1,0 +1,14 @@
+Middleware Line
+A learning game on Express middleware order: body parsers before the routes that read them, the 404
+catch-all after every route, and the four-argument error handler last.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Web development sources: Express 5.x documentation
+(Using middleware, Writing middleware, Error handling, Migrating to Express 5), Express contributors,
+CC BY 4.0 (per the expressjs.com repository); The Odin Project, NodeJS course (Routes),
+CC BY-NC-SA 4.0.

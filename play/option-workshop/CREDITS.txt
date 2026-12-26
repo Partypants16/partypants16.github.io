@@ -1,0 +1,14 @@
+Option Workshop
+A learning game on option payoffs: one leg for a view, bull and bear spreads (max loss, max gain,
+break-even), and straddles, strangles and butterflies for a view on how far a price will move.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, prices and text: written for this game. Derivatives sources: NPTEL Financial Derivatives &
+Risk Management (IIT Roorkee), Lectures 34-36 (CC BY-NC-SA); MIT OpenCourseWare 15.401 Finance Theory I
+(Fall 2008), Options I-II (CC BY-NC-SA 4.0); OpenStax Principles of Finance, Chapter 20 (CC BY-NC-SA 4.0,
+cited only); ASX options education pages (reference only).

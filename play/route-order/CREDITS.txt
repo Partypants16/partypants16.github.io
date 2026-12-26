@@ -1,0 +1,15 @@
+Route Order
+A learning game on route matching: specific routes before dynamic ones, the wildcard last, and the
+server fallback that makes deep links work in a single-page app.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Web development sources: angular.dev, "Define routes"
+and "Deployment" guides (documentation CC BY 4.0, code MIT-style licence); Express 5.x documentation,
+"Routing", "Serving static files" and "Migrating to Express 5" (CC BY 4.0, per the expressjs.com
+repository); Full Stack Open, part 3b (CC BY-NC-SA 3.0); The Odin Project, NodeJS course, "Routes"
+(CC BY-NC-SA 4.0).

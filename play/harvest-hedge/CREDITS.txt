@@ -1,0 +1,15 @@
+Harvest Hedge
+A learning game on hedging with futures: short and long hedges, basis and basis risk, the
+minimum-variance hedge ratio, and changing a share fund's beta with stock index futures.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game; the prices, tonnes, swings and funds are its own. Derivatives
+sources: NPTEL Financial Derivatives & Risk Management (IIT Roorkee), Lectures 9-12 and 16-18 (CC BY-NC-SA);
+Open Yale Courses ECON 252 Financial Markets (2011), Lecture 15 (CC BY-NC-SA 3.0); Martin Haugh, Forwards,
+Swaps, Futures and Options, section 3.3 (Columbia University lecture notes, cited only); ASX Equity Index
+Futures brochure (cited for reference only).
