@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>MGX3771 Lesson 13: MRP I: bill of materials, explosion and netting | Parth</title>
+  <meta name="description" content="Lesson 13 of Parth&#x27;s free self-study of MGX3771 Operations Management: MRP I: bill of materials, explosion and netting.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="MGX3771 Lesson 13: MRP I: bill of materials, explosion and netting | Parth">
+  <meta property="og:description" content="Lesson 13 of Parth's free self-study of MGX3771 Operations Management: MRP I: bill of materials, explosion and netting.">
+  <meta property="og:url" content="https://partypants16.github.io/study/mgx3771/lesson-13.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="031b51df504f2fdf5f1c1cd738055f507b8d9aab7ad9e87b149fd6ea7ba3bb61">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=f6e530cc">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">MGX3771</a> › <span translate="no">Week 7</span></p>
+      <h1><span class="study-num" translate="no">Lesson 13</span><span translate="no">MRP I: bill of materials, explosion and netting</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="MGX3771:L13:goal:0"><span>Dependent vs independent demand.</span></label></li><li><label class="tick"><input type="checkbox" data-key="MGX3771:L13:goal:1"><span>Build a bill of materials (BOM).</span></label></li><li><label class="tick"><input type="checkbox" data-key="MGX3771:L13:goal:2"><span>Run an MRP record: gross → net → planned receipts → releases, offset by lead time.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="MGX3771:L13:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="vmk3yzQArpo" data-title="Lec 24-Material Requirements Planning (MRP) (IIT Roorkee July 2018)"><img src="https://i.ytimg.com/vi/vmk3yzQArpo/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><ul><li>NPTEL Unit 5: "Material Requirements Planning (MRP)", "Improvements in the MRP system".</li><li>NPTEL Unit 6: "MRP: Examples-I".</li></ul><p class="study-note">The first of the three NPTEL lectures the plan lists. The third, "MRP: Examples-I" (Lec 27), holds the Practice problem, which the plan says to rework in your sheet before you watch its solution.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="MGX3771:L13:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://ocw.mit.edu/courses/esd-260j-logistics-systems-fall-2006/resources/lect15/" target="_blank" rel="noopener">MIT ESD.260J Lecture 15: MRP and DRP systems</a></li><li><a href="https://ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/resources/lec9_prod_cntl/" target="_blank" rel="noopener">MIT 15.760B Lecture 9: Production Control</a> (MRP vs kanban)</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="MGX3771:L13:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>rework the NPTEL Examples-I problem in your spreadsheet <em>before</em> watching its solution.</p></div></li><li class="step card" id="step-sheets"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Sheets</h2><label class="step-done"><input type="checkbox" data-key="MGX3771:L13:step:sheets"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>A 3-level BOM and an MRP grid for each item.</li><li>Use <code>OFFSET</code> for the lead-time offset.</li><li>A parent's planned releases × quantity-per become the child's gross requirements.</li></ul><p class="step-actions"><a class="btn btn--primary" href="lesson-13-sheets.xlsx" download>⬇ Download the starter sheet</a></p><p class="study-note">Starter: a three-level bill of materials with an MRP record for each item: gross requirements, netting and planned order releases. Fill the yellow cells on the Build tab, then compare with the Check tab. The blue cells are inputs: type a Practice problem's data into them to check your answers. Opens in Excel, or upload it to Google Sheets.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="MGX3771:L13:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Independent vs dependent demand</h3><p><strong>Independent</strong> demand (end items, sold to customers) is forecast. <strong>Dependent</strong> demand (the parts and sub-assemblies inside them) is calculated from the end item's schedule, so it isn't forecast at all. Forecasting each part on its own assumes its demand is continuous, uniform and random; parts used in batches see lumpy demand instead, and ordering them separately for each product makes it lumpier. MRP swaps the forecast for a requirements calculation: "information replaces inventory".</p><p class="src">ESD.260J Lecture 15, slides 6–14</p></div><div class="formula"><h3>What MRP needs: four questions and the BOM</h3><div class="eq">level 0: end item;  level 1: sub-assemblies;  level 2: components</div><div class="eq">parts per end item = product of the quantities per along each path, summed over the paths</div><p>ESD's four questions: what are we going to make (the master production schedule), what does it take to make it (the bill of materials), what do we have (inventory records) and what do we need and when (the MRP run). Each BOM line carries a <strong>quantity per</strong> parent and a <strong>lead time</strong>. A part can feed several parents or end items: add up its requirements from each. If a part sits at two different levels, plan it once, at its lowest level (low-level coding, my addition).</p><p class="src">ESD.260J Lecture 15, slides 9 and 15–17; the low-level coding line is mine, not in the downloaded readings</p></div><div class="formula"><h3>One MRP record (lot-for-lot)</h3><div class="eq">net = max(0, gross − projected on hand − scheduled receipts)   (+ safety stock)</div><div class="eq">projected on hand at the end of a week = start + receipts − gross</div><div class="eq">planned receipt = net   (lot-for-lot)</div><div class="eq">planned order release = the planned receipt, moved earlier by the lead time</div><p>Work level by level from the end item down, week by week: gross requirements, on hand, net requirements, then the release offset by the lead time (ESD's six-step procedure). Against uncertainty ESD adds either <strong>safety stock</strong> (more stock to net against) or <strong>safety time</strong> (a padded lead time); MRP practice leans on safety time. In the sheet, <code>OFFSET</code> moves the receipts row left by the lead time to give the releases row.</p><p class="src">ESD.260J Lecture 15, slides 17–19, 28 and 33; the <code>OFFSET</code> tip is from the plan's Sheets</p></div><div class="formula"><h3>Explosion: parent releases become child requirements</h3><div class="eq">child's gross (week t) = Σ over its parents:  parent's planned release (week t) × quantity per</div><p>A parent's release week is when its parts must be ready, so the child's gross requirement lands in the parent's release week, not its due week. The child then gets its own netting and lead-time offset, and so on down the BOM. One wrong number near the top flows into every level below, which is why the readings stress data accuracy ("garbage in, garbage out").</p><p class="src">ESD.260J Lecture 15, slide 17 (step 5) and slides 18–19; 15.760B Lecture 9 ("MRP Problems"); matches the plan's Sheets</p></div><div class="formula"><h3>Push vs pull: MRP vs kanban</h3><p><strong>Push:</strong> work is triggered by a forecast of demand (MRP). <strong>Pull:</strong> work is triggered by downstream demand (kanban, CONWIP). 15.760B also splits make-to-stock from make-to-order. MRP's known problems: a deterministic model, large data needs, self-fulfilling lead times, cost to install and maintain, and a central command-and-control mindset. ESD adds that MRP doesn't choose lot sizes (lot-for-lot is common in practice: Lesson 14) and assumes fixed, known lead times.</p><p class="src">15.760B Lecture 9 ("Key Definitions", "Production Control Methods", "MRP Problems", "What is Kanban?"); ESD.260J Lecture 15, slides 14 and 33</p></div><div class="formula"><h3>Worked: a 3-level MRP run (my numbers)</h3><div class="eq">table T = 1 top P + 4 legs G;  P = 6 screws W;  G = 2 W   (so 6 + 4 · 2 = 14 W per T)</div><div class="eq">lead times (weeks): T 1, P 2, G 1, W 1;  on hand: T 10, P 0, G 20, W 100</div><div class="eq">T: gross 40 in week 6 − 10 on hand = net 30 → release 30 in week 5</div><div class="eq">P: gross 1 · 30 = 30 in week 5 → release 30 in week 3</div><div class="eq">G: gross 4 · 30 = 120 in week 5 − 20 = net 100 → release 100 in week 4</div><div class="eq">W: gross 6 · 30 = 180 (week 3) and 2 · 100 = 200 (week 4);  net 80 and 200 → release 80 in week 2, 200 in week 3</div><p>W is the shared part: it collects requirements from both parents, in different weeks. Exploding 40 tables with no stock anywhere would need 40 · 14 = 560 screws; netting at each level brings the screws to order down to 280. These numbers are mine, not the Examples-I problem or ESD's bicycle.</p><p class="src">my own numbers, using the MRP steps in ESD.260J Lecture 15, slide 17</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-12.html">‹ Lesson 12</a><a href="lesson-14.html">Lesson 14 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Notes and the formula card: MIT OpenCourseWare, ESD.260J Logistics Systems, Fall 2006 (Chris Caplice), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the formula card is adapted from Lecture 15 and shared under the same licence. Notes: MIT OpenCourseWare, 15.760B Introduction to Operations Management, Spring 2004, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Lecture: NPTEL, Production and Operation Management (Prof. Rajat Agrawal, IIT Roorkee), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA</a>. The worked examples and the starter sheet are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

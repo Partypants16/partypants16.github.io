@@ -45,6 +45,11 @@ LINK_RE = re.compile(r"\[((?:[^\[\]]|\[[^\]]*\])*)\]\((https?://[^)\s]+)\)")
 AUTOLINK_RE = re.compile(r"<(https?://[^>\s]+)>")
 BUTTON_WORDS = {"questions", "solutions", "solution", "answers", "key", "exam", "exams"}
 STEP_FIELDS = ("Watch", "Read", "Practice", "Sheets", "Build", "ERP", "Code", "Lab")
+
+
+def is_step(name: str) -> bool:
+    """A step card: one of STEP_FIELDS, or a labelled Sheets step such as "Sheets (LibreOffice)" (MGX3771)."""
+    return name in STEP_FIELDS or name.startswith("Sheets (")
 NOT_AFFILIATED = ("My own study plan, built only from free material. "
                   "Not affiliated with Monash University: the unit codes only show which unit each plan follows.")
 
@@ -354,8 +359,8 @@ def build_lesson(tr: Track, les: Lesson, extras: dict, built: list[int], pace: s
     prev_n = max((n for n in nums if n < les.number), default=None)
     next_n = min((n for n in nums if n > les.number), default=None)
     goals = next((f for f in les.fields if f[0] == "Goals"), None)
-    steps = [f for f in les.fields if f[0] in STEP_FIELDS]
-    others = [f for f in les.fields if f[0] != "Goals" and f[0] not in STEP_FIELDS]
+    steps = [f for f in les.fields if is_step(f[0])]
+    others = [f for f in les.fields if f[0] != "Goals" and not is_step(f[0])]
     video, sheet = extras.get("video"), extras.get("sheet")
 
     head = f"""    <div class="study-head">
@@ -383,13 +388,13 @@ def build_lesson(tr: Track, les: Lesson, extras: dict, built: list[int], pace: s
                      f'<span class="video-play">▶ Play the lecture</span></button>')
             if video.get("note"):
                 body += f'<p class="study-note">{inline(video["note"])}</p>'
-        if name in ("Sheets", "Build", "ERP", "Code", "Lab") and sheet:
+        if (name in ("Sheets", "Build", "ERP", "Code", "Lab") or name.startswith("Sheets (")) and sheet:
             body += (f'<p class="step-actions"><a class="btn btn--primary" href="{html.escape(sheet["file"], quote=True)}" download>'
                      f'⬇ Download the starter sheet</a></p>')
             if sheet.get("note"):
                 body += f'<p class="study-note">{inline(sheet["note"])}</p>'
         main.append(
-            f'<li class="step card" id="step-{name.lower()}"><div class="step-head">'
+            f'<li class="step card" id="step-{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}"><div class="step-head">'
             f'<span class="step-num" aria-hidden="true"><span>{i}</span></span><h2>{html.escape(name)}</h2>'
             f'<label class="step-done"><input type="checkbox" data-key="{key}step:{name.lower()}">'
             f'<span class="step-done-word">Mark as done</span></label></div>'

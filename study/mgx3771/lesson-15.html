@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>MGX3771 Lesson 15: Scheduling I: priority rules on one machine | Parth</title>
+  <meta name="description" content="Lesson 15 of Parth&#x27;s free self-study of MGX3771 Operations Management: Scheduling I: priority rules on one machine.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="MGX3771 Lesson 15: Scheduling I: priority rules on one machine | Parth">
+  <meta property="og:description" content="Lesson 15 of Parth's free self-study of MGX3771 Operations Management: Scheduling I: priority rules on one machine.">
+  <meta property="og:url" content="https://partypants16.github.io/study/mgx3771/lesson-15.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="484e7f0764fbb5162496c3c298bf44f510c0436541cc6e87cdb68c28ae7d3988">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=f6e530cc">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">MGX3771</a> › <span translate="no">Week 8</span></p>
+      <h1><span class="study-num" translate="no">Lesson 15</span><span translate="no">Scheduling I: priority rules on one machine</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="MGX3771:L15:goal:0"><span>Gantt charts.</span></label></li><li><label class="tick"><input type="checkbox" data-key="MGX3771:L15:goal:1"><span>Sequencing rules: FCFS, SPT, EDD and critical ratio.</span></label></li><li><label class="tick"><input type="checkbox" data-key="MGX3771:L15:goal:2"><span>Flow time, lateness, tardiness and makespan, and which rule suits which goal.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="MGX3771:L15:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="Poff6r7EtOY" data-title="Lec 56- Manufacturing Operations Scheduling-I (Scheduling &amp; Gantt Charts) (IIT Roorkee July 2018)"><img src="https://i.ytimg.com/vi/Poff6r7EtOY/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p>NPTEL Unit 12: "Manufacturing Operations Scheduling-I (Scheduling &amp; Gantt Charts)", "-II (Order Sequencing)".</p><p class="study-note">The first of the plan's two NPTEL scheduling lectures; the second is "-II (Order Sequencing)" (Lec 57). Read OM §15.1–15.3 alongside them.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="MGX3771:L15:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>OM §15.1–15.3</p></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="MGX3771:L15:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>OM §15.7 Q3–Q6 (jobs A–E). No key, so use your sheet.</p></div></li><li class="step card" id="step-sheets"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Sheets</h2><label class="step-done"><input type="checkbox" data-key="MGX3771:L15:step:sheets"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>Sort the jobs by each rule.</li><li>Completion time = running <code>SUM</code>; lateness = C − d; tardiness = <code>MAX(0, C − d)</code>.</li><li>Averages and maximums for each rule.</li></ul><p class="step-actions"><a class="btn btn--primary" href="lesson-15-sheets.xlsx" download>⬇ Download the starter sheet</a></p><p class="study-note">Starter: up to eight jobs sequenced by FCFS, SPT, EDD, LPT and critical ratio, with flow time, lateness and tardiness for each rule. Fill the yellow cells on the Build tab, then compare with the Check tab. The blue cells are inputs: type a Practice problem's data into them to check your answers. Opens in Excel, or upload it to Google Sheets.</p></div></li></ol><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="MGX3771:L15:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>What scheduling is for, and the Gantt chart</h3><p>Scheduling sets the order and timing of jobs over a short horizon, typically a day. OM's three aims: shorten the <strong>makespan</strong>, cut <strong>work in progress</strong> and raise <strong>utilisation</strong>. It gets harder with more variety in the sequence of operations, more jobs and more machines. A <strong>Gantt chart</strong> draws each job as a bar along a time line, one row per machine, so waits and idle time show at a glance.</p><p class="src">OM §15.1–15.3</p></div><div class="formula"><h3>The priority rules</h3><div class="eq">CR = <span class="frac"><span>due date − today</span><span>work time remaining</span></span></div><p><strong>FCFS:</strong> in order of arrival. <strong>SPT:</strong> shortest processing time first. <strong>EDD:</strong> earliest due date first. <strong>CR:</strong> lowest critical ratio first; below 1, the job will be late even if it starts now. <strong>LPT:</strong> longest first. OM's §15.5 example works out every job's CR once, at time zero. OM calls CR a dynamic rule, so you can also recompute the ratios each time a job finishes, which can change the order.</p><p class="src">OM §15.3 (EDD, SPT) and §15.5 (FCFS, CR, LPT and the CR formula)</p></div><div class="formula"><h3>Measures for one machine</h3><div class="eq">completion (flow) time:  C<sub>j</sub> = the processing times up to and including job j, added up</div><div class="eq">lateness = C<sub>j</sub> − d<sub>j</sub>   (negative = early)</div><div class="eq">tardiness = max(0, C<sub>j</sub> − d<sub>j</sub>)</div><div class="eq">average flow = <span class="frac"><span>Σ C<sub>j</sub></span><span>n</span></span>;   makespan = Σ p<sub>j</sub></div><div class="eq">average jobs in the system = <span class="frac"><span>Σ C<sub>j</sub></span><span>makespan</span></span></div><p>With every job waiting at time zero, flow time equals completion time. On one machine the makespan is the same under every rule (OM §15.3). OM's §15.3 tables show C − d with negatives (it calls it "waiting time"); its §15.5 "lateness" column shows 0 for early jobs, which is the plan's tardiness. Average lateness = average flow − average due date, so it ranks the rules exactly as average flow does.</p><p class="src">OM §15.3 and §15.5; tardiness as in the plan's Sheets; the jobs-in-system line is mine (OM lists work in progress as a measure but gives no formula)</p></div><div class="formula"><h3>Which rule for which goal</h3><p><strong>SPT</strong> gives the lowest average flow time (OM §15.3's comparison) and less work in progress, but long jobs wait. <strong>EDD</strong> minimises the maximum lateness, so use it when deadlines matter most. <strong>FCFS</strong> is simple and seen as fair (clinics, government offices) but optimises nothing in particular. <strong>CR</strong> balances urgency against the work left. <strong>LPT</strong> suits cases where long jobs risk being squeezed later. OM's summary: no single rule is best for every goal.</p><p class="src">OM §15.3, §15.5 and §15.6</p></div><div class="formula"><h3>Checking the Practice (no key)</h3><p>§15.7 Q3–Q6 have no printed answers, so your sheet is the check: sort the jobs, take running sums for the completion times, then lateness, tardiness, averages and maximums for each rule (Q6 adds CR). OM §15.5, which is Lesson 16's reading, happens to work the same five jobs, so keep it closed until you've finished. When you do compare, its EDD flow times and its CR table contain arithmetic slips: where it disagrees with a sheet you've checked, trust the sheet.</p><p class="src">the plan's Practice and Sheets; OM §15.5 compared with §15.7 Q3</p></div><div class="formula"><h3>Worked: four jobs of my own on one machine</h3><div class="eq">jobs (hours, due):  K 6, 20;  L 2, 7;  M 9, 16;  N 4, 11;  makespan 21 under every rule</div><div class="eq">FCFS K-L-M-N:  C = 6, 8, 17, 21;  average flow 13;  tardiness 0, 1, 1, 10 (max 10)</div><div class="eq">SPT L-N-K-M:  C = 2, 6, 12, 21;  average flow 10.25;  only M late, by 5</div><div class="eq">EDD L-N-M-K:  C = 2, 6, 15, 21;  average flow 11;  only K late, by 1</div><div class="eq">CR at time 0:  M 1.78, N 2.75, K 3.33, L 3.5 → M-N-K-L:  average flow 15.5;  N late by 2, L by 14</div><div class="eq">Gantt chart (SPT):  L 0–2 | N 2–6 | K 6–12 | M 12–21</div><p>SPT wins on average flow and EDD on maximum lateness, as OM says. CR worked out once at time 0 does badly here: L's ratio looks safe, but L then waits behind 19 hours of work. Recomputed after each job, CR gives M-L-N-K, with no job more than 4 hours late.</p><p class="src">my own numbers, using the rules and measures in OM §15.3 and §15.5</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-14.html">‹ Lesson 14</a><a href="lesson-16.html">Lesson 16 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Reading and the formula card: Abbas &amp; Goosheh, <em>Operations Management</em> (Fanshawe College, 2025), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the formula card is adapted from §15.1–15.3 and §15.5 and shared under the same licence. OM's §15.2–15.3 are themselves adapted from Vikas Singla, <em>Operations Management</em>, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Lecture: NPTEL, Production and Operation Management (Prof. Rajat Agrawal, IIT Roorkee), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA</a>. The worked examples and the starter sheet are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

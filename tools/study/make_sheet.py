@@ -3,12 +3,15 @@
     python tools/study/make_sheet.py ECC2000 1     -> study/ecc2000/lesson-01-sheets.xlsx
     python tools/study/make_sheet.py ECC2610 9     -> study/ecc2610/lesson-09-sheets.xlsx
     python tools/study/make_sheet.py ECC2600 4     -> study/ecc2600/lesson-04-sheets.xlsx
+    python tools/study/make_sheet.py MGX3771 12    -> study/mgx3771/lesson-12-sheets.xlsx
 
 Each sheet has two tabs:
     Build   the set-up (inputs, headers) with the formula cells left empty: doing them is the task.
     Check   the finished version with formulas (and a chart), to compare after you've tried.
 
 The task wording comes from the plan's Sheets line for that lesson; one function per lesson below.
+MGX3771's sheets (2026-12-26) also have blue input cells: type a Practice problem's data there to
+check an answer, since that unit's plan says "your spreadsheet is your answer check".
 Needs openpyxl (pip install openpyxl). Opens in Excel, or upload it to Google Sheets.
 """
 
@@ -39,7 +42,7 @@ def task_lines(code: str, n: int) -> list[str]:
     md, _ = read_plan()
     les = find_track(md, code).lessons[n]
     for name, text, items in les.fields:
-        if name == "Sheets":
+        if name.startswith("Sheets"):  # also "Sheets (LibreOffice)"
             lines = ([text] if text else []) + [t for _, t in items]
             return [re.sub(r"\*\*|`", "", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)) for t in lines]
     return []
@@ -2333,6 +2336,3259 @@ def ecc2600_l16(wb: Workbook, task: list[str]) -> None:
         ws.merge_cells("D3:G7")
 
 
+# --------------------------------------------------------------------------- MGX3771
+
+# ----- MGX3771 Lessons 1-8
+# --------------------------------------------------------------------------- MGX3771 (26 Dec 2026), Lessons 1-8
+# Operations management. Same two-tab layout and helpers as ECC2600, plus light-blue input cells: any number
+# in a blue cell can be replaced with a Practice problem's data, and the Check tab then gives the answer to
+# compare with. The default numbers are my own, never the Practice's or the textbook examples'.
+
+_om_A_BLUE = PatternFill("solid", fgColor="D0EBFF")
+_om_A_TYPE = "Type a Practice problem's data into the blue cells to check your answers."
+
+
+def _om_A_in(cell, value, fmt: str | None = None) -> None:
+    """A blue input cell: a number (or a name) to overwrite with your own data."""
+    cell.value = value
+    cell.font = Font(bold=True)
+    cell.fill = _om_A_BLUE
+    if fmt:
+        cell.number_format = fmt
+
+
+def _om_A_inputs(ws, rows, start: int = 3, col: int = 1) -> None:
+    """A label and a blue input cell per row: rows of (label, value) or (label, value, number format)."""
+    for i, row in enumerate(rows):
+        ws.cell(row=start + i, column=col, value=row[0]).alignment = Alignment(horizontal="right")
+        _om_A_in(ws.cell(row=start + i, column=col + 1), row[1], row[2] if len(row) > 2 else None)
+
+
+def _om_A_rows(ws, tab: str, rows, start: int, label_col: int = 1, value_col: int = 2, merge_to: int = 0) -> None:
+    """Label + formula rows: rows of (label, formula, number format or None). merge_to merges the label
+    across columns label_col..merge_to (so a long label fits beside a narrow table column)."""
+    for i, (label, f, fmt) in enumerate(rows):
+        r = start + i
+        if merge_to:
+            ws.merge_cells(start_row=r, start_column=label_col, end_row=r, end_column=merge_to)
+        ws.cell(row=r, column=label_col, value=label).alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=r, column=value_col), tab, f, bold=True, fmt=fmt)
+
+
+def _om_A_head(ws, row: int, col: int, names) -> None:
+    """Header cells (white on blue) starting at a given column, leaving the cells to their left alone."""
+    for k, name in enumerate(names):
+        cell = ws.cell(row=row, column=col + k, value=name)
+        cell.font, cell.fill = HEAD, HEAD_FILL
+        cell.alignment = Alignment(horizontal="center", wrap_text=True)
+
+
+def _om_A_note(ws, ref: str, text: str, merge: str) -> None:
+    ws[ref] = text
+    ws[ref].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(merge)
+
+
+def _om_A_widths(ws, widths) -> None:
+    for col, width in widths:
+        ws.column_dimensions[col].width = width
+
+
+_om_A_COLOURS = ("3B5BDB", "E8590C", "2F9E44", "AE3EC9", "868E96")   # blue, orange, green, purple, grey
+
+
+def _om_A_look(s, k: int, kind: str = "line") -> None:
+    """Give series k its own colour (style 13 alone makes every line a shade of one colour); lines stay
+    straight between points (no smoothing), so a buildup diagram looks like one."""
+    colour = _om_A_COLOURS[k % len(_om_A_COLOURS)]
+    if kind == "bar":
+        s.graphicalProperties.solidFill = colour
+        s.graphicalProperties.line.solidFill = colour
+        return
+    s.graphicalProperties.line.solidFill = colour
+    s.graphicalProperties.line.width = 22225          # 1.75 pt
+    s.smooth = False
+    if kind == "marker":                               # data points: markers joined by a thin line
+        s.marker.symbol = "circle"
+        s.marker.size = 5
+        s.marker.graphicalProperties.solidFill = colour
+        s.marker.graphicalProperties.line.solidFill = colour
+        s.graphicalProperties.line.width = 9525
+    elif kind == "dash":
+        s.graphicalProperties.line.dashStyle = "dash"
+
+
+def _om_A_scatter(ws, title: str, xt: str, yt: str, series, anchor: str, xmin=None, xmax=None, ymin=None,
+                  ymax=None, h: float = 9, w: float = 16, legend: bool = True):
+    """A line-style scatter chart. series: (first row, last row, x column, y column, name[, "marker"|"dash"])."""
+    ch = ScatterChart()
+    ch.title = title
+    ch.style = 13
+    ch.x_axis.title, ch.y_axis.title = xt, yt
+    if xmin is not None:
+        ch.x_axis.scaling.min = xmin
+    if xmax is not None:
+        ch.x_axis.scaling.max = xmax
+    if ymin is not None:
+        ch.y_axis.scaling.min = ymin
+    if ymax is not None:
+        ch.y_axis.scaling.max = ymax
+    ch.x_axis.delete = ch.y_axis.delete = False
+    for k, (r0, r1, xc, yc, name, *kind) in enumerate(series):
+        s = Series(Reference(ws, min_col=yc, min_row=r0, max_row=r1),
+                   Reference(ws, min_col=xc, min_row=r0, max_row=r1), title=name)
+        s.marker.symbol = "none"
+        _om_A_look(s, k, kind[0] if kind else "line")
+        ch.series.append(s)
+    if not legend:
+        ch.legend = None
+    ch.height, ch.width = h, w
+    ws.add_chart(ch, anchor)
+    return ch
+
+
+# --------------------------------------------------------------------------- Lesson 1
+
+_om_A_BAKERY = (  # month, loaves, labour hours, oven hours, labour $, materials $, energy $, overhead $
+    ("Jan", 52000, 1900, 600, 57000, 31200, 8100, 6000), ("Feb", 50500, 1880, 590, 56400, 30300, 8000, 6000),
+    ("Mar", 54800, 1950, 620, 58500, 32900, 8400, 6000), ("Apr", 56200, 1960, 630, 58800, 33700, 8500, 6000),
+    ("May", 55400, 1920, 615, 57600, 33200, 8300, 6000), ("Jun", 58900, 1990, 640, 59700, 35300, 8700, 6000),
+    ("Jul", 57600, 1860, 560, 55800, 34600, 7600, 7500), ("Aug", 59300, 1850, 570, 55500, 35600, 7700, 7500),
+    ("Sep", 61000, 1880, 585, 56400, 36600, 7900, 7500), ("Oct", 62400, 1890, 590, 56700, 37400, 8000, 7500),
+    ("Nov", 64800, 1930, 610, 57900, 38900, 8200, 7500), ("Dec", 68500, 2010, 640, 60300, 41100, 8600, 7500),
+)   # a new oven in July: fewer labour and oven hours, $1,500 a month more overhead
+
+
+def mgx3771_l1(wb: Workbook, task: list[str]) -> None:
+    """A productivity tracker for a bakery's year: labour and machine productivity, multifactor productivity
+    = output / (labour + materials + energy + overhead $), the % change each month, and an index (Jan = 100)."""
+    first, last = 10, 21
+    cols = ["Month", "Output (loaves, or $ of sales)", "Labour hours", "Machine (oven) hours", "Labour $",
+            "Materials $", "Energy $", "Overhead $", "Labour productivity = output ÷ labour hours",
+            "Machine productivity = output ÷ machine hours", "Total input $ = labour + materials + energy + overhead",
+            "Multifactor productivity = output ÷ total input $", "% change in labour productivity",
+            "% change in multifactor productivity", "Labour productivity index (first month = 100)",
+            "Multifactor index (first month = 100)"]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 1: a productivity tracker", task,
+               extra="  (A bakery's year, my own numbers, not the Practice's. A new oven arrives in July.)",
+               merge="A2:N2", height=36)
+        header(ws, first - 1, cols)
+        ws.row_dimensions[first - 1].height = 78
+        for i, row in enumerate(_om_A_BAKERY):
+            r = first + i
+            _om_A_in(ws.cell(row=r, column=1), row[0])
+            for c, v in enumerate(row[1:], start=2):
+                _om_A_in(ws.cell(row=r, column=c), v, "#,##0")
+            fs = [(f'=IFERROR(B{r}/C{r},"")', "0.00"), (f'=IFERROR(B{r}/D{r},"")', "0.0"),
+                  (f"=SUM(E{r}:H{r})", "#,##0"), (f'=IFERROR(B{r}/K{r},"")', "0.0000")]
+            for c, (f, fmt) in enumerate(fs, start=9):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+            if r == first:
+                for c in (13, 14):
+                    ws.cell(row=r, column=c, value="—").alignment = Alignment(horizontal="center")
+            else:
+                _d_fill(ws.cell(row=r, column=13), tab, f'=IFERROR((I{r}-I{r - 1})/I{r - 1},"")', fmt="0.0%")
+                _d_fill(ws.cell(row=r, column=14), tab, f'=IFERROR((L{r}-L{r - 1})/L{r - 1},"")', fmt="0.0%")
+            _d_fill(ws.cell(row=r, column=15), tab, f'=IFERROR(100*I{r}/I${first},"")', fmt="0.0")
+            _d_fill(ws.cell(row=r, column=16), tab, f'=IFERROR(100*L{r}/L${first},"")', fmt="0.0")
+
+        rows = [
+            ("Labour productivity, first month to last: % change (LOOKUP finds the last month with a number)",
+             f"=(LOOKUP(9.99E+307,I{first}:I{last})-I{first})/I{first}", "0.0%"),
+            ("Multifactor productivity, first month to last: % change",
+             f"=(LOOKUP(9.99E+307,L{first}:L{last})-L{first})/L{first}", "0.0%"),
+            ("Month with the highest multifactor productivity (INDEX/MATCH)",
+             f"=INDEX(A{first}:A{last},MATCH(MAX(L{first}:L{last}),L{first}:L{last},0))", None),
+            ("Average labour productivity", f"=AVERAGE(I{first}:I{last})", "0.00"),
+        ]
+        _om_A_rows(ws, tab, rows, last + 2, label_col=1, value_col=9, merge_to=8)
+        _om_A_widths(ws, [("A", 9), ("B", 13), ("C", 11), ("D", 11), ("E", 11), ("F", 11), ("G", 10), ("H", 11),
+                          ("I", 14), ("J", 14), ("K", 15), ("L", 15), ("M", 13), ("N", 14), ("O", 14), ("P", 14)])
+        ws.freeze_panes = f"B{first}"
+        if tab == "Build":
+            note = ("Fill the yellow cells: each month's labour productivity (output ÷ labour hours), machine "
+                    "productivity, total input $, multifactor productivity (output ÷ total input $), the % change "
+                    "from the month before ((new − old) ÷ old) and an index (this month ÷ the first month × 100), "
+                    "then the summary under the table. Productivity only means something next to another period, "
+                    "which is what the % change and the index show. " + _om_A_TYPE + " Leave a cell blank if a "
+                    "problem doesn't give it; with a wage rate instead of a labour cost, labour $ = hours × rate.")
+        else:
+            note = ("Expected: labour productivity rises from 27.37 to 34.08 loaves an hour (+24.5%), but "
+                    "multifactor productivity only from 0.508 to 0.583 loaves per $ (+14.7%). In July the new oven "
+                    "cut labour hours but added $1,500 a month of overhead, so labour productivity jumped 4.6% and "
+                    "multifactor productivity only 1.7%: a single-factor measure can flatter a change. "
+                    + _om_A_TYPE)
+            ch = LineChart()
+            ch.title = "Productivity index (first month = 100)"
+            ch.style = 12
+            ch.x_axis.title, ch.y_axis.title = "month", "index"
+            ch.y_axis.scaling.min = 90
+            ch.x_axis.delete = ch.y_axis.delete = False
+            for k, (col, name) in enumerate(((15, "Labour productivity"), (16, "Multifactor productivity"))):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), title=name)
+                s.marker.symbol = "circle"
+                s.marker.size = 5
+                _om_A_look(s, k)
+                ch.series.append(s)
+            ch.set_categories(Reference(ws, min_col=1, min_row=first, max_row=last))
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, f"B{last + 8}")
+        _om_A_note(ws, "A3", note, "A3:N7")
+
+
+# --------------------------------------------------------------------------- Lesson 2
+
+_om_A_STEPS = (  # step, servers, minutes per unit, set-up minutes per batch (None: no set-up), batch size
+    ("Take the order", 1, 3, None, None),
+    ("Print", 2, 9, 20, 10),
+    ("Fold and pack", 1, 4, None, None),
+    ("Quality check", 1, 2.5, None, None),
+)
+
+
+def mgx3771_l2(wb: Workbook, task: list[str]) -> None:
+    """A step table (servers, activity times, optional set-ups): capacity per step, the bottleneck by MIN,
+    flow rate = MIN(demand, capacity), utilisation, and whether the process is capacity- or demand-constrained."""
+    first, last = 11, 16                # six step rows, the last two spare
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 2: capacity, the bottleneck, flow rate and utilisation", task,
+               extra=("  (A T-shirt print shop, my own numbers. Printing works in batches with a set-up, so the "
+                      "sheet also shows capacity with set-ups: servers × 60 × batch ÷ (set-up + batch × time).)"),
+               merge="A2:K2", height=48)
+        _om_A_inputs(ws, [("Demand (units per hour)", 10), ("Working minutes per day", 450)])
+        rows = [
+            ("Process capacity per hour: the smallest step capacity (MIN)", f"=MIN(G{first}:G{last})", "0.00"),
+            ("Bottleneck step (INDEX/MATCH)", f"=INDEX(A{first}:A{last},MATCH(H3,G{first}:G{last},0))", None),
+            ("Flow rate per hour = MIN(demand, capacity)", "=MIN(B3,H3)", "0.00"),
+            ("Capacity- or demand-constrained?", '=IF(B3>H3,"Capacity-constrained","Demand-constrained")', None),
+            ("Process capacity per day", "=H3*B4/60", "0.0"),
+            ("Minutes between finished units at the flow rate = 60 ÷ flow rate", "=60/H5", "0.00"),
+        ]
+        _om_A_rows(ws, tab, rows, 3, label_col=4, value_col=8, merge_to=7)
+        head = ["Step", "Servers", "Activity time (minutes per unit)", "Set-up per batch (minutes; blank if none)",
+                "Batch size (units)", "Capacity per hour, no set-ups = servers × 60 ÷ time",
+                "Capacity per hour = servers × 60 × batch ÷ (set-up + batch × time); = F with no set-up",
+                "Capacity per day = G × minutes ÷ 60", "Bottleneck?", "Implied utilisation = demand ÷ capacity",
+                "Utilisation = flow rate ÷ capacity"]
+        header(ws, first - 1, head + (["Demand per hour (for the chart)"] if tab == "Check" else []))
+        ws.row_dimensions[first - 1].height = 90
+        for i in range(last - first + 1):
+            r = first + i
+            vals = _om_A_STEPS[i] if i < len(_om_A_STEPS) else (None,) * 5
+            for c, v in enumerate(vals, start=1):
+                _om_A_in(ws.cell(row=r, column=c), v)
+            fs = [(f'=IF(A{r}="","",B{r}*60/C{r})', "0.00"),
+                  (f'=IF(A{r}="","",IF(N(D{r})=0,F{r},B{r}*60*E{r}/(D{r}+E{r}*C{r})))', "0.00"),
+                  (f'=IF(A{r}="","",G{r}*$B$4/60)', "0.0"),
+                  (f'=IF(A{r}="","",IF(ROUND(G{r}-$H$3,9)=0,"Bottleneck",""))', None),
+                  (f'=IF(A{r}="","",$B$3/G{r})', "0.0%"),
+                  (f'=IF(A{r}="","",$H$5/G{r})', "0.0%")]
+            for c, (f, fmt) in enumerate(fs, start=6):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+            if tab == "Check":
+                ws.cell(row=r, column=12, value=f'=IF(A{r}="","",$B$3)')
+        _om_A_widths(ws, [("A", 24), ("B", 10), ("C", 12), ("D", 13), ("E", 10), ("F", 15), ("G", 22), ("H", 13),
+                          ("I", 12), ("J", 14), ("K", 14), ("L", 12)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: each step's capacity per hour (servers × 60 ÷ activity time; with a "
+                    "set-up, a batch of B units takes set-up + B × time minutes, so capacity = servers × 60 × B ÷ "
+                    "(set-up + B × time)), per day, which step is the bottleneck, then the summary at the top: flow "
+                    "rate = MIN(demand, capacity) and utilisation = flow rate ÷ capacity. Implied utilisation "
+                    "(demand ÷ capacity) can pass 100%: that is a capacity-constrained process. " + _om_A_TYPE
+                    + " Leave the set-up blank for a step without one. For a machine that makes several part types "
+                    "per finished unit, use the total set-up time in one round of batches and the time per "
+                    "finished unit.")
+        else:
+            note = ("Expected: printing is the bottleneck: 13.33 shirts an hour without set-ups, but only 10.91 "
+                    "with a 20-minute set-up every 10 shirts. Demand (10 an hour) is below that, so the process is "
+                    "demand-constrained: flow rate 10 an hour, a shirt every 6 minutes, printing busy 91.7% of the "
+                    "time. Set demand to 12 and it becomes capacity-constrained. " + _om_A_TYPE)
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Capacity per hour of each step, against demand"
+            ch.style = 10
+            ch.x_axis.title, ch.y_axis.title = "step", "units per hour"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            for k, (col, name) in enumerate(((7, "Capacity per hour"), (12, "Demand per hour"))):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), title=name)
+                _om_A_look(s, k, "bar")
+                ch.series.append(s)
+            ch.set_categories(Reference(ws, min_col=1, min_row=first, max_row=last))
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "M3")
+        _om_A_note(ws, f"A{last + 2}", note, f"A{last + 2}:K{last + 6}")
+        ws.row_dimensions[last + 2].height = 30
+
+
+# --------------------------------------------------------------------------- Lesson 3
+
+_om_A_TECH = ("Light output (lumens)", "Battery capacity (mAh)", "Time to clip on (seconds)",
+              "Water rating (IP level)", "Unit cost ($)")
+_om_A_TARGET = ("100 lm", "2,000 mAh", "5 s", "IP65", "$22")
+_om_A_NEEDS = (  # customer requirement, weight 1-5, relationship to each technical characteristic (9/3/1/none)
+    ("Drivers can see me", 5, (9, 3, None, None, 1)),
+    ("Battery lasts a week of commuting", 4, (3, 9, None, None, 3)),
+    ("Quick to clip on and off", 3, (None, 1, 9, 1, 1)),
+    ("Keeps working in heavy rain", 4, (None, None, 1, 9, 3)),
+    ("Low price", 2, (3, 3, 1, 3, 9)),
+)
+_om_A_LIFE = ((0, 0, 120000, 0), (1, 2000, 0, 25000), (2, 3500, 0, 15000), (3, 4000, 0, 15000),
+              (4, 3000, 0, 15000), (5, 1500, 0, 5000))   # year, units sold, design and R&D $, marketing $
+
+
+def mgx3771_l3(wb: Workbook, task: list[str]) -> None:
+    """A House of Quality for a bike light (technical importance = SUMPRODUCT of weights and 9/3/1 scores),
+    and the light's life-cycle cost undiscounted (OM §4.6's way) and as an NPV."""
+    t0 = 25                             # first year row of the life-cycle table
+    t1 = t0 + 5
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 3: a House of Quality and a life-cycle cost NPV", task,
+               extra=("  (A bike light, my own example: not a coffee cup, which is your Practice product. OM gives "
+                      "no 9/3/1 scale and no discounting, so both follow the plan.)"),
+               merge="A2:K2", height=36)
+        # House of Quality
+        header(ws, 4, ["Customer requirement (the what)", "Importance weight (1–5)", "", "", "", "", ""])
+        for j, name in enumerate(_om_A_TECH):
+            cell = ws.cell(row=4, column=3 + j)
+            _om_A_in(cell, name)
+            cell.alignment = Alignment(horizontal="center", wrap_text=True)
+        ws.row_dimensions[4].height = 45
+        for i, (need, wgt, scores) in enumerate(_om_A_NEEDS):
+            r = 5 + i
+            _om_A_in(ws.cell(row=r, column=1), need)
+            _om_A_in(ws.cell(row=r, column=2), wgt)
+            for j, s in enumerate(scores):
+                _om_A_in(ws.cell(row=r, column=3 + j), s)
+                ws.cell(row=r, column=3 + j).alignment = Alignment(horizontal="center")
+        ws["A10"] = "Target (how much)"
+        ws["A10"].alignment = Alignment(horizontal="right")
+        for j, t in enumerate(_om_A_TARGET):
+            _om_A_in(ws.cell(row=10, column=3 + j), t)
+            ws.cell(row=10, column=3 + j).alignment = Alignment(horizontal="center")
+        for r, label, mk, fmt in ((11, "Technical importance = SUMPRODUCT(weights, scores)",
+                                   lambda c: f"=SUMPRODUCT($B$5:$B$9,{c}5:{c}9)", "0"),
+                                  (12, "Relative importance (% of the total)",
+                                   lambda c: f"={c}11/SUM($C$11:$G$11)", "0.0%"),
+                                  (13, "Rank (1 = most important)", lambda c: f"=RANK({c}11,$C$11:$G$11)", "0")):
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            for j in range(5):
+                col = "CDEFG"[j]
+                _d_fill(ws.cell(row=r, column=3 + j), tab, mk(col), bold=True, fmt=fmt)
+        _om_A_rows(ws, tab, [
+            ("Every score 0, 1, 3 or 9 (or blank)?",
+             '=IF(SUMPRODUCT((C5:G9<>"")*(C5:G9<>0)*(C5:G9<>1)*(C5:G9<>3)*(C5:G9<>9))=0,"Yes","No")', None),
+            ("Most important technical characteristic", "=INDEX(C4:G4,MATCH(MAX(C11:G11),C11:G11,0))", None),
+        ], 14)
+
+        # Life-cycle cost
+        ws["A17"] = "Life-cycle cost: the maker's costs over the product's life"
+        ws["A17"].font = Font(bold=True)
+        _om_A_inputs(ws, [("Discount rate r", 0.08, "0%"), ("Production cost per unit ($)", 14, "0.00"),
+                          ("Support and warranty cost per unit ($)", 1.5, "0.00"),
+                          ("End-of-life cost per unit ($, counted in the year sold)", 0.8, "0.00"),
+                          ("Target margin on cost", 0.30, "0%")], start=18)
+        header(ws, t0 - 1, ["Year", "Units sold", "Design and R&D $", "Marketing $", "Production $ = units × cost",
+                            "Support $ = units × cost", "End of life $ = units × cost", "Total cost $",
+                            "Discount factor = 1 ÷ (1 + r)^year", "PV of cost $", "PV of units"])
+        ws.row_dimensions[t0 - 1].height = 45
+        for i, (yr, units, rd, mk) in enumerate(_om_A_LIFE):
+            r = t0 + i
+            ws.cell(row=r, column=1, value=yr).alignment = Alignment(horizontal="center")
+            _om_A_in(ws.cell(row=r, column=2), units, "#,##0")
+            _om_A_in(ws.cell(row=r, column=3), rd, "#,##0")
+            _om_A_in(ws.cell(row=r, column=4), mk, "#,##0")
+            fs = [(f"=B{r}*$B$19", "#,##0"), (f"=B{r}*$B$20", "#,##0"), (f"=B{r}*$B$21", "#,##0"),
+                  (f"=SUM(C{r}:G{r})", "#,##0"), (f"=1/(1+$B$18)^A{r}", "0.0000"), (f"=H{r}*I{r}", "#,##0"),
+                  (f"=B{r}*I{r}", "#,##0")]
+            for c, (f, fmt) in enumerate(fs, start=5):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        tr = t1 + 1
+        ws.cell(row=tr, column=1, value="Total").font = Font(bold=True)
+        for col in "BHJK":
+            _d_fill(ws[f"{col}{tr}"], tab, f"=SUM({col}{t0}:{col}{t1})", bold=True, fmt="#,##0")
+        rows = [
+            ("Total life-cycle cost, undiscounted ($)", f"=H{tr}", "#,##0"),
+            ("Life-cycle cost per unit, undiscounted (OM §4.6's way)", f"=H{tr}/B{tr}", "0.00"),
+            ("Price at the target margin = cost per unit × (1 + margin)", f"=B{tr + 3}*(1+B22)", "0.00"),
+            ("NPV of the costs: the sum of the PV column ($)", f"=J{tr}", "#,##0"),
+            ("Same with Excel's NPV function (year 0 outside it)", f"=H{t0}+NPV(B18,H{t0 + 1}:H{t1})", "#,##0"),
+            ("Do they agree?", f'=IF(ROUND(B{tr + 5}-B{tr + 6},6)=0,"Yes","No")', None),
+            ("Discounted cost per unit = PV of costs ÷ PV of units", f"=J{tr}/K{tr}", "0.00"),
+            ("Price at the target margin on that", f"=B{tr + 8}*(1+B22)", "0.00"),
+        ]
+        _om_A_rows(ws, tab, rows, tr + 2)
+        _om_A_widths(ws, [("A", 50), ("B", 13), ("C", 15), ("D", 15), ("E", 15), ("F", 15), ("G", 15), ("H", 13),
+                          ("I", 15), ("J", 13), ("K", 12)])
+        if tab == "Build":
+            note = ("Fill the yellow cells. House of Quality: a technical characteristic's importance is "
+                    "SUMPRODUCT(the weights column, its column of scores), with 9 = strong, 3 = medium, 1 = weak "
+                    "and blank = none; then its share of the total and its rank. Life-cycle cost: each year's "
+                    "costs, the discount factor 1 ÷ (1 + r)^year and the present values; the NPV of the costs is "
+                    "their sum (check it with Excel's NPV function, with year 0 outside it, because NPV discounts "
+                    "its first value by a year). " + _om_A_TYPE)
+        else:
+            note = ("Expected: light output matters most (63 points, 25.1%), then battery capacity (60), unit cost "
+                    "(50), water rating (45) and clip-on time (33). The light's costs total $423,200 over its life, "
+                    "$30.23 a unit undiscounted (price $39.30 at a 30% margin); discounted at 8% they are worth "
+                    "$365,782 today, $32.50 per discounted unit, because the $120,000 of design comes first and the "
+                    "sales later. " + _om_A_TYPE)
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Technical importance (share of the points)"
+            ch.style = 10
+            ch.y_axis.title = "share"
+            ch.y_axis.number_format = "0%"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.add_data(Reference(ws, min_col=3, max_col=7, min_row=12, max_row=12), from_rows=True,
+                        titles_from_data=False)
+            ch.set_categories(Reference(ws, min_col=3, max_col=7, min_row=4, max_row=4))
+            _om_A_look(ch.series[0], 0, "bar")
+            ch.legend = None
+            ch.height, ch.width = 8, 15
+            ws.add_chart(ch, "M3")
+            ch2 = BarChart()
+            ch2.type = "col"
+            ch2.title = "Each year's cost: as paid, and in today's money"
+            ch2.style = 10
+            ch2.x_axis.title, ch2.y_axis.title = "year", "$"
+            ch2.x_axis.delete = ch2.y_axis.delete = False
+            for k, (col, name) in enumerate(((8, "Total cost $"), (10, "PV of cost $"))):
+                s = Series(Reference(ws, min_col=col, min_row=t0, max_row=t1), title=name)
+                _om_A_look(s, k, "bar")
+                ch2.series.append(s)
+            ch2.set_categories(Reference(ws, min_col=1, min_row=t0, max_row=t1))
+            ch2.height, ch2.width = 8, 15
+            ws.add_chart(ch2, "M20")
+        _om_A_note(ws, "I4", note, "I4:K16")
+
+
+# --------------------------------------------------------------------------- Lesson 4
+
+_om_A_TASKS = (  # task, seconds, predecessors
+    ("A", 20, ()), ("B", 15, ()), ("C", 30, ("A",)), ("D", 12, ("A", "B")), ("E", 25, ("B",)),
+    ("F", 18, ("C", "D")), ("G", 22, ("E",)), ("H", 16, ("F", "G")), ("I", 28, ("H",)), ("J", 10, ("I",)),
+)
+# The longest-task rule at C = 50 s (ties: the first in the list): A C | B E | G D | F H | I J
+_om_A_STATION = {"A": 1, "C": 1, "B": 2, "E": 2, "G": 3, "D": 3, "F": 4, "H": 4, "I": 5, "J": 5}
+
+
+def mgx3771_l4(wb: Workbook, task: list[str]) -> None:
+    """Line balancing: cycle time C = available time / demand, minimum stations = ROUNDUP(Σt/C), an assignment
+    by the longest-task rule (typed in, then checked for precedence and load), and efficiency = Σt/(N·C)."""
+    first, last = 20, 31                # twelve task rows, the last two spare
+    s0 = first                          # station table rows: stations 1..8
+    s1 = s0 + 7
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 4: balancing an assembly line", task,
+               extra="  (Ten tasks of my own, in seconds, not the lecture's truck or OM's examples.)",
+               merge="A2:M2", height=36)
+        _om_A_inputs(ws, [("Available time per day (minutes)", 450), ("Demand per day (units)", 540),
+                          ("Seconds per minute (60 if task times are in seconds, 1 if in minutes)", 60)])
+        rows = [
+            ("Cycle time C = available time × B5 ÷ demand (task-time units)", "=B3*B5/B4", "0.00"),
+            ("Sum of the task times Σt", f"=SUM(B{first}:B{last})", "0"),
+            ("Longest task", f"=MAX(B{first}:B{last})", "0"),
+            ("Is C at least the longest task?", '=IF(B7>=B9,"Yes","No")', None),
+            ("Minimum stations = ROUNDUP(Σt ÷ C, 0)", "=ROUNDUP(B8/B7,0)", "0"),
+            ("Best possible efficiency, with that minimum = Σt ÷ (N_min × C)", "=B8/(B11*B7)", "0.0%"),
+            ("Stations your assignment uses = MAX(column G)", f"=MAX(G{first}:G{last})", "0"),
+            ("Efficiency = Σt ÷ (N × C)", "=B8/(B13*B7)", "0.0%"),
+            ("Balance delay = 1 − efficiency", "=1-B14", "0.0%"),
+            ("Every task placed, after its predecessors?",
+             f'=IF(AND(COUNTIF(H{first}:H{last},"No")=0,COUNT(G{first}:G{last})=COUNTA(A{first}:A{last})),"Yes","No")',
+             None),
+            ("Every station within the cycle time?", f'=IF(COUNTIF(M{s0}:M{s1},"No")=0,"Yes","No")', None),
+        ]
+        _om_A_rows(ws, tab, rows, 7)
+        header(ws, first - 1, ["Task", "Time", "Predecessor 1", "Predecessor 2", "Predecessor 3",
+                               "Longest-task order (RANK; 1 = longest)", "Station (your assignment)",
+                               "Predecessors at this station or earlier?"])
+        ws.row_dimensions[first - 1].height = 60
+        for i in range(last - first + 1):
+            r = first + i
+            if i < len(_om_A_TASKS):
+                name, secs, preds = _om_A_TASKS[i]
+                vals = [name, secs] + [preds[k] if k < len(preds) else None for k in range(3)]
+            else:
+                vals = [None] * 5
+            for c, v in enumerate(vals, start=1):
+                _om_A_in(ws.cell(row=r, column=c), v)
+                ws.cell(row=r, column=c).alignment = Alignment(horizontal="center")
+            _d_fill(ws.cell(row=r, column=6), tab, f'=IF(A{r}="","",RANK(B{r},$B${first}:$B${last}))')
+            gcell = ws.cell(row=r, column=7)       # the assignment: typed in (values on Check, from the rule)
+            if tab == "Check":
+                gcell.value = _om_A_STATION.get(vals[0]) if vals[0] else None
+                gcell.font = Font(bold=True)
+            else:
+                gcell.fill = TODO_FILL
+            gcell.alignment = Alignment(horizontal="center")
+
+            def ok(col: str) -> str:
+                st = f"INDEX($G${first}:$G${last},MATCH({col}{r},$A${first}:$A${last},0))"
+                return f'IF({col}{r}="",TRUE,AND({st}<>"",{st}<=G{r}))'
+            _d_fill(ws.cell(row=r, column=8), tab,
+                    f'=IF(OR(A{r}="",G{r}=""),"",IF(AND({ok("C")},{ok("D")},{ok("E")}),"Yes","No"))')
+        _om_A_head(ws, s0 - 1, 10, ["Station", "Load = SUMIF(stations, this one, times)", "Idle = C − load",
+                                    "Within C?"] + (["C (for the chart)"] if tab == "Check" else []))
+        for k in range(8):
+            r = s0 + k
+            ws.cell(row=r, column=10, value=k + 1).alignment = Alignment(horizontal="center")
+            _d_fill(ws.cell(row=r, column=11), tab, f"=SUMIF($G${first}:$G${last},J{r},$B${first}:$B${last})",
+                    fmt="0")
+            _d_fill(ws.cell(row=r, column=12), tab, f'=IF(K{r}=0,"",$B$7-K{r})', fmt="0.0")
+            _d_fill(ws.cell(row=r, column=13), tab, f'=IF(K{r}=0,"",IF(K{r}<=$B$7,"Yes","No"))')
+            if tab == "Check":
+                ws.cell(row=r, column=14, value="=$B$7")
+        _om_A_widths(ws, [("A", 62), ("B", 10), ("C", 12), ("D", 12), ("E", 12), ("F", 15), ("G", 14), ("H", 16),
+                          ("I", 3), ("J", 9), ("K", 16), ("L", 11), ("M", 10), ("N", 10)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: C, Σt and the minimum number of stations, then balance the line by the "
+                    "longest-task rule and type each task's station in column G. The rule: open station 1 with C "
+                    "free; of the tasks whose predecessors are all placed and that fit in the time left, take the "
+                    "longest (on a tie, the first in the list); when nothing fits, open the next station. Column H "
+                    "and the station table (SUMIF) then check your line, and B13–B15 score it. " + _om_A_TYPE
+                    + " Up to three predecessors a task; with task times in minutes, set B5 to 1.")
+        else:
+            note = ("Expected: C = 450 × 60 ÷ 540 = 50 s and Σt = 196 s, so at least ⌈3.92⌉ = 4 stations (98% "
+                    "efficient at best), but the longest-task rule needs 5: A C | B E | G D | F H | I J, so the "
+                    "efficiency is 196 ÷ (5 × 50) = 78.4%. Column G holds values, not formulas: the rule is a "
+                    "step-by-step choice. Change an input and redo column G by hand; the checks say whether the "
+                    "line still works. " + _om_A_TYPE)
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Work at each station against the cycle time"
+            ch.style = 10
+            ch.x_axis.title, ch.y_axis.title = "station", "seconds of work"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.series.append(Series(Reference(ws, min_col=11, min_row=s0, max_row=s1), title="Load"))
+            _om_A_look(ch.series[0], 0, "bar")
+            ch.set_categories(Reference(ws, min_col=10, min_row=s0, max_row=s1))
+            ln = LineChart()
+            ln.series.append(Series(Reference(ws, min_col=14, min_row=s0, max_row=s1), title="Cycle time C"))
+            _om_A_look(ln.series[0], 1)
+            ln.set_categories(Reference(ws, min_col=10, min_row=s0, max_row=s1))
+            ch += ln
+            ch.height, ch.width = 7.5, 15
+            ws.add_chart(ch, "J3")
+        _om_A_note(ws, "C3", note, "C3:H17")
+
+
+# --------------------------------------------------------------------------- Lesson 5
+
+_om_A_OPTIONS = (("A", "Bake by hand in a rented kitchen", 6000, 3.00),
+                 ("B", "Lease a small oven line", 20000, 1.80),
+                 ("C", "Buy an automated line", 48000, 1.00))
+_om_A_INFLOW = (360, 340, 420, 560, 610, 400, 300, 350, 520, 680, 720, 450)   # tonnes of green waste a month
+
+
+def mgx3771_l5(wb: Workbook, task: list[str]) -> None:
+    """Break-even FC/(P − VC) for three ways to make a product, their crossovers and a cost chart; and a
+    monthly inventory buildup table (a green-waste yard: inflow, processing rate μ, storage limit R)."""
+    q0, q1 = 18, 38                     # the cost table: 21 volumes
+    m0 = 47                             # buildup: month 0 (the start), then months 1..12
+    m1 = m0 + 12
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 5: break-even, crossover and an inventory buildup table", task,
+               extra="  (My own numbers: a bakery's three ways to make cookie packs, and a green-waste yard.)",
+               merge="A2:H2", height=36)
+        # Break-even and crossover
+        _om_A_inputs(ws, [("Selling price P ($ a unit)", 4.0, "0.00"), ("Forecast volume (units a year)", 25000, "#,##0"),
+                          ("Target profit ($ a year)", 30000, "#,##0")])
+        header(ws, 7, ["Option", "What it is", "Fixed cost FC ($ a year)", "Variable cost VC ($ a unit)",
+                       "Break-even Q = FC ÷ (P − VC)", "Profit at the forecast = (P − VC) × Q − FC",
+                       "Volume for the target profit = (FC + target) ÷ (P − VC)", "Total cost at the forecast = FC + VC × Q"])
+        ws.row_dimensions[7].height = 60
+        for i, (code, what, fc, vc) in enumerate(_om_A_OPTIONS):
+            r = 8 + i
+            ws.cell(row=r, column=1, value=code).font = Font(bold=True)
+            ws.cell(row=r, column=1).alignment = Alignment(horizontal="center")
+            _om_A_in(ws.cell(row=r, column=2), what)
+            _om_A_in(ws.cell(row=r, column=3), fc, "#,##0")
+            _om_A_in(ws.cell(row=r, column=4), vc, "0.00")
+            fs = [(f"=C{r}/($B$3-D{r})", "#,##0"), (f"=($B$3-D{r})*$B$4-C{r}", "#,##0"),
+                  (f"=(C{r}+$B$5)/($B$3-D{r})", "#,##0"), (f"=C{r}+D{r}*$B$4", "#,##0")]
+            for c, (f, fmt) in enumerate(fs, start=5):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        rows = [
+            ("Crossover A–B: (FC_B − FC_A) ÷ (VC_A − VC_B)", "=(C9-C8)/(D8-D9)", "#,##0"),
+            ("Crossover B–C", "=(C10-C9)/(D9-D10)", "#,##0"),
+            ("Crossover A–C", "=(C10-C8)/(D8-D10)", "#,##0"),
+            ("Cheapest option at the forecast volume", "=INDEX(A8:A10,MATCH(MIN(H8:H10),H8:H10,0))", None),
+        ]
+        _om_A_rows(ws, tab, rows, 12, label_col=1, value_col=3, merge_to=2)
+        header(ws, q0 - 1, ["Volume Q (units a year)", "Revenue = P × Q", "Total cost: A", "Total cost: B",
+                            "Total cost: C", "Cheapest option"])
+        for k in range(q1 - q0 + 1):
+            r = q0 + k
+            _om_A_in(ws.cell(row=r, column=1), 2500 * k, "#,##0")
+            fs = [(f"=$B$3*A{r}", "#,##0"), (f"=$C$8+$D$8*A{r}", "#,##0"), (f"=$C$9+$D$9*A{r}", "#,##0"),
+                  (f"=$C$10+$D$10*A{r}", "#,##0"), (f"=INDEX($A$8:$A$10,MATCH(MIN(C{r}:E{r}),C{r}:E{r},0))", None)]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+
+        # Buildup
+        ws[f"A{m0 - 6}"] = "Monthly inventory buildup: a green-waste yard (tonnes)"
+        ws[f"A{m0 - 6}"].font = Font(bold=True)
+        _om_A_inputs(ws, [("Processing rate μ (t a month)", 500), ("Storage limit R (t)", 250),
+                          ("Inventory at the start (t)", 0)], start=m0 - 5)
+        mu, cap, i0 = f"$B${m0 - 5}", f"$B${m0 - 4}", f"$B${m0 - 3}"
+        header(ws, m0 - 1, ["Month (1 = Jan; 0 = the start)", "Inflow λ in the month (t)", "Buildup rate = λ − μ",
+                            "Processed = MIN(μ, last end + λ)", "Before the limit = last end + λ − processed",
+                            "Turned away = MAX(0, before − R)", "End inventory = MIN(R, before)",
+                            "End inventory, unlimited storage = MAX(0, last + λ − μ)",
+                            "Processing utilisation = processed ÷ μ"]
+               + (["Storage limit (for the chart)"] if tab == "Check" else []))
+        ws.row_dimensions[m0 - 1].height = 60
+        ws.cell(row=m0, column=1, value=0).alignment = Alignment(horizontal="center")
+        _d_fill(ws.cell(row=m0, column=7), tab, f"={i0}", fmt="#,##0")
+        _d_fill(ws.cell(row=m0, column=8), tab, f"={i0}", fmt="#,##0")
+        if tab == "Check":
+            ws.cell(row=m0, column=10, value=f"={cap}")
+        for k, lam in enumerate(_om_A_INFLOW):
+            r = m0 + 1 + k
+            ws.cell(row=r, column=1, value=k + 1).alignment = Alignment(horizontal="center")
+            _om_A_in(ws.cell(row=r, column=2), lam, "#,##0")
+            fs = [(f"=B{r}-{mu}", "#,##0"), (f"=MIN({mu},G{r - 1}+B{r})", "#,##0"), (f"=G{r - 1}+B{r}-D{r}", "#,##0"),
+                  (f"=MAX(0,E{r}-{cap})", "#,##0"), (f"=MIN({cap},E{r})", "#,##0"),
+                  (f"=MAX(0,H{r - 1}+B{r}-{mu})", "#,##0"), (f"=D{r}/{mu}", "0%")]
+            for c, (f, fmt) in enumerate(fs, start=3):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+            if tab == "Check":
+                ws.cell(row=r, column=10, value=f"={cap}")
+        rows = [
+            ("Peak inventory, with the storage limit", f"=MAX(G{m0}:G{m1})", "#,##0"),
+            ("Peak with no storage limit (the yard you'd need)", f"=MAX(H{m0}:H{m1})", "#,##0"),
+            ("Total turned away (t)", f"=SUM(F{m0 + 1}:F{m1})", "#,##0"),
+            ("Months when some is turned away", f'=COUNTIF(F{m0 + 1}:F{m1},">0")', "0"),
+            ("Processing utilisation over the year", f"=SUM(D{m0 + 1}:D{m1})/(12*{mu})", "0.0%"),
+        ]
+        _om_A_rows(ws, tab, rows, m1 + 2, label_col=1, value_col=3, merge_to=2)
+        _om_A_widths(ws, [("A", 32), ("B", 32), ("C", 14), ("D", 15), ("E", 16), ("F", 16), ("G", 18), ("H", 18),
+                          ("I", 15), ("J", 12)])
+        if tab == "Build":
+            n1 = ("Fill the yellow cells: each option's break-even volume FC ÷ (P − VC), its profit and total cost "
+                  "at the forecast, the volume for the target profit, the crossovers (where two options cost the "
+                  "same: (FC₂ − FC₁) ÷ (VC₁ − VC₂)), then the cost table, and chart it. " + _om_A_TYPE
+                  + " The volumes in column A are blue too: change them to zoom in.")
+            n2 = ("Fill the yellow cells month by month: the plant can't process more than μ, or more than it has; "
+                  "what it can't process waits in the yard, and what doesn't fit is turned away. Column H does the "
+                  "same with no limit. Charted against the month, G and H are the buildup diagram (straight lines "
+                  "between month ends, as the rates are steady within a month). " + _om_A_TYPE)
+        else:
+            n1 = ("Expected: break-even at 6,000 (A), 9,091 (B) and 16,000 (C) packs; A is cheapest below 11,667 "
+                  "packs, B from 11,667 to 35,000 and C above 35,000, so at the forecast 25,000 B is cheapest "
+                  "(profit $35,000; it needs 22,727 packs for the $30,000 target). " + _om_A_TYPE)
+            n2 = ("Expected: inventory builds in April–June and September–November. In November 420 t would be "
+                  "waiting but only 250 t fit, so 170 t is turned away; a 420 t yard would turn nothing away. The "
+                  "plant works at 89% over the year. " + _om_A_TYPE)
+            _om_A_scatter(ws, "Revenue and total cost of each option", "volume Q (units a year)", "$",
+                          [(q0, q1, 1, 2, "Revenue"), (q0, q1, 1, 3, "Total cost A"), (q0, q1, 1, 4, "Total cost B"),
+                           (q0, q1, 1, 5, "Total cost C")], "J3", xmin=0, xmax=50000)
+            _om_A_scatter(ws, "Inventory buildup (end of each month)", "month", "tonnes in the yard",
+                          [(m0, m1, 1, 8, "No storage limit", "dash"), (m0, m1, 1, 7, "With the storage limit"),
+                           (m0, m1, 1, 10, "Storage limit R", "dash")], f"L{m0 - 6}", xmin=0, xmax=12, ymin=0)
+        _om_A_note(ws, "D12", n1, "D12:H15")
+        _om_A_note(ws, f"D{m0 - 5}", n2, f"D{m0 - 5}:I{m0 - 2}")
+        ws.row_dimensions[12].height = 24
+        ws.row_dimensions[m0 - 5].height = 24
+
+
+# --------------------------------------------------------------------------- Lesson 6
+
+def mgx3771_l6(wb: Workbook, task: list[str]) -> None:
+    """A G/G/N queue calculator (ρ = λE[S]/N, Lq ≈ ρ^√(2(N+1))/(1 − ρ) × (CA² + CS²)/2, Wq = Lq/λ), a staffing
+    table, Wq against ρ from 0.50 to 0.98, a CV helper for a two-value time, and Little's Law for inventory."""
+    n0, n1 = 4, 15                      # staffing table: N = 1..12
+    p0 = 4                              # ρ table: 0.50 .. 0.98
+    rhos = [round(0.5 + 0.02 * i, 2) for i in range(25)]
+    p1 = p0 + len(rhos) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 6: a queue calculator, Little's Law and why waits explode", task,
+               extra="  (A service desk, my own numbers; times in minutes.)", merge="A2:M2", height=36)
+        _om_A_inputs(ws, [("λ: arrival rate (customers a minute)", 1.5), ("E[S]: average service time (minutes)", 3.2),
+                          ("N: number of servers", 6), ("CA: coefficient of variation of the times between arrivals", 1.0),
+                          ("CS: coefficient of variation of the service times", 0.6),
+                          ("Target average wait in the queue (minutes, for the staffing table)", 2)])
+        rows = [
+            ("Service rate per server μ = 1 ÷ E[S] (a minute)", "=1/B4", "0.0000"),
+            ("Utilisation ρ = λ·E[S] ÷ N", "=B3*B4/B5", "0.000"),
+            ("Stable (ρ below 1)?", '=IF(B11<1,"Yes","No: the queue grows without limit")', None),
+            ("Lq ≈ ρ^√(2(N + 1)) ÷ (1 − ρ) × (CA² + CS²) ÷ 2", '=IF(B11>=1,"unstable",B11^SQRT(2*(B5+1))/(1-B11)*(B6^2+B7^2)/2)', "0.000"),
+            ("Wq = Lq ÷ λ (minutes in the queue)", '=IF(B11>=1,"unstable",B13/B3)', "0.000"),
+            ("W = Wq + E[S] (minutes in the system)", '=IF(B11>=1,"unstable",B14+B4)', "0.000"),
+            ("Number in service on average = λ·E[S]", "=B3*B4", "0.000"),
+            ("L = Lq + λ·E[S] (number in the system)", '=IF(B11>=1,"unstable",B13+B16)', "0.000"),
+            ("Little's Law: is L = λ·W?", '=IF(B11>=1,"—",IF(ROUND(B17-B3*B15,9)=0,"Yes","No"))', None),
+        ]
+        _om_A_rows(ws, tab, rows, 10)
+        header(ws, 20, ["Coefficient of variation of a time with two values", ""])
+        _om_A_inputs(ws, [("First value x₁", 20), ("Second value x₂", 90), ("Chance of the first value p", 0.6)], start=21)
+        _om_A_rows(ws, tab, [
+            ("Mean = p·x₁ + (1 − p)·x₂", "=B23*B21+(1-B23)*B22", "0.000"),
+            ("Standard deviation = √(p·x₁² + (1 − p)·x₂² − mean²)", "=SQRT(B23*B21^2+(1-B23)*B22^2-B24^2)", "0.000"),
+            ("CV = standard deviation ÷ mean", "=B25/B24", "0.000"),
+        ], 24)
+        header(ws, 28, ["Little's Law for inventory: I = R × T", ""])
+        _om_A_inputs(ws, [("Average inventory I (units)", 1500, "#,##0"), ("Throughput R (units a year)", 12000, "#,##0")],
+                     start=29)
+        _om_A_rows(ws, tab, [
+            ("Flow time T = I ÷ R (years)", "=B29/B30", "0.0000"),
+            ("… in days (× 365)", "=B31*365", "0.00"),
+            ("Inventory turns a year = R ÷ I", "=B30/B29", "0.00"),
+        ], 31)
+
+        _om_A_head(ws, n0 - 1, 4, ["Servers N", "ρ = λ·E[S] ÷ N", "Lq", "Wq (minutes)", "Wq at or under the target?"])
+        for k in range(n1 - n0 + 1):
+            r = n0 + k
+            ws.cell(row=r, column=4, value=k + 1).alignment = Alignment(horizontal="center")
+            fs = [(f"=$B$3*$B$4/D{r}", "0.000"),
+                  (f'=IF(E{r}>=1,"unstable",E{r}^SQRT(2*(D{r}+1))/(1-E{r})*($B$6^2+$B$7^2)/2)', "0.000"),
+                  (f'=IF(E{r}>=1,"unstable",F{r}/$B$3)', "0.000"),
+                  (f'=IF(E{r}>=1,"No",IF(G{r}<=$B$8,"Yes","No"))', None)]
+            for c, (f, fmt) in enumerate(fs, start=5):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        _om_A_rows(ws, tab, [("Fewest servers that meet the target (MATCH)",
+                              f'=IFERROR(INDEX(D{n0}:D{n1},MATCH("Yes",H{n0}:H{n1},0)),"none up to 12")', None)],
+                   n1 + 1, label_col=4, value_col=8, merge_to=7)
+        _om_A_head(ws, p0 - 1, 10, ["ρ", "λ that gives this ρ = ρ·N ÷ E[S]", "Wq with N servers (minutes)",
+                                    "Wq with 1 server at the same ρ (minutes)"])
+        for k, rho in enumerate(rhos):
+            r = p0 + k
+            ws.cell(row=r, column=10, value=rho).number_format = "0.00"
+            fs = [(f"=J{r}*$B$5/$B$4", "0.000"),
+                  (f"=(J{r}^SQRT(2*($B$5+1))/(1-J{r})*($B$6^2+$B$7^2)/2)/K{r}", "0.00"),
+                  (f"=(J{r}^SQRT(2*(1+1))/(1-J{r})*($B$6^2+$B$7^2)/2)/(J{r}/$B$4)", "0.00")]
+            for c, (f, fmt) in enumerate(fs, start=11):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        ws.row_dimensions[n0 - 1].height = 45
+        _om_A_widths(ws, [("A", 62), ("B", 12), ("C", 3), ("D", 10), ("E", 13), ("F", 11), ("G", 12), ("H", 14),
+                          ("I", 3), ("J", 8), ("K", 14), ("L", 14), ("M", 15)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: the queue's utilisation, Lq from the G/G/N formula (MIT 15.760B Lecture 3), "
+                    "Wq = Lq ÷ λ, W and L, then the staffing table (the fewest servers whose wait is under the target) "
+                    "and the ρ table, and chart Wq against ρ. On the left: a coefficient of variation for a time "
+                    "that takes two values (CV = σ ÷ mean, σ = √(E[X²] − mean²)), and Little's Law for inventory. "
+                    "Keep one time unit everywhere (minutes here). " + _om_A_TYPE)
+        else:
+            note = ("Expected: ρ = 1.5 × 3.2 ÷ 6 = 0.80, Lq = 1.48, Wq = 0.98 minutes, W = 4.18 minutes, L = 6.28 = "
+                    "λ·W. With 5 servers ρ = 0.96 and the wait jumps to 9.84 minutes, so 6 is the fewest under 2 "
+                    "minutes. In the ρ table the wait at 0.98 is about 17 times the wait at 0.80: that's why waits "
+                    "explode as ρ → 1. One server at the same ρ waits far longer (8.70 minutes at 0.80), which is "
+                    "why pooling servers helps. " + _om_A_TYPE)
+            _om_A_scatter(ws, "Average wait in the queue as utilisation rises", "utilisation ρ", "Wq (minutes)",
+                          [(p0, p1, 10, 12, "N servers (B5)")], "O3", xmin=0.5, xmax=1, ymin=0, legend=False)
+            _om_A_scatter(ws, "Same ρ, one server against N servers", "utilisation ρ", "Wq (minutes)",
+                          [(p0, p1, 10, 12, "N servers (B5)"), (p0, p1, 10, 13, "1 server")], "O22",
+                          xmin=0.5, xmax=1, ymin=0)
+        _om_A_note(ws, "D18", note, "D18:H30")
+
+
+# --------------------------------------------------------------------------- Lesson 7
+
+_om_A_DEMAND7 = (120, 132, 128, 141, 150, 138, 155, 162, 149, 170, 176, 168)   # bike helmets sold a month
+
+
+def mgx3771_l7(wb: Workbook, task: list[str]) -> None:
+    """Naive, 3-period moving average (AVERAGE), weighted moving average (SUMPRODUCT) and simple exponential
+    smoothing (α in its own cell) for 12 months of demand, with each method's forecast for the next month."""
+    first, last = 11, 26                # sixteen periods: twelve with demand, four spare
+    nxt = first + len(_om_A_DEMAND7)    # the first row without demand: the next period's forecast
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 7: naive, moving-average and exponential-smoothing forecasts", task,
+               extra="  (A year of a shop's bike-helmet sales, my own numbers; my weights and α, not the Practice's.)",
+               merge="A2:F2", height=36)
+        _om_A_inputs(ws, [("α: the smoothing constant", 0.25), ("Starting forecast for period 1 (a common choice: "
+                                                                "period 1's demand)", 120),
+                          ("Weight on the oldest of the three (t − 3)", 0.15), ("Weight on the middle one (t − 2)", 0.35),
+                          ("Weight on the newest (t − 1)", 0.5)])
+        _om_A_rows(ws, tab, [("Do the weights add up to 1?", '=IF(ROUND(SUM(B5:B7)-1,9)=0,"Yes","No")', None)], 8)
+        ws.merge_cells("C3:F3")
+        ws["C3"] = "Forecast for the next period (the last forecast in each column):"
+        ws["C3"].alignment = Alignment(horizontal="center")
+        _om_A_head(ws, 4, 3, ["Naive", "3-period moving average", "Weighted moving average", "Exponential smoothing"])
+        for c, col in enumerate("CDEF", start=3):
+            _d_fill(ws.cell(row=5, column=c), tab, f"=LOOKUP(9.99E+307,{col}{first}:{col}{last})", bold=True,
+                    fmt="0.00")
+        ws.row_dimensions[4].height = 30
+        header(ws, first - 1, ["Period", "Demand", "Naive: last period's demand", "3-period moving average (AVERAGE)",
+                               "Weighted moving average (SUMPRODUCT with B5:B7)",
+                               "Exponential smoothing: α·D + (1 − α)·F, both from the period before"])
+        ws.row_dimensions[first - 1].height = 60
+        for i in range(last - first + 1):
+            r = first + i
+            ws.cell(row=r, column=1, value=i + 1).alignment = Alignment(horizontal="center")
+            _om_A_in(ws.cell(row=r, column=2), _om_A_DEMAND7[i] if i < len(_om_A_DEMAND7) else None)
+            if i == 0:
+                ws.cell(row=r, column=3, value="—").alignment = Alignment(horizontal="center")
+            else:
+                _d_fill(ws.cell(row=r, column=3), tab, f'=IF(B{r - 1}="","",B{r - 1})', fmt="0.00")
+            if i < 3:
+                for c in (4, 5):
+                    ws.cell(row=r, column=c, value="—").alignment = Alignment(horizontal="center")
+            else:
+                _d_fill(ws.cell(row=r, column=4), tab,
+                        f'=IF(COUNT(B{r - 3}:B{r - 1})<3,"",AVERAGE(B{r - 3}:B{r - 1}))', fmt="0.00")
+                _d_fill(ws.cell(row=r, column=5), tab,
+                        f'=IF(COUNT(B{r - 3}:B{r - 1})<3,"",SUMPRODUCT(B{r - 3}:B{r - 1},$B$5:$B$7))', fmt="0.00")
+            if i == 0:
+                _d_fill(ws.cell(row=r, column=6), tab, "=$B$4", fmt="0.00")
+            else:
+                _d_fill(ws.cell(row=r, column=6), tab, f'=IF(B{r - 1}="","",$B$3*B{r - 1}+(1-$B$3)*F{r - 1})',
+                        fmt="0.00")
+        _om_A_widths(ws, [("A", 62), ("B", 12), ("C", 16), ("D", 18), ("E", 20), ("F", 24)])
+        if tab == "Build":
+            note = ("Fill the yellow cells: each period's forecast from the data before it (naive = last period's "
+                    "demand; moving average = AVERAGE of the last three; weighted = SUMPRODUCT of the last three with "
+                    "the weights in B5:B7, oldest first; exponential smoothing starts from B4, then F = α·D + (1 − α)·F "
+                    "with D and F from the period before). The row after the last demand is the forecast for the next "
+                    "period. " + _om_A_TYPE + " To start smoothing later in the data, type the given starting "
+                    "forecast into that period's cell in column F; for a 2-period moving average, use weights 0, "
+                    "0.5, 0.5.")
+        else:
+            note = ("Expected next-period forecasts: naive 168, moving average 171.33, weighted 171.10, exponential "
+                    "smoothing 160.64. Smoothing with α = 0.25 lags behind this rising demand: try α = 0.5 and watch "
+                    "it catch up. " + _om_A_TYPE)
+            _om_A_scatter(ws, "Demand and four forecasts", "period", "units",
+                          [(first, nxt - 1, 1, 2, "Demand", "marker"), (first + 1, nxt, 1, 3, "Naive"),
+                           (first + 3, nxt, 1, 4, "3-period moving average"), (first + 3, nxt, 1, 5, "Weighted"),
+                           (first, nxt, 1, 6, "Exponential smoothing")], "H3", xmin=1, xmax=nxt - first + 1)
+        _om_A_note(ws, f"A{last + 2}", note, f"A{last + 2}:F{last + 6}")
+        ws.row_dimensions[last + 2].height = 30
+
+
+# --------------------------------------------------------------------------- Lesson 8
+
+_om_A_DEMAND8 = (264, 374, 464, 272, 292, 412, 492, 318, 318, 451, 553, 357, 361, 519, 625, 404)   # 4 years, quarterly
+_om_A_ALPHA8 = 0.5749        # the α that minimises MSE with β = 0.2 (golden-section search; Solver gets the same)
+_om_A_CHECK8 = ((212, 205), (230, 218), (221, 228), (245, 232), (238, 247), (256, 244))   # actual, forecast
+
+
+def mgx3771_l8(wb: Workbook, task: list[str]) -> None:
+    """Quarterly demand with a trend and seasons: regression on time (LINEST, RSQ, TREND, FORECAST), seasonal
+    indices (ratio to trend), Holt's method on the deseasonalised demand, MAD/MSE/MAPE/tracking signal, α by
+    Solver (min MSE), and a block that checks any given forecast's accuracy."""
+    first, last = 33, 48                # t = 1..16
+    f1 = last + 4                       # t = 17..20: forecasts
+    b0 = f1 + 4                         # the "check any forecast" block: rows b0..b0+7
+    b1 = b0 + 7
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 8: trend, seasons, Holt's method, accuracy and α by Solver", task,
+               extra=("  (Four years of quarterly demand, my own numbers. Holt's method runs on the deseasonalised "
+                      "demand and the forecast is multiplied back by the index: OM §3.7's recipe for seasonal data.)"),
+               merge="A2:J2", height=48)
+        a_cell = ws["B3"]
+        a_cell.number_format = "0.0000"
+        if tab == "Check":
+            ws["A3"] = "α: smoothing the level (Solver's answer, to minimise B24)"
+            a_cell.value = _om_A_ALPHA8
+            a_cell.font = Font(bold=True)
+        else:
+            ws["A3"] = "α: smoothing the level (starts at 0.3; Solver changes it)"
+            a_cell.value = 0.3
+            a_cell.fill = TODO_FILL
+        ws["A3"].alignment = Alignment(horizontal="right")
+        _om_A_inputs(ws, [("β: smoothing the trend", 0.2)], start=4)
+        _om_A_rows(ws, tab, [("a₀: the starting level = the regression's intercept", "=B10", "0.00"),
+                             ("b₀: the starting trend = the regression's slope", "=B9", "0.00")], 5)
+        header(ws, 8, ["Regression on time: demand = a + b·t", "value"])
+        dem, tt = f"C{first}:C{last}", f"A{first}:A{last}"
+        _om_A_rows(ws, tab, [
+            ("Slope b = INDEX(LINEST(demand, t), 1)", f"=INDEX(LINEST({dem},{tt}),1)", "0.000"),
+            ("Intercept a = INDEX(LINEST(demand, t), 2)", f"=INDEX(LINEST({dem},{tt}),2)", "0.000"),
+            ("R² = RSQ(demand, t)", f"=RSQ({dem},{tt})", "0.000"),
+            ("FORECAST(17, demand, t): the trend line next period", f"=FORECAST(A{last + 1},{dem},{tt})", "0.00"),
+            ("Same as the TREND column at t = 17?", f'=IF(ROUND(B12-D{last + 1},6)=0,"Yes","No")', None),
+        ], 9)
+        header(ws, 15, ["Seasonal index", "Average of demand ÷ trend (AVERAGEIF)", "Index, scaled to average 1"])
+        ws.row_dimensions[15].height = 60
+        for q in range(1, 5):
+            r = 15 + q
+            ws.cell(row=r, column=1, value=f"Quarter {q}").alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=r, column=2), tab, f"=AVERAGEIF($B${first}:$B${last},{q},$E${first}:$E${last})",
+                    fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=3), tab, f"=B{r}/AVERAGE($B$16:$B$19)", bold=True, fmt="0.0000")
+        ws["A20"] = "Average of the indices (should be 1)"
+        ws["A20"].alignment = Alignment(horizontal="right")
+        _d_fill(ws["C20"], tab, "=AVERAGE(C16:C19)", fmt="0.0000")
+        header(ws, 22, ["Accuracy of Holt's forecasts, periods 1–16", "value"])
+        _om_A_rows(ws, tab, [
+            ("MAD = average |error|", f"=AVERAGE(M{first}:M{last})", "0.00"),
+            ("MSE = average error² (Solver's target cell)", f"=AVERAGE(N{first}:N{last})", "0.00"),
+            ("MAPE = average |error| ÷ demand", f"=AVERAGE(O{first}:O{last})", "0.00%"),
+            ("Bias = average error (above 0: forecasts too low)", f"=AVERAGE(L{first}:L{last})", "0.00"),
+            ("Tracking signal at the end = running sum of errors ÷ MAD", f"=R{last}", "0.00"),
+            ("Periods with the tracking signal outside ±4", f'=COUNTIF(R{first}:R{last},">4")+COUNTIF(R{first}:R{last},"<-4")',
+             "0"),
+            ("For comparison: MSE of trend × index (column G)", f"=SUMXMY2({dem},G{first}:G{last})/COUNT({dem})", "0.00"),
+            ("Lower MSE", '=IF(B24<B29,"Holt","Trend × index")', None),
+        ], 23)
+
+        header(ws, first - 1, ["t (period)", "Quarter", "Demand", "Trend = TREND(demand, t, this t)", "Demand ÷ trend",
+                               "Seasonal index", "Trend × index", "Deseasonalised = demand ÷ index",
+                               "Holt level aₜ = α·deseasonalised + (1 − α)(aₜ₋₁ + bₜ₋₁)",
+                               "Holt trend bₜ = β(aₜ − aₜ₋₁) + (1 − β)bₜ₋₁",
+                               "Holt forecast = (aₜ₋₁ + bₜ₋₁) × index", "Error = demand − forecast", "|error|",
+                               "error²", "|error| ÷ demand", "Running sum of errors", "MAD so far",
+                               "Tracking signal = running sum ÷ MAD so far"])
+        ws.row_dimensions[first - 1].height = 90
+        for i in range(f1 - first + 1):
+            r = first + i
+            ws.cell(row=r, column=1, value=i + 1).alignment = Alignment(horizontal="center")
+            ws.cell(row=r, column=2, value=i % 4 + 1).alignment = Alignment(horizontal="center")
+            _d_fill(ws.cell(row=r, column=4), tab, f"=TREND($C${first}:$C${last},$A${first}:$A${last},A{r})", fmt="0.00")
+            _d_fill(ws.cell(row=r, column=6), tab, f"=INDEX($C$16:$C$19,B{r})", fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=7), tab, f"=D{r}*F{r}", fmt="0.00")
+            if r > last:                          # the next four quarters: forecasts only
+                _d_fill(ws.cell(row=r, column=11), tab, f"=($I${last}+(A{r}-$A${last})*$J${last})*F{r}",
+                        bold=True, fmt="0.00")
+                continue
+            _om_A_in(ws.cell(row=r, column=3), _om_A_DEMAND8[i])
+            if r == first:
+                lvl = f"=$B$3*H{r}+(1-$B$3)*($B$5+$B$6)"
+                trd = f"=$B$4*(I{r}-$B$5)+(1-$B$4)*$B$6"
+                fc = f"=($B$5+$B$6)*F{r}"
+            else:
+                lvl = f"=$B$3*H{r}+(1-$B$3)*(I{r - 1}+J{r - 1})"
+                trd = f"=$B$4*(I{r}-I{r - 1})+(1-$B$4)*J{r - 1}"
+                fc = f"=(I{r - 1}+J{r - 1})*F{r}"
+            fs = [(5, f"=C{r}/D{r}", "0.0000"), (8, f"=C{r}/F{r}", "0.00"), (9, lvl, "0.00"), (10, trd, "0.00"),
+                  (11, fc, "0.00"), (12, f"=C{r}-K{r}", "0.00"), (13, f"=ABS(L{r})", "0.00"), (14, f"=L{r}^2", "0.00"),
+                  (15, f"=M{r}/C{r}", "0.00%"), (16, f"=SUM($L${first}:L{r})", "0.00"),
+                  (17, f"=AVERAGE($M${first}:M{r})", "0.00"), (18, f"=P{r}/Q{r}", "0.00")]
+            for c, f, fmt in fs:
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+
+        # Check any forecast you're given
+        ws[f"A{b0 - 2}"] = "Check any forecast's accuracy: type the actuals and the forecasts (up to 8 periods)"
+        ws[f"A{b0 - 2}"].font = Font(bold=True)
+        header(ws, b0 - 1, ["Period", "Actual", "Forecast", "Error = actual − forecast", "|error|", "error²",
+                            "|error| ÷ actual", "Running sum of errors", "MAD so far", "Tracking signal"])
+        for k in range(8):
+            r = b0 + k
+            ws.cell(row=r, column=1, value=k + 1).alignment = Alignment(horizontal="center")
+            act, fct = _om_A_CHECK8[k] if k < len(_om_A_CHECK8) else (None, None)
+            _om_A_in(ws.cell(row=r, column=2), act)
+            _om_A_in(ws.cell(row=r, column=3), fct)
+            fs = [(f'=IF(OR(B{r}="",C{r}=""),"",B{r}-C{r})', "0.00"), (f'=IF(D{r}="","",ABS(D{r}))', "0.00"),
+                  (f'=IF(D{r}="","",D{r}^2)', "0.00"), (f'=IF(D{r}="","",E{r}/B{r})', "0.00%"),
+                  (f'=IF(D{r}="","",SUM($D${b0}:D{r}))', "0.00"), (f'=IF(D{r}="","",AVERAGE($E${b0}:E{r}))', "0.00"),
+                  (f'=IF(D{r}="","",IF(I{r}=0,0,H{r}/I{r}))', "0.00")]
+            for c, (f, fmt) in enumerate(fs, start=4):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        _om_A_rows(ws, tab, [
+            ("MAD", f"=AVERAGE(E{b0}:E{b1})", "0.00"), ("MSE", f"=AVERAGE(F{b0}:F{b1})", "0.00"),
+            ("MAPE", f"=AVERAGE(G{b0}:G{b1})", "0.00%"),
+            ("Tracking signal at the end", f"=LOOKUP(9.99E+307,J{b0}:J{b1})", "0.00"),
+        ], b1 + 2)
+        _om_A_widths(ws, [("A", 58), ("B", 13), ("C", 13), ("D", 14), ("E", 11), ("F", 11), ("G", 12), ("H", 15),
+                          ("I", 17), ("J", 15), ("K", 15), ("L", 12), ("M", 10), ("N", 10), ("O", 11), ("P", 12),
+                          ("Q", 10), ("R", 14)])
+        if tab == "Build":
+            note = ("Fill the yellow cells, top to bottom: the regression (LINEST, RSQ, FORECAST, and TREND in column "
+                    "D), the seasonal indices (each quarter's average of demand ÷ trend, scaled to average 1), then "
+                    "Holt's method on the deseasonalised demand (formulas in the headers; ahead k quarters the "
+                    "forecast is (a₁₆ + k·b₁₆) × index), the errors and the accuracy measures. Then Solver "
+                    "(LibreOffice: Tools ▸ Solver; Excel: Data ▸ Solver): target B24 (MSE), Minimise, by changing "
+                    "B3 (α), with B3 ≥ 0 and B3 ≤ 1; choose a non-linear engine (LibreOffice: DEPS or SCO "
+                    "Evolutionary; Excel: GRG Nonlinear). " + _om_A_TYPE + " For a question that gives you the "
+                    "forecasts, use the block under the main table.")
+            n2 = "Fill the yellow cells: the same accuracy measures for any actuals and forecasts you type in."
+        else:
+            note = ("Expected: trend line 307.18 + 11.48·t (R² only 0.27, because of the seasons); indices 0.80, "
+                    "1.10, 1.30, 0.80. Solver's α = 0.575 (with β = 0.2) gives MSE 70.14, against 88.28 at α = 0.3 "
+                    "and 88.85 for trend × index; MAD 6.46, MAPE 1.83%, tracking signal 3.10 at the end (inside "
+                    "±4). Holt's forecasts for t = 17–20: 410.9, 582.1, 706.2, 444.1. Solver should reach the same "
+                    "α from any start. " + _om_A_TYPE)
+            n2 = "Expected for these six periods: MAD 10.00, MSE 106.00, MAPE 4.24%, tracking signal 2.80."
+            _om_A_scatter(ws, "Demand, trend × index and Holt's forecast", "t (quarter)", "units",
+                          [(first, last, 1, 3, "Demand", "marker"), (first, f1, 1, 7, "Trend × index", "dash"),
+                           (first, f1, 1, 11, "Holt (seasonal)")], "D15", xmin=1, xmax=20, h=8, w=15)
+            ts = _om_A_scatter(ws, "Tracking signal (outside ±4: the forecast is biased)", "t (quarter)",
+                               "running sum ÷ MAD", [(first, last, 1, 18, "Tracking signal")], "L15", xmin=1, xmax=16,
+                               ymin=-6, ymax=6, h=8, w=12, legend=False)
+            ts.x_axis.tickLblPos = "low"            # the axes cross at 0: keep the t labels at the bottom
+        _om_A_note(ws, "D3", note, "D3:J13")
+        _om_A_note(ws, f"D{b1 + 2}", n2, f"D{b1 + 2}:J{b1 + 5}")
+
+
+# ----- MGX3771 Lessons 9-16
+# --------------------------------------------------------------------------- MGX3771 Lessons 9-16 (26 Dec 2026)
+# Operations management. Same two-tab layout as the ECC units, plus light-blue input cells: Parth types a
+# Practice problem's data into the blue cells and the Check tab recalculates. The numbers are my own, never
+# the Practice's (OM §14.10 P1, §15.7 Q3-Q11, NPTEL Lec 27/28 and so on). Solver models (Lessons 10, 12, 16)
+# show the optimum I found in Python as plain numbers in the decision cells; the objective and the
+# constraints stay formulas.
+
+_om_B_IN = PatternFill("solid", fgColor="D0EBFF")      # light blue: an input to type over
+_om_B_GREY = PatternFill("solid", fgColor="E9ECEF")    # grey: not used (e.g. the BOM's lower triangle)
+
+
+def _om_B_in(cell, value, fmt: str | None = None) -> None:
+    """A blue input cell (the same on both tabs)."""
+    cell.value = value
+    cell.font = Font(bold=True)
+    cell.fill = _om_B_IN
+    if fmt:
+        cell.number_format = fmt
+
+
+def _om_B_inputs(ws, rows, start: int = 3, col: int = 1, fmt: str | None = None) -> None:
+    """Label (right-aligned) and a blue value beside it, one per row."""
+    for i, (name, val) in enumerate(rows):
+        ws.cell(row=start + i, column=col, value=name).alignment = Alignment(horizontal="right")
+        _om_B_in(ws.cell(row=start + i, column=col + 1), val, fmt)
+
+
+def _om_B_dec(cell, tab: str, value, fmt: str | None = None) -> None:
+    """A Solver decision cell: yellow and empty on Build, the optimum I found (a number) on Check."""
+    if tab == "Check":
+        cell.value = value
+        cell.font = Font(bold=True)
+    else:
+        cell.fill = TODO_FILL
+    if fmt:
+        cell.number_format = fmt
+
+
+def _om_B_task_any(code: str, n: int) -> list[str]:
+    """task_lines() for a lesson whose field is labelled "Sheets (LibreOffice)" (task_lines matches only "Sheets")."""
+    import re as _re
+    md, _ = read_plan()
+    for name, text, items in find_track(md, code).lessons[n].fields:
+        if name.startswith("Sheets"):
+            lines = ([text] if text else []) + [t for _, t in items]
+            return [_re.sub(r"\*\*|`", "", _re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)) for t in lines]
+    return []
+
+
+def _om_B_note(ws, rng: str, text: str) -> None:
+    first = rng.split(":")[0]
+    ws[first] = text
+    ws[first].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(rng)
+
+
+def _om_B_head(ws, row: int, cols, start: int = 1) -> None:
+    """header() that starts at any column and leaves None entries alone."""
+    for c, h in enumerate(cols, start=start):
+        if h is None:
+            continue
+        cell = ws.cell(row=row, column=c, value=h)
+        cell.font, cell.fill = HEAD, HEAD_FILL
+        cell.alignment = Alignment(horizontal="center", wrap_text=True)
+
+
+def _om_B_widths(ws, widths) -> None:
+    for col, w in widths:
+        ws.column_dimensions[col].width = w
+
+
+# --------------------------------------------------------------------------- Lesson 9
+
+def mgx3771_l9(wb: Workbook, task: list[str]) -> None:
+    """Chase, level and mixed aggregate plans over six months (my own numbers): workers, hires, layoffs,
+    regular output, overtime, subcontracting, ending inventory and each month's cost; a cost comparison."""
+    from openpyxl.utils import get_column_letter
+    demand = (800, 900, 1000, 1200, 1300, 1200)
+    inputs = [("k: units one worker makes in a month", 25), ("Workers at the start", 40),
+              ("Inventory at the start (units)", 0), ("Regular-time cost per unit ($)", 20),
+              ("Overtime cost per unit ($)", 30), ("Subcontract cost per unit ($)", 34),
+              ("Cost to hire one worker ($)", 500), ("Cost to lay off one worker ($)", 700),
+              ("Holding cost per unit per month ($)", 4), ("Back-order cost per unit per month ($)", 10),
+              ("Mixed plan: steady regular output per month", 1000),
+              ("Mixed plan: most overtime in a month (units)", 150)]
+    # B3 k, B4 W0, B5 I0, B6 reg, B7 OT, B8 sub, B9 hire, B10 layoff, B11 hold, B12 back order, B13 steady, B14 OT max
+    plans = [("1. Chase: output follows demand, so workers are hired and laid off as demand moves", 19),
+             ("2. Level: the same output every month from a steady workforce; inventory takes up the slack", 29),
+             ("3. Mixed: a steady workforce at a lower output, with overtime (then subcontracting) at the peak", 39)]
+    cols = ["Month", "Demand", "Workers", "Hired", "Laid off", "Regular output", "Overtime", "Subcontracted",
+            "Ending inventory (below 0 = back orders)", "Month's cost ($)"]
+    cost = ("=F{r}*$B$6+G{r}*$B$7+H{r}*$B$8+D{r}*$B$9+E{r}*$B$10"
+            "+MAX(0,I{r})*$B$11+MAX(0,-I{r})*$B$12")
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 9: chase, level and mixed aggregate plans", task,
+               extra=("  (My own six months of demand and costs, not OM §14.3's or Problem 1's. Labour is "
+                      "paid per unit made, as in OM §14.3, so idle workers cost nothing.)"),
+               merge="A2:K2", height=48)
+        _om_B_inputs(ws, inputs)
+        _om_B_head(ws, 3, ["Month"] + [str(m) for m in range(1, 7)] + ["Total"], start=4)
+        ws["D4"] = "Demand (units)"
+        ws["D4"].alignment = Alignment(horizontal="right")
+        for m, d in enumerate(demand):
+            _om_B_in(ws.cell(row=4, column=5 + m), d)
+        _d_fill(ws["K4"], tab, "=SUM(E4:J4)", bold=True)
+        derived = [("Level plan: output per month = ROUNDUP((total demand − starting inventory)/6, 0)",
+                    "=ROUNDUP(($K$4-$B$5)/6,0)"),
+                   ("Level plan: workers = ROUNDUP(output/k, 0)", "=ROUNDUP(B15/$B$3,0)"),
+                   ("Mixed plan: workers = ROUNDUP(steady output/k, 0)", "=ROUNDUP($B$13/$B$3,0)")]
+        for i, (label, f) in enumerate(derived):
+            ws.cell(row=15 + i, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=15 + i, column=2), tab, f, bold=True)
+
+        for p, (title, t0) in enumerate(plans):
+            ws.cell(row=t0, column=1, value=title).font = Font(bold=True)
+            header(ws, t0 + 1, cols)
+            first, last = t0 + 2, t0 + 7
+            for m in range(6):
+                r = first + m
+                pw = "$B$4" if m == 0 else f"C{r - 1}"
+                pi = "$B$5" if m == 0 else f"I{r - 1}"
+                ws.cell(row=r, column=1, value=m + 1)
+                ws.cell(row=r, column=2, value=f"={get_column_letter(5 + m)}$4")
+                if p == 0:
+                    f = {3: f"=ROUNDUP(F{r}/$B$3,0)", 6: f"=MAX(0,B{r}-{pi})"}
+                elif p == 1:
+                    f = {3: "=$B$16", 6: "=$B$15"}
+                else:
+                    f = {3: "=$B$17", 6: "=$B$13", 7: f"=MIN($B$14,MAX(0,B{r}-{pi}-F{r}))",
+                         8: f"=MAX(0,B{r}-{pi}-F{r}-G{r})"}
+                f[4] = f"=MAX(0,C{r}-{pw})"
+                f[5] = f"=MAX(0,{pw}-C{r})"
+                f[9] = f"={pi}+F{r}+G{r}+H{r}-B{r}"
+                f[10] = cost.format(r=r)
+                for c in range(3, 11):
+                    if c in f:
+                        _d_fill(ws.cell(row=r, column=c), tab, f[c], fmt="#,##0" if c == 10 else None)
+                    else:
+                        ws.cell(row=r, column=c, value=0)       # chase and level use no overtime or subcontracting
+            ws.cell(row=last + 1, column=1, value="Total").font = Font(bold=True)
+            for c in (2, 4, 5, 6, 7, 8, 10):
+                L = get_column_letter(c)
+                _d_fill(ws.cell(row=last + 1, column=c), tab, f"=SUM({L}{first}:{L}{last})", bold=True,
+                        fmt="#,##0")
+
+        # comparison
+        ws["A49"] = "4. The three plans side by side"
+        ws["A49"].font = Font(bold=True)
+        header(ws, 50, ["Cost ($)", "Chase", "Level", "Mixed"])
+        parts = [("Regular time", "F", "$B$6", "sum"), ("Overtime", "G", "$B$7", "sum"),
+                 ("Subcontracting", "H", "$B$8", "sum"), ("Hiring", "D", "$B$9", "sum"),
+                 ("Layoffs", "E", "$B$10", "sum"), ("Holding", "I", "$B$11", "pos"),
+                 ("Back orders", "I", "$B$12", "neg")]
+        for i, (label, col, rate, kind) in enumerate(parts):
+            r = 51 + i
+            ws.cell(row=r, column=1, value=label)
+            for p, (_, t0) in enumerate(plans):
+                first, last, tot = t0 + 2, t0 + 7, t0 + 8
+                if kind == "sum":
+                    f = f"={col}{tot}*{rate}"
+                elif kind == "pos":
+                    f = f'=SUMIF({col}{first}:{col}{last},">0")*{rate}'
+                else:
+                    f = f'=-SUMIF({col}{first}:{col}{last},"<0")*{rate}'
+                _d_fill(ws.cell(row=r, column=2 + p), tab, f, fmt="#,##0")
+        ws["A58"] = "Total cost"
+        ws["A58"].font = Font(bold=True)
+        ws["A59"] = "Same as the plan's own total (month's cost column)?"
+        ws["A60"] = "Cheapest plan"
+        for p, (_, t0) in enumerate(plans):
+            L = get_column_letter(2 + p)
+            _d_fill(ws.cell(row=58, column=2 + p), tab, f"=SUM({L}51:{L}57)", bold=True, fmt="#,##0")
+            _d_fill(ws.cell(row=59, column=2 + p), tab, f'=IF(ROUND({L}58-J{t0 + 8},6)=0,"Yes","No")')
+        _d_fill(ws["B60"], tab, "=INDEX($B$50:$D$50,MATCH(MIN(B58:D58),B58:D58,0))", bold=True)
+
+        _om_B_widths(ws, [("A", 56), ("B", 12), ("C", 10), ("D", 13), ("E", 10), ("F", 12), ("G", 10),
+                          ("H", 13), ("I", 20), ("J", 14), ("K", 10)])
+        if tab == "Build":
+            _om_B_note(ws, "D6:K13", (
+                "Fill the yellow cells. Each plan, month by month: workers = output ÷ k rounded up (ROUNDUP); hired "
+                "and laid off = the change in workers from last month (MAX(0, …)); ending inventory = last month's "
+                "+ regular output + overtime + subcontracted − demand; month's cost = each quantity × its cost "
+                "(holding on stock above 0, back orders below 0). Then the comparison. The plan asks for three "
+                "tabs: here they are three blocks on one tab, so Build and Check line up. Type the Practice data "
+                "into the blue cells to check your answers (Problem 1 gives no k or starting workforce: choose "
+                "them and say so)."))
+        else:
+            _om_B_note(ws, "D6:K13", (
+                "Expected with these inputs: chase $146,400 (hiring 20, laying off 12), level $136,368 (1,067 a "
+                "month from 43 workers), mixed $136,000 (40 workers, overtime and 50 subcontracted units in months "
+                "5 and 6). The mixed plan is cheapest, but only just. Type the Practice data into the blue cells "
+                "to check your answers."))
+            ch = BarChart()
+            ch.type = "col"
+            ch.grouping = "stacked"
+            ch.overlap = 100
+            ch.title = "Cost of each plan, by part"
+            ch.style = 10
+            ch.y_axis.title = "cost ($)"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.add_data(Reference(ws, min_col=1, max_col=4, min_row=51, max_row=57), from_rows=True,
+                        titles_from_data=True)
+            ch.set_categories(Reference(ws, min_col=2, max_col=4, min_row=50))
+            ch.legend.overlay = False
+            ch.height, ch.width = 10, 16
+            ws.add_chart(ch, "F49")
+
+            ch2 = ScatterChart()
+            ch2.title = "Workers each month"
+            ch2.style = 13
+            ch2.x_axis.title, ch2.y_axis.title = "month", "workers"
+            ch2.x_axis.scaling.min, ch2.x_axis.scaling.max = 1, 6
+            ch2.x_axis.delete = ch2.y_axis.delete = False
+            ch2.x_axis.majorUnit = 1
+            xref = Reference(ws, min_col=1, min_row=21, max_row=26)
+            for (name, t0, colour) in (("Chase", 19, "3B5BDB"), ("Level", 29, "F08C00"), ("Mixed", 39, "2F9E44")):
+                s = Series(Reference(ws, min_col=3, min_row=t0 + 2, max_row=t0 + 7), xref, title=name)
+                s.smooth = False
+                s.graphicalProperties.line.solidFill = colour
+                s.marker.symbol = "circle"
+                s.marker.size = 6
+                s.marker.graphicalProperties.solidFill = colour
+                s.marker.graphicalProperties.line.solidFill = colour
+                ch2.series.append(s)
+            ch2.height, ch2.width = 9, 15
+            ws.add_chart(ch2, "M19")
+        ws.freeze_panes = "A5"
+
+
+# --------------------------------------------------------------------------- Lesson 10
+
+def mgx3771_l10(wb: Workbook, task: list[str]) -> None:
+    """Lesson 9's problem as an LP: decision cells per month (regular, overtime, subcontract, inventory,
+    hires, layoffs, workers), a SUMPRODUCT cost objective, balance and capacity constraints, then the
+    comparison with Lesson 9's three plans. Check holds the optimum I found (scipy's MILP)."""
+    from openpyxl.utils import get_column_letter
+    demand = (800, 900, 1000, 1200, 1300, 1200)
+    inputs = [("k: units one worker makes in a month", 25), ("Workers at the start", 40),
+              ("Inventory at the start (units)", 0), ("Regular-time cost per unit ($)", 20),
+              ("Overtime cost per unit ($)", 30), ("Subcontract cost per unit ($)", 34),
+              ("Cost to hire one worker ($)", 500), ("Cost to lay off one worker ($)", 700),
+              ("Holding cost per unit per month ($)", 4), ("Most overtime in a month (units)", 150)]
+    # B3 k, B4 W0, B5 I0, B6 reg, B7 OT, B8 sub, B9 hire, B10 layoff, B11 hold, B12 OT max
+    l9 = [("Chase", 146400), ("Level", 136368), ("Mixed", 136000)]       # Lesson 9's totals with the same inputs
+    # rows 21..27: variable, its cost-per-unit cell, the optimum per month (one of several tied optima)
+    var = [("Regular output P", "=$B$6", (800, 900, 1100, 1200, 1200, 1200)),
+           ("Overtime O", "=$B$7", (0,) * 6),
+           ("Subcontracted S", "=$B$8", (0,) * 6),
+           ("Ending inventory I", "=$B$11", (0, 0, 100, 100, 0, 0)),
+           ("Workers hired H", "=$B$9", (0, 0, 8, 0, 0, 0)),
+           ("Workers laid off L", "=$B$10", (0,) * 6),
+           ("Workers W", 0, (40, 40, 48, 48, 48, 48))]
+    M = [get_column_letter(3 + m) for m in range(6)]                  # C..H = months 1..6
+    if not task:                                  # the plan labels this one "Sheets (LibreOffice)"
+        task = _om_B_task_any("MGX3771", 10)
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 10: the aggregate plan as a linear programme (LibreOffice Solver)", task,
+               extra=("  (Lesson 9's numbers, so the totals compare. Subcontracting and workers are decision "
+                      "cells too, so every Lesson 9 plan is one possible answer here.)"),
+               merge="A2:J2", height=62)
+        _om_B_inputs(ws, inputs)
+        ws["A14"] = "Lesson 9's totals, typed in from that sheet:"
+        ws["A14"].font = Font(bold=True)
+        _om_B_inputs(ws, [(f"{n} plan ($)", v) for n, v in l9], start=15, fmt="#,##0")
+
+        header(ws, 19, ["Month", "Cost per unit ($)"] + [str(m) for m in range(1, 7)] + ["Total", "Cost ($)"])
+        ws["A20"] = "Demand (units)"
+        for m, d in enumerate(demand):
+            _om_B_in(ws.cell(row=20, column=3 + m), d)
+        _d_fill(ws["I20"], tab, "=SUM(C20:H20)", bold=True)
+        for i, (name, rate, opt) in enumerate(var):
+            r = 21 + i
+            ws.cell(row=r, column=1, value=name).font = Font(bold=True)
+            ws.cell(row=r, column=2, value=rate)
+            for m in range(6):
+                _om_B_dec(ws.cell(row=r, column=3 + m), tab, opt[m])
+            _d_fill(ws.cell(row=r, column=9), tab, f"=SUM(C{r}:H{r})")
+            _d_fill(ws.cell(row=r, column=10), tab, f"=B{r}*I{r}", fmt="#,##0")
+        ws["A29"] = "Total cost (Solver's target: minimise) = SUMPRODUCT(cost per unit, totals)"
+        ws["A29"].alignment = Alignment(horizontal="right")
+        _d_fill(ws["B29"], tab, "=SUMPRODUCT(B21:B27,I21:I27)", bold=True, fmt="#,##0")
+
+        header(ws, 31, ["Constraints (one per month)", "Must be"] + [str(m) for m in range(1, 7)])
+        cons = [("Inventory balance: last month's I + P + O + S − demand − I", "= 0"),
+                ("Workforce balance: last month's W + H − L − W", "= 0"),
+                ("Capacity: k × W − P", "≥ 0"),
+                ("Overtime room: most overtime − O", "≥ 0")]
+        for i, (label, must) in enumerate(cons):
+            r = 32 + i
+            ws.cell(row=r, column=1, value=label)
+            ws.cell(row=r, column=2, value=must).alignment = Alignment(horizontal="center")
+            for m in range(6):
+                c = M[m]
+                pi = "$B$5" if m == 0 else f"{M[m - 1]}24"
+                pw = "$B$4" if m == 0 else f"{M[m - 1]}27"
+                f = [f"={pi}+{c}21+{c}22+{c}23-{c}20-{c}24", f"={pw}+{c}25-{c}26-{c}27",
+                     f"=$B$3*{c}27-{c}21", f"=$B$12-{c}22"][i]
+                _d_fill(ws.cell(row=r, column=3 + m), tab, f)
+
+        header(ws, 37, ["Compared with Lesson 9", "Total cost ($)", "The LP saves ($)"])
+        for i, (n, _) in enumerate(l9):
+            r = 38 + i
+            ws.cell(row=r, column=1, value=f"{n} plan (Lesson 9)")
+            ws.cell(row=r, column=2, value=f"=B{15 + i}").number_format = "#,##0"
+            _d_fill(ws.cell(row=r, column=3), tab, f"=B{r}-$B$41", fmt="#,##0")
+        ws["A41"] = "This LP (Solver's best plan)"
+        ws["A41"].font = Font(bold=True)
+        _d_fill(ws["B41"], tab, "=B29", bold=True, fmt="#,##0")
+        ws["A42"] = "Cheapest of the four"
+        _d_fill(ws["B42"], tab, "=INDEX(A38:A41,MATCH(MIN(B38:B41),B38:B41,0))", bold=True)
+        ws["A43"] = "Every constraint met? (balances 0, capacity and overtime room not below 0)"
+        _d_fill(ws["B43"], tab, ('=IF(AND(SUMPRODUCT(ABS(C32:H33))<0.000001,MIN(C34:H35)>=-0.000001,'
+                                 'MIN(C21:H27)>=0),"Yes","No")'), bold=True)
+
+        _om_B_widths(ws, [("A", 62), ("B", 16), ("C", 11), ("D", 11), ("E", 11), ("F", 11), ("G", 11),
+                          ("H", 11), ("I", 11), ("J", 12)])
+        solver = ("Solver (LibreOffice: Tools ▸ Solver): target cell B29, minimise; changing cells C21:H27; "
+                  "constraints C32:H33 = 0 and C34:H35 ≥ 0; under Options pick the linear solver and tick "
+                  "'assume variables are non-negative' (and integer for hires, layoffs and workers, rows 25-27, "
+                  "if you want whole people).")
+        if tab == "Build":
+            _om_B_note(ws, "D3:J17", (
+                "Fill the yellow cells: leave the decision cells (rows 21-27) empty or type a guess, write the "
+                "totals, the SUMPRODUCT target and the four constraint rows (first month: use the starting "
+                "inventory and workforce), then let Solver fill the decision cells. " + solver + " Type the "
+                "Practice data into the blue cells to check your answers."))
+        else:
+            _om_B_note(ws, "D3:J17", (
+                "The decision cells hold the optimum I found: $132,800, hiring 8 workers (48 in all) and building "
+                "100 units of stock in month 3 for the peak; no overtime or subcontracting. That's $3,200 below "
+                "Lesson 9's mixed plan. Solver should reach the same total, maybe with the hires in month 1 or 2 "
+                "instead (several plans tie). " + solver + " Type the Practice data into the blue cells to check "
+                "your answers (re-run Solver after any change)."))
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "How much the LP saves against each Lesson 9 plan"
+            ch.style = 10
+            ch.y_axis.title = "saving ($)"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.add_data(Reference(ws, min_col=3, min_row=38, max_row=40), titles_from_data=False)
+            ch.set_categories(Reference(ws, min_col=1, min_row=38, max_row=40))
+            ch.legend = None
+            ch.height, ch.width = 9, 15
+            ws.add_chart(ch, "D37")
+        ws.freeze_panes = "A20"
+
+
+# --------------------------------------------------------------------------- Lesson 11
+
+def mgx3771_l11(wb: Workbook, task: list[str]) -> None:
+    """The start of the unit's formula workbook: one small block per topic of Lessons 1-10, each with blue
+    inputs (fresh numbers, none from the Practice items) and the formula cells to fill."""
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 11: a formula workbook for weeks 1-5", task,
+               extra=("  (One block per topic, Lessons 1-10, all with my own numbers. The plan says one tab per "
+                      "topic: the blocks sit on one page here so Build and Check line up; move a block to its "
+                      "own tab when it grows.)"),
+               merge="A2:H2", height=48)
+
+        def f(cell: str, formula: str, fmt: str | None = None) -> None:
+            _d_fill(ws[cell], tab, formula, bold=True, fmt=fmt)
+
+        def label(r: int, text: str) -> None:
+            ws.cell(row=r, column=1, value=text).alignment = Alignment(horizontal="right")
+
+        # 1. Productivity, rows 4-13
+        header(ws, 4, ["1. Productivity (Lesson 1)", "Last month", "This month"])
+        for i, (name, a, b) in enumerate([("Output (units)", 4200, 4600), ("Labour hours", 840, 880),
+                                          ("Labour cost ($)", 21000, 22880), ("Materials ($)", 12600, 13800),
+                                          ("Energy and overhead ($)", 6300, 6500)]):
+            label(5 + i, name)
+            _om_B_in(ws.cell(row=5 + i, column=2), a)
+            _om_B_in(ws.cell(row=5 + i, column=3), b)
+        label(10, "Labour productivity = output / labour hours")
+        label(11, "Multifactor productivity = output / (labour + materials + overhead $)")
+        for c in "BC":
+            f(f"{c}10", f"={c}5/{c}6", "0.000")
+            f(f"{c}11", f"={c}5/({c}7+{c}8+{c}9)", "0.0000")
+        label(12, "% change in labour productivity = (new − old)/old")
+        f("C12", "=(C10-B10)/B10", "0.0%")
+        label(13, "% change in multifactor productivity")
+        f("C13", "=(C11-B11)/B11", "0.0%")
+
+        # 2. Bottleneck, rows 15-22
+        header(ws, 15, ["2. Bottleneck (Lesson 2)", "Servers", "Minutes per unit",
+                        "Capacity per hour = servers × 60 / minutes", "Utilisation = flow rate / capacity"])
+        for i, (name, s, t) in enumerate([("Step 1: cut", 2, 5), ("Step 2: sew", 3, 8), ("Step 3: pack", 1, 2)]):
+            r = 16 + i
+            label(r, name)
+            _om_B_in(ws.cell(row=r, column=2), s)
+            _om_B_in(ws.cell(row=r, column=3), t)
+            f(f"D{r}", f"=B{r}*60/C{r}", "0.0")
+            f(f"E{r}", f"=$B$22/D{r}", "0.0%")
+        label(19, "Demand (units per hour)")
+        _om_B_in(ws["B19"], 25)
+        label(20, "Process capacity = MIN(step capacities): the bottleneck's")
+        f("B20", "=MIN(D16:D18)", "0.0")
+        label(21, "Bottleneck step (INDEX/MATCH)")
+        f("B21", "=INDEX(A16:A18,MATCH(B20,D16:D18,0))")
+        label(22, "Flow rate = MIN(demand, capacity)")
+        f("B22", "=MIN(B19,B20)", "0.0")
+
+        # 3. House of Quality and life-cycle NPV, rows 24-33
+        header(ws, 24, ["3. House of Quality and life-cycle NPV (Lesson 3): a hiking backpack",
+                        "Customer weight", "Strap padding", "Coated fabric"])
+        for i, (name, w, a, b) in enumerate([("Comfortable", 5, 9, 1), ("Waterproof", 3, 0, 9), ("Light", 4, 1, 3)]):
+            r = 25 + i
+            label(r, name)
+            for c, v in ((2, w), (3, a), (4, b)):
+                _om_B_in(ws.cell(row=r, column=c), v)
+        label(28, "Technical importance = SUMPRODUCT(weights, scores)")
+        f("C28", "=SUMPRODUCT($B$25:$B$27,C25:C27)")
+        f("D28", "=SUMPRODUCT($B$25:$B$27,D25:D27)")
+        header(ws, 30, ["Life-cycle cash flows ($)", "Year 0", "Year 1", "Year 2", "Year 3", "Year 4"])
+        label(31, "Cash flow (− = spent)")
+        for c, v in zip("BCDEF", (-50000, 16000, 20000, 18000, 10000)):
+            _om_B_in(ws[f"{c}31"], v, "#,##0")
+        label(32, "Discount rate")
+        _om_B_in(ws["B32"], 0.08, "0%")
+        label(33, "NPV = year 0 + NPV(rate, years 1-4)")
+        f("B33", "=B31+NPV(B32,C31:F31)", "#,##0")
+
+        # 4. Line balancing, rows 35-43
+        header(ws, 35, ["4. Line balancing (Lesson 4)", "Value"])
+        for i, (name, v) in enumerate([("Available minutes per day", 450), ("Demand per day (units)", 75),
+                                       ("Total task time Σt (minutes)", 21), ("Stations you actually used, N", 4)]):
+            label(36 + i, name)
+            _om_B_in(ws.cell(row=36 + i, column=2), v)
+        label(40, "Cycle time C = available time / demand")
+        f("B40", "=B36/B37", "0.00")
+        label(41, "Minimum stations = ROUNDUP(Σt / C, 0)")
+        f("B41", "=ROUNDUP(B38/B40,0)")
+        label(42, "Efficiency = Σt / (N × C)")
+        f("B42", "=B38/(B39*B40)", "0.0%")
+        label(43, "Balance delay = 1 − efficiency")
+        f("B43", "=1-B42", "0.0%")
+
+        # 5. Break-even, rows 45-52
+        header(ws, 45, ["5. Break-even and crossover (Lesson 5)", "Option A", "Option B"])
+        for i, (name, a, b) in enumerate([("Fixed cost ($)", 18000, 30000), ("Variable cost per unit ($)", 27, 21),
+                                          ("Price per unit ($)", 45, 45)]):
+            label(46 + i, name)
+            _om_B_in(ws.cell(row=46 + i, column=2), a)
+            _om_B_in(ws.cell(row=46 + i, column=3), b)
+        label(49, "Target profit ($)")
+        _om_B_in(ws["B49"], 9000)
+        label(50, "Break-even Q = FC / (P − VC)")
+        f("B50", "=B46/(B48-B47)", "#,##0")
+        f("C50", "=C46/(C48-C47)", "#,##0")
+        label(51, "Q for the target profit = (FC + profit) / (P − VC), option A")
+        f("B51", "=(B46+B49)/(B48-B47)", "#,##0")
+        label(52, "Crossover Q = (FC_B − FC_A) / (VC_A − VC_B): above it, B costs less")
+        f("B52", "=(C46-B46)/(B47-C47)", "#,##0")
+
+        # 6. Queues, rows 54-64
+        header(ws, 54, ["6. Queues and Little's Law (Lesson 6)", "Value"])
+        for i, (name, v) in enumerate([("λ: arrivals per minute", 0.3), ("E[S]: minutes per service", 6),
+                                       ("N: servers", 2), ("CA: variability of arrivals", 1),
+                                       ("CS: variability of service times", 0.5)]):
+            label(55 + i, name)
+            _om_B_in(ws.cell(row=55 + i, column=2), v)
+        label(60, "ρ = λ·E[S] / N")
+        f("B60", "=B55*B56/B57", "0.000")
+        label(61, "Lq ≈ ρ^√(2(N+1)) / (1 − ρ) × (CA² + CS²)/2")
+        f("B61", "=B60^SQRT(2*(B57+1))/(1-B60)*(B58^2+B59^2)/2", "0.00")
+        label(62, "Wq = Lq / λ (minutes)")
+        f("B62", "=B61/B55", "0.00")
+        label(63, "W = Wq + E[S] (minutes)")
+        f("B63", "=B62+B56", "0.00")
+        label(64, "L = λ·W (Little's Law: customers in the system)")
+        f("B64", "=B55*B63", "0.00")
+
+        # 7. Forecasting, rows 66-74
+        header(ws, 66, ["7. Forecasting (Lesson 7)", "Period 1", "Period 2", "Period 3", "Period 4"])
+        label(67, "Demand")
+        for c, v in zip("BCDE", (120, 135, 128, 142)):
+            _om_B_in(ws[f"{c}67"], v)
+        label(68, "Weights for the weighted average (the last three periods, adding to 1)")
+        for c, v in zip("CDE", (0.15, 0.35, 0.5)):
+            _om_B_in(ws[f"{c}68"], v)
+        label(69, "α for exponential smoothing")
+        _om_B_in(ws["B69"], 0.25)
+        label(70, "Last forecast (the one made for period 4)")
+        _om_B_in(ws["B70"], 130)
+        label(71, "Period 5, naive = last demand")
+        f("B71", "=E67")
+        label(72, "Period 5, 3-period moving average = AVERAGE(last 3)")
+        f("B72", "=AVERAGE(C67:E67)", "0.00")
+        label(73, "Period 5, weighted moving average = SUMPRODUCT(weights, last 3)")
+        f("B73", "=SUMPRODUCT(C68:E68,C67:E67)", "0.00")
+        label(74, "Period 5, exponential smoothing = last forecast + α·(last demand − last forecast)")
+        f("B74", "=B70+B69*(E67-B70)", "0.00")
+
+        # 8. Accuracy and trend, rows 76-89
+        header(ws, 76, ["8. Forecast accuracy and trend (Lesson 8)", "Period", "Actual", "Forecast",
+                        "Error = actual − forecast", "|Error|", "Error²", "|Error| / actual"])
+        for i, (a, fc) in enumerate([(210, 200), (198, 205), (225, 215), (240, 228), (232, 238)]):
+            r = 77 + i
+            label(r, f"Period {i + 1}")
+            ws.cell(row=r, column=2, value=i + 1)
+            _om_B_in(ws.cell(row=r, column=3), a)
+            _om_B_in(ws.cell(row=r, column=4), fc)
+            f(f"E{r}", f"=C{r}-D{r}")
+            f(f"F{r}", f"=ABS(E{r})")
+            f(f"G{r}", f"=E{r}^2")
+            f(f"H{r}", f"=F{r}/C{r}", "0.0%")
+        for i, (name, formula, fmt) in enumerate([
+                ("MAD = AVERAGE(|error|)", "=AVERAGE(F77:F81)", "0.00"),
+                ("MSE = AVERAGE(error²)", "=AVERAGE(G77:G81)", "0.00"),
+                ("MAPE = AVERAGE(|error| / actual)", "=AVERAGE(H77:H81)", "0.00%"),
+                ("Tracking signal = Σ errors / MAD", "=SUM(E77:E81)/B82", "0.00"),
+                ("Trend line through the actuals: slope = SLOPE(actuals, periods)", "=SLOPE(C77:C81,B77:B81)", "0.00"),
+                ("… intercept = INTERCEPT(actuals, periods)", "=INTERCEPT(C77:C81,B77:B81)", "0.00"),
+                ("… forecast for period 6 = FORECAST(6, actuals, periods)", "=FORECAST(6,C77:C81,B77:B81)", "0.00")]):
+            label(82 + i, name)
+            f(f"B{82 + i}", formula, fmt)
+
+        # 9. One month's aggregate-plan cost, rows 91-98
+        header(ws, 91, ["9. One month of an aggregate plan (Lesson 9)", "Quantity", "Cost per ($)", "Cost ($)"])
+        for i, (name, q, c) in enumerate([("Regular-time units", 1000, 15), ("Overtime units", 100, 22),
+                                          ("Subcontracted units", 0, 25), ("Workers hired", 3, 400),
+                                          ("Workers laid off", 0, 600), ("Units in stock at month end", 150, 2.5)]):
+            r = 92 + i
+            label(r, name)
+            _om_B_in(ws.cell(row=r, column=2), q)
+            _om_B_in(ws.cell(row=r, column=3), c)
+            f(f"D{r}", f"=B{r}*C{r}", "#,##0")
+        label(98, "Month's cost = SUMPRODUCT(quantities, costs)")
+        f("D98", "=SUMPRODUCT(B92:B97,C92:C97)", "#,##0")
+
+        # 10. A small LP, rows 100-105
+        header(ws, 100, ["10. A linear programme (Lesson 10)", "Product X", "Product Y", "Used",
+                         "Limit", "Room left"])
+        label(101, "Profit per unit ($)")
+        _om_B_in(ws["B101"], 25)
+        _om_B_in(ws["C101"], 35)
+        for i, (name, a, b, lim) in enumerate([("Machine hours per unit", 2, 3, 120),
+                                               ("Labour hours per unit", 4, 2, 160)]):
+            r = 102 + i
+            label(r, name)
+            _om_B_in(ws.cell(row=r, column=2), a)
+            _om_B_in(ws.cell(row=r, column=3), b)
+            f(f"D{r}", f"=SUMPRODUCT(B{r}:C{r},$B$104:$C$104)")
+            _om_B_in(ws.cell(row=r, column=5), lim)
+            f(f"F{r}", f"=E{r}-D{r}")
+        label(104, "How many to make (Solver's changing cells)")
+        _om_B_dec(ws["B104"], tab, 30)
+        _om_B_dec(ws["C104"], tab, 20)
+        label(105, "Total profit (Solver's target: maximise) = SUMPRODUCT(profits, amounts)")
+        f("B105", "=SUMPRODUCT(B101:C101,B104:C104)", "#,##0")
+
+        _om_B_widths(ws, [("A", 74), ("B", 13), ("C", 13), ("D", 18), ("E", 18), ("F", 12), ("G", 10), ("H", 14)])
+        if tab == "Build":
+            _om_B_note(ws, "E4:H13", (
+                "Fill the yellow cells: each label says the formula. Block 10's two yellow amounts are Solver's "
+                "changing cells (maximise B105; constraints D102:D103 ≤ E102:E103; non-negative). Keep adding a "
+                "block for each new topic as the unit goes on. To check a worked example, type its numbers into "
+                "the blue cells."))
+        else:
+            _om_B_note(ws, "E4:H13", (
+                "Expected: multifactor productivity up 1.2%; bottleneck = sewing at 22.5 an hour; importance 49 "
+                "and 44; NPV $3,601; C = 6 min, 4 stations, 87.5%; break-even 1,000 (A) and 1,250 (B), "
+                "crossover 2,000; ρ = 0.9, Lq ≈ 4.83, Wq ≈ 16.1 min; period-5 forecasts 142, 135, 136.05, 133; "
+                "MAD 9, tracking signal 2.11; month's cost $18,775; LP best at 30 X and 20 Y for $1,450."))
+        ws.freeze_panes = "A4"
+
+
+# --------------------------------------------------------------------------- Lesson 12
+
+_om_B_CAFE = [  # code, what it is, predecessors, a, m, b, crash time, normal cost, crash cost (my own project)
+    ("A", "Agree the design", "", 2, 3, 4, 2, 1000, 1600),
+    ("B", "Order the kitchen equipment", "A", 3, 5, 13, 4, 3000, 3800),
+    ("C", "Get the council permit", "A", 2, 4, 6, 3, 500, 1400),
+    ("D", "Build the counter and fittings", "C", 4, 6, 8, 3, 4000, 5500),
+    ("E", "Install the equipment", "B, D", 1, 2, 3, 1, 800, 1500),
+    ("F", "Hire and train staff", "A", 2, 3, 10, 3, 1200, 1500),
+    ("G", "Health inspection", "E", 1, 1, 1, 1, 200, 200),
+    ("H", "Soft opening", "F, G", 1, 2, 3, 1, 600, 1000),
+]
+_om_B_CRASH = {"x": (1, 0, 0, 3, 0, 0, 0, 1), "S": (0, 2, 2, 6, 9, 2, 11, 12)}   # optimum to 13 weeks: $2,500
+
+
+def mgx3771_l12(wb: Workbook, task: list[str]) -> None:
+    """CPM and PERT for an 8-activity café fit-out (my own): te and σ², the forward pass (ES = MAXIFS over the
+    predecessors' EF), the backward pass (LF = MINIFS over the successors' LS), slack, P(finish by T), and
+    crashing to a target as an LP, with a Gantt chart."""
+    from openpyxl.utils import get_column_letter
+    n = len(_om_B_CAFE)
+    first, last = 5, 5 + n - 1                       # activity rows 5..12
+    G = [get_column_letter(16 + i) for i in range(n)]  # P..W: the predecessor grid's columns
+    cfirst, clast = 30, 30 + n - 1                   # crash rows 30..37
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 12: CPM, PERT and crashing for a café fit-out", task,
+               extra=("  (My own 8-activity project, in weeks; build your own as the Practice asks and type it "
+                      "over this one. List activities after their predecessors, with one-letter codes.)"),
+               merge="A2:N2", height=48)
+        header(ws, 4, ["Activity", "What it is", "Immediate predecessors", "a (optimistic)", "m (most likely)",
+                       "b (pessimistic)", "te = (a + 4m + b)/6", "σ² = ((b − a)/6)²",
+                       "ES = MAX(EF of its predecessors)", "EF = ES + te", "LF = MIN(LS of its successors)",
+                       "LS = LF − te", "Slack = LS − ES", "Critical? (slack 0)"])
+        _om_B_head(ws, 4, [f"=A{first + i}" for i in range(n)] + ["Listed after its predecessors?"], start=16)
+        for i, (code, what, pre, a, m, b, *_rest) in enumerate(_om_B_CAFE):
+            r = first + i
+            for c, v in ((1, code), (2, what), (3, pre or None), (4, a), (5, m), (6, b)):
+                _om_B_in(ws.cell(row=r, column=c), v)
+            _d_fill(ws[f"G{r}"], tab, f"=(D{r}+4*E{r}+F{r})/6", fmt="0.00")
+            _d_fill(ws[f"H{r}"], tab, f"=((F{r}-D{r})/6)^2", fmt="0.000")
+            if i == 0:
+                es = "=0"
+            else:
+                es = f"=MAX(0,_xlfn.MAXIFS($P$13:{G[i - 1]}$13,$P{r}:{G[i - 1]}{r},1))"
+            _d_fill(ws[f"I{r}"], tab, es, fmt="0.00")
+            _d_fill(ws[f"J{r}"], tab, f"=I{r}+G{r}", fmt="0.00")
+            if i == n - 1:
+                lf = "=$C$16"
+            else:
+                col = G[i]
+                rng = f"{col}{r + 1}:{col}{last}"
+                lf = f"=IF(COUNTIF({rng},1)=0,$C$16,_xlfn.MINIFS(L{r + 1}:L{last},{rng},1))"
+            _d_fill(ws[f"K{r}"], tab, lf, fmt="0.00")
+            _d_fill(ws[f"L{r}"], tab, f"=K{r}-G{r}", fmt="0.00")
+            _d_fill(ws[f"M{r}"], tab, f"=L{r}-I{r}", fmt="0.00")
+            _d_fill(ws[f"N{r}"], tab, f'=IF(ROUND(M{r},6)=0,"Yes","No")')
+            # the predecessor grid (set-up, the same on both tabs): 1 if the column's activity comes just before
+            for j in range(n):
+                ws[f"{G[j]}{r}"] = f'=IF(ISNUMBER(SEARCH({G[j]}$4,$C{r})),1,0)'
+                ws[f"{G[j]}{r}"].alignment = Alignment(horizontal="center")
+            ws[f"X{r}"] = (f'=IF(SUM({G[i]}{r}:{G[-1]}{r})=0,"OK","No: move it down")' if i < n - 1
+                           else f'=IF({G[-1]}{r}=0,"OK","No: move it down")')
+        ws["O13"] = "EF, copied across:"
+        ws["O13"].alignment = Alignment(horizontal="right")
+        for j in range(n):
+            ws[f"{G[j]}13"] = f"=J{first + j}"
+            ws[f"{G[j]}13"].number_format = "0.0"
+        ws["P14"] = "The grid (set-up, not a task): 1 where the column's activity is an immediate predecessor of the row's."
+
+        rows = [("Deadline T (weeks)", None, None),
+                ("Project length = MAX(EF), the critical path's Σte", f"=MAX(J{first}:J{last})", "0.00"),
+                ("Critical activities (slack 0)",
+                 "=" + "&".join(f'IF(N{first + i}="Yes",A{first + i}&" ","")' for i in range(n)), None),
+                ("Σσ² along the critical path = SUMIF(critical, \"Yes\", σ²); if two paths tie, use one",
+                 f'=SUMIF(N{first}:N{last},"Yes",H{first}:H{last})', "0.000"),
+                ("σ of the project length = √Σσ²", "=SQRT(C18)", "0.000"),
+                ("Z = (T − length) / σ", "=(C15-C16)/C19", "0.000"),
+                ("P(finish by T) = NORM.DIST(T, length, σ, TRUE)", "=_xlfn.NORM.DIST(C15,C16,C19,TRUE)", "0.0000"),
+                ("Deadline you'd meet 95% of the time = NORM.INV(0.95, length, σ)",
+                 "=_xlfn.NORM.INV(0.95,C16,C19)", "0.00")]
+        for i, (lab, fml, fmt) in enumerate(rows):
+            r = 15 + i
+            ws.cell(row=r, column=2, value=lab).alignment = Alignment(horizontal="right")
+            if fml is None:
+                _om_B_in(ws.cell(row=r, column=3), 19)
+            else:
+                _d_fill(ws.cell(row=r, column=3), tab, fml, bold=True, fmt=fmt)
+
+        # crashing
+        ws["A25"] = "Crashing as an LP (LibreOffice Solver): finish by the target at the least extra cost"
+        ws["A25"].font = Font(bold=True)
+        ws["B26"] = "Crash the project down to (weeks)"
+        ws["B27"] = "M: any number bigger than the whole project"
+        for r in (26, 27):
+            ws[f"B{r}"].alignment = Alignment(horizontal="right")
+        _om_B_in(ws["C26"], 13)
+        _om_B_in(ws["C27"], 1000)
+        header(ws, 29, ["Activity", "Normal time (te from above)", "Crash time (the shortest it can be)",
+                        "Normal cost ($)", "Crash cost ($)", "Most weeks it can lose = normal − crash",
+                        "Cost per week saved = (crash − normal cost)/(normal − crash time)",
+                        "Weeks crashed x (Solver changes)", "Start S (Solver changes)", "Finish = S + normal − x"])
+        _om_B_head(ws, 29, [f"={G[j]}4" for j in range(n)], start=16)
+        ws["O27"] = "S of the column's activity:"
+        ws["O28"] = "… its crashed time (normal − x):"
+        for r in (27, 28):
+            ws[f"O{r}"].alignment = Alignment(horizontal="right")
+        ws["O29"] = "Gap ≥ 0:"
+        for i, (code, _w, _p, _a, _m, _b, ct, nc, cc) in enumerate(_om_B_CAFE):
+            r = cfirst + i
+            ws[f"A{r}"] = f"=A{first + i}"
+            ws[f"B{r}"] = f"=G{first + i}"
+            ws[f"B{r}"].number_format = "0.00"
+            _om_B_in(ws[f"C{r}"], ct)
+            _om_B_in(ws[f"D{r}"], nc, "#,##0")
+            _om_B_in(ws[f"E{r}"], cc, "#,##0")
+            _d_fill(ws[f"F{r}"], tab, f"=B{r}-C{r}", fmt="0.00")
+            _d_fill(ws[f"G{r}"], tab, f"=IF(F{r}=0,0,(E{r}-D{r})/F{r})", fmt="#,##0")
+            _om_B_dec(ws[f"H{r}"], tab, _om_B_CRASH["x"][i])
+            _om_B_dec(ws[f"I{r}"], tab, _om_B_CRASH["S"][i])
+            _d_fill(ws[f"J{r}"], tab, f"=I{r}+B{r}-H{r}", fmt="0.00")
+            # helper rows above the gap grid (set-up): the column activity's start and crashed time
+            ws[f"{G[i]}27"] = f"=I{r}"
+            ws[f"{G[i]}28"] = f"=B{r}-H{r}"
+            # the gap grid: S(row) − (S + crashed time)(column) + M·(1 − linked) ≥ 0
+            for j in range(n):
+                _d_fill(ws[f"{G[j]}{r}"], tab, f"=$I{r}-({G[j]}$27+{G[j]}$28)+$C$27*(1-{G[j]}{first + i})",
+                        fmt="0")
+        summ = [("Crash cost (Solver's target: minimise) = SUMPRODUCT(cost per week, weeks crashed)",
+                 f"=SUMPRODUCT(G{cfirst}:G{clast},H{cfirst}:H{clast})", "#,##0"),
+                ("Normal cost of the whole project", f"=SUM(D{cfirst}:D{clast})", "#,##0"),
+                ("Total cost after crashing", "=C39+C40", "#,##0"),
+                ("Project length after crashing = MAX(finish)", f"=MAX(J{cfirst}:J{clast})", "0.00"),
+                ("A valid plan? (meets the target, every gap ≥ 0, no activity crashed past its limit)",
+                 ('=IF(AND(C42<=C26+0.000001,MIN(P30:W37)>=-0.000001,'
+                  'SUMPRODUCT(--(H30:H37>F30:F37+0.000001))=0),"Yes","No")'), None)]
+        for i, (lab, fml, fmt) in enumerate(summ):
+            r = 39 + i
+            ws.cell(row=r, column=2, value=lab).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=r, column=3), tab, fml, bold=True, fmt=fmt)
+
+        _om_B_widths(ws, [("A", 9), ("B", 34), ("C", 14), ("D", 11), ("E", 11), ("F", 13), ("G", 15),
+                          ("H", 13), ("I", 13), ("J", 12), ("K", 13), ("L", 11), ("M", 11), ("N", 11),
+                          ("O", 26)] + [(c, 5) for c in G] + [("X", 18)])
+        ws.row_dimensions[4].height = 45
+        ws.row_dimensions[29].height = 60
+        solver = ("Solver: target C39, minimise; changing cells H30:I37; constraints H30:H37 ≤ F30:F37, "
+                  "J30:J37 ≤ C26, P30:W37 ≥ 0; linear solver, non-negative. The gap grid makes each activity "
+                  "start after every predecessor finishes; unlinked pairs get + M so they never bind.")
+        if tab == "Build":
+            _om_B_note(ws, "E15:N23", (
+                "Fill the yellow cells. Forward pass top-down: ES = the largest EF among its predecessors (MAX of "
+                "those cells, or MAXIFS over the EF row and the grid), EF = ES + te. Backward pass bottom-up: LF = "
+                "the smallest LS among its successors (or the project length if none), LS = LF − te. Then PERT "
+                "(NORM.DIST) and the crash model. " + solver + " Type the Practice data (your own project) into "
+                "the blue cells to check your answers."))
+        else:
+            _om_B_note(ws, "E15:N23", (
+                "Expected: 18 weeks on the critical path A C D E G H; Σσ² = 1.222, so P(done by 19) = 0.817 "
+                "(Z = 0.90). Crashing to 13 weeks costs $2,500 at least: H by 1 ($400), D by 3 ($1,500), A by 1 "
+                "($600); path A-B-E-G-H then has a week to spare. The crash cells hold that optimum; Solver may "
+                "pick other start times, but the same x and cost. " + solver))
+            ch = BarChart()
+            ch.type = "bar"
+            ch.grouping = "stacked"
+            ch.overlap = 100
+            ch.title = "Gantt chart: te in red from the earliest start, then slack in grey"
+            ch.style = 10
+            ch.y_axis.title = "weeks"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.x_axis.scaling.orientation = "maxMin"           # A at the top
+            ch.y_axis.crosses = "max"                          # … and the weeks along the bottom
+            ch.y_axis.number_format = "0"
+            ch.y_axis.majorUnit = 2
+            for col, name in ((9, "Earliest start"), (7, "te"), (13, "Slack")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), title=name)
+                if col == 9:
+                    s.graphicalProperties.noFill = True
+                    s.graphicalProperties.line.noFill = True
+                elif col == 13:
+                    s.graphicalProperties.solidFill = "CED4DA"
+                ch.series.append(s)
+            ch.set_categories(Reference(ws, min_col=1, min_row=first, max_row=last))
+            ch.legend = None
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "Z4")
+        ws.freeze_panes = "B5"
+
+
+# --------------------------------------------------------------------------- Lesson 13
+
+_om_B_BOM = [  # name, lead time, on hand, safety stock (parents listed before their parts)
+    ("Bench", 1, 10, 0), ("Side frame", 2, 15, 0), ("Seat", 1, 5, 0),
+    ("Leg", 1, 20, 0), ("Slat", 2, 60, 20), ("Bolt", 1, 150, 0)]
+_om_B_QTY = {(0, 1): 2, (0, 2): 1, (1, 3): 2, (1, 5): 4, (2, 4): 5, (2, 5): 6}   # (parent, child): quantity per
+_om_B_MPS = {0: {6: 40, 9: 50, 12: 30}}                                          # item: {week: units}
+_om_B_SR = {3: {2: 30}, 5: {3: 200}}                                             # scheduled receipts
+
+
+def mgx3771_l13(wb: Workbook, task: list[str]) -> None:
+    """MRP for a 3-level garden-bench BOM (my own): a quantity-per matrix, the MPS, and a lot-for-lot MRP
+    record per item. Gross = independent demand + SUMPRODUCT(quantity per, parents' planned releases);
+    releases = OFFSET(planned receipts, 0, lead time)."""
+    from openpyxl.utils import get_column_letter
+    n, W = len(_om_B_BOM), 12
+    wk = [get_column_letter(3 + t) for t in range(W)]          # C..N = weeks 1..12
+    q = [get_column_letter(5 + j) for j in range(n)]           # E..J = the child columns of the matrix
+    blk = [29 + 9 * i for i in range(n)]                       # each item's block starts here
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 13: MRP for a garden bench (bill of materials, explosion, netting)", task,
+               extra=("  (My own bench, not NPTEL's X/Y/Z example. Lot-for-lot ordering. Items must be listed "
+                      "parents first, so a part's parents are always above it.)"),
+               merge="A2:N2", height=48)
+        ws["E3"] = "How many of each column item go into ONE of the row's item:"
+        ws["E3"].font = Font(italic=True)
+        header(ws, 4, ["Item", "Lead time (weeks)", "On hand at the start", "Safety stock"]
+               + [f"=A{5 + j}" for j in range(n)] + ["BOM level (0 = end item)"])
+        for i, (name, lt, oh, ss) in enumerate(_om_B_BOM):
+            r = 5 + i
+            for c, v in ((1, name), (2, lt), (3, oh), (4, ss)):
+                _om_B_in(ws.cell(row=r, column=c), v)
+            for j in range(n):
+                cell = ws[f"{q[j]}{r}"]
+                if j > i:
+                    _om_B_in(cell, _om_B_QTY.get((i, j)))
+                else:
+                    cell.fill = _om_B_GREY
+                cell.alignment = Alignment(horizontal="center")
+            lev = ("=0" if i == 0 else
+                   f'=IF(COUNTIF({q[i]}$5:{q[i]}{r - 1},">0")=0,0,1+_xlfn.MAXIFS(K$5:K{r - 1},{q[i]}$5:{q[i]}{r - 1},">0"))')
+            _d_fill(ws[f"K{r}"], tab, lev, bold=True)
+
+        header(ws, 12, ["Independent demand (the MPS)", ""] + [f"Week {t + 1}" for t in range(W)])
+        for i in range(n):
+            r = 13 + i
+            ws[f"A{r}"] = f"=A{5 + i}"
+            for t in range(W):
+                _om_B_in(ws[f"{wk[t]}{r}"], _om_B_MPS.get(i, {}).get(t + 1))
+        header(ws, 20, ["Planned order releases (copied from each record below)", "Past due"]
+               + [f"Week {t + 1}" for t in range(W)])
+        for i in range(n):
+            r = 21 + i
+            ws[f"A{r}"] = f"=A{5 + i}"
+            rel = blk[i] + 7
+            for c in ["B"] + wk:
+                ws[f"{c}{r}"] = f"={c}{rel}"
+        ws["A27"] = "Past-due releases in all (0 means the plan can be met on time)"
+        ws["A27"].alignment = Alignment(horizontal="right")
+        _d_fill(ws["B27"], tab, "=SUM(B21:B26)", bold=True)
+
+        for i, (name, lt, oh, ss) in enumerate(_om_B_BOM):
+            b0 = blk[i]
+            ws[f"A{b0}"] = (f'="MRP record: "&A{5 + i}&"   (lead time "&B{5 + i}&", on hand "&C{5 + i}'
+                            f'&", safety stock "&D{5 + i}&")"')
+            ws[f"A{b0}"].font = Font(bold=True)
+            header(ws, b0 + 1, ["Week", "Start"] + [t + 1 for t in range(W)])
+            g, s, h, nr, rc, rl = (b0 + 2 + k for k in range(6))
+            for k, lab in enumerate(["Gross requirements", "Scheduled receipts", "Projected on hand (end of week)",
+                                     "Net requirements", "Planned order receipts", "Planned order releases"]):
+                ws[f"A{b0 + 2 + k}"] = lab
+            ws[f"B{h}"] = f"=C{5 + i}"
+            for t in range(W):
+                c = wk[t]
+                prev = "B" if t == 0 else wk[t - 1]
+                gross = f"={c}{13 + i}" + (f"+SUMPRODUCT({q[i]}$5:{q[i]}{4 + i},{c}$21:{c}{20 + i})" if i else "")
+                _d_fill(ws[f"{c}{g}"], tab, gross)
+                _om_B_in(ws[f"{c}{s}"], _om_B_SR.get(i, {}).get(t + 1))
+                _d_fill(ws[f"{c}{h}"], tab, f"={prev}{h}+{c}{s}+{c}{rc}-{c}{g}")
+                _d_fill(ws[f"{c}{nr}"], tab, f"=MAX(0,{c}{g}+$D${5 + i}-({prev}{h}+{c}{s}))")
+                _d_fill(ws[f"{c}{rc}"], tab, f"={c}{nr}")
+                _d_fill(ws[f"{c}{rl}"], tab, f"=IF({c}${b0 + 1}+$B${5 + i}>{W},0,OFFSET({c}{rc},0,$B${5 + i}))")
+            _d_fill(ws[f"B{rl}"], tab, f"=IF($B${5 + i}=0,0,SUM(OFFSET($C{rc},0,0,1,$B${5 + i})))")
+
+        _om_B_widths(ws, [("A", 52), ("B", 12), ("C", 12), ("D", 12)] + [(c, 9) for c in wk[2:]])
+        for c in q:
+            ws.column_dimensions[c].width = max(ws.column_dimensions[c].width or 0, 11)
+        ws.row_dimensions[4].height = 30
+        if tab == "Build":
+            _om_B_note(ws, "M3:R11", (
+                "Fill the yellow cells, item by item from the top. Gross = the MPS + each parent's planned "
+                "releases × how many go into it (SUMPRODUCT of the item's matrix column and that week's column "
+                "of the releases table). Net = MAX(0, gross + safety stock − (last week's on hand + scheduled "
+                "receipts)); receipts = net (lot-for-lot); releases = the receipts LT weeks later: OFFSET(receipt "
+                "cell, 0, lead time), 0 past week 12. Type the Practice data into the blue cells to check your "
+                "answers."))
+        else:
+            _om_B_note(ws, "M3:R11", (
+                "Expected: Bench releases 30 (week 5), 50 (8), 30 (11); Side frame 45 (3), 100 (6), 60 (9); Seat "
+                "25 (4), 50 (7), 30 (10); Leg 40 (2), 200 (5), 120 (8); Slat 85 (2), 250 (5), 150 (8), keeping 20 "
+                "in stock; Bolt 380 (5), 300 (6), 240 (8), 180 (9). Nothing past due. Type the Practice data into "
+                "the blue cells to check your answers."))
+        ws.freeze_panes = "B5"
+
+
+# --------------------------------------------------------------------------- Lesson 14
+
+def mgx3771_l14(wb: Workbook, task: list[str]) -> None:
+    """Lot sizing for 8 weeks of net requirements (my own): lot-for-lot, EOQ lots, period order quantity
+    and Silver–Meal (with its average-cost table), costed as setups + holding, cheapest flagged."""
+    from openpyxl.utils import get_column_letter
+    need = (80, 30, 100, 40, 0, 160, 50, 70)
+    W = len(need)
+    wk = [get_column_letter(3 + t) for t in range(W)]          # C..J = weeks 1..8
+    rules = [("Lot-for-lot: order each week's need", 17), ("EOQ: order the EOQ lot when stock runs out", 21),
+             ("POQ: order P weeks' needs at a time", 25), ("Silver–Meal: extend the lot while the average cost "
+                                                            "per week falls", 29)]
+    sm0 = 36                                                     # Silver–Meal table: header row, weeks 37..44
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 14: lot sizing (lot-for-lot, EOQ, POQ, Silver–Meal)", task,
+               extra=("  (My own 8 weeks, not NPTEL Lec 28's or ESD Lecture 9's. Holding is charged on what's "
+                      "left at the end of each week; no stock at the start.)"),
+               merge="A2:K2", height=48)
+        _om_B_inputs(ws, [("Setup (ordering) cost S ($)", 90), ("Unit cost v ($)", 60),
+                          ("Holding rate a year (share of unit cost)", 0.26), ("Weeks (periods) in a year", 52)])
+        derived = [("Holding cost per unit per week h = rate × v / weeks a year", "=B5*B4/B6", "0.000"),
+                   ("Average weekly need", f"=AVERAGE(C15:J15)", "0.00"),
+                   ("Annual demand D = average × weeks a year", "=B9*B6", "#,##0"),
+                   ("EOQ = √(2·D·S / (rate × v))", "=SQRT(2*B10*B3/(B5*B4))", "0.00"),
+                   ("EOQ lot used = ROUND(EOQ, 0)", "=ROUND(B11,0)", "0"),
+                   ("POQ: P = ROUND(EOQ / average need, 0) weeks, at least 1", "=MAX(1,ROUND(B11/B9,0))", "0")]
+        for i, (lab, f, fmt) in enumerate(derived):
+            ws.cell(row=8 + i, column=1, value=lab).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=8 + i, column=2), tab, f, bold=True, fmt=fmt)
+        header(ws, 14, ["Week", ""] + [str(t + 1) for t in range(W)] + ["Total"])
+        ws["A15"] = "Net requirements (units)"
+        for t in range(W):
+            _om_B_in(ws[f"{wk[t]}15"], need[t])
+        _d_fill(ws["K15"], tab, "=SUM(C15:J15)", bold=True)
+
+        for k, (title, t0) in enumerate(rules):
+            ws[f"A{t0}"] = title
+            ws[f"A{t0}"].font = Font(bold=True)
+            ws[f"A{t0 + 1}"] = "Order placed (arrives this week)"
+            ws[f"A{t0 + 2}"] = "Stock at the end of the week"
+            for t in range(W):
+                c = wk[t]
+                beg = "0" if t == 0 else f"{wk[t - 1]}{t0 + 2}"
+                left = W - t
+                if k == 0:
+                    order = f"=MAX(0,{c}15-{beg})"
+                elif k == 1:
+                    order = f"=IF({beg}<{c}15,MAX($B$12,{c}15-{beg}),0)"
+                elif k == 2:
+                    order = f"=IF({beg}<{c}15,SUM(OFFSET({c}15,0,0,1,MIN($B$13,{left})))-{beg},0)"
+                else:
+                    order = f"=IF({beg}<{c}15,SUM(OFFSET({c}15,0,0,1,$K${sm0 + 1 + t}))-{beg},0)"
+                _d_fill(ws[f"{c}{t0 + 1}"], tab, order)
+                _d_fill(ws[f"{c}{t0 + 2}"], tab, f"={beg}+{c}{t0 + 1}-{c}15")
+            _d_fill(ws[f"K{t0 + 1}"], tab, f"=SUM(C{t0 + 1}:J{t0 + 1})", bold=True)
+            _d_fill(ws[f"K{t0 + 2}"], tab, f"=SUM(C{t0 + 2}:J{t0 + 2})", bold=True)
+
+        ws[f"A{sm0 - 1}"] = ("Silver–Meal's table: an order in week t covering k weeks costs (S + h·Σ weeks held × "
+                             "units) / k a week on average; stop at the first rise (cell left blank)")
+        ws[f"A{sm0 - 1}"].font = Font(italic=True)
+        header(ws, sm0, ["Order placed in week t", "t"] + [k + 1 for k in range(W)] + ["Weeks to cover k*"])
+        for t in range(W):
+            r = sm0 + 1 + t
+            ws[f"A{r}"] = f"Order in week {t + 1}, covering k weeks:"
+            ws[f"A{r}"].alignment = Alignment(horizontal="right")
+            ws[f"B{r}"] = t + 1
+            dcell = f"{wk[t]}$15"
+            for k in range(W):
+                c = wk[k]
+                avg = (f"($B$3+$B$8*SUMPRODUCT(OFFSET({dcell},0,0,1,{c}${sm0}),"
+                       f"OFFSET($C${sm0},0,0,1,{c}${sm0})-1))/{c}${sm0}")
+                if k == 0:
+                    fml = "=$B$3"
+                else:
+                    pc = wk[k - 1]
+                    fml = f'=IF(OR($B{r}+{c}${sm0}-1>{W},{pc}{r}="",{avg}>{pc}{r}),"",{avg})'
+                _d_fill(ws[f"{c}{r}"], tab, fml, fmt="0.00")
+            _d_fill(ws[f"K{r}"], tab, f"=COUNT(C{r}:J{r})", bold=True)
+
+        header(ws, 47, ["Comparison", "Setups", "Units held (Σ end-of-week stock)", "Setup cost ($)",
+                        "Holding cost ($)", "Total ($)", "Cheapest?"])
+        for k, (title, t0) in enumerate(rules):
+            r = 48 + k
+            ws[f"A{r}"] = ["Lot-for-lot", "EOQ", "POQ", "Silver–Meal"][k]
+            fs = [(f'=COUNTIF(C{t0 + 1}:J{t0 + 1},">0")', "0"), (f"=K{t0 + 2}", "0"),
+                  (f"=B{r}*$B$3", "#,##0.00"), (f"=C{r}*$B$8", "#,##0.00"), (f"=D{r}+E{r}", "#,##0.00"),
+                  (f'=IF(ROUND(F{r}-MIN($F$48:$F$51),6)=0,"Cheapest","")', None)]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c in (6, 7), fmt=fmt)
+
+        _om_B_widths(ws, [("A", 62), ("B", 12), ("C", 14), ("D", 13), ("E", 13), ("F", 11), ("G", 11),
+                          ("H", 9), ("I", 9), ("J", 9), ("K", 16)])
+        ws.row_dimensions[47].height = 30
+        if tab == "Build":
+            _om_B_note(ws, "D3:K12", (
+                "Fill the yellow cells: h, EOQ and P first, then each rule week by week (stock at the start of "
+                "a week = last week's end; order only when that can't cover the week). EOQ orders the EOQ lot "
+                "(or the need, if bigger); POQ orders the next P weeks' needs (SUM with OFFSET); Silver–Meal "
+                "orders the next k* weeks, from its table. Then the comparison. Type the Practice data into the "
+                "blue cells to check your answers."))
+        else:
+            _om_B_note(ws, "D3:K12", (
+                "Expected: h = $0.30, EOQ = 199.4, so lots of 199 and P = 3 weeks. Lot-for-lot $630 (7 setups), "
+                "EOQ $594.90, POQ $456, Silver–Meal $348 (orders of 110, 140 and 280 in weeks 1, 3 and 6): the "
+                "cheapest here. Type the Practice data into the blue cells to check your answers."))
+            ch = BarChart()
+            ch.type = "col"
+            ch.grouping = "stacked"
+            ch.overlap = 100
+            ch.title = "Setup + holding cost by rule"
+            ch.style = 10
+            ch.y_axis.title = "cost ($)"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.add_data(Reference(ws, min_col=4, max_col=5, min_row=47, max_row=51), titles_from_data=True)
+            ch.set_categories(Reference(ws, min_col=1, min_row=48, max_row=51))
+            ch.legend.position = "b"
+            ch.legend.overlay = False
+            ch.height, ch.width = 9, 15
+            ws.add_chart(ch, "I47")
+        ws.freeze_panes = "C16"
+
+
+# --------------------------------------------------------------------------- Lesson 15
+
+_om_B_JOBS = [("A", 12, 30), ("B", 5, 14), ("C", 20, 45), ("D", 8, 21), ("E", 15, 60), ("F", 6, 25)]
+
+
+def mgx3771_l15(wb: Workbook, task: list[str]) -> None:
+    """One machine, up to 8 jobs (6 of mine): each rule's order by SMALL/INDEX/MATCH on a sort key (FCFS,
+    SPT, EDD, LPT, static critical ratio), completion = running SUM, lateness, tardiness, and the summary."""
+    rows_in = list(range(6, 14))                    # job rows 6..13
+    keys = [("FCFS", "E"), ("SPT", "F"), ("EDD", "G"), ("LPT", "H"), ("CR", "I")]
+    starts = [17 + 13 * k for k in range(5)]         # each rule's block
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 15: priority rules on one machine (FCFS, SPT, EDD, LPT, CR)", task,
+               extra=("  (My own six jobs, not OM §15.5's. Room for 8: leave unused rows blank. All jobs are "
+                      "waiting at 'today'; ties go to the job listed first.)"),
+               merge="A2:I2", height=48)
+        ws["A3"] = "Today (time now, same units as the times)"
+        ws["A3"].alignment = Alignment(horizontal="right")
+        _om_B_in(ws["B3"], 0)
+        header(ws, 5, ["Job (listed in arrival order)", "Processing time p", "Due date d",
+                       "Critical ratio = (d − today)/p", "FCFS key = list position", "SPT key = p",
+                       "EDD key = d", "LPT key = −p", "CR key = critical ratio"])
+        for i, r in enumerate(rows_in):
+            job = _om_B_JOBS[i] if i < len(_om_B_JOBS) else (None, None, None)
+            for c, v in ((1, job[0]), (2, job[1]), (3, job[2])):
+                _om_B_in(ws.cell(row=r, column=c), v)
+            tb = f"+{i + 1}/1000000"
+            _d_fill(ws[f"D{r}"], tab, f'=IF(B{r}="","",(C{r}-$B$3)/B{r})', fmt="0.000")
+            for col, val in (("E", f"{i + 1}"), ("F", f"B{r}{tb}"), ("G", f"C{r}{tb}"), ("H", f"-B{r}{tb}"),
+                             ("I", f"D{r}{tb}")):
+                _d_fill(ws[f"{col}{r}"], tab, f'=IF(B{r}="",1E+9,{val})', fmt="0.000")
+        ws["A14"] = "Number of jobs n = COUNT(processing times)"
+        ws["A14"].alignment = Alignment(horizontal="right")
+        _d_fill(ws["B14"], tab, "=COUNT(B6:B13)", bold=True)
+
+        for k, ((rule, key), t0) in enumerate(zip(keys, starts)):
+            ws[f"A{t0}"] = {"FCFS": "FCFS: first come, first served", "SPT": "SPT: shortest processing time first",
+                            "EDD": "EDD: earliest due date first", "LPT": "LPT: longest processing time first",
+                            "CR": "CR: smallest critical ratio first (worked out once, at today)"}[rule]
+            ws[f"A{t0}"].font = Font(bold=True)
+            header(ws, t0 + 1, ["Position", "Job", "p", "d", "Completion C = today + running SUM(p)",
+                                "Flow time = C − today", "Lateness = C − d", "Tardiness = MAX(0, C − d)"])
+            kr = f"${key}$6:${key}$13"
+            for pos in range(8):
+                r = t0 + 2 + pos
+                ws[f"A{r}"] = pos + 1
+                pick = f"MATCH(SMALL({kr},{pos + 1}),{kr},0)"
+                fs = {"B": f'=IF(A{r}>$B$14,"",INDEX($A$6:$A$13,{pick}))',
+                      "C": f'=IF(A{r}>$B$14,"",INDEX($B$6:$B$13,{pick}))',
+                      "D": f'=IF(A{r}>$B$14,"",INDEX($C$6:$C$13,{pick}))',
+                      "E": f'=IF(A{r}>$B$14,"",$B$3+SUM(C${t0 + 2}:C{r}))',
+                      "F": f'=IF(A{r}>$B$14,"",E{r}-$B$3)',
+                      "G": f'=IF(A{r}>$B$14,"",E{r}-D{r})',
+                      "H": f'=IF(A{r}>$B$14,"",MAX(0,E{r}-D{r}))'}
+                for col, f in fs.items():
+                    _d_fill(ws[f"{col}{r}"], tab, f)
+            a, b = t0 + 2, t0 + 9
+            for j, lab in enumerate(("Average", "Maximum")):
+                r = t0 + 10 + j
+                ws[f"A{r}"] = lab
+                ws[f"A{r}"].font = Font(bold=True)
+                for col in "FGH":
+                    fn = "AVERAGE" if j == 0 else "MAX"
+                    _d_fill(ws[f"{col}{r}"], tab, f"={fn}({col}{a}:{col}{b})", bold=True, fmt="0.00")
+
+        _om_B_head(ws, 5, ["Rule", "Order", "Average flow time", "Average lateness",
+                                     "Average tardiness", "Maximum tardiness", "Late jobs", "Makespan",
+                                     "Average jobs in the system = Σ flow / makespan",
+                                     "Utilisation = Σp / Σ flow"], start=11)
+        for k, ((rule, key), t0) in enumerate(zip(keys, starts)):
+            r = 6 + k
+            a, b, av, mx = t0 + 2, t0 + 9, t0 + 10, t0 + 11
+            ws[f"K{r}"] = rule
+            ws[f"K{r}"].font = Font(bold=True)
+            order = "=" + "&".join([f"B{a}"] + [f'IF(B{a + j}="","","-"&B{a + j})' for j in range(1, 8)])
+            fs = [("L", order, None), ("M", f"=F{av}", "0.00"), ("N", f"=G{av}", "0.00"), ("O", f"=H{av}", "0.00"),
+                  ("P", f"=H{mx}", "0"), ("Q", f'=COUNTIF(H{a}:H{b},">0")', "0"), ("R", f"=F{mx}", "0"),
+                  ("S", f"=SUM(F{a}:F{b})/R{r}", "0.00"), ("T", f"=SUM(C{a}:C{b})/SUM(F{a}:F{b})", "0.0%")]
+            for col, f, fmt in fs:
+                _d_fill(ws[f"{col}{r}"], tab, f, fmt=fmt)
+        ws["K11"] = "Best"
+        ws["K11"].font = Font(bold=True)
+        for col, fn in (("M", "MIN"), ("N", "MIN"), ("O", "MIN"), ("P", "MIN"), ("Q", "MIN"), ("S", "MIN"),
+                        ("T", "MAX")):
+            _d_fill(ws[f"{col}11"], tab, f"=INDEX($K$6:$K$10,MATCH({fn}({col}6:{col}10),{col}6:{col}10,0))",
+                    bold=True)
+
+        _om_B_widths(ws, [("A", 40), ("B", 12), ("C", 11), ("D", 14), ("E", 16), ("F", 13), ("G", 13),
+                          ("H", 15), ("I", 13), ("J", 3), ("K", 8), ("L", 16), ("M", 12), ("N", 12), ("O", 12),
+                          ("P", 12), ("Q", 9), ("R", 10), ("S", 18), ("T", 14)])
+        ws.row_dimensions[5].height = 45
+        if tab == "Build":
+            _om_B_note(ws, "K13:T22", (
+                "Fill the yellow cells. Sort the jobs by each rule: type the order by hand, or use the key "
+                "columns (a tiny tie-break keeps keys apart) with INDEX(jobs, MATCH(SMALL(keys, position), keys, "
+                "0)). Completion = today + running SUM of p; lateness = C − d; tardiness = MAX(0, C − d). Then "
+                "the averages and maximums, and the summary (Σ means the SUM over the jobs). Type the Practice "
+                "data into the blue cells to check your answers."))
+        else:
+            _om_B_note(ws, "K13:T22", (
+                "Expected: SPT (B-F-D-A-E-C) gives the lowest average flow time, 29.67, and the fewest late "
+                "jobs (2); EDD (B-D-F-A-C-E) the lowest maximum tardiness, 6. CR (C-A-D-B-E-F) and LPT do "
+                "badly here. The makespan is 66 whatever the order. Type the Practice data into the blue cells "
+                "to check your answers."))
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Average flow time and average tardiness by rule"
+            ch.style = 10
+            ch.y_axis.title = "time units"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.add_data(Reference(ws, min_col=13, min_row=5, max_row=10), titles_from_data=True)
+            ch.add_data(Reference(ws, min_col=15, min_row=5, max_row=10), titles_from_data=True)
+            ch.set_categories(Reference(ws, min_col=11, min_row=6, max_row=10))
+            ch.legend.position = "b"
+            ch.legend.overlay = False
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "K24")
+        ws.freeze_panes = "A6"
+
+
+# --------------------------------------------------------------------------- Lesson 16
+
+_om_B_FLOW = [("A", 4, 7), ("B", 9, 3), ("C", 6, 8), ("D", 2, 5), ("E", 8, 6), ("F", 5, 2)]
+_om_B_COST = [[9, 11, 14, 11], [6, 15, 13, 13], [12, 13, 6, 8], [11, 9, 10, 12]]
+_om_B_BEST = (4, 1, 3, 2)              # worker i's task in the cheapest assignment (cost 32)
+
+
+def mgx3771_l16(wb: Workbook, task: list[str]) -> None:
+    """Johnson's rule for two machines (up to 8 jobs, 6 of mine) with a machine Gantt chart and the makespan,
+    and a 4 × 4 assignment problem: Hungarian row and column reductions plus the binary Solver model."""
+    from itertools import permutations
+    from openpyxl.chart.data_source import StrRef
+    from openpyxl.chart.label import DataLabelList
+    from openpyxl.chart.series import SeriesLabel
+    jr = list(range(5, 13))                    # job rows 5..12
+    sr = list(range(16, 24))                   # schedule rows 16..23
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "MGX3771 Lesson 16: Johnson's rule and the assignment problem", task,
+               extra=("  (My own jobs and costs, not OM §15.7's. Johnson: room for 8 jobs, leave unused rows "
+                      "blank. Assignment: 4 workers × 4 tasks.)"),
+               merge="A2:I2", height=48)
+        ws["A3"] = "Part 1: Johnson's rule (every job goes through machine 1, then machine 2)"
+        ws["A3"].font = Font(bold=True)
+        header(ws, 4, ["Job", "Machine 1 time", "Machine 2 time", "Shorter time = MIN",
+                       "Goes to: front if M1 ≤ M2, else back", "Sort key (front: M1 time; back: 100000 − M2 time)"])
+        for i, r in enumerate(jr):
+            job = _om_B_FLOW[i] if i < len(_om_B_FLOW) else (None, None, None)
+            for c, v in ((1, job[0]), (2, job[1]), (3, job[2])):
+                _om_B_in(ws.cell(row=r, column=c), v)
+            _d_fill(ws[f"D{r}"], tab, f'=IF(B{r}="","",MIN(B{r},C{r}))')
+            _d_fill(ws[f"E{r}"], tab, f'=IF(B{r}="","",IF(B{r}<=C{r},"Front","Back"))')
+            _d_fill(ws[f"F{r}"], tab, f'=IF(B{r}="",1E+9,IF(B{r}<=C{r},B{r},100000-C{r})+{i + 1}/1000000)',
+                    fmt="0.00")
+        ws["A13"] = "Number of jobs n"
+        ws["A13"].alignment = Alignment(horizontal="right")
+        _d_fill(ws["B13"], tab, "=COUNT(B5:B12)", bold=True)
+
+        header(ws, 15, ["Position", "Job", "M1 time", "M2 time", "M1 start", "M1 finish = start + time",
+                        "M2 start = MAX(M1 finish, M2's last finish)", "M2 finish", "M2 idle before this job"])
+        for k, r in enumerate(sr):
+            ws[f"A{r}"] = k + 1
+            pick = f"MATCH(SMALL($F$5:$F$12,{k + 1}),$F$5:$F$12,0)"
+            blank = f'A{r}>$B$13,""'
+            fs = {"B": f"=IF({blank},INDEX($A$5:$A$12,{pick}))",
+                  "C": f"=IF({blank},INDEX($B$5:$B$12,{pick}))",
+                  "D": f"=IF({blank},INDEX($C$5:$C$12,{pick}))",
+                  "E": f"=IF({blank},0)" if k == 0 else f"=IF({blank},F{r - 1})",
+                  "F": f"=IF({blank},E{r}+C{r})",
+                  "G": f"=IF({blank},F{r})" if k == 0 else f"=IF({blank},MAX(F{r},H{r - 1}))",
+                  "H": f"=IF({blank},G{r}+D{r})",
+                  "I": f"=IF({blank},G{r})" if k == 0 else f"=IF({blank},G{r}-H{r - 1})"}
+            for col, f in fs.items():
+                _d_fill(ws[f"{col}{r}"], tab, f)
+        summ = [("Makespan = the last M2 finish", "=MAX(H16:H23)"),
+                ("Machine 2's idle time = SUM(idle)", "=SUM(I16:I23)"),
+                ("Johnson's order", "=" + "&".join(["B16"] + [f'IF(B{r}="","","-"&B{r})' for r in sr[1:]])),
+                ("Lower bound: MAX(ΣM1 + smallest M2, ΣM2 + smallest M1)",
+                 "=MAX(SUM(B5:B12)+MIN(C5:C12),SUM(C5:C12)+MIN(B5:B12))")]
+        for i, (lab, f) in enumerate(summ):
+            r = 25 + i
+            ws[f"A{r}"] = lab
+            ws[f"A{r}"].alignment = Alignment(horizontal="right")
+            _d_fill(ws[f"B{r}"], tab, f, bold=True)
+
+        # Part 2: assignment
+        ws["A31"] = "Part 2: the assignment problem (each worker gets exactly one task, each task one worker)"
+        ws["A31"].font = Font(bold=True)
+        tasks = ["B", "C", "D", "E"]
+        header(ws, 32, ["Cost ($)"] + [f"Task {j + 1}" for j in range(4)])
+        _om_B_head(ws, 32, ["Assign? x = 1 or 0 (Solver changes these)", "=B32", "=C32", "=D32", "=E32",
+                            "Tasks given = row sum (must be 1)"], start=7)
+        for i in range(4):
+            r = 33 + i
+            _om_B_in(ws[f"A{r}"], f"Worker {i + 1}")
+            for j in range(4):
+                _om_B_in(ws[f"{tasks[j]}{r}"], _om_B_COST[i][j])
+            ws[f"G{r}"] = f"=A{r}"
+            for j, c in enumerate("HIJK"):
+                _om_B_dec(ws[f"{c}{r}"], tab, 1 if _om_B_BEST[i] == j + 1 else 0)
+            _d_fill(ws[f"L{r}"], tab, f"=SUM(H{r}:K{r})")
+        ws["G37"] = "Workers per task = column sum (must be 1)"
+        for c in "HIJK":
+            _d_fill(ws[f"{c}37"], tab, f"=SUM({c}33:{c}36)")
+        ws["G39"] = "Total cost (Solver's target: minimise) = SUMPRODUCT(costs, x)"
+        _d_fill(ws["L39"], tab, "=SUMPRODUCT(B33:E36,H33:K36)", bold=True)
+        _om_B_head(ws, 41, ["Who does what", "Task", "Cost ($)"], start=7)
+        for i in range(4):
+            r = 42 + i
+            ws[f"G{r}"] = f"=A{33 + i}"
+            _d_fill(ws[f"H{r}"], tab, f"=INDEX($H$32:$K$32,MATCH(1,H{33 + i}:K{33 + i},0))")
+            _d_fill(ws[f"I{r}"], tab, f"=INDEX(B{33 + i}:E{33 + i},MATCH(1,H{33 + i}:K{33 + i},0))")
+        header(ws, 38, ["Hungarian step 1: cost − its row's minimum"] + [f"=B32", "=C32", "=D32", "=E32"])
+        for i in range(4):
+            r = 39 + i
+            ws[f"A{r}"] = f"=A{33 + i}"
+            for c in tasks:
+                _d_fill(ws[f"{c}{r}"], tab, f"={c}{33 + i}-MIN($B{33 + i}:$E{33 + i})")
+        header(ws, 44, ["Step 2: then minus each column's minimum"] + [f"=B32", "=C32", "=D32", "=E32"])
+        for i in range(4):
+            r = 45 + i
+            ws[f"A{r}"] = f"=A{33 + i}"
+            for c in tasks:
+                _d_fill(ws[f"{c}{r}"], tab, f"={c}{39 + i}-MIN({c}$39:{c}$42)")
+        ws["A50"] = ("If you can't pick four zeros, one in each row and column, cover the zeros with as few lines "
+                     "as you can and carry on by hand (OM §15.4).")
+        ws["A50"].font = Font(italic=True)
+
+        _om_B_widths(ws, [("A", 52), ("B", 13), ("C", 10), ("D", 12), ("E", 16), ("F", 18), ("G", 44),
+                          ("H", 11), ("I", 11), ("J", 9), ("K", 9), ("L", 18), ("M", 3)])
+        ws.row_dimensions[4].height = 45
+        ws.row_dimensions[15].height = 45
+        solver = ("Solver: target L39, minimise; changing cells H33:K36; constraints L33:L36 = 1 and H37:K37 = 1, "
+                  "H33:K36 binary (or just ≥ 0: the answer comes out 0/1 anyway); linear solver.")
+        if tab == "Build":
+            _om_B_note(ws, "K3:R13", (
+                "Fill the yellow cells. Johnson: the job with the shortest time anywhere goes first if that time "
+                "is on machine 1, last if on machine 2; repeat. The key column does this in one sort. Then the "
+                "schedule (M2 can't start a job before M1 finishes it, or before M2 is free). Assignment: the "
+                "two reduction steps, then the Solver model. " + solver + " Type the Practice data into the blue "
+                "cells to check your answers."))
+        else:
+            _om_B_note(ws, "K3:R13", (
+                "Expected: D-A-C-E-B-F, makespan 36 (equal to the lower bound, so nothing beats it), machine 2 "
+                "idle 5. Assignment: worker 1 → task 4, 2 → 1, 3 → 3, 4 → 2, cost 32 (the next best is 35). The "
+                "x cells hold that optimum. " + solver + " The table on the right lists all 24 ways."))
+            # Gantt chart data (Check only): for each position, M2's idle time before it, then the job itself
+            _om_B_head(ws, 15, ["Gantt data", "Machine 1", "Machine 2"], start=11)
+            for k, r in enumerate(sr):
+                ri, rj = 16 + 2 * k, 17 + 2 * k
+                ws[f"K{ri}"] = "idle"
+                ws[f"L{ri}"] = 0
+                ws[f"M{ri}"] = f'=IF(B{r}="",0,I{r})'
+                ws[f"K{rj}"] = f"=B{r}"
+                ws[f"L{rj}"] = f'=IF(B{r}="",0,C{r})'
+                ws[f"M{rj}"] = f'=IF(B{r}="",0,D{r})'
+            ch = BarChart()
+            ch.type = "bar"
+            ch.grouping = "stacked"
+            ch.overlap = 100
+            ch.title = "Gantt chart (Johnson's order)"
+            ch.style = 10
+            ch.y_axis.title = "time"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.x_axis.scaling.orientation = "maxMin"      # machine 1 on top
+            ch.y_axis.crosses = "max"                     # time along the bottom
+            for k in range(8):
+                for rr, is_job in ((16 + 2 * k, False), (17 + 2 * k, True)):
+                    s = Series(Reference(ws, min_col=12, max_col=13, min_row=rr))
+                    s.tx = SeriesLabel(strRef=StrRef(f"'Check'!$K${rr}"))
+                    if is_job:
+                        s.dLbls = DataLabelList()
+                        s.dLbls.showSerName = True
+                        s.dLbls.showVal = False
+                        s.dLbls.showCatName = False
+                        s.dLbls.showLegendKey = False
+                    else:
+                        s.graphicalProperties.noFill = True
+                        s.graphicalProperties.line.noFill = True
+                    ch.series.append(s)
+            ch.set_categories(Reference(ws, min_col=12, max_col=13, min_row=15))
+            ch.legend = None
+            ch.height, ch.width = 7, 16
+            ws.add_chart(ch, "O15")
+            # all 24 assignments (Check only)
+            _om_B_head(ws, 31, ["All 24 ways: worker 1's task", "Worker 2's", "Worker 3's", "Worker 4's",
+                                "Total cost"], start=14)
+            for k, p in enumerate(permutations(range(1, 5))):
+                r = 32 + k
+                for c, v in zip("NOPQ", p):
+                    ws[f"{c}{r}"] = v
+                ws[f"R{r}"] = "=" + "+".join(f"INDEX($B${33 + i}:$E${33 + i},{c}{r})" for i, c in enumerate("NOPQ"))
+            ws["N57"] = "Cheapest of the 24"
+            ws["R57"] = "=MIN(R32:R55)"
+            ws["N58"] = "Solver's answer is the cheapest?"
+            ws["R58"] = '=IF(L39=R57,"Yes","No")'
+            for c in ("R57", "R58"):
+                ws[c].font = Font(bold=True)
+            for c, w in (("N", 14), ("O", 10), ("P", 10), ("Q", 10), ("R", 11)):
+                ws.column_dimensions[c].width = w
+        ws.freeze_panes = "A5"
+
+
+# ----- MGX3771 Lessons 17-23
+# --------------------------------------------------------------------------- MGX3771 Lessons 17-23 (26 Dec 2026)
+# Operations management. Same two-tab layout and helpers as ECC2600. Every number is my own, not the
+# Practice's or the worked examples': the blue cells are the inputs, so Parth can type a Practice
+# problem's data in and read his check off the Check tab.
+
+_om_C_IN = PatternFill("solid", fgColor="D0EBFF")      # blue: an input you can change
+_om_C_OUT = PatternFill("solid", fgColor="FFC9C9")     # red: an out-of-control point (Lesson 21)
+_om_C_PRACTICE = "Type the Practice data into the blue cells to check your answers."
+
+
+def _om_C_top(ws, title: str, task: list[str], extra: str = "", merge: str = "A2:H2", height: int = 48) -> None:
+    """_d_top without its "*" strip, so the plan's Q* and SQRT(2*D*S/H) keep their asterisks
+    (task_lines has already taken out the Markdown bold)."""
+    ws["A1"] = title
+    ws["A1"].font = TITLE
+    ws["A2"] = "Task (from the plan): " + "  ·  ".join(task) + extra
+    ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(merge)
+    ws.row_dimensions[2].height = height
+
+
+def _om_C_inputs(ws, rows, start: int = 3, col: int = 1) -> None:
+    """(label, value[, number format]) rows: label right-aligned, value bold on blue."""
+    for i, row in enumerate(rows):
+        ws.cell(row=start + i, column=col, value=row[0]).alignment = Alignment(horizontal="right")
+        cell = ws.cell(row=start + i, column=col + 1, value=row[1])
+        cell.font, cell.fill = Font(bold=True), _om_C_IN
+        if len(row) > 2 and row[2]:
+            cell.number_format = row[2]
+
+
+def _om_C_blue(cell, value, fmt: str | None = None) -> None:
+    cell.value = value
+    cell.font, cell.fill = Font(bold=True), _om_C_IN
+    if fmt:
+        cell.number_format = fmt
+
+
+def _om_C_results(ws, tab: str, rows, start: int, col: int = 1) -> None:
+    """(label, formula, number format) rows: label in col, the yellow/formula cell in col + 1."""
+    for i, (label, f, fmt) in enumerate(rows):
+        ws.cell(row=start + i, column=col, value=label).alignment = Alignment(horizontal="right")
+        _d_fill(ws.cell(row=start + i, column=col + 1), tab, f, bold=True, fmt=fmt)
+
+
+def _om_C_note(ws, ref: str, text: str, merge: str) -> None:
+    ws[ref] = text
+    ws[ref].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(merge)
+
+
+def _om_C_scatter(title: str, xt: str, yt: str, ws, xref, series, height: float = 9, width: float = 16,
+                  smooth: bool = False):
+    """A line-style scatter chart: series = [(Reference, name), ...] against one x Reference."""
+    ch = ScatterChart()
+    ch.title = title
+    ch.style = 13
+    ch.x_axis.title, ch.y_axis.title = xt, yt
+    ch.x_axis.delete = ch.y_axis.delete = False
+    for ref, name in series:
+        s = Series(ref, xref, title=name)
+        s.marker.symbol = "none"
+        s.smooth = smooth
+        ch.series.append(s)
+    ch.height, ch.width = height, width
+    return ch
+
+
+def _om_C_colour(s, colour: str, width: int = 19050, dash: str | None = None, marker: bool = False,
+                 line: bool = True) -> None:
+    """Give a chart series its own line colour (and width, dash, marker colour) instead of the style's shades.
+    line=False: markers only (the line gets noFill, never noFill and a colour together, which Excel rejects)."""
+    from openpyxl.chart.shapes import GraphicalProperties
+    if line:
+        s.graphicalProperties.line.solidFill = colour
+        s.graphicalProperties.line.width = width
+    else:
+        s.graphicalProperties.line.noFill = True
+    if dash:
+        s.graphicalProperties.line.dashStyle = dash
+    if marker:
+        s.marker.graphicalProperties = GraphicalProperties(solidFill=colour)
+        s.marker.graphicalProperties.line.solidFill = colour
+
+
+def _om_C_add(ws, ch, anchor: str) -> None:
+    """Add a chart with its legend and axis titles set not to overlay the plot, so Excel makes room
+    for them instead of drawing them on top of the tick labels."""
+    if ch.legend is not None:
+        ch.legend.overlay = False
+    for ax in (ch.x_axis, ch.y_axis):
+        if ax.title is not None:
+            ax.title.overlay = False
+    ws.add_chart(ch, anchor)
+
+
+def _om_C_widths(ws, widths) -> None:
+    for col, w in widths:
+        ws.column_dimensions[col].width = w
+
+
+# --------------------------------------------------------------------------- Lesson 17
+
+def mgx3771_l17(wb: Workbook, task: list[str]) -> None:
+    """EOQ = SQRT(2DS/H) with total cost against Q (and why it's flat near Q*), an all-units
+    price-break table (each band's EOQ moved into the band, lowest total wins) and EPQ."""
+    mults = [round(0.2 + 0.1 * i, 1) for i in range(29)]          # Q from 0.2 to 3.0 times the EOQ
+    first = 39
+    last = first + len(mults) - 1
+    bands = [("Band 1", 1, 499, 15.00), ("Band 2", 500, 999, 14.40), ("Band 3", 1000, None, 13.80)]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "MGX3771 Lesson 17: EOQ, the cost curve, a price-break table and EPQ", task,
+               extra=("  (All numbers are my own, not the Practice's or OM §13.5–13.6's. "
+                      "The price breaks are all-units discounts: the price applies to the whole order.)"),
+               merge="A2:K2", height=48)
+        # B3 D, B4 S, B5 C, B6 i, B7 p, B8 working days
+        _om_C_inputs(ws, [("D: demand (units a year)", 12000), ("S: cost per order ($)", 90),
+                          ("C: unit cost ($, the full price)", 15, "0.00"),
+                          ("i: holding cost (share of the unit cost, a year)", 0.24, "0%"),
+                          ("p: production rate for the EPQ (units a year)", 48000),
+                          ("Working days a year", 250)])
+        header(ws, 9, ["EOQ (buying in batches)", ""])
+        _om_C_results(ws, tab, [
+            ("H = i × C ($ per unit a year)", "=B6*B5", "0.00"),
+            ("EOQ Q* = SQRT(2*D*S/H)", "=SQRT(2*B3*B4/B10)", "0.0"),
+            ("Orders a year = D/Q*", "=B3/B11", "0.00"),
+            ("Working days between orders", "=B8/B12", "0.0"),
+            ("Ordering cost a year = (D/Q*)·S", "=B3/B11*B4", "0.00"),
+            ("Holding cost a year = (Q*/2)·H", "=B11/2*B10", "0.00"),
+            ("Total cost at Q* (not counting the units bought)", "=B14+B15", "0.00"),
+            ("Ordering = holding at Q*?", '=IF(ROUND(B14-B15,6)=0,"Yes","No")', None),
+        ], start=10)
+        header(ws, 19, ["EPQ (making it yourself at rate p)", ""])
+        _om_C_results(ws, tab, [
+            ("d/p = D/p (share of the time the line runs)", "=B3/B7", "0.000"),
+            ("EPQ = SQRT(2*D*S/(H*(1 − d/p)))", "=SQRT(2*B3*B4/(B10*(1-B20)))", "0.0"),
+            ("Largest stock I_max = Q·(1 − d/p)", "=B21*(1-B20)", "0.0"),
+            ("Production run (working days) = Q/p × days", "=B21/B7*B8", "0.00"),
+            ("Set-up cost a year = (D/Q)·S", "=B3/B21*B4", "0.00"),
+            ("Holding cost a year = (I_max/2)·H", "=B22/2*B10", "0.00"),
+            ("Total cost at the EPQ", "=B24+B25", "0.00"),
+        ], start=20)
+
+        # Price breaks (all-units): B min, C max (blank = no limit), D price
+        header(ws, 28, ["Price band", "Min order", "Max order (blank = no limit)", "Unit price ($)",
+                        "H = i × price", "EOQ at this price", "Q to use: the EOQ moved into the band",
+                        "Ordering (D/Q)·S", "Holding (Q/2)·H", "Buying D × price", "Total a year"])
+        for i, (name, lo, hi, price) in enumerate(bands):
+            r = 29 + i
+            ws.cell(row=r, column=1, value=name).font = Font(bold=True)
+            _om_C_blue(ws.cell(row=r, column=2), lo)
+            _om_C_blue(ws.cell(row=r, column=3), hi)
+            _om_C_blue(ws.cell(row=r, column=4), price, "0.00")
+            fs = [(f"=$B$6*D{r}", "0.000"), (f"=SQRT(2*$B$3*$B$4/E{r})", "0.0"),
+                  (f'=MAX(B{r},IF(C{r}="",F{r},MIN(F{r},C{r})))', "0.0"),
+                  (f"=$B$3/G{r}*$B$4", "0.00"), (f"=G{r}/2*E{r}", "0.00"), (f"=$B$3*D{r}", "0.00"),
+                  (f"=H{r}+I{r}+J{r}", "0.00")]
+            for c, (f, fmt) in enumerate(fs, start=5):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 11, fmt=fmt)
+        _om_C_results(ws, tab, [
+            ("Lowest total a year (MIN)", "=MIN(K29:K31)", "0.00"),
+            ("Best order size (INDEX/MATCH)", "=INDEX(G29:G31,MATCH(B33,K29:K31,0))", "0.0"),
+            ("Price paid at that size", "=INDEX(D29:D31,MATCH(B33,K29:K31,0))", "0.00"),
+        ], start=33)
+
+        # The cost curve, with Q set as a share of the EOQ so it fits any inputs
+        header(ws, first - 1, ["Q as a share of the EOQ", "Q", "Ordering (D/Q)·S", "Holding (Q/2)·H",
+                               "Total (ordering + holding)", "Total ÷ total at Q*", "Formula: ½·(Q/Q* + Q*/Q)",
+                               "Total with the price breaks (buying included)"])
+        for k, m in enumerate(mults):
+            r = first + k
+            ws.cell(row=r, column=1, value=m).number_format = "0.0"
+            price = f"LOOKUP(B{r},$B$29:$B$31,$D$29:$D$31)"
+            fs = [(f"=A{r}*$B$11", "0.0"), (f"=$B$3/B{r}*$B$4", "0.00"), (f"=B{r}/2*$B$10", "0.00"),
+                  (f"=C{r}+D{r}", "0.00"), (f"=E{r}/$B$16", "0.000"), (f"=0.5*(B{r}/$B$11+$B$11/B{r})", "0.000"),
+                  (f"=$B$3*{price}+$B$3/B{r}*$B$4+B{r}/2*$B$6*{price}", "0.00")]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+
+        _om_C_widths(ws, (("A", 50), ("B", 12), ("C", 16), ("D", 14), ("E", 14), ("F", 14), ("G", 20),
+                          ("H", 16), ("I", 14), ("J", 14), ("K", 14)))
+        if tab == "Build":
+            _om_C_note(ws, "D3", (
+                "Fill the yellow cells: the EOQ and EPQ blocks from the formulas in their labels, the price-break "
+                "table (each band's EOQ, moved up to the band's minimum or down to its maximum, then the total "
+                "including buying), then the cost curve below. Chart columns C, D and E against Q. "
+                + _om_C_PRACTICE), "D3:K7")
+        else:
+            _om_C_note(ws, "D3", (
+                "Expected with these inputs: H = 3.60, Q* = 774.6 (15.5 orders a year), ordering = holding = "
+                "1,394.27, total 2,788.54. EPQ = 894.4 with I_max = 670.8. Price breaks: band 2's EOQ (790.6) fits, "
+                "but 1,000 units at $13.80 is cheapest (168,336 a year against 175,532). The curve is flat near "
+                "Q*: ordering 50% too much costs only 8.3% more. " + _om_C_PRACTICE), "D3:K7")
+            xref = Reference(ws, min_col=2, min_row=first, max_row=last)
+            ch = _om_C_scatter("Annual cost against the order size Q", "order size Q", "$ a year", ws, xref,
+                               [(Reference(ws, min_col=3, min_row=first, max_row=last), "Ordering"),
+                                (Reference(ws, min_col=4, min_row=first, max_row=last), "Holding"),
+                                (Reference(ws, min_col=5, min_row=first, max_row=last), "Total")],
+                               height=8.5, width=16, smooth=True)
+            _om_C_add(ws, ch, "D9")
+            ch2 = _om_C_scatter("Total with the price breaks (buying included)", "order size Q", "$ a year",
+                                ws, xref, [(Reference(ws, min_col=8, min_row=first, max_row=last), "Total")],
+                                height=8.5, width=15)
+            ch2.legend = None
+            _om_C_add(ws, ch2, "J38")
+
+
+# --------------------------------------------------------------------------- Lesson 18
+
+def mgx3771_l18(wb: Workbook, task: list[str]) -> None:
+    """Reorder point with safety stock (continuous review) and the order-up-to level (periodic review),
+    then a table of service level vs safety stock vs holding cost."""
+    sls = [0.5, 0.75, 0.8, 0.85, 0.9, 0.95, 0.975, 0.98, 0.99, 0.995, 0.999]
+    first = 29
+    last = first + len(sls) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "MGX3771 Lesson 18: safety stock, the reorder point and periodic review", task,
+               extra=("  (All numbers are my own, not the Practice's or OM §13.7's. Time is in days, so d, σ, L "
+                      "and R must all use the same unit.)"),
+               merge="A2:I2", height=48)
+        # B3 d, B4 sigma_d, B5 L, B6 CSL, B7 R, B8 unit cost, B9 holding rate
+        _om_C_inputs(ws, [("d: average daily demand (units)", 45), ("σ: standard deviation of daily demand", 12),
+                          ("L: lead time (days)", 5), ("SL: target cycle service level", 0.95, "0.0%"),
+                          ("R: review period for periodic review (days)", 14), ("Unit cost ($)", 30, "0.00"),
+                          ("Holding cost (share of the unit cost, a year)", 0.25, "0%")])
+        header(ws, 11, ["Continuous review: order when stock falls to the ROP", ""])
+        _om_C_results(ws, tab, [
+            ("z = NORM.S.INV(SL)", "=_xlfn.NORM.S.INV(B6)", "0.0000"),
+            ("σ over the lead time = σ·√L", "=B4*SQRT(B5)", "0.00"),
+            ("Safety stock = z·σ·√L", "=B12*B13", "0.00"),
+            ("ROP = d·L + safety stock", "=B3*B5+B14", "0.00"),
+            ("Holding cost of the safety stock a year ($)", "=B14*B8*B9", "0.00"),
+        ], start=12)
+        header(ws, 18, ["Periodic review: every R days, order up to S", ""])
+        _om_C_results(ws, tab, [
+            ("σ over R + L = σ·√(R + L)", "=B4*SQRT(B7+B5)", "0.00"),
+            ("Safety stock = z·σ·√(R + L)", "=B12*B19", "0.00"),
+            ("S = d·(R + L) + safety stock", "=B3*(B7+B5)+B20", "0.00"),
+            ("Holding cost of the safety stock a year ($)", "=B20*B8*B9", "0.00"),
+            ("Periodic safety stock ÷ continuous safety stock", "=B20/B14", "0.000"),
+            ("Formula: √((R + L)/L)", "=SQRT((B7+B5)/B5)", "0.000"),
+            ("Same?", '=IF(ROUND(B23-B24,9)=0,"Yes","No")', None),
+        ], start=19)
+
+        header(ws, first - 1, ["Cycle service level", "z = NORM.S.INV(SL)", "Safety stock z·σ·√L",
+                               "ROP = d·L + safety stock", "Holding cost of it a year ($)",
+                               "Extra $ per extra percentage point of service", "Periodic safety stock z·σ·√(R + L)",
+                               "Order-up-to S", "Periodic: holding cost a year ($)"])
+        for k, sl in enumerate(sls):
+            r = first + k
+            ws.cell(row=r, column=1, value=sl).number_format = "0.0%"
+            fs = [(f"=_xlfn.NORM.S.INV(A{r})", "0.0000"), (f"=B{r}*$B$4*SQRT($B$5)", "0.00"),
+                  (f"=$B$3*$B$5+C{r}", "0.00"), (f"=C{r}*$B$8*$B$9", "0.00"),
+                  (None if k == 0 else f"=(E{r}-E{r - 1})/((A{r}-A{r - 1})*100)", "0.00"),
+                  (f"=B{r}*$B$4*SQRT($B$7+$B$5)", "0.00"), (f"=$B$3*($B$7+$B$5)+G{r}", "0.00"),
+                  (f"=G{r}*$B$8*$B$9", "0.00")]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                if f is None:
+                    ws.cell(row=r, column=c, value="—").alignment = Alignment(horizontal="center")
+                else:
+                    _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        ws.row_dimensions[first - 1].height = 45
+        _om_C_widths(ws, (("A", 52), ("B", 14), ("C", 14), ("D", 14), ("E", 14), ("F", 18), ("G", 18),
+                          ("H", 14), ("I", 16)))
+        if tab == "Build":
+            _om_C_note(ws, "D3", (
+                "Fill the yellow cells: z with NORM.S.INV, the safety stock and ROP, the periodic-review S, then "
+                "the table (one row per service level). Chart the holding cost against the service level: each "
+                "extra point of service costs more than the last. " + _om_C_PRACTICE), "D3:I8")
+        else:
+            _om_C_note(ws, "D3", (
+                "Expected with these inputs: z = 1.6449, safety stock 44.14, ROP 269.14, costing $331.02 a year. "
+                "Periodic review needs 86.04 (√(19/5) = 1.95 times as much) and S = 941.04. Each extra point of service "
+                "costs more: $5.43 a point from 50% to 75%, $14.62 from 90% to 95%, $258.80 from 99.5% to 99.9%. " + _om_C_PRACTICE), "D3:I8")
+            ch = _om_C_scatter("Service level against the holding cost of safety stock", "cycle service level",
+                               "$ a year", ws, Reference(ws, min_col=1, min_row=first, max_row=last),
+                               [(Reference(ws, min_col=5, min_row=first, max_row=last), "Continuous (ROP)"),
+                                (Reference(ws, min_col=9, min_row=first, max_row=last), "Periodic (order-up-to)")],
+                               height=8.5, width=15)
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0.5, 1
+            ch.x_axis.number_format = "0%"
+            for s in ch.series:
+                s.marker.symbol = "circle"
+                s.marker.size = 5
+            _om_C_add(ws, ch, "D10")
+
+
+# --------------------------------------------------------------------------- Lesson 19
+
+def mgx3771_l19(wb: Workbook, task: list[str]) -> None:
+    """Newsvendor: critical ratio, Q* = NORM.INV(CR, μ, σ) with expected profit; a Poisson table with
+    POISSON.DIST (smallest Q with F(Q) ≥ CR, checked against expected profit); and a 1,000-row Monte Carlo
+    with NORM.INV(RAND(), μ, σ) comparing nine order sizes around Q*."""
+    pf, pl = 28, 53                                   # Poisson table: k = 0 .. 25
+    steps = list(range(-4, 5))                        # Monte Carlo: Q* + step × σ/4
+    runs = 1000
+    mf = 63
+    ml = mf + runs - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "MGX3771 Lesson 19: the newsvendor model, normal and Poisson demand, and a Monte Carlo check",
+               task, extra=("  (All numbers are my own, not the Practice's. The Poisson part is a slow seller with "
+                            "the same prices.)"), merge="A2:K2", height=48)
+        # B3 price, B4 cost, B5 salvage, B6 mu, B7 sigma, B8 lambda
+        _om_C_inputs(ws, [("p: selling price ($)", 12, "0.00"), ("c: unit cost ($)", 5, "0.00"),
+                          ("s: salvage value of a leftover ($)", 2, "0.00"), ("μ: mean demand (normal)", 400),
+                          ("σ: standard deviation of demand", 90), ("λ: mean demand of the slow seller (Poisson)", 6)])
+        header(ws, 10, ["Normal demand", ""])
+        _om_C_results(ws, tab, [
+            ("Cu = p − c (lost on each unit short)", "=B3-B4", "0.00"),
+            ("Co = c − s (lost on each unit left over)", "=B4-B5", "0.00"),
+            ("Critical ratio CR = Cu/(Cu + Co)", "=B11/(B11+B12)", "0.0000"),
+            ("z = NORM.S.INV(CR)", "=_xlfn.NORM.S.INV(B13)", "0.0000"),
+            ("Q* = NORM.INV(CR, μ, σ)", "=_xlfn.NORM.INV(B13,B6,B7)", "0.00"),
+            ("Same as μ + z·σ?", '=IF(ROUND(B15-(B6+B14*B7),6)=0,"Yes","No")', None),
+            ("Expected leftovers = (Q* − μ)·Φ(z) + σ·φ(z)",
+             "=(B15-B6)*_xlfn.NORM.S.DIST(B14,TRUE)+B7*_xlfn.NORM.S.DIST(B14,FALSE)", "0.00"),
+            ("Expected sales = Q* − leftovers", "=B15-B17", "0.00"),
+            ("Expected profit = p·sales + s·leftovers − c·Q*", "=B3*B18+B5*B17-B4*B15", "0.00"),
+        ], start=11)
+        header(ws, 21, ["Poisson demand (the slow seller)", ""])
+        _om_C_results(ws, tab, [
+            ("Q* = smallest k with F(k) ≥ CR (count the k with F(k) < CR)",
+             f'=COUNTIF(C{pf}:C{pl},"<"&B13)', None),
+            ("Best k by expected profit (MAX, then INDEX/MATCH)",
+             f"=INDEX(A{pf}:A{pl},MATCH(MAX(F{pf}:F{pl}),F{pf}:F{pl},0))", None),
+            ("Same?", '=IF(B22=B23,"Yes","No")', None),
+        ], start=22)
+        header(ws, pf - 1, ["k (units stocked or demanded)", "P(D = k) = POISSON.DIST(k, λ, FALSE)",
+                            "F(k) = POISSON.DIST(k, λ, TRUE)", "F(k) ≥ CR?",
+                            "Expected sales if you stock k: previous + 1 − F(k − 1)",
+                            "Expected profit if you stock k: p·sales + s·(k − sales) − c·k"])
+        for k in range(pl - pf + 1):
+            r = pf + k
+            ws.cell(row=r, column=1, value=k)
+            _d_fill(ws.cell(row=r, column=2), tab, f"=_xlfn.POISSON.DIST(A{r},$B$8,FALSE)", fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=3), tab, f"=_xlfn.POISSON.DIST(A{r},$B$8,TRUE)", fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=4), tab, f'=IF(C{r}>=$B$13,"Yes","No")')
+            if k == 0:
+                ws.cell(row=r, column=5, value=0)
+            else:
+                _d_fill(ws.cell(row=r, column=5), tab, f"=E{r - 1}+1-C{r - 1}", fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=6), tab, f"=$B$3*E{r}+$B$5*(A{r}-E{r})-$B$4*A{r}", fmt="0.00")
+        ws.row_dimensions[pf - 1].height = 45
+
+        # Monte Carlo
+        ws.cell(row=mf - 8, column=1, value=("Monte Carlo: 1,000 random demands, and the profit each of nine order "
+                                             "sizes around Q* would make (press F9 for a new draw)")).font = Font(bold=True)
+        labels = [("Steps from Q* (each step is σ/4)", None),
+                  ("Order size Q = Q* + step × σ/4", lambda col: f"=$B$15+{col}{mf - 7}*$B$7/4"),
+                  ("Average profit over the 1,000 runs", lambda col: f"=AVERAGE({col}{mf}:{col}{ml})"),
+                  ("Expected profit from the formula (to compare)",
+                   lambda col: (f"=($B$3-$B$5)*({col}{mf - 6}-(({col}{mf - 6}-$B$6)*_xlfn.NORM.DIST({col}{mf - 6},$B$6,$B$7,TRUE)"
+                                f"+$B$7^2*_xlfn.NORM.DIST({col}{mf - 6},$B$6,$B$7,FALSE)))+($B$5-$B$4)*{col}{mf - 6}"))]
+        for i, (label, fn) in enumerate(labels):
+            r = mf - 7 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            for j, st in enumerate(steps):
+                col = ws.cell(row=1, column=3 + j).column_letter
+                cell = ws.cell(row=r, column=3 + j)
+                if fn is None:
+                    cell.value = st
+                    cell.font = Font(bold=True)
+                    cell.alignment = Alignment(horizontal="center")
+                else:
+                    _d_fill(cell, tab, fn(col), bold=i == 2, fmt="0.00")
+        _om_C_results(ws, tab, [
+            ("Order size with the best average profit (Q* or a step away)",
+             f"=INDEX(C{mf - 6}:K{mf - 6},MATCH(MAX(C{mf - 5}:K{mf - 5}),C{mf - 5}:K{mf - 5},0))", "0.00"),
+            ("Share of runs with demand ≤ Q* (should be close to CR)",
+             f'=COUNTIF(B{mf}:B{ml},"<="&B15)/COUNT(B{mf}:B{ml})', "0.000"),
+        ], start=mf - 3)
+        header(ws, mf - 1, ["Run", "Demand = MAX(0, NORM.INV(RAND(), μ, σ))"]
+               + [f"Profit if you stock Q at step {st:+d}" if st else "Profit if you stock Q*" for st in steps])
+        ws.row_dimensions[mf - 1].height = 45
+        for n in range(runs):
+            r = mf + n
+            ws.cell(row=r, column=1, value=n + 1)
+            _d_fill(ws.cell(row=r, column=2), tab, f"=MAX(0,_xlfn.NORM.INV(RAND(),$B$6,$B$7))", fmt="0.0")
+            for j in range(len(steps)):
+                col = ws.cell(row=1, column=3 + j).column_letter
+                _d_fill(ws.cell(row=r, column=3 + j), tab,
+                        f"=$B$3*MIN({col}${mf - 6},$B{r})+$B$5*MAX(0,{col}${mf - 6}-$B{r})-$B$4*{col}${mf - 6}",
+                        fmt="0.00")
+
+        _om_C_widths(ws, [("A", 60), ("B", 18)] + [(ws.cell(row=1, column=c).column_letter, 13) for c in range(3, 12)])
+        if tab == "Build":
+            _om_C_note(ws, "D3", (
+                "Fill the yellow cells: Cu, Co, CR and Q* (NORM.INV), the expected profit, the Poisson table "
+                "(POISSON.DIST, then expected sales and profit for each k), then the Monte Carlo: 1,000 demands "
+                "with NORM.INV(RAND(), μ, σ) and the profit of each order size. The best average should land on "
+                "Q* or a step away. " + _om_C_PRACTICE), "D3:K8")
+        else:
+            _om_C_note(ws, "D3", (
+                "Expected with these inputs: Cu = 7, Co = 3, CR = 0.7, Q* = 400 + 0.5244 × 90 = 447.20, expected "
+                "profit 2,487.08. Poisson (λ = 6): F(6) = 0.606 < 0.7 ≤ F(7) = 0.744, so stock 7. The Monte Carlo "
+                "changes every time Excel recalculates: about 70% of demands fall below Q*, and the best of the "
+                "nine sizes is Q* or a step away. " + _om_C_PRACTICE), "D3:K8")
+            # a line chart (the nine sizes are evenly spaced), so the axis doesn't start at Q = 0
+            ch = LineChart()
+            ch.title = "Profit by order size Q: simulation vs formula"
+            ch.style = 12
+            ch.y_axis.title = "profit ($)"          # no x title: it would sit on the legend below
+            ch.x_axis.delete = ch.y_axis.delete = False
+            for row, name, colour in ((mf - 5, "Average of the 1,000 runs", "3B5BDB"),
+                                      (mf - 4, "Expected profit (formula)", "2B8A3E")):
+                s = Series(Reference(ws, min_col=3, max_col=11, min_row=row), title=name)
+                if row == mf - 5:
+                    s.marker.symbol = "circle"
+                    s.marker.size = 7
+                    _om_C_colour(s, colour, marker=True, line=False)
+                else:
+                    s.marker.symbol = "none"
+                    s.smooth = True
+                    _om_C_colour(s, colour)
+                ch.series.append(s)
+            ch.set_categories(Reference(ws, min_col=3, max_col=11, min_row=mf - 6))
+            ch.x_axis.number_format = "0"
+            ch.legend.position = "b"
+            ch.height, ch.width = 8.5, 16
+            _om_C_add(ws, ch, "D10")
+            ch2 = BarChart()
+            ch2.type = "col"
+            ch2.title = "Slow seller: expected profit by units stocked"
+            ch2.style = 10
+            ch2.x_axis.title, ch2.y_axis.title = "units stocked k", "expected profit ($)"
+            ch2.x_axis.delete = ch2.y_axis.delete = False
+            ch2.x_axis.tickLblPos = "low"
+            ch2.add_data(Reference(ws, min_col=6, min_row=pf, max_row=pl), titles_from_data=False)
+            ch2.set_categories(Reference(ws, min_col=1, min_row=pf, max_row=pl))
+            ch2.varyColors = False                      # one colour, and negative bars not hollow
+            ch2.series[0].invertIfNegative = False
+            ch2.legend = None
+            ch2.height, ch2.width = 8.5, 15
+            _om_C_add(ws, ch2, "H27")
+
+
+# --------------------------------------------------------------------------- Lesson 20
+
+# My own customer demand: 52 weeks drawn once from N(100, 10) and rounded, typed in as values so the
+# Check tab gives the same answers every time (swap in =ROUND(NORM.INV(RAND(),100,10),0) for a fresh run).
+_om_C_DEMAND = [113, 114, 101, 92, 89, 100, 90, 86, 102, 101, 105, 91, 100, 99, 85, 105, 103, 124, 102, 99,
+                112, 102, 109, 96, 102, 110, 107, 101, 89, 104, 101, 107, 102, 111, 99, 102, 107, 89, 96, 95,
+                120, 99, 107, 106, 97, 84, 110, 96, 107, 87, 96, 113]
+
+
+def mgx3771_l20(wb: Workbook, task: list[str]) -> None:
+    """(1) A 4-stage beer-game chain where each stage forecasts with a p-week moving average and orders up
+    to L weeks of forecast: order = demand + (L/p)·(demand − demand p weeks ago), never below 0; VAR(orders)
+    ÷ VAR(customer demand) at each stage. (2) Risk pooling: n·z·σ·√L vs z·σ·√L·√(n + n(n − 1)ρ)."""
+    first = 13                                          # week 1
+    last = first + len(_om_C_DEMAND) - 1                # week 52
+    v1 = first + 12                                     # week 13: variances skip the warm-up weeks
+    stages = ["Retailer", "Wholesaler", "Distributor", "Factory"]
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "MGX3771 Lesson 20: the bullwhip effect in a 4-stage chain, and risk pooling", task,
+               extra=("  (All numbers are my own. Part 1 is the forecasting cause of the bullwhip: each stage "
+                      "orders what it was asked for plus the change in its order-up-to level, L × its moving-average "
+                      "forecast. Shipping delays and stock-outs are left out; they don't change the variances.)"),
+               merge="A2:N2", height=62)
+        _om_C_inputs(ws, [("L: lead time (weeks): the order-up-to level covers L weeks of forecast", 1),
+                          ("p: weeks in each stage's moving-average forecast (keep p ≤ 12)", 4)])
+        header(ws, 6, ["Weeks 13–52 (after the warm-up)", "Customer demand"] + stages)
+        ws.cell(row=7, column=1, value="Variance: VAR.S(orders)").alignment = Alignment(horizontal="right")
+        ws.cell(row=8, column=1, value="Bullwhip ratio: VAR(orders) ÷ VAR(customer demand)").alignment = Alignment(horizontal="right")
+        ws.cell(row=9, column=1, value="Ratio to the stage below").alignment = Alignment(horizontal="right")
+        ws.cell(row=10, column=1, value="Formula for the retailer (independent demand): 1 + 2L/p + 2(L/p)²").alignment = Alignment(horizontal="right")
+        for c in range(2, 7):
+            col = ws.cell(row=1, column=c).column_letter
+            _d_fill(ws.cell(row=7, column=c), tab, f"=_xlfn.VAR.S({col}{v1}:{col}{last})", bold=True, fmt="0.0")
+            if c > 2:
+                prev = ws.cell(row=1, column=c - 1).column_letter
+                _d_fill(ws.cell(row=8, column=c), tab, f"={col}7/$B$7", bold=True, fmt="0.00")
+                _d_fill(ws.cell(row=9, column=c), tab, f"={col}7/{prev}7", bold=True, fmt="0.00")
+        _d_fill(ws.cell(row=10, column=3), tab, "=1+2*B3/B4+2*(B3/B4)^2", bold=True, fmt="0.000")
+
+        header(ws, first - 1, ["Week", "Customer demand (type your own)"] + [f"{s} orders" for s in stages])
+        for t, dmd in enumerate(_om_C_DEMAND):
+            r = first + t
+            ws.cell(row=r, column=1, value=t + 1)
+            _om_C_blue(ws.cell(row=r, column=2), dmd)
+            for c in range(3, 7):
+                inp = ws.cell(row=1, column=c - 1).column_letter
+                f = (f"=IF($A{r}<=$B$4,{inp}{r},"
+                     f"MAX(0,{inp}{r}+($B$3/$B$4)*({inp}{r}-OFFSET({inp}{r},-$B$4,0))))")
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt="0.0")
+
+        # Part 2: risk pooling
+        p2 = last + 3                                    # 67
+        ws.cell(row=p2, column=1, value="Part 2: risk pooling, n stores each holding safety stock vs one central "
+                                         "warehouse").font = Font(bold=True)
+        i0 = p2 + 1                                      # inputs B68..B73
+        _om_C_inputs(ws, [("n: number of stores (locations)", 6), ("σ: standard deviation of weekly demand at each store", 25),
+                          ("L: lead time (weeks)", 3), ("SL: cycle service level", 0.97, "0.0%"),
+                          ("ρ: correlation between the stores' demands", 0, "0.00"),
+                          ("Holding cost ($ per unit a year)", 8, "0.00")], start=i0)
+        n_, sg, lt, sl, rho, hc = (f"$B${i0 + k}" for k in range(6))
+        header(ws, i0 + 7, ["Safety stock", ""])
+        res = i0 + 8                                     # 76
+        _om_C_results(ws, tab, [
+            ("z = NORM.S.INV(SL)", f"=_xlfn.NORM.S.INV({sl})", "0.0000"),
+            ("Decentralised: n·z·σ·√L", f"={n_}*B{res}*{sg}*SQRT({lt})", "0.00"),
+            ("σ of the total weekly demand = σ·√(n + n(n − 1)ρ)", f"={sg}*SQRT({n_}+{n_}*({n_}-1)*{rho})", "0.00"),
+            ("Centralised: z·σ_total·√L", f"=B{res}*B{res + 2}*SQRT({lt})", "0.00"),
+            ("With ρ = 0 that is z·σ·√(nL)", f"=B{res}*{sg}*SQRT({n_}*{lt})", "0.00"),
+            ("Safety stock saved (units)", f"=B{res + 1}-B{res + 3}", "0.00"),
+            ("Saving as a share of decentralised", f"=1-B{res + 3}/B{res + 1}", "0.0%"),
+            ("Holding cost saved a year ($)", f"=B{res + 5}*{hc}", "0.00"),
+            ("ρ allowed? (it must be at least −1/(n − 1))", f'=IF({rho}>=-1/({n_}-1),"Yes","No")', None),
+        ], start=res)
+        tf = res + 12                                    # tables start (88)
+        header(ws, tf - 1, ["Stores n", "Decentralised safety stock", "Centralised (ρ as set)", "Saving"])
+        for k in range(12):
+            r = tf + k
+            ws.cell(row=r, column=1, value=k + 1)
+            _d_fill(ws.cell(row=r, column=2), tab, f"=A{r}*$B${res}*{sg}*SQRT({lt})", fmt="0.00")
+            _d_fill(ws.cell(row=r, column=3), tab, f"=$B${res}*{sg}*SQRT(A{r}+A{r}*(A{r}-1)*{rho})*SQRT({lt})",
+                    fmt="0.00")
+            _d_fill(ws.cell(row=r, column=4), tab, f"=1-C{r}/B{r}", fmt="0.0%")
+        for c, h in ((6, "ρ"), (7, "Centralised safety stock (n as set)"), (8, "Saving")):
+            cell = ws.cell(row=tf - 1, column=c, value=h)
+            cell.font, cell.fill = HEAD, HEAD_FILL
+            cell.alignment = Alignment(horizontal="center", wrap_text=True)
+        for k in range(11):
+            r = tf + k
+            ws.cell(row=r, column=6, value=round(0.1 * k, 1)).number_format = "0.0"
+            _d_fill(ws.cell(row=r, column=7), tab, f"=$B${res}*{sg}*SQRT({n_}+{n_}*({n_}-1)*F{r})*SQRT({lt})",
+                    fmt="0.00")
+            _d_fill(ws.cell(row=r, column=8), tab, f"=1-G{r}/$B${res + 1}", fmt="0.0%")
+        ws.row_dimensions[tf - 1].height = 32
+
+        _om_C_widths(ws, (("A", 66), ("B", 16), ("C", 14), ("D", 14), ("E", 14), ("F", 14), ("G", 16), ("H", 12)))
+        if tab == "Build":
+            _om_C_note(ws, "H3", (
+                "Part 1: fill the order columns (in the first p weeks a stage just passes on what it was asked for; "
+                "after that: demand + (L/p)·(demand − the demand p rows up), never below 0, using OFFSET or a "
+                "relative reference), then the variances. Part 2: the two safety stocks and the tables. "
+                + _om_C_PRACTICE), "H3:N10")
+        else:
+            _om_C_note(ws, "H3", (
+                "Expected with these inputs: bullwhip ratios 1.61 (retailer), 2.80, 5.18 and 10.04 (factory); the "
+                "formula says 1.625 for the retailer. Risk pooling: z = 1.881, 488.66 units across six stores "
+                "against 199.49 in one warehouse (ρ = 0), a 59.2% saving, $2,313 a year. " + _om_C_PRACTICE),
+                "H3:N10")
+            ch = LineChart()
+            ch.title = "Orders by week, up the chain: each stage swings more"
+            ch.style = 12
+            ch.y_axis.title = "units ordered"       # no x title: it would sit on the legend below
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.add_data(Reference(ws, min_col=2, max_col=6, min_row=first - 1, max_row=last), titles_from_data=True)
+            ch.set_categories(Reference(ws, min_col=1, min_row=first, max_row=last))
+            for s, colour, w in zip(ch.series, ("000000", "3B5BDB", "2B8A3E", "E67700", "C92A2A"),
+                                    (28575, 12700, 12700, 12700, 19050)):
+                s.smooth = False
+                s.marker.symbol = "none"
+                _om_C_colour(s, colour, width=w)
+            ch.legend.position = "b"
+            ch.height, ch.width = 10, 18
+            _om_C_add(ws, ch, "H12")
+            ch2 = BarChart()
+            ch2.type = "col"
+            ch2.title = "Bullwhip ratio by stage"
+            ch2.style = 10
+            ch2.y_axis.title = "VAR(orders) ÷ VAR(demand)"
+            ch2.x_axis.delete = ch2.y_axis.delete = False
+            ch2.add_data(Reference(ws, min_col=3, max_col=6, min_row=8), from_rows=True, titles_from_data=False)
+            ch2.set_categories(Reference(ws, min_col=3, max_col=6, min_row=6))
+            ch2.legend = None
+            ch2.height, ch2.width = 8, 18
+            _om_C_add(ws, ch2, "H34")
+            ch3 = _om_C_scatter("Safety stock: each store on its own vs pooled", "number of stores n",
+                                "safety stock (units)", ws, Reference(ws, min_col=1, min_row=tf, max_row=tf + 11),
+                                [(Reference(ws, min_col=2, min_row=tf, max_row=tf + 11), "Decentralised"),
+                                 (Reference(ws, min_col=3, min_row=tf, max_row=tf + 11), "Centralised")],
+                                height=8.5, width=15)
+            _om_C_add(ws, ch3, "D67")
+
+
+# --------------------------------------------------------------------------- Lesson 21
+
+# My own data (made up with a seeded random draw, not any source's): a 250 g jar's fill weight, 20 samples
+# of 5 (sample 8 has one stray reading, sample 14 a shifted mean); orders packed wrong each day, with the
+# day's sample size changing (day 12 is bad); scratches on 20 painted door panels (panel 16 is bad).
+_om_C_FILL = [[250.9, 251.6, 249.1, 249.0, 250.5], [252.1, 250.5, 248.7, 249.1, 250.0], [251.2, 250.0, 249.6, 249.8, 250.2],
+              [249.2, 250.0, 250.4, 252.0, 250.0], [251.2, 248.8, 251.0, 250.2, 249.4], [250.0, 251.1, 249.7, 251.2, 251.8],
+              [251.9, 251.9, 248.5, 250.4, 249.2], [251.2, 250.1, 256.4, 250.6, 249.3], [250.2, 249.2, 252.5, 249.5, 250.1],
+              [248.0, 248.3, 249.1, 251.0, 250.9], [250.4, 249.3, 252.2, 248.8, 249.0], [250.6, 248.9, 250.4, 251.2, 250.0],
+              [250.5, 250.1, 249.2, 246.3, 248.6], [252.6, 250.7, 252.0, 252.9, 254.2], [248.4, 249.4, 250.3, 250.7, 248.4],
+              [252.2, 249.1, 251.3, 249.8, 250.5], [252.0, 250.9, 250.2, 248.9, 249.3], [248.4, 252.4, 248.2, 247.0, 252.0],
+              [251.6, 249.6, 251.0, 249.1, 249.4], [250.6, 250.5, 249.5, 252.0, 250.9]]
+_om_C_PACKED = [(178, 8), (269, 9), (290, 8), (232, 5), (268, 12), (279, 11), (179, 4), (281, 9), (162, 5), (158, 5),
+                (272, 7), (226, 30), (160, 6), (196, 6), (190, 7), (253, 11), (288, 10), (187, 7), (194, 7), (296, 13)]
+_om_C_SCRATCHES = [3, 2, 2, 1, 3, 5, 3, 4, 2, 1, 5, 7, 4, 2, 7, 13, 7, 2, 2, 3]
+_om_C_SPC = [  # n, d2, A2, D3, D4 (the standard control-chart constants, as in NIST 6.3.2)
+    (2, 1.128, 1.880, 0, 3.267), (3, 1.693, 1.023, 0, 2.574), (4, 2.059, 0.729, 0, 2.282),
+    (5, 2.326, 0.577, 0, 2.114), (6, 2.534, 0.483, 0, 2.004), (7, 2.704, 0.419, 0.076, 1.924),
+    (8, 2.847, 0.373, 0.136, 1.864), (9, 2.970, 0.337, 0.184, 1.816), (10, 3.078, 0.308, 0.223, 1.777)]
+
+
+def mgx3771_l21(wb: Workbook, task: list[str]) -> None:
+    """x̄ and R charts with a constants table (A2, D3, D4 looked up by n), a p-chart whose limits change
+    with each day's sample size, a c-chart, and (on Check) conditional formatting that turns
+    out-of-control points red."""
+    from openpyxl.formatting.rule import FormulaRule
+    xf, xl = 17, 36                                   # x̄/R samples
+    pf, pl = 42, 61                                   # p-chart days
+    cf, cl = 69, 88                                   # c-chart panels
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "MGX3771 Lesson 21: x̄ and R charts, a p-chart with changing n, and a c-chart", task,
+               extra=("  (The data is my own, not OM §6.5's, NIST's or the NPTEL lectures'. The limits are trial "
+                      "limits from all the data: in practice you drop the out-of-control points and work them out again.)"),
+               merge="A2:O2", height=48)
+        header(ws, 4, ["n", "d2", "A2", "D3", "D4"])
+        for i, row in enumerate(_om_C_SPC):
+            for c, v in enumerate(row, start=1):
+                ws.cell(row=5 + i, column=c, value=v).number_format = "0" if c == 1 else "0.000"
+        ws.cell(row=14, column=1, value="(Constants for x̄ and R charts by sample size n.)")
+
+        summ = [
+            ("n: readings per sample = COUNT of the first sample's row", f"=COUNT(B{xf}:F{xf})", "0"),
+            ("x̿ = average of the x̄ column", f"=AVERAGE(G{xf}:G{xl})", "0.000"),
+            ("R̄ = average of the R column", f"=AVERAGE(H{xf}:H{xl})", "0.000"),
+            ("A2 for this n (INDEX/MATCH on the table)", "=INDEX($C$5:$C$13,MATCH(L4,$A$5:$A$13,0))", "0.000"),
+            ("D3 for this n", "=INDEX($D$5:$D$13,MATCH(L4,$A$5:$A$13,0))", "0.000"),
+            ("D4 for this n", "=INDEX($E$5:$E$13,MATCH(L4,$A$5:$A$13,0))", "0.000"),
+            ("x̄ chart UCL = x̿ + A2·R̄", "=L5+L7*L6", "0.000"),
+            ("x̄ chart LCL = x̿ − A2·R̄", "=L5-L7*L6", "0.000"),
+            ("R chart UCL = D4·R̄", "=L9*L6", "0.000"),
+            ("R chart LCL = D3·R̄", "=L8*L6", "0.000"),
+            ("Samples out of control", f'=COUNTIF(O{xf}:O{xl},"OUT")', "0"),
+        ]
+        for i, (label, f, fmt) in enumerate(summ):
+            r = 4 + i
+            ws.cell(row=r, column=7, value=label).alignment = Alignment(horizontal="right")
+            ws.merge_cells(start_row=r, start_column=7, end_row=r, end_column=11)
+            _d_fill(ws.cell(row=r, column=12), tab, f, bold=True, fmt=fmt)
+
+        header(ws, xf - 1, ["Sample", "x1", "x2", "x3", "x4", "x5", "x̄ = AVERAGE", "R = MAX − MIN",
+                            "x̄ chart: centre x̿", "x̄ UCL", "x̄ LCL", "R chart: centre R̄", "R UCL", "R LCL",
+                            "Out of control?"])
+        for i, row in enumerate(_om_C_FILL):
+            r = xf + i
+            ws.cell(row=r, column=1, value=i + 1)
+            for c, v in enumerate(row, start=2):
+                _om_C_blue(ws.cell(row=r, column=c), v, "0.0")
+            fs = [(f'=IF(COUNT(B{r}:F{r})=0,"",AVERAGE(B{r}:F{r}))', "0.00"),
+                  (f'=IF(COUNT(B{r}:F{r})=0,"",MAX(B{r}:F{r})-MIN(B{r}:F{r}))', "0.00"),
+                  ("=$L$5", "0.00"), ("=$L$10", "0.00"), ("=$L$11", "0.00"),
+                  ("=$L$6", "0.00"), ("=$L$12", "0.00"), ("=$L$13", "0.00"),
+                  (f'=IF(G{r}="","",IF(OR(G{r}>J{r},G{r}<K{r},H{r}>M{r},H{r}<N{r}),"OUT",""))', None)]
+            for c, (f, fmt) in enumerate(fs, start=7):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 15, fmt=fmt)
+
+        # p-chart
+        ws.cell(row=pf - 3, column=1, value="p-chart: orders packed wrong each day (the number checked changes "
+                                              "from day to day, so the limits do too)").font = Font(bold=True)
+        ws.cell(row=pf - 2, column=1, value="p̄ = total packed wrong ÷ total checked").alignment = Alignment(horizontal="right")
+        ws.merge_cells(start_row=pf - 2, start_column=1, end_row=pf - 2, end_column=3)
+        _d_fill(ws.cell(row=pf - 2, column=4), tab, f"=SUM(C{pf}:C{pl})/SUM(B{pf}:B{pl})", bold=True, fmt="0.0000")
+        header(ws, pf - 1, ["Day", "Orders checked n", "Packed wrong", "p = wrong ÷ n", "p̄ (centre line)",
+                            "UCL = p̄ + 3·√(p̄(1 − p̄)/n)", "LCL = MAX(0, p̄ − 3·√(p̄(1 − p̄)/n))", "Out of control?"])
+        for i, (n, x) in enumerate(_om_C_PACKED):
+            r = pf + i
+            ws.cell(row=r, column=1, value=i + 1)
+            _om_C_blue(ws.cell(row=r, column=2), n)
+            _om_C_blue(ws.cell(row=r, column=3), x)
+            fs = [(f'=IF(B{r}="","",C{r}/B{r})', "0.0000"), (f"=$D${pf - 2}", "0.0000"),
+                  (f'=IF(B{r}="","",$D${pf - 2}+3*SQRT($D${pf - 2}*(1-$D${pf - 2})/B{r}))', "0.0000"),
+                  (f'=IF(B{r}="","",MAX(0,$D${pf - 2}-3*SQRT($D${pf - 2}*(1-$D${pf - 2})/B{r})))', "0.0000"),
+                  (f'=IF(B{r}="","",IF(OR(D{r}>F{r},D{r}<G{r}),"OUT",""))', None)]
+            for c, (f, fmt) in enumerate(fs, start=4):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 8, fmt=fmt)
+        ws.cell(row=pl + 1, column=1, value="Days out of control").alignment = Alignment(horizontal="right")
+        ws.merge_cells(start_row=pl + 1, start_column=1, end_row=pl + 1, end_column=3)
+        _d_fill(ws.cell(row=pl + 1, column=4), tab, f'=COUNTIF(H{pf}:H{pl},"OUT")', bold=True)
+
+        # c-chart
+        ws.cell(row=cf - 4, column=1, value="c-chart: scratches found on each painted door panel").font = Font(bold=True)
+        ws.cell(row=cf - 3, column=1, value="c̄ = average scratches per panel").alignment = Alignment(horizontal="right")
+        ws.merge_cells(start_row=cf - 3, start_column=1, end_row=cf - 3, end_column=2)
+        _d_fill(ws.cell(row=cf - 3, column=3), tab, f"=AVERAGE(B{cf}:B{cl})", bold=True, fmt="0.000")
+        header(ws, cf - 1, ["Panel", "Scratches c", "c̄ (centre line)", "UCL = c̄ + 3·√c̄", "LCL = MAX(0, c̄ − 3·√c̄)",
+                            "Out of control?"])
+        for i, x in enumerate(_om_C_SCRATCHES):
+            r = cf + i
+            ws.cell(row=r, column=1, value=i + 1)
+            _om_C_blue(ws.cell(row=r, column=2), x)
+            c0 = f"$C${cf - 3}"
+            fs = [(f"={c0}", "0.000"), (f"={c0}+3*SQRT({c0})", "0.000"), (f"=MAX(0,{c0}-3*SQRT({c0}))", "0.000"),
+                  (f'=IF(B{r}="","",IF(OR(B{r}>D{r},B{r}<E{r}),"OUT",""))', None)]
+            for c, (f, fmt) in enumerate(fs, start=3):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c == 6, fmt=fmt)
+        ws.cell(row=cl + 1, column=1, value="Panels out of control").alignment = Alignment(horizontal="right")
+        ws.merge_cells(start_row=cl + 1, start_column=1, end_row=cl + 1, end_column=2)
+        _d_fill(ws.cell(row=cl + 1, column=3), tab, f'=COUNTIF(F{cf}:F{cl},"OUT")', bold=True)
+
+        for r in (xf - 1, pf - 1, cf - 1):
+            ws.row_dimensions[r].height = 45
+        _om_C_widths(ws, [("A", 9)] + [(ws.cell(row=1, column=c).column_letter, 12) for c in range(2, 16)])
+        if tab == "Build":
+            _om_C_note(ws, "A3", (
+                "Fill the yellow cells: x̄ and R for each sample, the summary on the right (look up A2, D3, D4 for "
+                "n), the limit columns, then the p- and c-charts. Add conditional formatting (Home ▸ Conditional "
+                "Formatting ▸ New Rule ▸ formula, e.g. =OR(G17>J17,G17<K17)) so out-of-control points turn red. "
+                + _om_C_PRACTICE), "A3:O3")
+        else:
+            _om_C_note(ws, "A3", (
+                "Expected: x̿ = 250.281, R̄ = 3.200, x̄ limits 248.435 to 252.127, R limits 0 to 6.765: sample 14's "
+                "x̄ (252.48) and sample 8's R (7.10) are out. p̄ = 0.0395, day 12 (0.133) is out. c̄ = 3.9, UCL 9.82, "
+                "panel 16 (13) is out. Red = out of control. " + _om_C_PRACTICE), "A3:O3")
+            red = dict(fill=_om_C_OUT, font=Font(bold=True, color="C92A2A"))
+            ws.conditional_formatting.add(f"G{xf}:G{xl}", FormulaRule(
+                formula=[f'AND(G{xf}<>"",OR(G{xf}>$L$10,G{xf}<$L$11))'], **red))
+            ws.conditional_formatting.add(f"H{xf}:H{xl}", FormulaRule(
+                formula=[f'AND(H{xf}<>"",OR(H{xf}>$L$12,H{xf}<$L$13))'], **red))
+            ws.conditional_formatting.add(f"D{pf}:D{pl}", FormulaRule(
+                formula=[f'AND(D{pf}<>"",OR(D{pf}>F{pf},D{pf}<G{pf}))'], **red))
+            ws.conditional_formatting.add(f"B{cf}:B{cl}", FormulaRule(
+                formula=[f'AND(B{cf}<>"",OR(B{cf}>D{cf},B{cf}<E{cf}))'], **red))
+
+            def spc_chart(title: str, xt: str, yt: str, r0: int, r1: int, cols, names, yfmt: str = "0.0"):
+                ch = LineChart()
+                ch.title = f"{title} by {xt}"
+                ch.style = 12
+                ch.y_axis.title = yt                # no x title: it would sit on the legend below
+                ch.x_axis.delete = ch.y_axis.delete = False
+                for col, name, colour in zip(cols, names, ("3B5BDB", "2B8A3E", "C92A2A", "C92A2A")):
+                    s = Series(Reference(ws, min_col=col, min_row=r0, max_row=r1), title=name)
+                    s.smooth = False
+                    if name == names[0]:
+                        s.marker.symbol = "circle"
+                        s.marker.size = 5
+                        _om_C_colour(s, colour, marker=True)
+                    else:
+                        s.marker.symbol = "none"
+                        _om_C_colour(s, colour, width=15875, dash=None if name == "centre" else "dash")
+                    ch.series.append(s)
+                ch.set_categories(Reference(ws, min_col=1, min_row=r0, max_row=r1))
+                ch.y_axis.number_format = yfmt
+                ch.legend.position = "b"
+                ch.height, ch.width = 8.5, 16
+                return ch
+
+            _om_C_add(ws, spc_chart("x̄ chart", "sample", "x̄ (g)", xf, xl, (7, 9, 10, 11),
+                                   ("x̄", "centre", "UCL", "LCL")), "Q3")
+            _om_C_add(ws, spc_chart("R chart", "sample", "R (g)", xf, xl, (8, 12, 13, 14),
+                                   ("R", "centre", "UCL", "LCL")), "Q21")
+            _om_C_add(ws, spc_chart("p-chart", "day (the limits move with n)", "p", pf, pl, (4, 5, 6, 7),
+                                   ("p", "centre", "UCL", "LCL"), yfmt="0.00"), "J39")
+            _om_C_add(ws, spc_chart("c-chart", "panel", "c", cf, cl, (2, 3, 4, 5),
+                                   ("c", "centre", "UCL", "LCL"), yfmt="0"), "H65")
+        ws.row_dimensions[3].height = 48
+
+
+# --------------------------------------------------------------------------- Lesson 22
+
+def mgx3771_l22(wb: Workbook, task: list[str]) -> None:
+    """Cp, Cpk (and Cpu, Cpl, k, Cpm), ppm outside the limits from NORM.DIST, the Six Sigma 1.5σ drift,
+    a table of Cpk and ppm as the mean moves, and (on Check) the process curve against the limits."""
+    shifts = [round(-4 + 0.5 * i, 1) for i in range(17)]          # mean moved −4σ .. +4σ from the midpoint
+    first = 32
+    last = first + len(shifts) - 1
+    gf, gl = 32, 92                                               # chart helper (Check only)
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "MGX3771 Lesson 22: process capability (Cp, Cpk), ppm and Six Sigma", task,
+               extra=("  (A shaft diameter in mm; the numbers are my own, not NIST's or the NPTEL lecture's. "
+                      "μ and σ are the process's, from a process that's in control.)"),
+               merge="A2:K2", height=48)
+        # B3 LSL, B4 USL, B5 mu, B6 sigma, B7 target
+        _om_C_inputs(ws, [("LSL: lower specification limit", 24.90, "0.000"),
+                          ("USL: upper specification limit", 25.10, "0.000"),
+                          ("μ: process mean", 25.02, "0.000"), ("σ: process standard deviation", 0.025, "0.0000"),
+                          ("T: target (for Cpm)", 25.00, "0.000")])
+        header(ws, 9, ["Capability", ""])
+        _om_C_results(ws, tab, [
+            ("Midpoint m = (USL + LSL)/2", "=(B4+B3)/2", "0.000"),
+            ("Cp = (USL − LSL)/6σ", "=(B4-B3)/(6*B6)", "0.000"),
+            ("Cpu = (USL − μ)/3σ", "=(B4-B5)/(3*B6)", "0.000"),
+            ("Cpl = (μ − LSL)/3σ", "=(B5-B3)/(3*B6)", "0.000"),
+            ("Cpk = MIN(USL − μ, μ − LSL)/3σ", "=MIN(B4-B5,B5-B3)/(3*B6)", "0.000"),
+            ("k = |m − μ| / ((USL − LSL)/2)", "=ABS(B10-B5)/((B4-B3)/2)", "0.000"),
+            ("Cp·(1 − k)", "=B11*(1-B15)", "0.000"),
+            ("Same as Cpk?", '=IF(ROUND(B16-B14,9)=0,"Yes","No")', None),
+            ("Cpm = (USL − LSL) / (6·√(σ² + (μ − T)²))", "=(B4-B3)/(6*SQRT(B6^2+(B5-B7)^2))", "0.000"),
+        ], start=10)
+        header(ws, 20, ["Parts outside the limits", ""])
+        drift = "IF(B5>=B10,B5+1.5*B6,B5-1.5*B6)"
+        _om_C_results(ws, tab, [
+            ("ppm below the LSL = NORM.DIST(LSL, μ, σ, TRUE) × 10⁶", "=_xlfn.NORM.DIST(B3,B5,B6,TRUE)*10^6", "0.00"),
+            ("ppm above the USL = (1 − NORM.DIST(USL, μ, σ, TRUE)) × 10⁶", "=(1-_xlfn.NORM.DIST(B4,B5,B6,TRUE))*10^6",
+             "0.00"),
+            ("Total ppm", "=B21+B22", "0.00"),
+            ("Share inside the limits", "=1-B23/10^6", "0.0000%"),
+            ("Sigma level: distance to the nearer limit in σ (= 3·Cpk)", "=MIN(B4-B5,B5-B3)/B6", "0.00"),
+            ("Rule of thumb: Cpk ≥ 1.33 capable, 1 to 1.33 marginal, below 1 not",
+             '=IF(B14>=1.33,"Capable",IF(B14>=1,"Marginal","Not capable"))', None),
+            ("Long-term ppm if the mean drifts 1.5σ toward the nearer limit (the Six Sigma convention)",
+             f"=(_xlfn.NORM.DIST(B3,{drift},B6,TRUE)+1-_xlfn.NORM.DIST(B4,{drift},B6,TRUE))*10^6", "0.00"),
+            ("Six Sigma check: one tail beyond 6σ − 1.5σ = 4.5σ, in ppm", "=(1-_xlfn.NORM.S.DIST(4.5,TRUE))*10^6",
+             "0.00"),
+        ], start=21)
+
+        header(ws, first - 1, ["Mean moved from the midpoint (in σ)", "μ = m + shift × σ", "Cpk",
+                               "ppm outside the limits"])
+        for k, sh in enumerate(shifts):
+            r = first + k
+            ws.cell(row=r, column=1, value=sh).number_format = "0.0"
+            fs = [(f"=$B$10+A{r}*$B$6", "0.0000"), (f"=MIN($B$4-B{r},B{r}-$B$3)/(3*$B$6)", "0.000"),
+                  (f"=(_xlfn.NORM.DIST($B$3,B{r},$B$6,TRUE)+1-_xlfn.NORM.DIST($B$4,B{r},$B$6,TRUE))*10^6", "#,##0.00")]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+
+        _om_C_widths(ws, (("A", 80), ("B", 16), ("C", 12), ("D", 16)))
+        if tab == "Build":
+            _om_C_note(ws, "D3", (
+                "Fill the yellow cells: the indices from the formulas in their labels, the ppm with NORM.DIST, "
+                "then the table (move the mean and watch Cpk fall and the ppm climb, though Cp never changes). "
+                + _om_C_PRACTICE), "D3:K8")
+        else:
+            _om_C_note(ws, "D3", (
+                "Expected with these inputs: Cp = 1.333 but Cpk = 1.067 (the mean is 0.02 off centre, k = 0.2), "
+                "Cpm = 1.041. About 687 ppm above the USL and under 1 ppm below the LSL: 688 ppm in all, "
+                "marginal. A 1.5σ drift would make it about 44,600 ppm. The Six Sigma check gives 3.40 ppm. "
+                + _om_C_PRACTICE), "D3:K8")
+            # chart helper: the process curve from MIN(LSL, μ − 4σ) to MAX(USL, μ + 4σ), and the two limits
+            for c, h in ((14, "i"), (15, "x (for the chart)"), (16, "NORM.DIST(x, μ, σ, FALSE)"),
+                         (18, "Limit x (for the chart)"), (19, "height")):
+                cell = ws.cell(row=gf - 1, column=c, value=h)
+                cell.font, cell.fill = HEAD, HEAD_FILL
+                cell.alignment = Alignment(horizontal="center", wrap_text=True)
+            lo, hi = "MIN($B$3,$B$5-4*$B$6)", "MAX($B$4,$B$5+4*$B$6)"
+            for i in range(gl - gf + 1):
+                r = gf + i
+                ws.cell(row=r, column=14, value=i)
+                ws.cell(row=r, column=15, value=f"={lo}+N{r}*({hi}-{lo})/60").number_format = "0.0000"
+                ws.cell(row=r, column=16, value=f"=_xlfn.NORM.DIST(O{r},$B$5,$B$6,FALSE)").number_format = "0.00"
+            for r, x, y in ((gf, "=$B$3", 0), (gf + 1, "=$B$3", f"=1.05*MAX(P{gf}:P{gl})"),
+                            (gf + 3, "=$B$4", 0), (gf + 4, "=$B$4", f"=1.05*MAX(P{gf}:P{gl})")):
+                ws.cell(row=r, column=18, value=x).number_format = "0.000"
+                ws.cell(row=r, column=19, value=y).number_format = "0.00"
+            ws.cell(row=gf + 2, column=18, value="(LSL above, USL below)")
+            ch = ScatterChart()
+            ch.title = "The process against the specification limits"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "diameter (mm)", "probability density"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            for xr, yr, name in (((15, gf, gl), (16, gf, gl), "process"), ((18, gf, gf + 1), (19, gf, gf + 1), "LSL"),
+                                 ((18, gf + 3, gf + 4), (19, gf + 3, gf + 4), "USL")):
+                s = Series(Reference(ws, min_col=yr[0], min_row=yr[1], max_row=yr[2]),
+                           Reference(ws, min_col=xr[0], min_row=xr[1], max_row=xr[2]), title=name)
+                s.marker.symbol = "none"
+                s.smooth = name == "process"
+                ch.series.append(s)
+            ch.x_axis.number_format = "0.00"
+            ch.height, ch.width = 9, 16
+            _om_C_add(ws, ch, "D10")
+            ch2 = _om_C_scatter("Cpk as the mean moves (Cp stays the same)", "mean moved from the midpoint (σ)",
+                                "Cpk", ws, Reference(ws, min_col=1, min_row=first, max_row=last),
+                                [(Reference(ws, min_col=3, min_row=first, max_row=last), "Cpk")], height=8, width=14)
+            ch2.legend = None
+            ch2.series[0].marker.symbol = "circle"
+            ch2.series[0].marker.size = 5
+            ch2.y_axis.number_format = "0.00"
+            ch2.x_axis.tickLblPos = ch2.y_axis.tickLblPos = "low"     # axes cross at 0, labels at the edges
+            ch2.x_axis.scaling.min, ch2.x_axis.scaling.max = -4, 4
+            _om_C_colour(ch2.series[0], "3B5BDB", marker=True)
+            _om_C_add(ws, ch2, "F31")
+
+
+# --------------------------------------------------------------------------- Lesson 23
+
+def mgx3771_l23(wb: Workbook, task: list[str]) -> None:
+    """OEE = availability × performance × quality (with the good-units check and MTBF/MTTR), takt time,
+    and the number of kanbans D·L·(1 + safety)/container, with a table as the lead time is cut."""
+    lts = [round(0.5 * i, 1) for i in range(1, 11)]               # lead time 0.5 .. 5 hours
+    first = 42
+    last = first + len(lts) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _om_C_top(ws, "MGX3771 Lesson 23: OEE, takt time and the number of kanbans", task,
+               extra="  (One shift on a packing line; the numbers are my own, not the NPTEL lecture's or OM §10.6's.)",
+               merge="A2:J2", height=48)
+        # B3 shift, B4 planned stops, B5 unplanned downtime, B6 stoppages, B7 ideal CT, B8 units, B9 defective,
+        # B10 demand, B11 kanban demand/h, B12 lead time h, B13 safety, B14 container
+        _om_C_inputs(ws, [("Shift length (minutes)", 480), ("Planned stops: breaks, meetings (minutes)", 60),
+                          ("Unplanned downtime: breakdowns, changeovers (minutes)", 42),
+                          ("Number of stoppages in the shift", 3), ("Ideal cycle time (minutes per unit)", 0.5, "0.00"),
+                          ("Units made", 690), ("Defective units", 21), ("Customer demand for the shift (units)", 600),
+                          ("Kanban: demand D (units an hour)", 80),
+                          ("Kanban: lead time L for a container's round trip (hours)", 2.5, "0.0"),
+                          ("Kanban: safety factor α", 0.15, "0%"), ("Kanban: units per container C", 25)])
+        header(ws, 16, ["OEE (overall equipment effectiveness)", ""])
+        _om_C_results(ws, tab, [
+            ("Planned production time = shift − planned stops", "=B3-B4", "0"),
+            ("Run time = planned time − unplanned downtime", "=B17-B5", "0"),
+            ("Availability = run time ÷ planned time", "=B18/B17", "0.0%"),
+            ("Performance = ideal cycle time × units ÷ run time", "=B7*B8/B18", "0.0%"),
+            ("Good units = units − defective", "=B8-B9", "0"),
+            ("Quality = good units ÷ units", "=B21/B8", "0.0%"),
+            ("OEE = availability × performance × quality", "=B19*B20*B22", "0.0%"),
+            ("Same as good units × ideal cycle time ÷ planned time?", '=IF(ROUND(B23-B21*B7/B17,9)=0,"Yes","No")', None),
+            ("MTBF = run time ÷ stoppages (minutes)", "=B18/B6", "0.0"),
+            ("MTTR = unplanned downtime ÷ stoppages (minutes)", "=B5/B6", "0.0"),
+            ("Availability = MTBF ÷ (MTBF + MTTR): the same number?", "=B25/(B25+B26)", "0.0%"),
+        ], start=17)
+        header(ws, 29, ["Takt time", ""])
+        _om_C_results(ws, tab, [
+            ("Takt time = available (planned) time ÷ demand (minutes per unit)", "=B17/B10", "0.000"),
+            ("… in seconds", "=B30*60", "0.0"),
+            ("Actual minutes per good unit = planned time ÷ good units", "=B17/B21", "0.000"),
+            ("Keeping up with demand (actual ≤ takt)?", '=IF(B32<=B30,"Yes","No")', None),
+        ], start=30)
+        header(ws, 35, ["Kanbans", ""])
+        _om_C_results(ws, tab, [
+            ("N = D·L·(1 + α) ÷ C", "=B11*B12*(1+B13)/B14", "0.00"),
+            ("Cards to use (ROUNDUP)", "=ROUNDUP(B36,0)", "0"),
+            ("Most stock the cards allow = cards × C", "=B37*B14", "0"),
+        ], start=36)
+        header(ws, first - 1, ["Lead time L (hours)", "N = D·L·(1 + α)/C", "Cards (rounded up)",
+                               "Most stock in the loop (units)"])
+        for k, lt in enumerate(lts):
+            r = first + k
+            ws.cell(row=r, column=1, value=lt).number_format = "0.0"
+            fs = [(f"=$B$11*A{r}*(1+$B$13)/$B$14", "0.00"), (f"=ROUNDUP(B{r},0)", "0"), (f"=C{r}*$B$14", "0")]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        _om_C_widths(ws, (("A", 62), ("B", 14), ("C", 14), ("D", 16)))
+        if tab == "Build":
+            _om_C_note(ws, "D3", (
+                "Fill the yellow cells: OEE's three parts and their product (then check it against good units × "
+                "ideal cycle time ÷ planned time), takt time, the number of kanbans, then the table: cutting the "
+                "lead time cuts the cards and the stock. " + _om_C_PRACTICE), "D3:J8")
+        else:
+            _om_C_note(ws, "D3", (
+                "Expected with these inputs: planned time 420 min, run time 378; availability 90.0%, performance "
+                "91.3%, quality 97.0%, so OEE = 79.6% (= 669 × 0.5 ÷ 420). MTBF 126, MTTR 14. Takt = 0.700 min "
+                "(42 s) against 0.628 actual: keeping up. Kanbans: 9.2, so 10 cards, at most 250 units. "
+                + _om_C_PRACTICE), "D3:J8")
+            for i, (name, ref) in enumerate((("Availability", "=B19"), ("Performance", "=B20"), ("Quality", "=B22"),
+                                             ("OEE", "=B23"))):
+                ws.cell(row=17 + i, column=12, value=name)
+                ws.cell(row=17 + i, column=13, value=ref).number_format = "0.0%"
+            ws.cell(row=16, column=12, value="(for the chart)")
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "OEE is the product of the three"
+            ch.style = 10
+            ch.y_axis.title = "share"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 1
+            ch.y_axis.number_format = "0%"
+            ch.add_data(Reference(ws, min_col=13, min_row=17, max_row=20), titles_from_data=False)
+            ch.set_categories(Reference(ws, min_col=12, min_row=17, max_row=20))
+            ch.legend = None
+            ch.height, ch.width = 8.5, 13
+            _om_C_add(ws, ch, "D10")
+            ch2 = BarChart()
+            ch2.type = "col"
+            ch2.title = "Shorter lead time, fewer cards, less stock"
+            ch2.style = 10
+            ch2.x_axis.title, ch2.y_axis.title = "lead time L (hours)", "units"
+            ch2.x_axis.delete = ch2.y_axis.delete = False
+            ch2.add_data(Reference(ws, min_col=4, min_row=first, max_row=last), titles_from_data=False)
+            ch2.set_categories(Reference(ws, min_col=1, min_row=first, max_row=last))
+            ch2.varyColors = False
+            ch2.legend = None
+            ch2.height, ch2.width = 8.5, 14
+            _om_C_add(ws, ch2, "F41")
+
+
 LESSONS = {
     ("ECC2000", 1): ecc2000_l1,
     ("ECC2000", 2): ecc2000_l2,
@@ -2360,6 +5616,29 @@ LESSONS = {
     ("ECC2600", 9): ecc2600_l9,
     ("ECC2600", 14): ecc2600_l14,
     ("ECC2600", 16): ecc2600_l16,
+    ("MGX3771", 1): mgx3771_l1,
+    ("MGX3771", 2): mgx3771_l2,
+    ("MGX3771", 3): mgx3771_l3,
+    ("MGX3771", 4): mgx3771_l4,
+    ("MGX3771", 5): mgx3771_l5,
+    ("MGX3771", 6): mgx3771_l6,
+    ("MGX3771", 7): mgx3771_l7,
+    ("MGX3771", 8): mgx3771_l8,
+    ("MGX3771", 9): mgx3771_l9,
+    ("MGX3771", 10): mgx3771_l10,
+    ("MGX3771", 11): mgx3771_l11,
+    ("MGX3771", 12): mgx3771_l12,
+    ("MGX3771", 13): mgx3771_l13,
+    ("MGX3771", 14): mgx3771_l14,
+    ("MGX3771", 15): mgx3771_l15,
+    ("MGX3771", 16): mgx3771_l16,
+    ("MGX3771", 17): mgx3771_l17,
+    ("MGX3771", 18): mgx3771_l18,
+    ("MGX3771", 19): mgx3771_l19,
+    ("MGX3771", 20): mgx3771_l20,
+    ("MGX3771", 21): mgx3771_l21,
+    ("MGX3771", 22): mgx3771_l22,
+    ("MGX3771", 23): mgx3771_l23,
 }
 
 

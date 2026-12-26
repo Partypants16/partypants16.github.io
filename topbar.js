@@ -38,6 +38,7 @@
     ["ECC2000 Intermediate Microeconomics", SITE + "study/ecc2000/", "Study", "microeconomics economics utility mrs consumer choice lessons"],
     ["ECC2610 Game Theory and Strategic Thinking", SITE + "study/ecc2610/", "Study", "game theory nash equilibrium mixed strategies bargaining auctions lessons"],
     ["ECC2600 Behavioural Economics", SITE + "study/ecc2600/", "Study", "behavioural economics prospect theory loss aversion present bias nudges social preferences lessons"],
+    ["MGX3771 Operations Management", SITE + "study/mgx3771/", "Study", "operations management bottleneck capacity forecasting aggregate planning mrp scheduling inventory eoq newsvendor quality spc lean lessons"],
     ["Movies", SITE + "movies.html", "Pages", "films lists franchises"],
     ["Movie Tracker", SITE + "movie-tracker.html", "Pages", "films ticks watched"],
     ["Music", SITE + "music-people.html", "Pages", "spotify listening charts people aaron henry"],
