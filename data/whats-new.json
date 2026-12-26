@@ -2,19 +2,29 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
-   "date": "2026-12-26T14:10:00+11:00",
+   "date": "2026-12-26T17:15:00+11:00",
    "source": "claude",
    "message": "Study: a third unit, behavioural economics, with all 24 lessons and their lectures"
+  },
+  {
+   "date": "2026-12-26T17:15:00+11:00",
+   "source": "claude",
+   "message": "Games: seven new behavioural-economics games, from a small-town clinic to a super fund's enrolment desk"
+  },
+  {
+   "date": "2026-12-26T17:15:00+11:00",
+   "source": "claude",
+   "message": "Study: a fourth unit, operations management, with a starter spreadsheet for nearly every lesson"
+  },
+  {
+   "date": "2026-12-26T17:15:00+11:00",
+   "source": "claude",
+   "message": "Games: seven operations games, from a bakery line before dawn to a jam factory's filler"
   },
   {
    "date": "2026-12-26T14:10:00+11:00",
    "source": "claude",
    "message": "Field Book: a photo book of 96 plants and animals from our family photos, one per page, with a printable PDF"
-  },
-  {
-   "date": "2026-12-26T14:10:00+11:00",
-   "source": "claude",
-   "message": "Games: seven new behavioural-economics games, from a small-town clinic to a super fund's enrolment desk"
   },
   {
    "date": "2026-12-18T21:25:00+11:00",
@@ -190,16 +200,6 @@
    "date": "2026-11-27T23:00:00+11:00",
    "source": "claude",
    "message": "Claire: my local AI companion can now text first, and has a new chat page"
-  },
-  {
-   "date": "2026-11-27T20:40:00+11:00",
-   "source": "claude",
-   "message": "Claire: reads my to-do list and the weather, and remembers things better"
-  },
-  {
-   "date": "2026-11-25T00:45:00+11:00",
-   "source": "claude",
-   "message": "Avatar Lab: better arms and shoulders, and every move redone"
   }
  ]
 }

@@ -47,9 +47,19 @@ BUTTON_WORDS = {"questions", "solutions", "solution", "answers", "key", "exam", 
 STEP_FIELDS = ("Watch", "Read", "Practice", "Sheets", "Build", "ERP", "Code", "Lab")
 
 
+def starter_label(file: str) -> str:
+    """The download button's words: a sheet for a workbook, code for one source file, files for a zip."""
+    ext = file.rsplit(".", 1)[-1].lower()
+    if ext in ("py", "js", "ts", "r", "qmd", "rmd", "ipynb", "sql"):
+        return "Download the starter code"
+    if ext == "zip":
+        return "Download the starter files"
+    return "Download the starter sheet"
+
+
 def is_step(name: str) -> bool:
     """A step card: one of STEP_FIELDS, or a labelled Sheets step such as "Sheets (LibreOffice)" (MGX3771)."""
-    return name in STEP_FIELDS or name.startswith("Sheets (")
+    return name in STEP_FIELDS or name.startswith("Sheets (") or name == "Practice (Sheets)"
 NOT_AFFILIATED = ("My own study plan, built only from free material. "
                   "Not affiliated with Monash University: the unit codes only show which unit each plan follows.")
 
@@ -388,9 +398,9 @@ def build_lesson(tr: Track, les: Lesson, extras: dict, built: list[int], pace: s
                      f'<span class="video-play">▶ Play the lecture</span></button>')
             if video.get("note"):
                 body += f'<p class="study-note">{inline(video["note"])}</p>'
-        if (name in ("Sheets", "Build", "ERP", "Code", "Lab") or name.startswith("Sheets (")) and sheet:
+        if (name in ("Sheets", "Build", "ERP", "Code", "Lab", "Practice (Sheets)") or name.startswith("Sheets (")) and sheet:
             body += (f'<p class="step-actions"><a class="btn btn--primary" href="{html.escape(sheet["file"], quote=True)}" download>'
-                     f'⬇ Download the starter sheet</a></p>')
+                     f'⬇ {starter_label(sheet["file"])}</a></p>')
             if sheet.get("note"):
                 body += f'<p class="study-note">{inline(sheet["note"])}</p>'
         main.append(
@@ -426,9 +436,15 @@ def build_lesson(tr: Track, les: Lesson, extras: dict, built: list[int], pace: s
             eqs = f.get("eq") or []
             rows.append('<div class="formula"><h3>' + inline(f["name"]) + "</h3>"
                         + "".join(f'<div class="eq">{formula_eq(e)}</div>' for e in ([eqs] if isinstance(eqs, str) else eqs))
+                        + (f'<pre class="code"><code>{html.escape(chr(10).join(f["code"]), quote=False)}</code></pre>'
+                           if f.get("code") else "")
                         + (f"<p>{inline(f['note'])}</p>" if f.get("note") else "")
                         + f'<p class="src">{inline(f["source"])}</p></div>')
-        side = ('<aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2>'
+        title = extras.get("panel_title", "Key formulas")
+        if title not in ("Key formulas", "Key methods"):
+            sys.exit(f"panel_title must be 'Key formulas' or 'Key methods' (each has a Hinglish line), not {title!r}")
+        side = ('<aside class="card formulas" aria-labelledby="formulas-title">'
+                f'<h2 id="formulas-title">{title}</h2>'
                 '<p class="study-note">A helper, not part of the plan: only what this lesson\'s readings teach, each with its source.</p>'
                 f'<div translate="no">{"".join(rows)}</div></aside>')
 
