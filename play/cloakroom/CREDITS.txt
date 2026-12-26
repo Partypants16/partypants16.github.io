@@ -1,0 +1,16 @@
+Cloakroom
+A learning game on hash tables: hashing with linear probing, the load factor, table doubling and
+rehashing (amortised analysis), and deletion with tombstones.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, tickets and text: written for this game (every night is drawn from the seed; no ticket
+list or table comes from a course). Algorithms sources: Pat Morin, Open Data Structures (in
+pseudocode), Edition 0.1G, Chapter 5 (Hash Tables: 5.1 Hashing with Chaining, 5.2 Linear Probing),
+CC BY 2.5 CA; MIT OpenCourseWare 6.006 Introduction to Algorithms (Spring 2020), Lecture 4 (Hashing)
+and Lecture 2 (Amortized Analysis), CC BY-NC-SA 4.0; Jeff Erickson, lecture notes on Hashing and on
+Amortized Analysis, CC BY-NC-SA 4.0.

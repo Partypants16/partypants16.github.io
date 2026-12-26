@@ -1,0 +1,14 @@
+Fan Flow
+A learning game on network flow: Ford-Fulkerson, residual back edges, max-flow min-cut and bipartite matching.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, park maps, rotas and text: written for this game (every map is drawn from the seed; none
+comes from a course). Algorithms sources: MIT OpenCourseWare 6.046J Design and Analysis of Algorithms
+(Spring 2015) Lectures 13-14 (Incremental Improvement: Max Flow, Min Cut; Matching), CC BY-NC-SA 4.0;
+Jeff Erickson, Algorithms (2019), Chapters 10-11 (Maximum Flows & Minimum Cuts; Applications of Flows
+and Cuts), CC BY 4.0; cp-algorithms, "Maximum flow - Ford-Fulkerson and Edmonds-Karp", CC BY-SA 4.0.

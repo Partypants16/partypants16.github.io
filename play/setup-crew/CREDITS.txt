@@ -1,0 +1,14 @@
+Setup Crew
+A learning game on task order: topological order (Kahn's algorithm), loops that make an order impossible, the critical path and slack.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, task boards and text: written for this game (the boards are drawn from the seed; none comes
+from a course). Algorithms sources: MIT OpenCourseWare 6.006 Introduction to Algorithms (Spring 2020)
+Lecture 10 and Recitation 10 (Depth-First Search: topological sort, cycle detection), CC BY-NC-SA 4.0;
+Jeff Erickson, Algorithms (2019), Chapter 6 (Depth-First Search: Detecting Cycles, Topological Sort,
+Dynamic Programming in Dags), CC BY 4.0.
