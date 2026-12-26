@@ -1,0 +1,19 @@
+Fast Days
+A learning game on running an ERP simulation: a sunscreen distributor's summer week in fast days,
+pricing for margin, ordering a day ahead against fill rate and stock turnover, and live versus
+overnight-batch reporting.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game; the business, demand rule and figures are its own.
+Sources the model follows: the Odoo 18.0 documentation, "Stock report" and "Reporting", (c) Odoo S.A.,
+CC BY-SA 4.0 (https://www.odoo.com/documentation/18.0/); David Bourgeois, Information Systems for
+Business and Beyond (2019), Chapter 8, "ERP Systems", CC BY-NC 4.0
+(https://opentextbook.site/informationsystems2019/). Also see ERPsim Lab, HEC Montreal
+(https://erpsim.hec.ca/), (c) ERPsim Lab, and SAP Learning, "Navigating Integrated ERP Processes in the
+SAP Autonomous Enterprise" (Unit 5) and "Discovering SAP S/4HANA embedded analytics" (Unit 1)
+(https://learning.sap.com/), (c) SAP SE: cited, not copied.

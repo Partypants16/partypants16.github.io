@@ -1,0 +1,18 @@
+Credit Line
+A learning game on the credit check in order-to-cash: credit limits, exposure with GST, live account data
+instead of last night's report, warning versus block, and an account that moves day by day.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game; the florist, customers and figures are its own.
+Sources: the credit warning in the Odoo 18.0 source code (sale and account modules), LGPLv3
+(https://github.com/odoo/odoo/tree/18.0); adapted from the Odoo 18.0 documentation, "Create quotations",
+(c) Odoo S.A., CC BY-SA 4.0 (https://www.odoo.com/documentation/18.0/); Information Systems for Business
+and Beyond (2019), Chapter 8, "Business Processes", CC BY-NC 4.0
+(https://opentextbook.site/informationsystems2019/); NPTEL, Management Information System, Lecture 26,
+CC BY-NC-SA (https://nptel.ac.in/courses/110105148). Also see SAP Learning, "Exploring SAP S/4HANA Sales
+Essentials", Unit 2 (https://learning.sap.com/), (c) SAP SE, cited, not copied.

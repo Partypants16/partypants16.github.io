@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title data-i18n="title"></title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- A sunscreen distributor's yard on a summer evening fills the screen: the cool store with its stock,
+     the wall dashboard (the ERP's live report), the supplier's truck at the dock and, along the front,
+     tomorrow's choices drawn in the yard: price tags, cartons to order or the two reports. Those drawn
+     things are the controls; the transparent targets over them carry the actions. -->
+<div id="world" data-ga-world data-ga-art-stage>
+  <canvas id="stage"></canvas>
+</div>
+<header id="hud" class="ga-hud band top">
+  <strong id="level"></strong>
+  <span id="status"></span>
+  <button class="ga-button" id="pause" type="button" data-i18n="pause"></button>
+</header>
+<section id="goal" class="ga-panel" aria-live="polite">
+  <p id="goal-text"></p>
+  <p id="need" class="small"></p>
+</section>
+<div id="targets" role="group"></div>
+<footer id="controls" class="bottom" data-ga-hud="critical">
+  <p id="last" class="chip small" aria-live="polite"></p>
+</footer>
+<section id="debrief" class="ga-menu" hidden aria-labelledby="debrief-title">
+  <h2 id="debrief-title"></h2>
+  <p id="debrief-score"></p>
+  <p id="debrief-body"></p>
+  <p id="debrief-hint" class="small"></p>
+  <button type="button" class="ga-button" data-primary id="debrief-go"></button>
+</section>
+<div class="ga-toast" id="ceremony" aria-live="polite"></div>
+<script src="ga-kernel.js"></script>
+<script src="rules.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

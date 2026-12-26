@@ -1,0 +1,15 @@
+Match Clerk
+A learning game on invoice verification in an ERP: two-way and three-way matching, price tolerance,
+partial deliveries and the goods-received clearing account (GR/IR), and bill control policies.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game; the garden centre, vendors and figures are its own.
+Accounting sources: adapted from the Odoo 18.0 documentation, "Bill control policies", "Manage vendor
+bills", "Accounting cheat sheet" and "Using inventory valuation", (c) Odoo S.A., CC BY-SA 4.0
+(https://www.odoo.com/documentation/18.0/). Also see SAP Learning, "Business Processes in SAP S/4HANA
+Sourcing and Procurement", Unit 2 (https://learning.sap.com/), (c) SAP SE, cited, not copied.

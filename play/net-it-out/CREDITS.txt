@@ -1,0 +1,16 @@
+Net It Out
+A learning game on material requirements planning inside an ERP: exploding the bill of materials,
+netting against stock and open orders, lot sizing to packs and minimums, and lead-time offsetting.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Enterprise systems sources: the Odoo 18.0 documentation,
+"Reordering rules", "Lead times", "Replenish on order (MTO)" and "Multilevel BoMs", © Odoo S.A.,
+CC BY-SA 4.0 (https://www.odoo.com/documentation/18.0/); SAP Learning, "Exploring Business Processes in
+SAP S/4HANA Production Planning", Units 3-4, © SAP SE (cited only,
+https://learning.sap.com/courses/exploring-business-processes-in-sap-s-4hana-production-planning).
+The model and every number are this game's own.
