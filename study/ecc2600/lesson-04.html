@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/study/build_study.py from Parth's study plan: don't edit by hand. -->
+  <script src="../../hinglish.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../settings.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="../../topbar.js" defer></script>
+  <title>ECC2600 Lesson 4: Bayesian updating and its failures | Parth</title>
+  <meta name="description" content="Lesson 4 of Parth&#x27;s free self-study of ECC2600 Behavioural Economics: Bayesian updating and its failures.">
+  <!-- share-tags: written by tools/build_share_tags.py, don't edit by hand -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth">
+  <meta property="og:title" content="ECC2600 Lesson 4: Bayesian updating and its failures | Parth">
+  <meta property="og:description" content="Lesson 4 of Parth's free self-study of ECC2600 Behavioural Economics: Bayesian updating and its failures.">
+  <meta property="og:url" content="https://partypants16.github.io/study/ecc2600/lesson-04.html">
+  <meta property="og:image" content="https://partypants16.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parth's Palace: projects, games, a home lab and the thinking behind them">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- /share-tags -->
+  <meta name="study-plan-block" content="e82433164492a84abd2d082751d1b36b94e7b381b9c2fb21ef64b649185cf8f4">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../movies.css">
+  <link rel="stylesheet" href="../../settings.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <link rel="stylesheet" href="../../study.css?v=f6e530cc">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p class="logo"><a href="../../profile.html" title="Profile">PS</a></p>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../news.html">News</a></li>
+        <li><a href="../../play-watch.html">Play &amp; Watch</a></li>
+        <li><a href="../../study.html" aria-current="page">Study</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../homelab.html">Home Lab</a></li>
+      </ul>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.34 3.34"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="study">
+    <div class="study-head">
+      <p class="study-crumbs"><a href="../../study.html">Study</a> › <a href="./" translate="no">ECC2600</a> › <span translate="no">Week 2</span></p>
+      <h1><span class="study-num" translate="no">Lesson 4</span><span translate="no">Bayesian updating and its failures</span></h1>
+      <ul class="study-chips"><li>About 90 minutes of watching and reading, plus 60–90 minutes of practice</li></ul>
+      <div class="study-progress">
+        <progress id="study-progress" max="4" value="0" aria-labelledby="study-progress-label"></progress>
+        <p id="study-progress-label" aria-live="polite">0 of 4 steps done</p>
+      </div>
+    </div>
+    <div class="lesson-layout"><div class="lesson-main"><section class="card goals" aria-labelledby="goals-title"><h2 id="goals-title">By the end you can</h2><div translate="no"><ul><li><label class="tick"><input type="checkbox" data-key="ECC2600:L4:goal:0"><span>Calculate with Bayes' rule.</span></label></li><li><label class="tick"><input type="checkbox" data-key="ECC2600:L4:goal:1"><span>The gambler's fallacy, the hot hand and base-rate neglect.</span></label></li></ul></div></section><ol class="steps"><li class="step card" id="step-watch"><div class="step-head"><span class="step-num" aria-hidden="true"><span>1</span></span><h2>Watch</h2><label class="step-done"><input type="checkbox" data-key="ECC2600:L4:step:watch"><span class="step-done-word">Mark as done</span></label></div><button class="video" type="button" data-yt="qk0mVzI1L78" data-title="Lecture 16: Utility from Beliefs; Learning II (MIT OpenCourseWare)"><img src="https://i.ytimg.com/vi/qk0mVzI1L78/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play">▶ Play the lecture</span></button><div translate="no"><p><a href="https://ocw.mit.edu/courses/14-13-psychology-and-economics-spring-2020/resources/lec16-utility-learning-ii/" target="_blank" rel="noopener">14.13 Lecture 16: Utility from Beliefs; Learning II</a> (<a href="https://www.youtube.com/watch?v=qk0mVzI1L78" target="_blank" rel="noopener">YouTube</a>)</p><p class="study-note">The lecture starts from correct Bayesian updating, then studies predictable shortcuts: base-rate neglect, the gambler's fallacy and hot-hand beliefs. Recitation 8 is the cleanest place to practise the calculation.</p></div></li><li class="step card" id="step-read"><div class="step-head"><span class="step-num" aria-hidden="true"><span>2</span></span><h2>Read</h2><label class="step-done"><input type="checkbox" data-key="ECC2600:L4:step:read"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li><a href="https://ocw.mit.edu/courses/14-13-psychology-and-economics-spring-2020/resources/mit14_13s20_rec8/" target="_blank" rel="noopener">Recitation 8: Bayesian Learning</a></li><li><a href="https://www.nber.org/system/files/working_papers/w25200/w25200.pdf" target="_blank" rel="noopener">Benjamin 2019, "Errors in Probabilistic Reasoning and Judgment Biases"</a> (NBER), intro and the base-rate section</li></ul></div></li><li class="step card" id="step-practice"><div class="step-head"><span class="step-num" aria-hidden="true"><span>3</span></span><h2>Practice</h2><label class="step-done"><input type="checkbox" data-key="ECC2600:L4:step:practice"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><p>PS5 Part 3 "Learning from antibody tests" (solutions: PS5 link above).</p></div></li><li class="step card" id="step-sheets"><div class="step-head"><span class="step-num" aria-hidden="true"><span>4</span></span><h2>Sheets</h2><label class="step-done"><input type="checkbox" data-key="ECC2600:L4:step:sheets"><span class="step-done-word">Mark as done</span></label></div><div translate="no"><ul><li>A Bayes calculator. Inputs: prior, sensitivity and specificity. Output: posterior.</li><li>Add a second column with a "base-rate neglect" agent who ignores the prior, and compare the two.</li></ul><p class="step-actions"><a class="btn btn--primary" href="lesson-04-sheets.xlsx" download>⬇ Download the starter sheet</a></p><p class="study-note">Starter: my own test (prior 1%, sensitivity 90%, specificity 95%) as input cells, yellow cells for the Bayes column and a base-rate-neglect column (a flat 50/50 prior), and a table of the posterior as the prior moves. The Check tab has the answers and a chart. Opens in Excel, or upload it to Google Sheets.</p></div></li></ol><section class="card play-card"><h2>Play</h2><div translate="no"><p class="play-name">Test Clinic</p><p>Four levels: count the positive tests in a town of 100, see the same test in a rare, common and very common town, correct colleagues who ignore the base rate, then update again after a second test.</p></div><p class="step-actions"><a class="btn btn--primary" href="../../play/test-clinic/" target="_blank" rel="noopener">▶ Play the game</a></p><p class="study-note">A revision game I made for this topic, not part of the plan. It opens in a new tab.</p></section><section class="card lesson-done-card"><label class="tick"><input type="checkbox" data-key="ECC2600:L4:done"><span>I've finished this lesson</span></label><a href="./">See every lesson</a></section></div><aside class="card formulas" aria-labelledby="formulas-title"><h2 id="formulas-title">Key formulas</h2><p class="study-note">A helper, not part of the plan: only what this lesson's readings teach, each with its source.</p><div translate="no"><div class="formula"><h3>Bayes' rule</h3><div class="eq">P(H|D) = {P(D|H) · P(H)|P(D)}</div><div class="eq">P(D) = P(D|H) · P(H) + P(D|not H) · P(not H)</div><p>The posterior combines the <strong>prior</strong> probability of the hypothesis with how diagnostic the observed signal is. The denominator counts every mutually exclusive way the signal could occur.</p><p class="src">14.13 lecture 16 transcript; lectures 15–16 slides, pp. 43–48; recitation 8, pp. 8–11</p></div><div class="formula"><h3>Base-rate neglect</h3><p>A person focuses on case-specific evidence, such as a positive test, and underweights the population frequency. A useful repair is to translate percentages into counts, then compare true positives with all positives.</p><p class="src">14.13 lectures 15–16 slides, pp. 59–62; recitation 8, pp. 12–14</p></div><div class="formula"><h3>The gambler's fallacy</h3><div class="eq">independent trials:  P(next outcome|past outcomes) = P(next outcome)</div><p>After a run, the gambler expects reversal even when trials are independent. The past sequence looks unbalanced, but it contains no information about the next fair draw.</p><p class="src">14.13 lecture 16 transcript; lectures 15–16 slides, pp. 53–55; recitation 8, pp. 15–17</p></div><div class="formula"><h3>Hot hand and the law of small numbers</h3><p>When the underlying success rate is uncertain, a short streak may be treated as strong evidence that the rate has changed. The lecture links both hot-hand and gambler's-fallacy beliefs to expecting small samples to resemble their generating process too closely.</p><p class="src">14.13 lecture 16 transcript; lectures 15–16 slides, pp. 56–58</p></div><div class="formula"><h3>Worked: a test with my numbers</h3><div class="eq">10,000 people, prevalence 2%, sensitivity 90%, specificity 95%</div><div class="eq">true positives = 10,000 · 0.02 · 0.90 = 180</div><div class="eq">false positives = 10,000 · 0.98 · 0.05 = 490</div><div class="eq">P(condition|positive) = <span class="frac"><span>180</span><span>180 + 490</span></span> ≈ 0.269</div><p>A positive result raises the probability from 2% to about 26.9%, not to the 90% sensitivity. These inputs are my own and are not the antibody-test practice question.</p><p class="src">my own numbers, using Bayes' rule and the natural-frequency method in 14.13 recitation 8</p></div><div class="formula"><h3>Worked: the Sheets task, prior 1%, sensitivity 90%, specificity 95%</h3><div class="eq">P(+) = 0.90 · 0.01 + 0.05 · 0.99 = 0.0585</div><div class="eq">P(H|+) = <span class="frac"><span>0.009</span><span>0.0585</span></span> ≈ 0.154</div><div class="eq">neglect (prior treated as 50/50):  <span class="frac"><span>0.45</span><span>0.45 + 0.025</span></span> ≈ 0.947</div><p>Ignoring the base rate makes a positive result look about six times more conclusive than it is. The sheet's table shows the gap closing only when the condition is common.</p><p class="src">my own numbers; Bayes' rule as in the lesson's readings; matches the starter sheet</p></div></div></aside></div>
+    <div class="study-pager"><a href="lesson-03.html">‹ Lesson 3</a><a href="lesson-05.html">Lesson 5 ›</a></div>
+    <div class="study-credits"><p>My own study plan, built only from free material. Not affiliated with Monash University: the unit codes only show which unit each plan follows.</p><p translate="no">Lecture and the formula card: MIT OpenCourseWare, 14.13 Psychology and Economics, Spring 2020 (Frank Schilbach), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the formula card is adapted from lecture 16, the lectures 15–16 slides and recitation 8 and shared under the same licence. The worked examples and the starter sheet are my own.</p></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="../../study.js?v=3f19a5b8"></script>
+</body>
+
+</html>

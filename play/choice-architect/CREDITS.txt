@@ -1,0 +1,15 @@
+Choice Architect
+A learning game on defaults and nudges: opt-in versus automatic enrolment, sticky default rates,
+Save More Tomorrow and active choice, all driven by naive present bias.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Behavioural economics sources: MIT OpenCourseWare 14.13
+Psychology and Economics, Spring 2020 (Frank Schilbach), the present-bias lectures and lectures 19 and 23
+(CC BY-NC-SA 4.0); Madrian & Shea (2001), "The Power of Suggestion"; Thaler & Benartzi (2004), "Save More
+Tomorrow"; Carroll, Choi, Laibson, Madrian & Metrick (2009), "Optimal Defaults and Active Decisions";
+Chetty (2015), "Behavioral Economics and Public Policy". The model and every number are the game's own.

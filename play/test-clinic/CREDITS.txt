@@ -1,0 +1,15 @@
+Test Clinic
+A learning game on Bayes' rule and base rates: natural frequencies, why a rare condition makes most
+positive tests false, base-rate neglect, and updating in steps with a second test.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Behavioural economics sources: MIT OpenCourseWare 14.13
+Psychology and Economics, Spring 2020 (Frank Schilbach), lectures 15-16 (CC BY-NC-SA 4.0); Tversky and
+Kahneman (1974), Judgment under Uncertainty: Heuristics and Biases; Benjamin (2019), Errors in
+Probabilistic Reasoning and Judgment Biases; Gigerenzer and Hoffrage (1995), How to Improve Bayesian
+Reasoning without Instruction: Frequency Formats.

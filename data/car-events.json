@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-17T17:00:35.700Z",
+  "generatedAt": "2026-12-18T17:00:26.657Z",
   "sources": [
     {
       "id": "trading-garage",
       "name": "Trading Garage",
       "url": "https://www.tradinggarage.com/events?state=vic",
-      "lastOk": "2026-12-17T17:00:35.700Z",
+      "lastOk": "2026-12-18T17:00:26.657Z",
       "count": 10,
       "status": "ok"
     },
@@ -13,7 +13,7 @@
       "id": "drivesome",
       "name": "Drivesome",
       "url": "https://drivesome.com/events/in/victoria",
-      "lastOk": "2026-12-17T17:00:35.700Z",
+      "lastOk": "2026-12-18T17:00:26.657Z",
       "count": 25,
       "status": "ok",
       "note": "first 25 listed (what the page publishes for search engines)"
@@ -29,23 +29,6 @@
     }
   ],
   "events": [
-    {
-      "id": "fat-associates-chills-dinner-meet-2026-12-18",
-      "name": "Fat Associates Chills & Dinner Car Meet",
-      "start": "2026-12-18",
-      "end": null,
-      "time": "8:00 pm",
-      "venue": "Brownstone Micro Brewery",
-      "suburb": null,
-      "category": "Car Meet",
-      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmuc69pbp00kzkv3zrxughvg1.jpg",
-      "links": [
-        {
-          "source": "drivesome",
-          "url": "https://drivesome.com/events/fat-associates-halloween-chills-dinner-car-meet"
-        }
-      ]
-    },
     {
       "id": "tuffstreetvictoria-x-hooligoon-cars-superbikes-meet-2026-12-19",
       "name": "TuffStreetVictoria x Hooligoon Cars & Superbikes Meet",
@@ -472,6 +455,23 @@
         {
           "source": "drivesome",
           "url": "https://drivesome.com/events/cup-and-cozy-car-meet-sydenham"
+        }
+      ]
+    },
+    {
+      "id": "lancefield-cars-bikes-coffee-2026-12-27",
+      "name": "Lancefield Cars, Bikes & Coffee",
+      "start": "2026-12-27",
+      "end": null,
+      "time": "10:00 am",
+      "venue": null,
+      "suburb": "Lancefield",
+      "category": "Car Meet",
+      "image": "https://main-sydney.syd1.cdn.digitaloceanspaces.com/events/flyers/ev-cmx4i24q5001p1axqqvv9mgm4.jpg",
+      "links": [
+        {
+          "source": "drivesome",
+          "url": "https://drivesome.com/events/lancefield-cars-bikes-and-coffee"
         }
       ]
     },

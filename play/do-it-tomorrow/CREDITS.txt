@@ -1,0 +1,14 @@
+Do It Tomorrow
+A learning game on present bias: beta-delta discounting, preference reversals, naive and
+sophisticated procrastination, and commitment devices.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene and text: written for this game. Behavioural economics sources: MIT OpenCourseWare 14.13
+Psychology and Economics, Spring 2020 (Frank Schilbach), lectures 3-6 and recitation 2 (CC BY-NC-SA 4.0);
+Laibson (1997), Golden Eggs and Hyperbolic Discounting; O'Donoghue and Rabin (1999), Doing It Now or
+Later; DellaVigna and Malmendier (2006), Paying Not to Go to the Gym.

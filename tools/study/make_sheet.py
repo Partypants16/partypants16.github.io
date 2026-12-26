@@ -2,6 +2,7 @@
 
     python tools/study/make_sheet.py ECC2000 1     -> study/ecc2000/lesson-01-sheets.xlsx
     python tools/study/make_sheet.py ECC2610 9     -> study/ecc2610/lesson-09-sheets.xlsx
+    python tools/study/make_sheet.py ECC2600 4     -> study/ecc2600/lesson-04-sheets.xlsx
 
 Each sheet has two tabs:
     Build   the set-up (inputs, headers) with the formula cells left empty: doing them is the task.
@@ -1886,6 +1887,452 @@ def ecc2610_l22(wb: Workbook, task: list[str]) -> None:
             ws.add_chart(ch, "G12")
 
 
+# --------------------------------------------------------------------------- ECC2600 (26 Dec 2026)
+# Behavioural economics. Same two-tab layout and helpers as ECC2610. The numbers are my own, not the
+# problem sets' (Lesson 4's test isn't PS5's antibody test), and Lesson 16 starts at τ = 2 so the sheet
+# doesn't answer the Practice's τ = 1.5.
+
+def _be_w(p: str, g: str) -> str:
+    """Prelec's w(p) = exp(−(−ln p)^γ) as an Excel expression, with w(0) = 0 (and w(1) = 1 on its own).
+    The brackets matter: Excel's minus sign binds tighter than ^, so −(−LN(p))^γ would be (LN p)^γ."""
+    return f"IF({p}<=0,0,EXP(-((-LN({p}))^{g})))"
+
+
+def ecc2600_l4(wb: Workbook, task: list[str]) -> None:
+    """Bayes' rule after a positive (and a negative) test, next to a base-rate-neglect agent who ignores
+    the prior (modelled as a flat 50/50 prior), and the posterior as the prior moves."""
+    priors = [0.001, 0.005, 0.01, 0.02, 0.03, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5,
+              0.6, 0.7, 0.8, 0.9, 0.95, 0.99]
+    first = 27
+    last = first + len(priors) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2600 Lesson 4: a Bayes calculator, and an agent who neglects the base rate", task,
+               extra=("  (The test's numbers are my own, not PS5's antibody test. \"Ignores the prior\" is "
+                      "modelled as a flat 50/50 prior: the agent reads the test as if half of everyone had it.)"),
+               merge="A2:G2", height=62)
+        # B3 prior, B4 sensitivity, B5 specificity, B6 the prior the neglecter uses
+        _d_inputs(ws, [("Prior P(H): the share who have it", 0.01), ("Sensitivity P(+ | H)", 0.90),
+                       ("Specificity P(− | not H)", 0.95), ("Prior the base-rate-neglect agent uses", 0.5)])
+        header(ws, 8, ["", "Bayesian (uses the prior)", "Base-rate neglect (50/50 prior)"])
+        rows = [
+            ("Prior used", "=$B$3", "=$B$6"),
+            ("P(+ and H) = prior × sensitivity", "=B9*$B$4", "=C9*$B$4"),
+            ("P(+ and not H) = (1 − prior) × (1 − specificity)", "=(1-B9)*(1-$B$5)", "=(1-C9)*(1-$B$5)"),
+            ("P(+) = the two added", "=B10+B11", "=C10+C11"),
+            ("Posterior after a positive: P(H | +) = P(+ and H)/P(+)", "=B10/B12", "=C10/C12"),
+            ("P(− and H) = prior × (1 − sensitivity)", "=B9*(1-$B$4)", "=C9*(1-$B$4)"),
+            ("P(− and not H) = (1 − prior) × specificity", "=(1-B9)*$B$5", "=(1-C9)*$B$5"),
+            ("Posterior after a negative: P(H | −) = P(− and H)/P(−)", "=B14/(B14+B15)", "=C14/(C14+C15)"),
+        ]
+        for i, (label, fb, fc) in enumerate(rows):
+            r = 9 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=r, column=2), tab, fb, bold=r in (13, 16), fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=3), tab, fc, bold=r in (13, 16), fmt="0.0000")
+        comp = [
+            ("After a positive: the neglecter's posterior minus the Bayesian one", "=C13-B13", "0.0000"),
+            ("… and how many times bigger it is", "=C13/B13", "0.00"),
+            ("Likelihood ratio of a positive: sensitivity/(1 − specificity)", "=B4/(1-B5)", "0.00"),
+            ("Odds check: prior odds × likelihood ratio, turned back into a probability",
+             "=(B3/(1-B3)*B20)/(1+B3/(1-B3)*B20)", "0.0000"),
+            ("Same as the Bayesian posterior?", '=IF(ROUND(B21-B13,9)=0,"Yes","No")', None),
+        ]
+        for i, (label, f, fmt) in enumerate(comp):
+            ws.cell(row=18 + i, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=18 + i, column=2), tab, f, bold=True, fmt=fmt)
+
+        ws.cell(row=first - 2, column=1, value="How the posteriors move with the prior (sensitivity and specificity as set):")
+        header(ws, first - 1, ["Prior P(H)", "Bayes: P(H | +)", "Bayes: P(H | −)",
+                               "Base-rate neglect: P(H | +), whatever the prior"])
+        for k, p in enumerate(priors):
+            r = first + k
+            ws.cell(row=r, column=1, value=p).number_format = "0.000"
+            fs = [f"=A{r}*$B$4/(A{r}*$B$4+(1-A{r})*(1-$B$5))",
+                  f"=A{r}*(1-$B$4)/(A{r}*(1-$B$4)+(1-A{r})*$B$5)",
+                  "=$B$6*$B$4/($B$6*$B$4+(1-$B$6)*(1-$B$5))"]
+            for c, f in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt="0.0000")
+        for col, width in (("A", 64), ("B", 22), ("C", 24), ("D", 30), ("E", 3)):
+            ws.column_dimensions[col].width = width
+        if tab == "Build":
+            ws["D3"] = ("Fill the yellow cells: both columns from the formulas in their labels (the neglecter "
+                        "uses B6 as its prior), the comparison, then the table below.")
+        else:
+            ws["D3"] = ("Expected with these inputs: P(+) = 0.0585, so P(H | +) = 0.009/0.0585 = 0.154; the "
+                        "base-rate-neglect agent says 0.947, about six times too high.")
+            ch = ScatterChart()
+            ch.title = "Posterior after a test, as the prior moves"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "prior P(H)", "posterior"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 1
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 1
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, name in ((2, "Bayes after +"), (3, "Bayes after −"), (4, "Base-rate neglect after +"),
+                              (1, "No update (posterior = prior)")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                s.marker.symbol = "none"
+                ch.series.append(s)
+            ch.height, ch.width = 9, 15
+            ws.add_chart(ch, "F8")
+        ws["D3"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("D3:G6")
+
+
+_be_ALLAIS = (  # the plan's four lotteries, in $ millions: name, P($5M), P($1M), P($0)
+    ("A: $1M for sure", 0, 1, 0),
+    ("B: 10% $5M, 89% $1M, 1% $0", 0.10, 0.89, 0.01),
+    ("C: 11% $1M, 89% $0", 0, 0.11, 0.89),
+    ("D: 10% $5M, 90% $0", 0.10, 0, 0.90),
+)   # with α = 0.15, γ = 0.5: EU picks B and D, prospect theory A and D; the pattern holds for γ 0.30-0.65
+
+
+def ecc2600_l6(wb: Workbook, task: list[str]) -> None:
+    """The Allais lotteries under expected utility (u = x^α) and prospect theory (rank-dependent Prelec
+    weights): each model's pick in both pairs, the proof that EU ranks both pairs alike, and a γ table."""
+    gs = [round(0.30 + 0.05 * i, 2) for i in range(15)]             # 0.30 .. 1.00
+    first = 27
+    last = first + len(gs) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2600 Lesson 6: the Allais paradox, expected utility vs prospect theory", task,
+               extra=("  (Money in $ millions. Prospect theory here is the rank-dependent form: rank the outcomes "
+                      "best first, and an outcome's weight is w(chance of it or better) − w(chance of better). "
+                      "α and γ are my picks.)"),
+               merge="A2:H2", height=62)
+        _d_inputs(ws, [("α: the curvature of u(x) = x^α", 0.15), ("γ: Prelec's weighting (1 = no weighting)", 0.5)])
+        header(ws, 6, ["Lottery ($ millions)", "P($5M)", "P($1M)", "P($0)", "EU = Σ p·u(x)", "w₅ = w(P($5M))",
+                       "w₁ = w(P(at least $1M))", "PT value = w₅·u(5) + (w₁ − w₅)·u(1) + (1 − w₁)·u(0)"])
+        for i, (name, p5, p1, p0) in enumerate(_be_ALLAIS):
+            r = 7 + i
+            ws.cell(row=r, column=1, value=name).font = Font(bold=True)
+            for c, v in ((2, p5), (3, p1), (4, p0)):
+                ws.cell(row=r, column=c, value=v).font = Font(bold=True)
+            fs = [f"=B{r}*5^$B$3+C{r}*1^$B$3+D{r}*0^$B$3",
+                  "=" + _be_w(f"B{r}", "$B$4"),
+                  "=" + _be_w(f"B{r}+C{r}", "$B$4"),
+                  f"=F{r}*5^$B$3+(G{r}-F{r})*1^$B$3+(1-G{r})*0^$B$3"]
+            for c, f in enumerate(fs, start=5):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt="0.0000")
+
+        rows = [
+            ("Pair 1, A or B: expected utility picks", '=IF(E7>E8,"A",IF(E7<E8,"B","tie"))', None),
+            ("Pair 1: prospect theory picks", '=IF(H7>H8,"A",IF(H7<H8,"B","tie"))', None),
+            ("Pair 2, C or D: expected utility picks", '=IF(E9>E10,"C",IF(E9<E10,"D","tie"))', None),
+            ("Pair 2: prospect theory picks", '=IF(H9>H10,"C",IF(H9<H10,"D","tie"))', None),
+            ("Expected utility gives the Allais pattern (A and D)?", '=IF(AND(B12="A",B14="D"),"Yes","No")', None),
+            ("Prospect theory gives it?", '=IF(AND(B13="A",B15="D"),"Yes","No")', None),
+            ("EU(A) − EU(B)", "=E7-E8", "0.0000"),
+            ("EU(C) − EU(D)", "=E9-E10", "0.0000"),
+            ("Always the same number, so EU can never pick A and D?", '=IF(ROUND(B18-B19,9)=0,"Yes","No")', None),
+        ]
+        for i, (label, f, fmt) in enumerate(rows):
+            ws.cell(row=12 + i, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=12 + i, column=2), tab, f, bold=True, fmt=fmt)
+
+        band = [
+            ("Smallest γ in the table with the pattern",
+             f'=IF(COUNTIF(G{first}:G{last},"Yes")=0,"none",_xlfn.MINIFS(A{first}:A{last},G{first}:G{last},"Yes"))'),
+            ("Largest γ in the table with the pattern",
+             f'=IF(COUNTIF(G{first}:G{last},"Yes")=0,"none",_xlfn.MAXIFS(A{first}:A{last},G{first}:G{last},"Yes"))'),
+            ("How many γ values in the table give it", f'=COUNTIF(G{first}:G{last},"Yes")'),
+        ]
+        for i, (label, f) in enumerate(band):
+            ws.cell(row=22 + i, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=22 + i, column=2), tab, f, bold=True, fmt="0.00" if i < 2 else None)
+        header(ws, first - 1, ["γ (prospect theory, α from B3, the plan's lotteries)", "w(0.10)", "w(0.11)",
+                               "w(0.99)", "V(A) − V(B) = u(1) − [w(.10)·u(5) + (w(.99) − w(.10))·u(1)]",
+                               "V(D) − V(C) = w(.10)·u(5) − w(.11)·u(1)", "Allais pattern? (both above 0)"])
+        for k, g in enumerate(gs):
+            r = first + k
+            ws.cell(row=r, column=1, value=g).number_format = "0.00"
+            fs = [f"=EXP(-((-LN(0.1))^A{r}))", f"=EXP(-((-LN(0.11))^A{r}))", f"=EXP(-((-LN(0.99))^A{r}))",
+                  f"=1^$B$3-(B{r}*5^$B$3+(D{r}-B{r})*1^$B$3)", f"=B{r}*5^$B$3-C{r}*1^$B$3",
+                  f'=IF(AND(E{r}>0,F{r}>0),"Yes","No")']
+            for c, f in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt="0.0000" if c < 7 else None)
+        for col, width in (("A", 58), ("B", 10), ("C", 10), ("D", 10), ("E", 22), ("F", 18), ("G", 20), ("H", 30)):
+            ws.column_dimensions[col].width = width
+        if tab == "Build":
+            ws["D12"] = ("Fill the yellow cells: EU and the PT value of each lottery (w(p) = EXP(−((−LN(p))^γ)), "
+                         "with w(0) = 0), each model's picks, then the γ table. Note the two EU differences: "
+                         "they are always equal, because 0.89·u(1) is in both A and B and 0.89·u(0) in both C and D.")
+        else:
+            ws["D12"] = ("Expected with α = 0.15, γ = 0.5: EU picks B and D (consistent), prospect theory picks "
+                         "A and D (Allais); in the table the pattern runs from γ = 0.30 to 0.65.")
+            ch = ScatterChart()
+            ch.title = "Prospect theory: the Allais pattern needs both lines above 0"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "γ (1 = no probability weighting)", "difference in PT value"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0.3, 1
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.x_axis.tickLblPos = "low"
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, name in ((5, "V(A) − V(B)"), (6, "V(D) − V(C)")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                s.marker.symbol = "circle"
+                s.marker.size = 5
+                ch.series.append(s)
+            ch.height, ch.width = 9, 15
+            ws.add_chart(ch, "J3")
+        ws["D12"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("D12:H17")
+
+
+def ecc2600_l7(wb: Workbook, task: list[str]) -> None:
+    """Prospect theory's value function v(x) = x^α for gains, −λ(−x)^β for losses, charted from −200 to 200,
+    and the value of a 50/50 bet of +$110 / −$100 (no probability weighting)."""
+    xs = list(range(-200, 201, 10))
+    first = 13
+    last = first + len(xs) - 1
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2600 Lesson 7: the prospect-theory value function and a 50/50 bet", task,
+               extra=("  (α = β = 0.88 and λ = 2.25 are Tversky & Kahneman's 1992 estimates. No probability "
+                      "weighting here: each side of the bet is weighted by its plain chance.)"),
+               merge="A2:F2", height=48)
+        # B3 α, B4 β, B5 λ, B6 gain, B7 loss, B8 chance of the gain
+        _d_inputs(ws, [("α: gains, v(x) = x^α", 0.88), ("β: losses, v(x) = −λ·(−x)^β", 0.88),
+                       ("λ: loss aversion", 2.25), ("The bet: the gain ($)", 110),
+                       ("The bet: the loss ($, as a positive number)", 100), ("Chance of the gain", 0.5)])
+        rows = [
+            ("v(gain) = gain^α", "=B6^B3", "0.00"),
+            ("v(−loss) = −λ·loss^β", "=-B5*B7^B4", "0.00"),
+            ("Value of the bet = p·v(gain) + (1 − p)·v(−loss)", "=B8*E3+(1-B8)*E4", "0.00"),
+            ("Take it? (only if worth more than v(0) = 0)", '=IF(E5>0,"Take it","Turn it down")', None),
+            ("Expected value in dollars", "=B8*B6-(1-B8)*B7", "0.00"),
+            ("λ that makes the bet worth exactly 0", "=B8*B6^B3/((1-B8)*B7^B4)", "0.000"),
+            ("Smallest gain that makes it worth taking (λ as set)", "=((1-B8)*B5*B7^B4/B8)^(1/B3)", "0.00"),
+        ]
+        for i, (label, f, fmt) in enumerate(rows):
+            ws.cell(row=3 + i, column=4, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=3 + i, column=5), tab, f, bold=True, fmt=fmt)
+        header(ws, first - 1, ["x: gain or loss ($)", "v(x)", "v(x) with λ = 1 (no loss aversion)"])
+        for k, x in enumerate(xs):
+            r = first + k
+            ws.cell(row=r, column=1, value=x)
+            _d_fill(ws.cell(row=r, column=2), tab, f"=IF(A{r}>=0,A{r}^$B$3,-$B$5*(-A{r})^$B$4)", fmt="0.00")
+            _d_fill(ws.cell(row=r, column=3), tab, f"=IF(A{r}>=0,A{r}^$B$3,-((-A{r})^$B$4))", fmt="0.00")
+        for col, width in (("A", 42), ("B", 12), ("C", 20), ("D", 50), ("E", 13)):
+            ws.column_dimensions[col].width = width
+        if tab == "Build":
+            ws["A10"] = ("Fill the yellow cells: the bet on the right, then v(x) for each x "
+                         "(IF x ≥ 0 use the gain formula, else the loss one). Mind Excel's −: write −((−x)^β).")
+        else:
+            ws["A10"] = ("Expected: v(110) = 62.58, v(−100) = −129.47, so the bet is worth −33.45 and is turned "
+                         "down, though its expected value is +$5.")
+            ch = ScatterChart()
+            ch.title = "The value function: losses loom larger than gains"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "x: gain or loss from the reference point ($)", "v(x)"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = -200, 200
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.x_axis.tickLblPos = ch.y_axis.tickLblPos = "low"     # axes cross at 0, labels at the edges
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, name in ((2, "v(x)"), (3, "λ = 1")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                s.marker.symbol = "none"
+                ch.series.append(s)
+            ch.height, ch.width = 10, 15
+            ws.add_chart(ch, "D12")
+
+
+def ecc2600_l9(wb: Workbook, task: list[str]) -> None:
+    """β-δ discounting with a daily δ: the weights for t = 0..10 days next to exponential ones, and the
+    reversal between $100 today vs $110 tomorrow and the same choice a year out."""
+    first = 19
+    last = first + 10
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2600 Lesson 9: present bias and a preference reversal (β-δ)", task,
+               extra=("  (Time is in days, so δ is a daily factor; β = 0.8 and δ = 0.999 are my picks.)"),
+               merge="A2:I2", height=48)
+        # B3 β, B4 δ, B5 the sooner amount, B6 the later amount
+        _d_inputs(ws, [("β: present bias (1 = none)", 0.8), ("δ: daily discount factor", 0.999),
+                       ("Sooner amount ($)", 100), ("Later amount ($)", 110)])
+        header(ws, 9, ["Choice", "Sooner: day", "Later: day", "Exponential: sooner δ^t·$", "Exponential: later",
+                       "Exponential picks", "β-δ: sooner (×β unless t = 0)", "β-δ: later", "β-δ picks"])
+        for r, label, ts, tl in ((10, "Today: $100 now vs $110 tomorrow", 0, 1),
+                                 (11, "A year out: $100 in 365 days vs $110 in 366", 365, 366)):
+            ws.cell(row=r, column=1, value=label).font = Font(bold=True)
+            ws.cell(row=r, column=2, value=ts).font = Font(bold=True)
+            ws.cell(row=r, column=3, value=tl).font = Font(bold=True)
+            fs = [(f"=$B$5*$B$4^B{r}", "0.00"), (f"=$B$6*$B$4^C{r}", "0.00"),
+                  (f'=IF(D{r}>E{r},"Sooner","Later")', None),
+                  (f"=$B$5*IF(B{r}=0,1,$B$3*$B$4^B{r})", "0.00"), (f"=$B$6*IF(C{r}=0,1,$B$3*$B$4^C{r})", "0.00"),
+                  (f'=IF(G{r}>H{r},"Sooner","Later")', None)]
+            for c, (f, fmt) in enumerate(fs, start=4):
+                _d_fill(ws.cell(row=r, column=c), tab, f, bold=c in (6, 9), fmt=fmt)
+        rows = [
+            ("Preference reversal under exponential discounting?", '=IF(F10<>F11,"Yes","No")', None),
+            ("Preference reversal under β-δ?", '=IF(I10<>I11,"Yes","No")', None),
+            ("β below which today's sooner money wins: sooner/(later·δ^(later day))", "=$B$5/($B$6*$B$4^C10)", "0.000"),
+        ]
+        for i, (label, f, fmt) in enumerate(rows):
+            ws.cell(row=13 + i, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=13 + i, column=2), tab, f, bold=True, fmt=fmt)
+        header(ws, first - 1, ["t (days from now)", "Exponential: δ^t", "β-δ: 1 at t = 0, then β·δ^t"])
+        for t in range(11):
+            r = first + t
+            ws.cell(row=r, column=1, value=t)
+            _d_fill(ws.cell(row=r, column=2), tab, f"=$B$4^A{r}", fmt="0.0000")
+            _d_fill(ws.cell(row=r, column=3), tab, f"=IF(A{r}=0,1,$B$3*$B$4^A{r})", fmt="0.0000")
+        for col, width in (("A", 62), ("B", 12), ("C", 18), ("D", 16), ("E", 14), ("F", 12), ("G", 16),
+                           ("H", 12), ("I", 12)):
+            ws.column_dimensions[col].width = width
+        if tab == "Build":
+            ws["D3"] = ("Fill the yellow cells: each option's value today (δ^t × the amount; β-δ also × β "
+                        "when t > 0), which one each model picks, then the weights table.")
+        else:
+            ws["D3"] = ("Expected: exponential waits for $110 both times (no reversal); β-δ takes $100 today "
+                        "(87.91 < 100) but waits a year out (61.02 > 55.53): a reversal.")
+            ch = ScatterChart()
+            ch.title = "Discount weights: exponential vs β-δ"
+            ch.style = 13
+            ch.x_axis.title, ch.y_axis.title = "t (days)", "weight on $1 at t"
+            ch.x_axis.scaling.min, ch.x_axis.scaling.max = 0, 10
+            ch.y_axis.scaling.min, ch.y_axis.scaling.max = 0, 1
+            ch.x_axis.delete = ch.y_axis.delete = False
+            xref = Reference(ws, min_col=1, min_row=first, max_row=last)
+            for col, name in ((2, "Exponential δ^t"), (3, "β-δ")):
+                s = Series(Reference(ws, min_col=col, min_row=first, max_row=last), xref, title=name)
+                s.marker.symbol = "circle"
+                s.marker.size = 6
+                s.smooth = False
+                ch.series.append(s)
+            ch.height, ch.width = 9, 15
+            ws.add_chart(ch, "E13")
+        ws["D3"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("D3:I6")
+
+
+def ecc2600_l14(wb: Workbook, task: list[str]) -> None:
+    """Fehr–Schmidt responder in a $10 ultimatum game: U = s − α·max(10 − 2s, 0) − β·max(2s − 10, 0) for
+    every offer, accept if U ≥ 0, the smallest accepted offer by MATCH and by formula."""
+    first = 9
+    last = first + 10
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2600 Lesson 14: Fehr–Schmidt inequity aversion in the ultimatum game", task,
+               extra=("  (A pie of $10, offers in whole dollars; rejecting gives both players 0. α = 0.8 and "
+                      "β = 0.3 are my picks.)"),
+               merge="A2:G2", height=48)
+        _d_inputs(ws, [("α: envy (dislike of getting less)", 0.8), ("β: guilt (dislike of getting more)", 0.3)])
+        header(ws, first - 1, ["Offer s to the responder", "Proposer keeps 10 − s", "Envy: α·max(10 − 2s, 0)",
+                               "Guilt: β·max(2s − 10, 0)", "Responder's U = s − envy − guilt",
+                               "Accept? (U ≥ 0)", "Proposer gets"])
+        for s in range(11):
+            r = first + s
+            ws.cell(row=r, column=1, value=s)
+            fs = [(f"=10-A{r}", None), (f"=$B$3*MAX(B{r}-A{r},0)", "0.00"), (f"=$B$4*MAX(A{r}-B{r},0)", "0.00"),
+                  (f"=A{r}-C{r}-D{r}", "0.00"), (f'=IF(E{r}>=0,"Accept","Reject")', None),
+                  (f'=IF(F{r}="Accept",B{r},0)', None)]
+            for c, (f, fmt) in enumerate(fs, start=2):
+                _d_fill(ws.cell(row=r, column=c), tab, f, fmt=fmt)
+        rows = [
+            ("Smallest offer the responder accepts (MATCH)", f'=INDEX(A{first}:A{last},MATCH("Accept",F{first}:F{last},0))', None),
+            ("Below half, U = 0 at s = 10·α/(1 + 2α)", "=10*B3/(1+2*B3)", "0.000"),
+            ("Smallest accepted offer = that, rounded up to a whole dollar?",
+             f'=IF(B{last + 2}=ROUNDUP(ROUND(B{last + 3},9),0),"Yes","No")', None),
+            ("Best offer for a proposer who wants only money (most kept among accepted offers)",
+             f"=INDEX(A{first}:A{last},MATCH(MAX(G{first}:G{last}),G{first}:G{last},0))", None),
+        ]
+        for i, (label, f, fmt) in enumerate(rows):
+            r = last + 2 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=r, column=2), tab, f, bold=True, fmt=fmt)
+        for col, width in (("A", 66), ("B", 14), ("C", 16), ("D", 16), ("E", 18), ("F", 12), ("G", 12)):
+            ws.column_dimensions[col].width = width
+        if tab == "Build":
+            ws["D3"] = ("Fill the yellow cells: the table for each offer (envy bites below 5, guilt above), "
+                        "then the smallest accepted offer two ways.")
+        else:
+            ws["D3"] = ("Expected with α = 0.8, β = 0.3: U(3) = 3 − 0.8·4 = −0.2, so $3 is rejected; U(4) = 2.4, "
+                        "so $4 is the smallest accepted offer (10·0.8/2.6 = 3.08, rounded up).")
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Responder's utility by offer (reject below 0)"
+            ch.style = 10
+            ch.x_axis.title, ch.y_axis.title = "offer s ($)", "U"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.x_axis.tickLblPos = "low"
+            ch.add_data(Reference(ws, min_col=5, min_row=first, max_row=last), titles_from_data=False)
+            ch.set_categories(Reference(ws, min_col=1, min_row=first, max_row=last))
+            ch.varyColors = False                       # one colour, and negative bars not hollow
+            ch.series[0].invertIfNegative = False
+            ch.legend = None
+            ch.height, ch.width = 9, 15
+            ws.add_chart(ch, "I3")
+        ws["D3"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("D3:G6")
+
+
+def ecc2600_l16(wb: Workbook, task: list[str]) -> None:
+    """Cognitive hierarchy in the p-beauty contest: Poisson(τ) level shares for k = 0..6, each level's
+    best reply to the normalised mix below it, and the population's average guess. Starts at τ = 2."""
+    first = 10
+    last = first + 6
+    for tab in ("Build", "Check"):
+        ws = wb.create_sheet(tab)
+        _d_top(ws, "ECC2600 Lesson 16: cognitive hierarchy in the 2/3-of-the-average game", task,
+               extra=("  (τ starts at 2: set τ to 1.5 for the Practice. Level 0 guesses 50, the middle of "
+                      "[0, 100]. Levels above 6 are left out, so the average rescales the weights over 0–6.)"),
+               merge="A2:G2", height=62)
+        _d_inputs(ws, [("τ: average number of thinking steps", 2), ("p: the target is p × the average guess", 2 / 3),
+                       ("Level 0's guess", 50)])
+        ws["B4"].number_format = "0.0000"
+        header(ws, first - 1, ["Level k", "f(k) = POISSON.DIST(k, τ, FALSE)", "Weight below k: f(0) + … + f(k − 1)",
+                               "Average guess of levels 0 … k − 1, weighted by f", "Level k's guess = p × that average",
+                               "f(k) × guess", "Level-k guess for comparison: 50·p^k"])
+        for k in range(7):
+            r = first + k
+            ws.cell(row=r, column=1, value=k)
+            _d_fill(ws.cell(row=r, column=2), tab, f"=_xlfn.POISSON.DIST(A{r},$B$3,FALSE)", fmt="0.0000")
+            if k == 0:
+                for c in (3, 4):
+                    ws.cell(row=r, column=c, value="—").alignment = Alignment(horizontal="center")
+                _d_fill(ws.cell(row=r, column=5), tab, "=$B$5", fmt="0.00")
+            else:
+                _d_fill(ws.cell(row=r, column=3), tab, f"=SUM($B${first}:B{r - 1})", fmt="0.0000")
+                _d_fill(ws.cell(row=r, column=4), tab,
+                        f"=SUMPRODUCT($B${first}:B{r - 1},$E${first}:E{r - 1})/C{r}", fmt="0.00")
+                _d_fill(ws.cell(row=r, column=5), tab, f"=$B$4*D{r}", fmt="0.00")
+            _d_fill(ws.cell(row=r, column=6), tab, f"=B{r}*E{r}", fmt="0.00")
+            _d_fill(ws.cell(row=r, column=7), tab, f"=$B$5*$B$4^A{r}", fmt="0.00")
+        rows = [
+            ("Share of everyone at levels 0–6: Σ f(k)", f"=SUM(B{first}:B{last})", "0.0000"),
+            ("Cognitive hierarchy's average guess: Σ f(k)·guess / Σ f(k)",
+             f"=SUM(F{first}:F{last})/SUM(B{first}:B{last})", "0.00"),
+            ("The winning number it predicts: p × that average", f"=B4*B{last + 3}", "0.00"),
+        ]
+        for i, (label, f, fmt) in enumerate(rows):
+            r = last + 2 + i
+            ws.cell(row=r, column=1, value=label).alignment = Alignment(horizontal="right")
+            _d_fill(ws.cell(row=r, column=2), tab, f, bold=True, fmt=fmt)
+        for col, width in (("A", 56), ("B", 18), ("C", 20), ("D", 24), ("E", 20), ("F", 12), ("G", 20)):
+            ws.column_dimensions[col].width = width
+        if tab == "Build":
+            ws["D3"] = ("Fill the yellow cells: the Poisson shares, then each level from the levels below it "
+                        "(SUM and SUMPRODUCT over the rows above), then the average. Nash says 0.")
+        else:
+            ws["D3"] = ("Expected with τ = 2: guesses 50, 33.33, 25.93, 22.47, 20.89, 20.23, 19.98; average "
+                        "guess 29.85. (Nash equilibrium: everyone guesses 0.)")
+            ch = BarChart()
+            ch.type = "col"
+            ch.title = "Each level's guess: cognitive hierarchy vs level-k"
+            ch.style = 10
+            ch.x_axis.title, ch.y_axis.title = "level k", "guess"
+            ch.x_axis.delete = ch.y_axis.delete = False
+            for col, name in ((5, "Cognitive hierarchy"), (7, "Level-k")):
+                ch.series.append(Series(Reference(ws, min_col=col, min_row=first, max_row=last), title=name))
+            ch.set_categories(Reference(ws, min_col=1, min_row=first, max_row=last))
+            ch.height, ch.width = 9, 16
+            ws.add_chart(ch, "I3")
+        ws["D3"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells("D3:G7")
+
+
 LESSONS = {
     ("ECC2000", 1): ecc2000_l1,
     ("ECC2000", 2): ecc2000_l2,
@@ -1907,6 +2354,12 @@ LESSONS = {
     ("ECC2610", 9): ecc2610_l9,
     ("ECC2610", 17): ecc2610_l17,
     ("ECC2610", 22): ecc2610_l22,
+    ("ECC2600", 4): ecc2600_l4,
+    ("ECC2600", 6): ecc2600_l6,
+    ("ECC2600", 7): ecc2600_l7,
+    ("ECC2600", 9): ecc2600_l9,
+    ("ECC2600", 14): ecc2600_l14,
+    ("ECC2600", 16): ecc2600_l16,
 }
 
 
