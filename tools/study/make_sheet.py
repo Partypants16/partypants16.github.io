@@ -42,7 +42,7 @@ def task_lines(code: str, n: int) -> list[str]:
     md, _ = read_plan()
     les = find_track(md, code).lessons[n]
     for name, text, items in les.fields:
-        if name.startswith("Sheets"):  # also "Sheets (LibreOffice)"
+        if name.startswith("Sheets") or name == "Practice (Sheets)":  # also "Sheets (LibreOffice)"
             lines = ([text] if text else []) + [t for _, t in items]
             return [re.sub(r"\*\*|`", "", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)) for t in lines]
     return []
