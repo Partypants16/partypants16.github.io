@@ -63,6 +63,26 @@ const MOVIE_LISTS = {
       { title: "Doctor X (Korean version)", type: "tv", tags: ["K-drama", "Medical"], comment: "There's a Japanese version too, but it's long. The villain is seriously twisted." }
     ]
   },
+  mridul: {
+    name: "Mridul",
+    note: "Films Mridul recommended to me in December 2026, in the order they were sent.",
+    movies: [
+      { title: "The Pursuit of Happyness (2006)", type: "movie", tags: ["Drama", "True story"] },
+      { title: "The Way (2010)", type: "movie", tags: ["Drama", "Travel"] },
+      { title: "Wild (2014)", type: "movie", tags: ["Drama", "True story", "Travel"] },
+      { title: "Good Will Hunting (1997)", type: "movie", tags: ["Drama"] },
+      { title: "The Intern (2015)", type: "movie", tags: ["Comedy", "Drama"] },
+      { title: "The Peanut Butter Falcon (2019)", type: "movie", tags: ["Comedy", "Drama", "Adventure"] },
+      { title: "The Bucket List (2007)", type: "movie", tags: ["Comedy", "Drama", "Travel"] },
+      { title: "The Hundred-Foot Journey (2014)", type: "movie", tags: ["Comedy", "Drama", "Food"] },
+      { title: "A Good Year (2006)", type: "movie", tags: ["Comedy", "Romance"] },
+      { title: "Frances Ha (2012)", type: "movie", tags: ["Comedy", "Drama"] },
+      { title: "Eat Pray Love (2010)", type: "movie", tags: ["Drama", "True story", "Travel"] },
+      { title: "Under the Tuscan Sun (2003)", type: "movie", tags: ["Comedy", "Romance", "Travel"] },
+      { title: "Chef (2014)", type: "movie", tags: ["Comedy", "Food", "Travel"] },
+      { title: "The Secret Life of Walter Mitty (2013)", type: "movie", tags: ["Comedy", "Adventure", "Travel"] }
+    ]
+  },
   parth: {
     name: "Parth",
     note: "What I've been watching and reading myself, September to December 2026: anime, one Korean drama, then manga, webtoons and a web novel. Taken from my browser history, so only the ones I kept coming back to.",
