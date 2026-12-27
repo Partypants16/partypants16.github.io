@@ -2,6 +2,21 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
+   "date": "2026-12-27T11:40:00+11:00",
+   "source": "claude",
+   "message": "Study: six more units, from property investment and derivatives to algorithms and machine learning, so all ten are up"
+  },
+  {
+   "date": "2026-12-27T11:40:00+11:00",
+   "source": "claude",
+   "message": "Study: starter code to download for the coding lessons, in JavaScript, Python and R"
+  },
+  {
+   "date": "2026-12-27T11:40:00+11:00",
+   "source": "claude",
+   "message": "Games: 41 new learning games, from a florist's order desk at dawn to an ice road on a frozen lake"
+  },
+  {
    "date": "2026-12-26T17:15:00+11:00",
    "source": "claude",
    "message": "Study: a third unit, behavioural economics, with all 24 lessons and their lectures"
@@ -185,21 +200,6 @@
    "date": "2026-11-30T22:05:00+11:00",
    "source": "claude",
    "message": "Claire: send her a photo and she can draw herself into it"
-  },
-  {
-   "date": "2026-11-30T21:12:00+11:00",
-   "source": "claude",
-   "message": "Iris: my voice assistant can open apps, switch tabs and control music"
-  },
-  {
-   "date": "2026-11-30T20:30:00+11:00",
-   "source": "claude",
-   "message": "Claire: now a Windows app, with separate chats and emoji"
-  },
-  {
-   "date": "2026-11-27T23:00:00+11:00",
-   "source": "claude",
-   "message": "Claire: my local AI companion can now text first, and has a new chat page"
   }
  ]
 }
