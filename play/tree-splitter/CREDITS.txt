@@ -1,0 +1,17 @@
+Tree Splitter: Mixed Flocks
+A learning game on classification trees: the mistakes of a split, the Gini index, recursive splitting on
+two measurements, and pruning the tree back with fresh data.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, flocks and text: written for this game. Machine learning sources: James, Witten, Hastie and
+Tibshirani, An Introduction to Statistical Learning, 2nd ed. (2021, corrected 2023), 8.1 The Basics of
+Decision Trees and 8.2 Bagging, Random Forests, Boosting (all rights reserved; cited, not copied); Cook and
+Laa, Interactively exploring high-dimensional data and models in R, chapter 15 Trees and forests
+(CC BY-NC-SA 4.0; cited, not copied); Therneau and Atkinson, the rpart package documentation (cost
+complexity pruning; cited, not copied); Stanford Online, Statistical Learning videos 8.1-8.3, and StatQuest,
+Decision and Classification Trees (cited only).

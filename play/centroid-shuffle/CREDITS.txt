@@ -1,0 +1,19 @@
+Centroid Shuffle
+A learning game on k-means clustering: the nearest centre by squared distance, Lloyd's algorithm
+(move each centre to its mean until nothing switches), local optima and restarts, and choosing k
+at the elbow.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, survey maps and text: written for this game (the pods, masts and starts were found by
+computer search on a 0-12 grid and checked against an exact optimum; none comes from a course or a
+textbook data set). Machine learning sources: Dianne Cook & Ursula Laa, Interactively exploring
+high-dimensional data and models in R, Chapter 9 (k-means clustering) and Chapter 12 (summarising
+and comparing clustering results), CC BY-NC-SA 4.0. Also consulted (cited only): James, Witten,
+Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed.), Section 12.4.1 (K-Means
+Clustering); Boehmke & Greenwell, Hands-On Machine Learning with R, Chapter 20 (K-means Clustering);
+StatQuest, K-means clustering (video).

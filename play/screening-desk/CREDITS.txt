@@ -1,0 +1,15 @@
+Screening Desk
+A learning game on classification thresholds: the confusion table, accuracy, sensitivity and specificity,
+balanced accuracy when one class is rare, the cost of each kind of mistake, and the ROC curve.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, bags and text: written for this game. Machine learning sources: James, Witten, Hastie and
+Tibshirani, An Introduction to Statistical Learning, 2nd ed. (2021), 2.2.3 and 4.4.2 (all rights reserved;
+cited, not copied); Kuhn and Silge, Tidy Modeling with R, chapter 9, Judging Model Effectiveness (cited, not
+copied); tidymodels yardstick documentation (cited, not copied); Boehmke and Greenwell, Hands-On Machine
+Learning with R, 2.6 Model evaluation (cited, not copied).

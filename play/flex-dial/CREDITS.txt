@@ -1,0 +1,17 @@
+Flex Dial
+A learning game on the bias-variance trade-off: bias and variance from refits, expected test error
+= bias² + variance + noise and the U-shaped test curve, what more data does to the best flexibility,
+and choosing the ridge or lasso penalty by k-fold cross-validation.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, lake beds, refits and text: written for this game (every round is generated from the seed;
+no course data set, figure or worked number is used). Machine learning sources: James, Witten, Hastie &
+Tibshirani, An Introduction to Statistical Learning (2nd ed., corrected 2023), §2.2, §5.1, §6.2 and §6.4
+(free PDF from statlearning.com; all rights reserved, cited only); Stanford Online, Statistical Learning
+with R, videos 2.3, 5.1-5.3 and 6.6-6.8 (YouTube, cited only); the Introduction to Machine Learning course
+site, iml.numbat.space, weeks 1 and 3 (2025 materials; no licence stated, cited only).

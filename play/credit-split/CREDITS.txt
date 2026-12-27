@@ -1,0 +1,16 @@
+Credit Split
+A learning game on explaining one prediction with Shapley values: straight-line credits, splitting a
+pair's bonus by averaging both orders, averaging over all six orders with a dummy at zero, and global
+importance (average credit size and the shuffle test) next to a single day's explanation.
+
+Made with Game-Anything (https://github.com/HKUDS/Game-Anything), MIT licence: its kernel
+(ga-kernel.js), the browser starter this grew from and the Flat Vector style pack (style-pack/).
+See LICENSE-game-anything.txt.
+
+Font: Atkinson Hyperlegible Next (assets/style-flat-vector/display.woff2), SIL Open Font Licence (OFL.txt).
+Other pack assets: CC0 (CC0.txt, art-cc0.txt).
+Rules, scene, models, numbers and text: written for this game. Machine learning sources: Molnar,
+Interpretable Machine Learning, 3rd ed., chapters 17 Shapley Values, 18 SHAP and 23 Permutation Feature
+Importance (https://christophm.github.io/interpretable-ml-book/, CC BY-NC-SA 4.0; the method only, no text
+or examples copied); Kuhn and Silge, Tidy Modeling with R, chapter 18, Explaining Models and Predictions
+(cited, not copied).
