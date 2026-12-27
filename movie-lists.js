@@ -103,5 +103,40 @@ const MOVIE_LISTS = {
       { title: "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You", type: "comic", tags: ["Manga", "Romance", "Comedy"], comment: "Read the first 8 chapters." },
       { title: "All-Class Awakening: God Slayer", type: "comic", tags: ["Webtoon", "Action", "Fantasy"], comment: "Read up to around chapter 26, then went looking for season II." }
     ]
+  },
+  pranav: {
+    name: "Pranav",
+    note: "Books Pranav recommended to me in December 2026, in the order they came. Pranav has read every one without a comment. The last few are on Pranav's want-to-read list or were recommended to Pranav by others.",
+    movies: [
+      { title: "Memoirs of a Geisha (Arthur Golden)", type: "reading", tags: ["Historical", "Japanese", "Drama"], comment: "One of Pranav's favourites." },
+      { title: "The Terrible Thing That Happened to Barnaby Brocket (John Boyne)", type: "reading", tags: ["Children's", "Fantasy"] },
+      { title: "You've Reached Sam (Dustin Thao)", type: "reading", tags: ["Young adult", "Romance", "Fantasy"] },
+      { title: "Normal People (Sally Rooney)", type: "reading", tags: ["Literary", "Romance"] },
+      { title: "Boy Overboard (Morris Gleitzman)", type: "reading", tags: ["Children's", "Adventure"] },
+      { title: "Once (Morris Gleitzman)", type: "reading", tags: ["Children's", "War"], comment: "Pranav hasn't read this one yet." },
+      { title: "A Man Called Ove (Fredrik Backman)", type: "reading", tags: ["Drama", "Comedy"] },
+      { title: "Before the Coffee Gets Cold (Toshikazu Kawaguchi)", type: "reading", tags: ["Japanese", "Time travel"], comment: "One of Pranav's favourites. The first of the series." },
+      { title: "Before the Coffee Gets Cold: Tales from the Cafe (Toshikazu Kawaguchi)", type: "reading", tags: ["Japanese", "Time travel"] },
+      { title: "Before Your Memory Fades (Toshikazu Kawaguchi)", type: "reading", tags: ["Japanese", "Time travel"] },
+      { title: "Before We Say Goodbye (Toshikazu Kawaguchi)", type: "reading", tags: ["Japanese", "Time travel"] },
+      { title: "Before We Forget Kindness (Toshikazu Kawaguchi)", type: "reading", tags: ["Japanese", "Time travel"] },
+      { title: "Before I Knew I Loved You (Toshikazu Kawaguchi)", type: "reading", tags: ["Japanese", "Time travel"], comment: "Pranav hasn't read this one yet." },
+      { title: "Eleanor Oliphant Is Completely Fine (Gail Honeyman)", type: "reading", tags: ["Drama", "Comedy"] },
+      { title: "No Longer Human (Osamu Dazai)", type: "reading", tags: ["Japanese", "Literary"] },
+      { title: "The Right Move (Liz Tomforde)", type: "reading", tags: ["Romance", "Sports"] },
+      { title: "House of Hollow (Krystal Sutherland)", type: "reading", tags: ["Young adult", "Horror", "Fantasy"] },
+      { title: "The Midnight Library (Matt Haig)", type: "reading", tags: ["Fantasy", "Drama"], comment: "Aryan, Pranav's grad buddy, recommended this one too." },
+      { title: "The Chibineko Kitchen (Yuta Takahashi)", type: "reading", tags: ["Japanese", "Food"] },
+      { title: "How It Feels to Float (Helena Fox)", type: "reading", tags: ["Young adult", "Drama"] },
+      { title: "We'll Prescribe You a Cat (Syou Ishida)", type: "reading", tags: ["Japanese", "Cats"] },
+      { title: "Strange Weather in Tokyo (Hiromi Kawakami)", type: "reading", tags: ["Japanese", "Romance"] },
+      { title: "Orbital (Samantha Harvey)", type: "reading", tags: ["Literary", "Space"] },
+      { title: "The Perks of Being a Wallflower (Stephen Chbosky)", type: "reading", tags: ["Young adult", "Drama"] },
+      { title: "Taipei Story (R. F. Kuang)", type: "reading", tags: ["Literary"], comment: "On Pranav's want-to-read list. Out 8 September." },
+      { title: "Into the Blue (Emma Brodie)", type: "reading", tags: ["Drama"], comment: "On Pranav's want-to-read list." },
+      { title: "Dungeon Crawler Carl (Matt Dinniman)", type: "reading", tags: ["Sci-fi", "Comedy", "Action"], comment: "Recommended to Pranav by Aryan, Pranav's grad buddy. Maybe as an audiobook." },
+      { title: "The Lantern of Lost Memories (Sanaka Hiiragi)", type: "reading", tags: ["Japanese", "Fantasy"] },
+      { title: "The Housekeeper and the Professor (Yoko Ogawa)", type: "reading", tags: ["Japanese", "Drama"] }
+    ]
   }
 };
