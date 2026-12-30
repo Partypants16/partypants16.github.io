@@ -8,14 +8,20 @@ A hand-built static site with plain HTML, CSS and JavaScript. It has no framewor
 
 | Page | What it is |
 |---|---|
-| **Home** (`index.html`) | Swipe cards at the top (welcome, Vibe Testing Zone, Car Shows), then the *LAN Only* services I run on my home server, each with a live Online/Offline dot. |
+| **Home** (`index.html`) | A map with Melbourne's live clock and weather in the middle, wired to the rest of the site, with What's new beside it. Click a node to open it. |
+| **News** (`news.html`) | Headlines from free news sites, refreshed hourly. Home network only. |
+| **Play & Watch** (`play-watch.html`) | The way in to Games, Movies, Music and Wallpaper. |
+| **Study** (`study.html`) | My self-study of ten university units from free material, with 24 lesson pages each. |
+| **Home Lab** (`homelab.html`) | The services I run on my home server, each with a live Online/Offline dot. They only open on my home network. |
 | **Wallpaper** (`wallpaper.html`) | 15 live wallpapers (animated scenes, Melbourne weather, countdowns, quotes, F1 and more) to view full screen. |
-| **Games** (`gaming.html`) | My gaming platforms, what I'm playing, and my own games under "My Games". |
-| **Media** (`media.html`) | Movies (recommendation lists plus franchise trackers like Marvel) and Music: a picker (`music-people.html`) with one card per person (me, Aaron, Henry), each opening `music.html?for=<person>`: their Spotify history in charts (top artists, songs and albums, when they listen, every day, devices, and how it changed year by year), from a summary made by `tools/build_music_data.py`. `music.html` with no `?for=` is mine, so old links still work. |
+| **Games** (`gaming.html`) | My gaming platforms, what I'm playing, my own games under "My Games", and my learning games under "My Educational Games". |
+| **Movies and Music** (`movies.html`, `music-people.html`) | Movies (recommendation lists plus franchise trackers like Marvel) and Music: a picker (`music-people.html`) with one card per person (me, Aaron, Henry), each opening `music.html?for=<person>`: their Spotify history in charts (top artists, songs and albums, when they listen, every day, devices, and how it changed year by year), from a summary made by `tools/build_music_data.py`. `music.html` with no `?for=` is mine, so old links still work. |
 | **Music Explorer** (`music-explorer.html?for=<person>`) | Every artist and song someone has played: pick a year, click an artist or song to see when I played it, search everything, or compare two years side by side. A React page. |
 | **Movie Tracker** (`movie-tracker.html`) | Tick off films in each franchise and recommendation list, see progress bars and the next film in watch order. Starts from the shared spreadsheet's marks; ticks are saved in your browser. A React page. |
 | **Car Shows** (`car-events.html`) | Car shows, meets, cruises and track days coming up around Melbourne and Victoria, from three event sites (Trading Garage, Drivesome, Shannons Club), grouped into this weekend and then by month, with a type filter. See "Car Shows data" below. |
 | **Projects** (`projects.html`) | A showcase of things I've built. Each one has a story page (`project.html?p=<slug>`) covering the journey, the big decisions, a timeline, what didn't work and what I learned. |
+| **Family Field Book** (`nature-book.html`) | A page-turning photo book of plants and animals from our family photos, with a PDF. |
+| **Tools** | [3D Scan Viewer](stl-viewer.html), [Avatar Lab](avatar-lab.html) and [LED Matrix Painter](led-matrix.html). They run in your browser and upload nothing. |
 | **Profile** (`profile.html`) | About me. Click the **PS** logo in the top bar to get there. |
 | **Page not found** (`404.html`) | What GitHub Pages shows for an address that doesn't exist: a pixel-art ghost and links home. |
 
@@ -23,7 +29,7 @@ Some tabs under Projects (Memory, To do, Encyclopedia) only work on my home netw
 
 ## Features
 
-- **Settings panel** (the gear in the top bar): light or dark, or a themed look: **LOVELESS** (an old hand-bound book), **Gryffindor** (scarlet and gold), **Slytherin** (green and silver), **Hufflepuff** (yellow and black), **Ravenclaw** (blue and bronze), **Cherry Blossom** (baby pink and white), **Sketchbook** (a doodled notebook) or **Empire** (black, red and blue), accent colour, a wallpaper behind every page, language, page transitions and keyboard shortcuts, all saved in your browser.
+- **Settings panel** (the gear in the top bar): light or dark, or a themed look: **LOVELESS** (an old hand-bound book), **Gryffindor** (scarlet and gold), **Slytherin** (green and silver), **Hufflepuff** (yellow and black), **Ravenclaw** (blue and bronze), **Cherry Blossom** (baby pink and white), **Sketchbook** (a doodled notebook), **Empire** (black, red and blue), **Materia** (old PlayStation RPG menus), **Liquid Glass** or **Claymorphism**, accent colour, a wallpaper behind every page, language, page transitions and keyboard shortcuts, all saved in your browser.
 - **Hinglish mode**: the whole site can switch between English and Hinglish.
 - **Page transitions** in four levels: Off, Subtle (default), Full and Extreme.
 - Works on phones down to 360px wide.

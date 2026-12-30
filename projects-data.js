@@ -2261,7 +2261,7 @@ const PROJECTS_DATA = {
       name: "Smart glasses",
       icon: "👓",
       hue: 175,
-      tagline: "See-through text HUD glasses driven by my assistant, Sonic, on a hard A$100 budget. Still researching.",
+      tagline: "See-through glasses that show me text like the time, reminders and timers, on a hard A$100 budget. Still researching.",
       status: "idea",
       kind: "Personal",
       categories: ["Hardware", "AI"],
@@ -2819,8 +2819,8 @@ const PROJECTS_DATA = {
         { label: "The idea", text: "A private assistant of my own, on my own server, that's short, practical and doesn't make things up." },
         { label: "First build", text: "A chat in the terminal, then a web page with saved chats and a web search tool, on a small 1.7B model." },
         { label: "What got in the way", text: "The server is short on memory, so I had to start Sonic by hand in a terminal every time I wanted it." },
-        { label: "Change of direction", text: "It's always reachable now. Opening the page wakes it and loads the model, and ten idle minutes put it back to sleep." },
-        { label: "Now", text: "Usable on the home Wi-Fi. A change for another project broke it for nine days in October, and it's fixed and tested again." }
+        { label: "Change of direction", text: "It became always reachable. Opening the page woke it and loaded the model, and ten idle minutes put it back to sleep." },
+        { label: "Now", text: "Retired in December 2026 because I'd stopped using it. It's off the server, and the code is kept." }
       ],
 
       events: [
