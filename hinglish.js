@@ -1216,6 +1216,7 @@ const HINGLISH = {
     "Open Explorer": "Explorer kholo",
     "Retired": "Retire ho gaya",
     "My first local AI assistant, which ran on the home server. I don't use it any more, so it's been retired. Its story, with screenshots of what it looked like, is kept for history.": "Mera pehla local AI assistant, jo ghar ke server pe chalta tha. Ab main ise use nahi karta, isliye retire kar diya. Iski kahaani, screenshots ke saath ki ye kaisa dikhta tha, history ke liye rakhi hai.",
+    "A crime risk and safety map of Victoria that I built with a hackathon team, then made work fully offline on my home server. I rarely used it, so it's been retired. Its story, with screenshots of what it looked like, is kept for history.": "Victoria ka crime risk aur safety map, jo maine ek hackathon team ke saath banaya, phir apne ghar ke server pe poora offline chalaya. Main ise kam hi use karta tha, isliye retire kar diya. Iski kahaani, screenshots ke saath ki ye kaisa dikhta tha, history ke liye rakhi hai.",
     "Read its story": "Iski kahaani padho",
 
     // ---------- Wallpaper page: picker, buttons ----------

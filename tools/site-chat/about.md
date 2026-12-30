@@ -28,7 +28,7 @@
 - CrossPaste: a shared clipboard for text and files between devices on the home network.
 - PrintPlace: an Android app to see a 3D print on your real desk in AR before printing it.
 - NovaDiagnostics: an Android dashboard showing what a phone is doing under the hood.
-- StaySafe: a team project showing predicted crime risk and incident reports across Victoria. Parth made a version that runs fully offline.
+- StaySafe: a team project showing predicted crime risk and incident reports across Victoria. Parth made a version that ran fully offline at home. Retired in December 2026; its story is still on the site.
 - LOVELESS book: a hand-bound copy of the poem from Crisis Core (Final Fantasy VII), with every illustration drawn in code.
 - Sonic laptop: an old Dell laptop turned into a Sonic-themed show piece; a lid display and LED underglow are next.
 - Ideas still being researched: a smart watch of his own, a book computer (a small Linux tablet hidden in a cardboard book) and smart glasses with a text display on a A$100 budget.

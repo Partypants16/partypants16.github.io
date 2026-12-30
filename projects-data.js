@@ -1,7 +1,7 @@
 // The projects shown on projects.html and project.html (projects.js draws them).
 //
-// The twelve stories (PAT-AI, Claire, Apex Dash, LOVELESS book, Sonic laptop,
-// Parth's Palace, PrintPlace, NovaDiagnostics, SkyWardrobe, Sonic, Checkpoint Journal, CrossPaste) are simplified versions of their
+// The thirteen stories (PAT-AI, Claire, Apex Dash, LOVELESS book, Sonic laptop,
+// Parth's Palace, PrintPlace, NovaDiagnostics, SkyWardrobe, Sonic, Checkpoint Journal, CrossPaste, StaySafe) are simplified versions of their
 // real history (git, session logs and project docs). Parth approved the layout on 2026-10-22, so `sample`
 // is off; setting it to true brings back the "Sample data" note and badges.
 // Later this file will be generated from the project history files (see the
@@ -3794,14 +3794,139 @@ const PROJECTS_DATA = {
       name: "StaySafe",
       icon: "🛡️",
       hue: 55,
-      tagline: "Predicted crime risk and live incident reports across Victoria, built as a team. I added a version that runs fully offline.",
-      status: "usable",
+      tagline: "Predicted crime risk and incident reports across Victoria, built as a hackathon team. I made a version that ran fully offline, now retired.",
+      summary: "StaySafe is a map of Victoria that shows predicted crime risk for each council, street lights, CCTV, police stations and incident reports, and plans walking routes. I built it with a team at a hackathon in March 2026. When its online database disappeared, I rebuilt the parts behind the map so it ran entirely at home, with no outside services. It worked, but I rarely used it, so in December 2026 it was retired. The code is still public, and the screenshots below show what it looked like.",
+      status: "complete",
+      featured: true,
+      // Retired 2026-12-30, the same way as Sonic: not on the showcase any more, but the story stays
+      // at project.html?p=staysafe (the Vibe Testing Zone's StaySafe card links here).
+      unlisted: true,
       kind: "Team",
       categories: ["Web"],
       started: "2026-03-14",
-      technologies: ["React", "Vite", "Leaflet", "Docker"],
+      technologies: ["React", "Vite", "Leaflet", "Node.js", "SQLite", "Docker", "OSRM", "Nominatim"],
       repo: { name: "Vidunixel/StaySafe", private: false },
-      claudeProject: "StaySafe"
+      claudeProject: "StaySafe",
+      sessions: 6,
+
+      evolution: [
+        { label: "The idea", text: "One map that shows where crime is predicted to be higher, and what's nearby that helps: lights, cameras and police stations." },
+        { label: "First build", text: "A weekend with a hackathon team: a map in the browser, with its data in an online database." },
+        { label: "What got in the way", text: "Months later the database was gone, so the app had nothing to show." },
+        { label: "Change of direction", text: "I moved everything it needed onto my home server: the data, the map itself, place search and walking routes." },
+        { label: "Now", text: "Retired in December 2026 because I rarely used it. The offline version is in the team's public repo." }
+      ],
+
+      events: [
+        {
+          id: "hackathon",
+          date: "2026-03-14",
+          type: "milestone",
+          title: "Built in a weekend, as a team",
+          summary: "The first version came together over two days: a risk map, safety layers, incident reports and walking navigation.",
+          context: "The team split the work between the prediction model, the map and the database. I added the street lights, CCTV, police stations with directions and the pedestrian network, and organised the data files.",
+          outcome: "It went online with a crime risk prediction for every council in Victoria. The predictions are for March 2026 and were made once, so they don't update.",
+          sources: [
+            { type: "git", ref: "c5656f6", label: "Lighting and CCTV" },
+            { type: "git", ref: "823b877", label: "Police stations" },
+            { type: "git", ref: "0133f03", label: "Pedestrian network" }
+          ]
+        },
+        {
+          id: "database-gone",
+          date: "2026-10-13",
+          type: "problem",
+          title: "The database had disappeared",
+          summary: "I wanted to run StaySafe at home and found that the online database behind it no longer existed.",
+          context: "The app read everything from that database while it ran: the predictions, the cameras, the lights and the reports. The original data files were still in the repo, but the app never used them directly.",
+          outcome: "The old incident reports were lost with it. Everything else could be rebuilt from the files.",
+          sources: [
+            { type: "claude", ref: "2026-10-13-staysafe-clone", label: "Cloned and made offline" }
+          ]
+        },
+        {
+          id: "fully-offline",
+          date: "2026-10-13",
+          type: "decision",
+          key: true,
+          title: "Make it need nothing from outside",
+          summary: "Instead of finding another online database, I had it rebuilt to run entirely on my home server.",
+          options: [
+            { text: "Host the same kind of database at home", chosen: false, note: "About ten containers to serve six tables." },
+            { text: "A small server of its own, with one database file", chosen: true, note: "No extra packages, and the app barely had to change." }
+          ],
+          why: "The online services had already gone once. If everything is on my own server, nobody else can switch it off.",
+          outcome: "The small server gives the app the same data in the same shape. The background map is a single 520 MB file covering Victoria. It was live on the home network the same day.",
+          sources: [
+            { type: "claude", ref: "2026-10-13-staysafe-clone", label: "Cloned and made offline" },
+            { type: "git", ref: "d6689d4", label: "The offline server" }
+          ]
+        },
+        {
+          id: "search-and-routes",
+          date: "2026-10-13",
+          type: "milestone",
+          title: "Search and walking routes at home too",
+          summary: "Place search and walking directions also moved onto the server, using OpenStreetMap data for Victoria.",
+          context: "Preparing the search took the server about two hours, with every core busy.",
+          outcome: "Routes follow real paths: Monash Clayton to Melbourne Central comes out at about 21 km. Search also got better at finding towns. The original added \"Melbourne\" to every search, so looking for Geelong found a road reserve in Laverton.",
+          sources: [
+            { type: "claude", ref: "2026-10-13-staysafe-clone", label: "Cloned and made offline" },
+            { type: "git", ref: "eff9f45", label: "Routes and place search" }
+          ]
+        },
+        {
+          id: "back-to-the-team",
+          date: "2026-11-26",
+          type: "milestone",
+          title: "The offline version went back to the team's repo",
+          summary: "The rebuild had only existed on my machines. I put it on a public copy of the repo, then merged it into the original.",
+          outcome: "Anyone can now run StaySafe without the old database, and the notes explain how.",
+          sources: [
+            { type: "git", ref: "65a404b", label: "Offline version merged" },
+            { type: "claude", ref: "2026-11-26-legion-remote-access", label: "Committed and pushed" }
+          ]
+        },
+        {
+          id: "moved",
+          date: "2026-12-08",
+          type: "decision",
+          title: "Moved to make room",
+          summary: "StaySafe was using about 1.4 GB of memory on a server that has under 8, so it moved to my other always-on laptop.",
+          why: "Most of that memory was for walking routes, and I rarely used the app.",
+          outcome: "It was copied across with its search data, so nothing had to be prepared again, and it worked the same afterwards.",
+          sources: [
+            { type: "claude", ref: "2026-12-08-mxparth-always-on", label: "StaySafe moved" }
+          ]
+        },
+        {
+          id: "retired",
+          date: "2026-12-30",
+          type: "milestone",
+          title: "Retired",
+          summary: "I rarely opened StaySafe, so I retired it. The code is kept, and these screenshots were taken first.",
+          key: true,
+          why: "Three programs were running all day for a map I hardly looked at.",
+          outcome: "Its card moved from my Home Lab page to the Vibe Testing Zone. The offline version is still in the team's public repo, with the steps to run it.",
+          sources: [
+            { type: "claude", ref: "2026-12-30-staysafe-retired", label: "StaySafe retired" }
+          ]
+        }
+      ],
+
+      lessons: [
+        { title: "Keep the data with the code", text: "The app could only be saved because the original data files were still in the repo." },
+        { title: "Online services end", text: "The database went away without the app changing at all. What I host myself stops when I decide." },
+        { title: "Working isn't the same as used", text: "The offline version did everything I wanted, and I still hardly opened it." }
+      ],
+
+      focus: "Nothing: StaySafe is retired. Its code is kept, and the offline version can still be run from the team's public repo.",
+
+      photos: [
+        { screenshot: true, src: "images/projects/staysafe/risk-map.jpg", alt: "StaySafe's map around Melbourne and Port Phillip, with each council shaded from green to orange by predicted crime risk, a list of layers to switch on at the left and a low to high colour key.", caption: "30 Dec, the day it was retired: predicted crime risk for each council." },
+        { screenshot: true, src: "images/projects/staysafe/police-stations.jpg", alt: "The same map closer to central Melbourne with the risk colours off and a blue marker on each police station.", caption: "The police stations layer. Street lights, CCTV and walking paths were layers too." },
+        { screenshot: true, src: "images/projects/staysafe/walking-route.jpg", alt: "A green walking route drawn from Monash University Clayton to Melbourne Central, with a summary: safety score 48 out of 100, risk level Caution, 20.97 km, about 262 minutes.", caption: "A walking route with its safety score, worked out entirely on the laptop at home." }
+      ]
     },
     {
       slug: "music",

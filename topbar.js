@@ -151,7 +151,6 @@
     ["Vikunja", BOX + ":3456", "Home Lab", "tasks todo kanban lists", true],
     ["Katha Sankalp", BOX + ":8090", "Home Lab", "katha planning guests", true],
     ["SkyWardrobe", BOX + ":3000", "Home Lab", "weather clothes wear", true],
-    ["StaySafe", "http://192.168.212.158:8100/", "Home Lab", "crime safety map victoria", true],
     ["Navidrome", BOX + ":4533", "Home Lab", "music car songs", true],
     ["CrossPaste", BOX, "Home Lab", "clipboard copy paste files", true],
     ["SearXNG", BOX + ":8081", "Home Lab", "search engine", true],
@@ -159,7 +158,8 @@
     ["n8n", BOX + ":5678", "Home Lab", "automation workflows", true],
     ["Netdata", BOX + ":19999", "Home Lab", "server health cpu memory", true],
     ["Code Server", BOX + ":8080", "Home Lab", "vs code editor", true],
-    ["Sonic", SITE + "project.html?p=sonic", "Vibe Testing Zone", "assistant ai old history retired story"]
+    ["Sonic", SITE + "project.html?p=sonic", "Vibe Testing Zone", "assistant ai old history retired story"],
+    ["StaySafe", SITE + "project.html?p=staysafe", "Vibe Testing Zone", "crime safety map victoria old history retired story"]
   ].map(([name, url, group, words, lan]) => ({ name, url, group, words: words || "", lan: !!lan }));
 
   // ---------- 1. Status dot on Home Lab ----------
