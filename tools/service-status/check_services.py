@@ -64,7 +64,7 @@ SERVICES = [
 DEVICES = [
     ("surfacebook", "self:"),
     ("mxparth", "tcp:192.168.212.158:22"),
-    ("unoq", "usb:2341:0078"),  # Arduino UNO Q, plugged into the box by USB
+    ("unoq", "tcp:unoq06.local:22"),  # Arduino UNO Q, Wi-Fi only; by name because its address is DHCP
 ]
 
 TIMEOUT_SECONDS = 5

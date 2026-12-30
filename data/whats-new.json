@@ -2,7 +2,7 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
-   "date": "2026-12-30T20:03:00+11:00",
+   "date": "2026-12-30T20:17:00+11:00",
    "source": "claude",
    "message": "Projects: StaySafe retired, and its full story is now on the site"
   },

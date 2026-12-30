@@ -26,7 +26,7 @@ The Home Lab page also shows a status line for three machines, listed in
 |---|---|---|
 | `surfacebook` | the box itself | `self:` (up whenever the script runs; its line has `data-stale-state="down"`, so it says **Offline** rather than Unknown once the gist goes stale) |
 | `mxparth` | the lid-display laptop | `tcp:192.168.212.158:22` (its SSH port answers) |
-| `unoq` | Arduino UNO Q | `usb:2341:0078` (plugged into the box by USB, read from `/sys/bus/usb/devices`) |
+| `unoq` | Arduino UNO Q | `tcp:unoq06.local:22` (its SSH port answers over Wi-Fi; by mDNS name, because its address is DHCP. Until 2026-12-30 it was `usb:2341:0078`, when the board was plugged into the box) |
 
 A service can use the same check types: `self:`, `tcp:<host>:<port>`,
 `usb:<vendor>:<product>`, besides a URL or `docker:<container>`.
