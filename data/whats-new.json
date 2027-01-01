@@ -2,6 +2,11 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
+   "date": "2027-01-01T23:59:00+11:00",
+   "source": "claude",
+   "message": "Media: My own list has grown to 87 titles, mostly anime, with filter chips to narrow it down."
+  },
+  {
    "date": "2027-01-01T23:50:00+11:00",
    "source": "claude",
    "message": "CrossPaste: private pastes that open once, coloured code blocks, and sending text from a terminal"
@@ -195,11 +200,6 @@
    "date": "2026-12-04T19:50:00+11:00",
    "source": "claude",
    "message": "Claire: one app now opens Claire, Iris and PAT-AI"
-  },
-  {
-   "date": "2026-12-04T14:30:00+11:00",
-   "source": "claude",
-   "message": "Checkpoint Journal: my PS5 streams turned into a gaming journal, with a demo on the Games page"
   }
  ]
 }
