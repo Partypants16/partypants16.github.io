@@ -2,6 +2,11 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
+   "date": "2027-01-01T23:50:00+11:00",
+   "source": "claude",
+   "message": "CrossPaste: private pastes that open once, coloured code blocks, and sending text from a terminal"
+  },
+  {
    "date": "2026-12-30T20:17:00+11:00",
    "source": "claude",
    "message": "Projects: StaySafe retired, and its full story is now on the site"
@@ -195,11 +200,6 @@
    "date": "2026-12-04T14:30:00+11:00",
    "source": "claude",
    "message": "Checkpoint Journal: my PS5 streams turned into a gaming journal, with a demo on the Games page"
-  },
-  {
-   "date": "2026-12-02T22:20:00+11:00",
-   "source": "claude",
-   "message": "Music: works with Spotify's shorter one-year export too"
   }
  ]
 }
