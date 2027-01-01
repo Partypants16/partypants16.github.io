@@ -2,6 +2,16 @@
  "note": "Made by tools/build_whats_new.py from the session logs' visitors lines. Don't edit by hand.",
  "items": [
   {
+   "date": "2027-01-02T06:20:00+11:00",
+   "source": "claude",
+   "message": "PAT-AI: it now spots crossed-out jobs on a handwritten page and leaves them off the to-do list"
+  },
+  {
+   "date": "2027-01-02T06:20:00+11:00",
+   "source": "claude",
+   "message": "Claire: fewer repeated reminders and fewer stock lines"
+  },
+  {
    "date": "2027-01-01T23:59:00+11:00",
    "source": "claude",
    "message": "Media: My own list has grown to 87 titles, mostly anime, with filter chips to narrow it down."
@@ -190,16 +200,6 @@
    "date": "2026-12-04T21:50:00+11:00",
    "source": "claude",
    "message": "Iris: clicks buttons and types into apps by name, and asks before sending or deleting"
-  },
-  {
-   "date": "2026-12-04T21:25:00+11:00",
-   "source": "claude",
-   "message": "Settings: a LOVELESS theme, and one consistent look across the whole site"
-  },
-  {
-   "date": "2026-12-04T19:50:00+11:00",
-   "source": "claude",
-   "message": "Claire: one app now opens Claire, Iris and PAT-AI"
   }
  ]
 }
